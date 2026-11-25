@@ -1,0 +1,20 @@
+{
+  "name": "vehicle_profiles",
+  "updated_utc": "2026-11-25T18:34:07Z",
+  "url": null,
+  "license": "research assumptions + manufacturer public pages",
+  "files": [
+    {
+      "path": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\datasets\\vehicle_specs\\profiles.yaml",
+      "role": "derived",
+      "bytes": 1224,
+      "sha256": "988bdb7709ff2ea3de37f2a1db0c83614527741e94a4b37c92c4d89fc8c551f5"
+    },
+    {
+      "path": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\datasets\\vehicle_specs\\profiles.csv",
+      "role": "derived",
+      "bytes": 745,
+      "sha256": "a8088470b0c45f87f1646e2f0e43817481e28d96362c5049c7da45d44d5087df"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "scenario": "ramadan_iftar",
+  "command": [
+    "C:\\Program Files (x86)\\SUMO\\bin\\sumo.exe",
+    "-c",
+    "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\results\\stage1\\simulations\\ramadan_iftar\\ramadan_iftar_derived.sumocfg"
+  ],
+  "derived_config": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\results\\stage1\\simulations\\ramadan_iftar\\ramadan_iftar_derived.sumocfg",
+  "returncode": 1,
+  "stdout_tail": "",
+  "stderr_tail": "Error: File 'C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\datasets\\casablanca_sumo\\extracted\\network\\casablanca_real.net.xml.gz' is not accessible (No such file or directory).\nQuitting (on error).\n",
+  "tripinfo": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\results\\stage1\\simulations\\ramadan_iftar\\ramadan_iftar_tripinfo.xml",
+  "summary": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\results\\stage1\\simulations\\ramadan_iftar\\ramadan_iftar_summary.xml",
+  "edgedata": null,
+  "edgedata_ok": false,
+  "summary_stats": {
+    "missing": true
+  },
+  "tripinfo_stats": {
+    "missing": true,
+    "n_trips": 0
+  },
+  "official_summary": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\datasets\\casablanca_sumo\\extracted\\Casablanca-SUMO-v2.2\\output\\ramadan_iftar_summary.xml",
+  "official_summary_stats": {
+    "final_step": {
+      "time": "3599.00",
+      "loaded": "6546",
+      "inserted": "6544",
+      "running": "1001",
+      "waiting": "0",
+      "ended": "5543",
+      "arrived": "5543",
+      "collisions": "0",
+      "teleports": "49",
+      "halting": "508",
+      "stopped": "0",
+      "meanWaitingTime": "1.02",
+      "meanTravelTime": "457.44",
+      "meanSpeed": "7.01",
+      "meanSpeedRelative": "0.34",
+      "discarded": "0",
+      "duration": "16"
+    },
+    "inserted_final": 6544,
+    "arrived_final": 5543,
+    "ended_final": 5543,
+    "running_final": 1001,
+    "waiting_final": 0,
+    "teleports_max": 49,
+    "collisions_max": 0,
+    "meanTravelTime_final": 457.44,
+    "meanSpeed_final": 7.01
+  },
+  "status": "failed"
+}

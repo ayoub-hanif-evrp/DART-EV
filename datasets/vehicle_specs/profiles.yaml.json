@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "frozen_utc": "2026-11-25T00:00:00Z",
+  "profiles": {
+    "dacia_spring_representative": {
+      "label": "Dacia Spring representative (small battery)",
+      "usable_capacity_kwh": 26.8,
+      "gross_capacity_kwh": 27.4,
+      "mass_kg": 1015,
+      "connectors": [
+        "type2_ac",
+        "ccs_dc_optional"
+      ],
+      "source_url": "https://www.dacia.ma/gamme-electrique-et-hybride/spring-city-car/compare-specifications.html",
+      "source_date": "2026-11-25",
+      "notes": "Verify trim; CCS may be optional. Simulation assumptions separated from verified fields.",
+      "sumo_vehicle_type": "electric_passenger_small"
+    },
+    "megane_etech_representative": {
+      "label": "Renault Megane E-Tech representative",
+      "usable_capacity_kwh": 60.0,
+      "gross_capacity_kwh": 60.0,
+      "mass_kg": 1755,
+      "connectors": [
+        "type2_ac",
+        "ccs_dc"
+      ],
+      "source_url": "https://www.renault.ma/e-tech-electric/recharge.html",
+      "source_date": "2026-11-25",
+      "notes": "Usable vs gross not independently re-verified on this date; marked as representative.",
+      "sumo_vehicle_type": "electric_passenger_medium"
+    }
+  },
+  "energy_surrogate_defaults": {
+    "dacia_spring_representative": {
+      "alpha_kwh_per_km": 0.14,
+      "p_aux_kw": 0.8
+    },
+    "megane_etech_representative": {
+      "alpha_kwh_per_km": 0.17,
+      "p_aux_kw": 1.0
+    }
+  }
+}

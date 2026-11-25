@@ -1,0 +1,169 @@
+﻿{
+    "created":  "2026-10-22T11:41:35.347407+00:00",
+    "modified":  "2026-10-22T11:58:40.607650+00:00",
+    "id":  21794792,
+    "conceptrecid":  "21539314",
+    "doi":  "10.5281/zenodo.21794792",
+    "conceptdoi":  "10.5281/zenodo.21539314",
+    "doi_url":  "https://doi.org/10.5281/zenodo.21794792",
+    "metadata":  {
+                     "title":  "A Synthetic One-Year, 5-Minute Resolution Traffic–Air Quality–Meteorology Time Series Generated from SUMO Microsimulations on the Real OpenStreetMap Network",
+                     "doi":  "10.5281/zenodo.21794792",
+                     "publication_date":  "2026-10-22",
+                     "description":  "\u003cp\u003eCasablanca-SUMO is a synthetic one-year, 5-minute resolution traffic, air-quality and meteorology time series for Casablanca (Morocco), generated from SUMO microsimulations on the real OpenStreetMap road network, released with the network, the demand files and the scenario configurations of its five archetypes (normal weekday, morning rush hour, Friday midday prayer, Ramadan before iftar, night).\u003c/p\u003e\n\u003cp\u003eVersion 2.2 adds the road network (casablanca_real.net.xml.gz; SHA-256 of the uncompressed file 819f3120d9f32eaa51b7e949b81511c5a638fa58105ef0fbbb96bc8e04c0e2c2), which was listed in the v2.1 manifest but missing from the release. It also corrects two calendar flags of the annual table: is_weekend now marks Saturday and Sunday (v2.1 marked Friday and Saturday), and is_ramadan now marks Ramadan 1444 AH according to the Moroccan official calendar, 23 March to 21 April 2023 (v2.1 marked all of March and April). All other columns are byte-identical to v2.1; the included script regenerates v2.2 from v2.1. Known limitations are listed in README.md.\u003c/p\u003e",
+                     "access_right":  "open",
+                     "creators":  [
+                                      {
+                                          "name":  "ATTIOUI, Mehdi",
+                                          "affiliation":  "University of Hassan II Casablanca",
+                                          "orcid":  "0000-0003-3122-2434"
+                                      }
+                                  ],
+                     "keywords":  [
+                                      "SUMO",
+                                      "traffic microsimulation",
+                                      "synthetic dataset",
+                                      "time series",
+                                      "traffic forecasting",
+                                      "air quality modeling",
+                                      "congestion classification",
+                                      "imbalanced classification",
+                                      "Casablanca",
+                                      "Morocco",
+                                      "Africa",
+                                      "Ramadan",
+                                      "OpenStreetMap",
+                                      "intelligent transportation systems",
+                                      "digital twin",
+                                      "reproducible research"
+                                  ],
+                     "related_identifiers":  [
+                                                 {
+                                                     "identifier":  "https://github.com/attiouimehdi/Casablanca-SUMO-v2/tree/main",
+                                                     "relation":  "isCompiledBy",
+                                                     "resource_type":  "dataset",
+                                                     "scheme":  "other"
+                                                 }
+                                             ],
+                     "dates":  [
+                                   {
+                                       "type":  "created"
+                                   }
+                               ],
+                     "version":  "2.2",
+                     "language":  "eng",
+                     "custom":  {
+                                    "code:codeRepository":  "https://github.com/attiouimehdi/Casablanca-SUMO-v2/tree/v2.2",
+                                    "code:programmingLanguage":  [
+                                                                     {
+                                                                         "id":  "python",
+                                                                         "title":  {
+                                                                                       "en":  "Python"
+                                                                                   }
+                                                                     },
+                                                                     {
+                                                                         "id":  "jupyter_notebook",
+                                                                         "title":  {
+                                                                                       "en":  "Jupyter Notebook"
+                                                                                   }
+                                                                     }
+                                                                 ],
+                                    "code:developmentStatus":  {
+                                                                   "id":  "active",
+                                                                   "title":  {
+                                                                                 "en":  "Active"
+                                                                             }
+                                                               }
+                                },
+                     "resource_type":  {
+                                           "title":  "Dataset",
+                                           "type":  "dataset"
+                                       },
+                     "thesis":  {
+                                    "university":  "University Hassan II of Casablanca"
+                                },
+                     "license":  {
+                                     "id":  "cc-by-4.0"
+                                 },
+                     "relations":  {
+                                       "version":  [
+                                                       {
+                                                           "index":  1,
+                                                           "is_last":  true,
+                                                           "parent":  {
+                                                                          "pid_type":  "recid",
+                                                                          "pid_value":  "21539314"
+                                                                      }
+                                                       }
+                                                   ]
+                                   }
+                 },
+    "title":  "A Synthetic One-Year, 5-Minute Resolution Traffic–Air Quality–Meteorology Time Series Generated from SUMO Microsimulations on the Real OpenStreetMap Network",
+    "links":  {
+                  "self":  "https://zenodo.org/api/records/21794792",
+                  "self_html":  "https://zenodo.org/records/21794792",
+                  "preview_html":  "https://zenodo.org/records/21794792?preview=1",
+                  "doi":  "https://doi.org/10.5281/zenodo.21794792",
+                  "self_doi":  "https://doi.org/10.5281/zenodo.21794792",
+                  "self_doi_html":  "https://zenodo.org/doi/10.5281/zenodo.21794792",
+                  "reserve_doi":  "https://zenodo.org/api/records/21794792/draft/pids/doi",
+                  "parent":  "https://zenodo.org/api/records/21539314",
+                  "parent_html":  "https://zenodo.org/records/21539314",
+                  "parent_doi":  "https://doi.org/10.5281/zenodo.21539314",
+                  "parent_doi_html":  "https://zenodo.org/doi/10.5281/zenodo.21539314",
+                  "self_iiif_manifest":  "https://zenodo.org/api/iiif/record:21794792/manifest",
+                  "self_iiif_sequence":  "https://zenodo.org/api/iiif/record:21794792/sequence/default",
+                  "files":  "https://zenodo.org/api/records/21794792/files",
+                  "media_files":  "https://zenodo.org/api/records/21794792/media-files",
+                  "latest":  "https://zenodo.org/api/records/21794792/versions/latest",
+                  "latest_html":  "https://zenodo.org/records/21794792/latest",
+                  "versions":  "https://zenodo.org/api/records/21794792/versions",
+                  "draft":  "https://zenodo.org/api/records/21794792/draft",
+                  "access_links":  "https://zenodo.org/api/records/21794792/access/links",
+                  "access_grants":  "https://zenodo.org/api/records/21794792/access/grants",
+                  "access_users":  "https://zenodo.org/api/records/21794792/access/users",
+                  "access_request":  "https://zenodo.org/api/records/21794792/access/request",
+                  "access":  "https://zenodo.org/api/records/21794792/access",
+                  "communities":  "https://zenodo.org/api/records/21794792/communities",
+                  "communities-suggestions":  "https://zenodo.org/api/records/21794792/communities-suggestions",
+                  "request_deletion":  "https://zenodo.org/api/records/21794792/request-deletion",
+                  "file_modification":  "https://zenodo.org/api/records/21794792/file-modification",
+                  "quota_increase":  "https://zenodo.org/api/records/21794792/quota-increase",
+                  "requests":  "https://zenodo.org/api/records/21794792/requests"
+              },
+    "updated":  "2026-10-22T11:58:40.607650+00:00",
+    "recid":  "21794792",
+    "revision":  6,
+    "files":  [
+                  {
+                      "id":  "2c9435c5-80b0-4e85-a3b5-3e7878204a59",
+                      "key":  "Casablanca-SUMO-v2.2.zip",
+                      "size":  17782431,
+                      "checksum":  "md5:282af17dc67e33fbfd10e0f5dc893534",
+                      "links":  {
+                                    "self":  "https://zenodo.org/api/records/21794792/files/Casablanca-SUMO-v2.2.zip/content"
+                                }
+                  }
+              ],
+    "swh":  {
+
+            },
+    "owners":  [
+                   {
+                       "id":  "1181221"
+                   }
+               ],
+    "status":  "published",
+    "stats":  {
+                  "downloads":  219,
+                  "unique_downloads":  192,
+                  "views":  143,
+                  "unique_views":  128,
+                  "version_downloads":  2,
+                  "version_unique_downloads":  2,
+                  "version_unique_views":  32,
+                  "version_views":  36
+              },
+    "state":  "done",
+    "submitted":  true
+}

@@ -1,0 +1,122 @@
+"""DART-EV Stage 1 command-line interface."""
+from __future__ import annotations
+
+import argparse
+import sys
+
+from dart_ev.util.logging_utils import setup_logging
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="dart_ev", description="DART-EV Stage 1 CLI")
+    sub = p.add_subparsers(dest="command", required=True)
+
+    data = sub.add_parser("data", help="Data acquisition and audit")
+    data_sub = data.add_subparsers(dest="data_cmd", required=True)
+    df = data_sub.add_parser("fetch", help="Download / organize datasets")
+    df.add_argument("--force", action="store_true")
+    da = data_sub.add_parser("audit", help="Run data audits")
+    da.add_argument("--force", action="store_true")
+
+    sim = sub.add_parser("simulate", help="Run SUMO scenarios")
+    sim.add_argument("--all", action="store_true", help="Run all five scenarios")
+    sim.add_argument("--scenario", action="append", default=[])
+    sim.add_argument("--force", action="store_true")
+
+    energy = sub.add_parser("energy", help="Energy probes and validation")
+    en_sub = energy.add_subparsers(dest="energy_cmd", required=True)
+    ep = en_sub.add_parser("probe", help="Run electric SUMO probes")
+    ep.add_argument("--force", action="store_true")
+    ev = en_sub.add_parser("validate", help="Validate surrogate vs probes")
+    ev.add_argument("--force", action="store_true")
+
+    pilot = sub.add_parser("pilot", help="Frozen pilot")
+    pi_sub = pilot.add_subparsers(dest="pilot_cmd", required=True)
+    pf = pi_sub.add_parser("freeze", help="Freeze protocol hash")
+    pf.add_argument("--force", action="store_true")
+    pr = pi_sub.add_parser("run", help="Run pilot comparisons")
+    pr.add_argument("--force", action="store_true")
+    ps = pi_sub.add_parser("sample", help="Resample OD pairs only")
+    ps.add_argument("--force", action="store_true")
+    prep = pi_sub.add_parser("replay", help="Independent replay validation")
+    prep.add_argument("--force", action="store_true")
+
+    rep = sub.add_parser("report", help="Generate reports from artifacts")
+    rep.add_argument("--force", action="store_true")
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = argv if argv is not None else sys.argv[1:]
+    setup_logging()
+    args = build_parser().parse_args(argv)
+
+    if args.command == "data":
+        if args.data_cmd == "fetch":
+            from dart_ev.data.fetch import fetch_all
+
+            fetch_all(force=args.force)
+            return 0
+        if args.data_cmd == "audit":
+            from dart_ev.data.audit import run_data_audit
+
+            run_data_audit(force=args.force)
+            return 0
+
+    if args.command == "simulate":
+        from dart_ev.traffic.simulate import SCENARIOS, run_all_scenarios, run_scenario
+
+        if args.all:
+            run_all_scenarios(force=args.force)
+        elif args.scenario:
+            for s in args.scenario:
+                run_scenario(s, force=args.force)
+        else:
+            run_all_scenarios(force=args.force)
+        return 0
+
+    if args.command == "energy":
+        if args.energy_cmd == "probe":
+            from dart_ev.energy.probes import run_energy_probes
+
+            run_energy_probes(force=args.force)
+            return 0
+        if args.energy_cmd == "validate":
+            from dart_ev.energy.validation import validate_surrogate
+
+            validate_surrogate(force=args.force)
+            return 0
+
+    if args.command == "pilot":
+        if args.pilot_cmd == "freeze":
+            from dart_ev.pilot.protocol import freeze_protocol
+
+            freeze_protocol(force=args.force)
+            return 0
+        if args.pilot_cmd == "sample":
+            from dart_ev.pilot.sample import sample_od_pairs
+
+            sample_od_pairs(force=args.force)
+            return 0
+        if args.pilot_cmd == "run":
+            from dart_ev.pilot.run import run_pilot
+
+            run_pilot(force=args.force)
+            return 0
+        if args.pilot_cmd == "replay":
+            from dart_ev.pilot.replay import replay_pilot_outcomes
+
+            replay_pilot_outcomes(force=args.force)
+            return 0
+
+    if args.command == "report":
+        from dart_ev.pilot.report import generate_reports
+
+        generate_reports(force=args.force)
+        return 0
+
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

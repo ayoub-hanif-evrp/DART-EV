@@ -1,0 +1,9 @@
+{
+  "name": "charging_inventory",
+  "updated_utc": "2026-11-25T18:34:11Z",
+  "url": "https://api.openchargemap.io/v3/poi/",
+  "license": "OCM terms / ODbL OSM",
+  "files": [],
+  "status": "empty",
+  "hint": "Set OCM_API_KEY or allow Overpass"
+}

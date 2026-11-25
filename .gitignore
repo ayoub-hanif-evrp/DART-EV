@@ -1,0 +1,81 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets / credentials
+*.pem
+*.key
+credentials.json
+secrets/
+
+# Large raw datasets and simulation outputs (retain locally; manifests in Git)
+datasets/casablanca_sumo/raw/
+datasets/casablanca_sumo/extracted/
+datasets/casablanca_traffic/raw/
+datasets/charging_stations/raw/
+
+# Large result artifacts / SUMO outputs
+results/stage1/sumo_runs/
+results/stage1/edge_data/
+results/stage1/probes/raw/
+results/stage1/cache/
+results/stage1/simulations/**/*.xml
+results/stage1/simulations/**/*.pkl
+results/stage1/simulations/**/edgedata_bins_60.json
+results/stage1/energy/**/*_battery.xml
+results/stage1/energy/**/*_tripinfo.xml
+results/stage1/energy/**/*.rou.xml
+results/stage1/energy/**/*.sumocfg
+results/stage1/energy/_emclass_test/
+*.xml.gz
+*.net.xml
+*.rou.xml
+*.sumocfg
+*.log
+
+# Keep compact derived results and manifests
+!results/stage1/*.json
+!results/stage1/*.csv
+!results/stage1/*.md
+!results/stage1/*.jsonl
+!results/stage1/plots/
+!results/stage1/manifests/
+!results/stage1/energy/*.json
+!results/stage1/energy/*.csv
+!results/stage1/simulations/*.json
+!results/stage1/simulations/**/run_summary.json
+!results/stage1/simulations/**/run_failed.json
+!results/stage1/simulations/**/*.done.json
+!results/stage1/simulations/**/*.meta.json
+
+# Pytest / coverage / mypy
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Temporary
+tmp/
+*.tmp

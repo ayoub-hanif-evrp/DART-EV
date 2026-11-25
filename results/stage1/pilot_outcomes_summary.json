@@ -1,0 +1,16 @@
+{
+  "status": "ok",
+  "rows": 7560,
+  "ods": 84,
+  "witnesses": 7346,
+  "outcomes_csv": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\results\\stage1\\pilot_outcomes.csv",
+  "witnesses_jsonl": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\results\\stage1\\pilot_witnesses.jsonl",
+  "policies": [
+    "S",
+    "T",
+    "E",
+    "F",
+    "H"
+  ],
+  "fifo_limitation": "time-dependent edge costs may violate FIFO; pilot uses frozen path + sequential replay"
+}

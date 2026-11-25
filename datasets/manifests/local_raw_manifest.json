@@ -1,0 +1,32 @@
+{
+  "updated_utc": "2026-11-25T20:14:29Z",
+  "expected_from_config": {
+    "zenodo_zip_md5": "282af17dc67e33fbfd10e0f5dc893534",
+    "mendeley_xlsx_sha256": "4778abffbe3d7791afa58069fc8a98b6e89995174d4c64401d9367221c42d17d",
+    "net_xml_sha256": "819f3120d9f32eaa51b7e949b81511c5a638fa58105ef0fbbb96bc8e04c0e2c2"
+  },
+  "files": [
+    {
+      "role": "zenodo_zip",
+      "path": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\datasets\\casablanca_sumo\\raw\\Casablanca-SUMO-v2.2.zip",
+      "exists": true,
+      "size_bytes": 17782431,
+      "sha256": "c1a6d34767749955d2b2c05c1bee41f73839d979176fabc46c7b94c6cd3556e4",
+      "md5": "282af17dc67e33fbfd10e0f5dc893534"
+    },
+    {
+      "role": "mendeley_workbook",
+      "path": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\datasets\\casablanca_traffic\\raw\\Dataset_for_traffic_analysis_in_Casablanca_Morocco.xlsx",
+      "exists": true,
+      "size_bytes": 1720067,
+      "sha256": "4778abffbe3d7791afa58069fc8a98b6e89995174d4c64401d9367221c42d17d"
+    },
+    {
+      "role": "sumo_network_xml",
+      "path": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\datasets\\casablanca_sumo\\extracted\\Casablanca-SUMO-v2.2\\network\\casablanca_real.net.xml",
+      "exists": true,
+      "size_bytes": 109437868,
+      "sha256": "819f3120d9f32eaa51b7e949b81511c5a638fa58105ef0fbbb96bc8e04c0e2c2"
+    }
+  ]
+}

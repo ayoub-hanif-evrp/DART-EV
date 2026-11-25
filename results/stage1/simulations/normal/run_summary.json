@@ -1,0 +1,83 @@
+{
+  "scenario": "normal",
+  "command": [
+    "C:\\Program Files (x86)\\SUMO\\bin\\sumo.exe",
+    "-c",
+    "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\results\\stage1\\simulations\\normal\\normal_derived.sumocfg"
+  ],
+  "derived_config": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\results\\stage1\\simulations\\normal\\normal_derived.sumocfg",
+  "returncode": 0,
+  "stdout_tail": "",
+  "stderr_tail": "",
+  "tripinfo": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\results\\stage1\\simulations\\normal\\normal_tripinfo.xml",
+  "summary": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\results\\stage1\\simulations\\normal\\normal_summary.xml",
+  "edgedata": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\results\\stage1\\simulations\\normal\\normal_edgedata.xml",
+  "edgedata_ok": true,
+  "summary_stats": {
+    "final_step": {
+      "time": "3599.00",
+      "loaded": "3600",
+      "inserted": "3600",
+      "running": "425",
+      "waiting": "0",
+      "ended": "3175",
+      "arrived": "3175",
+      "collisions": "0",
+      "teleports": "3",
+      "halting": "160",
+      "stopped": "0",
+      "meanWaitingTime": "0.02",
+      "meanTravelTime": "406.41",
+      "meanSpeed": "9.29",
+      "meanSpeedRelative": "0.45",
+      "discarded": "0",
+      "duration": "5"
+    },
+    "inserted_final": 3600,
+    "arrived_final": 3175,
+    "ended_final": 3175,
+    "running_final": 425,
+    "waiting_final": 0,
+    "teleports_max": 3,
+    "collisions_max": 0,
+    "meanTravelTime_final": 406.41,
+    "meanSpeed_final": 9.29
+  },
+  "tripinfo_stats": {
+    "n_trips": 3175,
+    "n_teleported_trips": 0,
+    "duration_mean": 406.4132283464567
+  },
+  "official_summary": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\datasets\\casablanca_sumo\\extracted\\Casablanca-SUMO-v2.2\\output\\normal_summary.xml",
+  "official_summary_stats": {
+    "final_step": {
+      "time": "3599.00",
+      "loaded": "3600",
+      "inserted": "3600",
+      "running": "429",
+      "waiting": "0",
+      "ended": "3171",
+      "arrived": "3171",
+      "collisions": "0",
+      "teleports": "3",
+      "halting": "163",
+      "stopped": "0",
+      "meanWaitingTime": "0.03",
+      "meanTravelTime": "407.99",
+      "meanSpeed": "9.34",
+      "meanSpeedRelative": "0.45",
+      "discarded": "0",
+      "duration": "9"
+    },
+    "inserted_final": 3600,
+    "arrived_final": 3171,
+    "ended_final": 3171,
+    "running_final": 429,
+    "waiting_final": 0,
+    "teleports_max": 3,
+    "collisions_max": 0,
+    "meanTravelTime_final": 407.99,
+    "meanSpeed_final": 9.34
+  },
+  "status": "ok"
+}
