@@ -69,13 +69,21 @@ class NetworkGraph:
 
 
 def _passenger_allowed(edge) -> bool:
+    """Require at least one lane that allows class 'passenger' (not private-as-proxy)."""
     try:
-        allowed = edge.getAllowed()
-        if allowed is None:
-            return True
-        return "passenger" in allowed or "private" in allowed
+        lanes = edge.getLanes()
+        if not lanes:
+            return False
+        return any(lane.allows("passenger") for lane in lanes)
     except AttributeError:
-        return True
+        # Legacy sumolib Edge.getAllowed fallback — still require passenger token.
+        try:
+            allowed = edge.getAllowed()
+            if allowed is None:
+                return True
+            return "passenger" in allowed
+        except AttributeError:
+            return False
 
 
 def load_net_path() -> Path:

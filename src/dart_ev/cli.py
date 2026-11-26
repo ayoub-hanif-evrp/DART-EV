@@ -53,6 +53,14 @@ def build_parser() -> argparse.ArgumentParser:
     s2r.add_argument("--force", action="store_true")
     s2g = s2_sub.add_parser("gates", help="Compute corrected G1-G6 v2")
     s2g.add_argument("--force", action="store_true")
+
+    s3 = sub.add_parser("stage3", help="Stage 3 accessibility experiments")
+    s3_sub = s3.add_subparsers(dest="stage3_cmd", required=True)
+    s3r = s3_sub.add_parser("run", help="Run primary accessibility cohort")
+    s3r.add_argument("--force", action="store_true")
+    s3r.add_argument("--smoke", type=int, default=None)
+    s3t = s3_sub.add_parser("test-rcsp", help="Run RCSP vs enumeration battery")
+    s3t.add_argument("--n", type=int, default=100)
     return p
 
 
@@ -151,6 +159,18 @@ def main(argv: list[str] | None = None) -> int:
                 frontier_path=project_root() / "results" / "stage2" / "g6_frontier.csv",
                 force=args.force,
             )
+            return 0
+
+    if args.command == "stage3":
+        if args.stage3_cmd == "run":
+            from dart_ev.accessibility.experiment import run_stage3_experiment
+
+            run_stage3_experiment(force=args.force, smoke_n=args.smoke)
+            return 0
+        if args.stage3_cmd == "test-rcsp":
+            from dart_ev.accessibility.rcsp_tests import run_random_rcsp_battery
+
+            run_random_rcsp_battery(n=args.n)
             return 0
 
     return 1

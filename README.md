@@ -2,7 +2,7 @@
 
 Dynamic Energy-Feasible Electric Vehicle Routing under Urban Congestion and Limited Charging Infrastructure: A Casablanca Case Study.
 
-Stage 1 of 5 for a DTA 2027 short-paper opportunity assessment. This repository implements independent data acquisition, SUMO reproduction, an energy surrogate with independent probe validation, and a frozen numerical routing/energy feasibility pilot. It does **not** implement a full dynamic traffic assignment solver or the Stage 2+ DART-EV routing method.
+Stages 1–3 of 5 for a DTA 2027 short-paper opportunity assessment. Stage 1–2 found insufficient energy-routing headroom (REVISE). Stage 3 implements an **exact frozen-snapshot energy-constrained charging accessibility** engine and measures the value of dynamic traffic information (verdict **GO-ANALYSIS**). It does **not** implement a full dynamic traffic assignment solver.
 
 ## Requirements
 
@@ -32,9 +32,12 @@ python -m dart_ev.cli pilot freeze
 python -m dart_ev.cli pilot run
 python -m dart_ev.cli pilot replay
 python -m dart_ev.cli report
+python -m dart_ev.cli stage2 pilot
+python -m dart_ev.cli stage3 test-rcsp --n 100
+python -m dart_ev.cli stage3 run
 ```
 
-Commands support resume: existing manifests and atomic result files are reused unless `--force` is passed.
+Commands support resume: existing manifests and atomic result files are reused unless `--force` is passed. See `reports/PROMPT_03_HANDOFF.md` for Stage 3.
 
 ## Layout
 

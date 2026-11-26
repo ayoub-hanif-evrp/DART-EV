@@ -1,0 +1,53 @@
+{
+  "status": "ok",
+  "elapsed_s": 218.45318150520325,
+  "n_destinations": 45,
+  "n_case_rows": 5670,
+  "budget_kwh": 6.7,
+  "verify": {
+    "status": "ok",
+    "n_checked": 405,
+    "n_ok": 405,
+    "match_fraction": 1.0,
+    "failures_sample": []
+  },
+  "gate_A": {
+    "passed": true,
+    "status": "ok",
+    "n_checked": 405,
+    "n_ok": 405,
+    "match_fraction": 1.0,
+    "failures_sample": []
+  },
+  "gate_B": {
+    "passed": true,
+    "numerator": 14,
+    "denominator": 45,
+    "coverage": 1.0
+  },
+  "gate_C": {
+    "passed": true,
+    "median_B1_minus_B3_worstloss_s": 78.10179864422724,
+    "dest_fraction_ge_60s": 0.6,
+    "fp_reduction_pp_B1_to_B3": 21.97530864197531,
+    "confusion_B1": {
+      "fp_rate": 0.3308641975308642,
+      "fn_rate": 0.0,
+      "n": 405
+    },
+    "confusion_B3": {
+      "fp_rate": 0.1111111111111111,
+      "fn_rate": 0.0,
+      "n": 405
+    },
+    "n_paired": 405
+  },
+  "gate_D": {
+    "passed": false,
+    "median_B3_minus_DART_worstloss_s": 0.0,
+    "dest_positive_fraction": 0.0,
+    "n_paired": 405
+  },
+  "verdict": "GO-ANALYSIS",
+  "old_G4_G6": "FAIL_unchanged"
+}

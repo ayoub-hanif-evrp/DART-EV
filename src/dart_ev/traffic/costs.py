@@ -137,26 +137,31 @@ class EdgeCostModel:
     def _free_flow(self, meta: EdgeMeta) -> float:
         return meta.free_flow_time_s
 
-    def build_snapshot(self, as_of: float) -> ForecastSnapshot:
-        """Persistence forecast: latest completed interval per edge with end <= as_of."""
+    def build_snapshot(self, as_of: float, *, max_age_s: float | None = None) -> ForecastSnapshot:
+        """Persistence forecast: latest completed interval per edge with end <= as_of.
+
+        If max_age_s is set, discard observations older than (as_of - end) > max_age_s
+        (Stage 3 primary: 300 s). Stale ages fall through to free-flow via missing values.
+        """
         values: dict[str, IntervalRecord] = {}
         allowed: list[tuple[int, int]] = []
         for begin in self._bin_starts:
             edges = self.intervals[begin]
-            # All records in this bin share end; take first if present
             sample = next(iter(edges.values()), None)
             end = sample.end if sample else begin + self.bin_seconds
             if end > as_of:
                 continue
+            if max_age_s is not None and (as_of - end) > max_age_s:
+                continue
             allowed.append((begin, end))
             for eid, rec in edges.items():
-                # Keep latest completed (later begin overwrites)
                 values[eid] = rec
         return ForecastSnapshot(
             as_of=float(as_of),
             bin_seconds=self.bin_seconds,
             values=values,
             allowed_interval_ids=allowed,
+            version=f"persistence_v3_age_{max_age_s}",
         )
 
     def _causal_tt(self, edge_id: str, t: float) -> tuple[float, bool]:

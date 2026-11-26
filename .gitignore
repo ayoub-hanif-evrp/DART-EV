@@ -86,6 +86,15 @@ results/stage2/candidate_table.csv
 !results/stage2/g6_frontier.csv
 !results/stage2/time_accessibility_rows.csv
 
+# Stage 3
+results/stage3/**/*.pkl
+results/stage3/**/*.xml
+results/stage3/*.log
+!results/stage3/*.json
+!results/stage3/*.csv
+!results/stage3/plots/
+!results/stage3/plots/*.png
+
 # Pytest / coverage / mypy
 .pytest_cache/
 .coverage
