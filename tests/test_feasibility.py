@@ -5,8 +5,10 @@ from dart_ev.routing.paths import build_candidate_pool
 
 def test_policy_F_prefers_feasible_not_fastest(tiny_graph, tiny_cost_model):
     params = EnergyParams(0.01, 5.0)
+    # Depart after interval [0,60) completes so causal bins are available.
+    depart = 60.0
     pool = build_candidate_pool(
-        tiny_graph, "e1", "e2", 0, tiny_cost_model, params, cap=6
+        tiny_graph, "e1", "e2", depart, tiny_cost_model, params, cap=6
     )
     sites = [
         {"canonical_id": "s1", "snapped_edge": "e2", "site_id": "s1"},
@@ -17,7 +19,7 @@ def test_policy_F_prefers_feasible_not_fastest(tiny_graph, tiny_cost_model):
         tiny_cost_model,
         params,
         ["e1", "e2"],
-        0,
+        depart,
         sites=sites,
         k=1,
         b_fraction=0.05,
@@ -29,7 +31,7 @@ def test_policy_F_prefers_feasible_not_fastest(tiny_graph, tiny_cost_model):
         tiny_cost_model,
         params,
         ["e3", "e4"],
-        0,
+        depart,
         sites=sites,
         k=1,
         b_fraction=0.05,

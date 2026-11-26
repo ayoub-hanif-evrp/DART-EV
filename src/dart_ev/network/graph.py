@@ -123,13 +123,36 @@ def build_passenger_graph(net_path: Path | None = None) -> NetworkGraph:
     passenger_ids = set(edges)
     for eid, meta in edges.items():
         g.add_node(eid, length=meta.length_m, fft=meta.free_flow_time_s)
-    for edge in net.getEdges():
-        if edge.getID() not in passenger_ids:
+    edge_by_id = {e.getID(): e for e in net.getEdges()}
+    for from_id in passenger_ids:
+        from_edge = edge_by_id.get(from_id)
+        if from_edge is None:
             continue
-        from_id = edge.getID()
-        for to_edge in edge.getOutgoing():
+        outgoing = from_edge.getOutgoing()
+        to_edges = []
+        if isinstance(outgoing, dict):
+            seen = set()
+            for conns in outgoing.values():
+                for conn in conns:
+                    te = getattr(conn, "getTo", None)
+                    if callable(te):
+                        to_edge = te()
+                    else:
+                        to_edge = getattr(conn, "toEdge", None)
+                    if to_edge is None:
+                        continue
+                    tid = to_edge.getID()
+                    if tid in seen:
+                        continue
+                    seen.add(tid)
+                    to_edges.append(to_edge)
+        else:
+            to_edges = list(outgoing)
+        for to_edge in to_edges:
             to_id = to_edge.getID()
-            if to_id in passenger_ids:
+            if to_id not in passenger_ids:
+                continue
+            if _passenger_connection_allowed(from_edge, to_edge):
                 g.add_edge(from_id, to_id)
 
     bbox = (xmin, ymin, xmax, ymax)
@@ -141,13 +164,56 @@ def get_cached_graph() -> NetworkGraph:
     return build_passenger_graph()
 
 
-def _point_seg_dist(px: float, py: float, x1: float, y1: float, x2: float, y2: float) -> float:
+def _point_seg_projection(
+    px: float, py: float, x1: float, y1: float, x2: float, y2: float
+) -> tuple[float, float]:
+    """Return (distance_m, along_segment_m) for projection onto segment."""
     dx, dy = x2 - x1, y2 - y1
-    if dx == 0 and dy == 0:
-        return math.hypot(px - x1, py - y1)
-    t = max(0.0, min(1.0, ((px - x1) * dx + (py - y1) * dy) / (dx * dx + dy * dy)))
+    seg_len = math.hypot(dx, dy)
+    if seg_len == 0:
+        return math.hypot(px - x1, py - y1), 0.0
+    t = max(0.0, min(1.0, ((px - x1) * dx + (py - y1) * dy) / (seg_len * seg_len)))
     qx, qy = x1 + t * dx, y1 + t * dy
-    return math.hypot(px - qx, py - qy)
+    return math.hypot(px - qx, py - qy), t * seg_len
+
+
+def _point_seg_dist(px: float, py: float, x1: float, y1: float, x2: float, y2: float) -> float:
+    d, _ = _point_seg_projection(px, py, x1, y1, x2, y2)
+    return d
+
+
+def _passenger_connection_allowed(from_edge, to_edge) -> bool:
+    """Require at least one passenger-legal lane-to-lane connection when available."""
+    try:
+        outgoing = from_edge.getOutgoing()
+        # sumolib: getOutgoing may return dict lane->list(connections) or list of edges
+        if isinstance(outgoing, dict):
+            for _lane, conns in outgoing.items():
+                for conn in conns:
+                    to = getattr(conn, "getTo", None)
+                    if callable(to):
+                        te = to()
+                    else:
+                        te = getattr(conn, "toEdge", None) or getattr(conn, "getToEdge", lambda: None)()
+                    if te is None:
+                        continue
+                    if te.getID() != to_edge.getID():
+                        continue
+                    # If connection exposes allowed classes, require passenger.
+                    allowed = getattr(conn, "getAllowed", None)
+                    if callable(allowed):
+                        a = allowed()
+                        if a is not None and "passenger" not in a and "private" not in a:
+                            continue
+                    return True
+            return False
+        # Fallback list-of-edges API: presence implies connection exists
+        for te in outgoing:
+            if te.getID() == to_edge.getID():
+                return True
+        return False
+    except Exception:
+        return True
 
 
 def snap_xy_to_edge(
@@ -164,9 +230,10 @@ def snap_xy_to_edge(
         for i in range(len(meta.coords) - 1):
             x1, y1 = meta.coords[i]
             x2, y2 = meta.coords[i + 1]
-            d = _point_seg_dist(x, y, x1, y1, x2, y2)
+            d, along = _point_seg_projection(x, y, x1, y1, x2, y2)
+            pos_m = acc + along
             if d <= screen_m and (best is None or d < best.distance_m):
-                best = SnapResult(edge_id=eid, position_m=acc, distance_m=d)
+                best = SnapResult(edge_id=eid, position_m=pos_m, distance_m=d)
             seg_len = math.hypot(x2 - x1, y2 - y1)
             acc += seg_len
     if best is None:

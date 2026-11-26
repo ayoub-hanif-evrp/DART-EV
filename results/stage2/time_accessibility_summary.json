@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "elapsed_s": 9.168745040893555,
+  "n_rows": 1620,
+  "n_destinations": 45,
+  "max_destinations_cap": null,
+  "primary_budget_soc": 0.3,
+  "destinations_with_regime_variation": 45,
+  "destination_variation_fraction": 1.0,
+  "destination_coverage": 1.0,
+  "coverage_ok": true,
+  "destination_variation_signal": true,
+  "median_causal_minus_freeflow_s": 154.64915633662753,
+  "criteria": {
+    "dest_regime_variation_fraction": 0.2,
+    "dest_tt_rel_diff": 0.1,
+    "dest_tt_abs_s": 60,
+    "coverage_min": 0.8,
+    "affected_stratum_frac": 0.1,
+    "median_improvement_s": 60
+  },
+  "rows_csv": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\results\\stage2\\time_accessibility_rows.csv",
+  "path_method": "shared_freeflow_geometry_scored_under_modes",
+  "note": "Estimate under fixed continuation geometries; not exact time-dependent optimum. Documented partial inventory."
+}

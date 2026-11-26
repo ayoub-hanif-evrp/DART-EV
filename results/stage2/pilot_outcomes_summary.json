@@ -1,0 +1,14 @@
+{
+  "status": "ok",
+  "rows": 37800,
+  "candidate_rows": 8414,
+  "frontier_rows": 1512,
+  "ods": 84,
+  "elapsed_s": 9967.510893583298,
+  "outcomes_csv": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\results\\stage2\\pilot_outcomes.csv",
+  "candidate_csv": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\results\\stage2\\candidate_table.csv",
+  "frontier_csv": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\results\\stage2\\g6_frontier.csv",
+  "inventory_version": "stage2_partial_v1",
+  "method_label": "snapshot_routing_not_exact_tdsp",
+  "smoke_n": null
+}

@@ -43,6 +43,16 @@ def build_parser() -> argparse.ArgumentParser:
 
     rep = sub.add_parser("report", help="Generate reports from artifacts")
     rep.add_argument("--force", action="store_true")
+
+    s2 = sub.add_parser("stage2", help="Stage 2 corrective experiments")
+    s2_sub = s2.add_subparsers(dest="stage2_cmd", required=True)
+    s2p = s2_sub.add_parser("pilot", help="Run corrected Stage 2 pilot")
+    s2p.add_argument("--force", action="store_true")
+    s2p.add_argument("--smoke", type=int, default=None, help="Limit to N development ODs")
+    s2r = s2_sub.add_parser("replay", help="Independent key-based replay")
+    s2r.add_argument("--force", action="store_true")
+    s2g = s2_sub.add_parser("gates", help="Compute corrected G1-G6 v2")
+    s2g.add_argument("--force", action="store_true")
     return p
 
 
@@ -114,6 +124,34 @@ def main(argv: list[str] | None = None) -> int:
 
         generate_reports(force=args.force)
         return 0
+
+    if args.command == "stage2":
+        if args.stage2_cmd == "pilot":
+            from dart_ev.pilot.run_v2 import run_pilot_v2
+
+            run_pilot_v2(force=args.force, smoke_n=args.smoke)
+            return 0
+        if args.stage2_cmd == "replay":
+            from dart_ev.pilot.independent_replay import independent_replay_outcomes
+
+            independent_replay_outcomes(force=args.force)
+            return 0
+        if args.stage2_cmd == "gates":
+            from dart_ev.pilot.gates_v2 import compute_gates_v2
+            from dart_ev.paths import project_root
+            import json
+
+            replay = None
+            rp = project_root() / "results" / "stage2" / "independent_replay.json"
+            if rp.is_file():
+                replay = json.loads(rp.read_text(encoding="utf-8"))
+            compute_gates_v2(
+                project_root() / "results" / "stage2" / "pilot_outcomes.csv",
+                independent_replay=replay,
+                frontier_path=project_root() / "results" / "stage2" / "g6_frontier.csv",
+                force=args.force,
+            )
+            return 0
 
     return 1
 

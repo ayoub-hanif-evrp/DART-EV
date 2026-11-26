@@ -6,8 +6,14 @@ from typing import Any
 
 from dart_ev.energy.model import EnergyParams, prefix_feasibility_nonnegative, prefix_feasibility_signed
 from dart_ev.network.graph import NetworkGraph
-from dart_ev.routing.reserve import compute_Ak, compute_Qk, compute_Rk, site_requirements_for_destination
-from dart_ev.traffic.costs import EdgeCostModel, PathTraversal
+from dart_ev.routing.reserve import (
+    ContinuationCache,
+    compute_Ak,
+    compute_Qk,
+    compute_Rk,
+    site_requirements_for_destination,
+)
+from dart_ev.traffic.costs import EdgeCostModel, ForecastSnapshot
 
 
 @dataclass
@@ -22,6 +28,8 @@ class ReplayResult:
     prefix_ok: bool
     reasons: list[str]
     site_records: list[dict[str, Any]]
+    predicted_travel_time_s: float = 0.0
+    imputed_fraction: float = 0.0
 
 
 def replay_journey(
@@ -38,7 +46,18 @@ def replay_journey(
     mode: str = "causal",
     signed_trace: list[float] | None = None,
     dwell_s: float = 0.0,
+    snapshot: ForecastSnapshot | None = None,
+    cache: ContinuationCache | None = None,
+    inventory_version: str = "default",
+    evaluation_mode: str | None = None,
 ) -> ReplayResult:
+    """Replay a journey.
+
+    `mode` is the information mode for route traversal AND continuation
+    (unless evaluation_mode overrides evaluation only — reserved for future).
+    For fair S/T/E/F/H comparisons, call once with predicted mode and once with
+    realized evaluation on the same route witnesses.
+    """
     reasons: list[str] = []
     if not graph.is_legal_path(route_edges):
         return ReplayResult(
@@ -54,7 +73,12 @@ def replay_journey(
             [],
         )
 
-    trav = cost_model.traverse(route_edges, depart_t, mode=mode)
+    eval_mode = evaluation_mode or mode
+    snap = snapshot
+    if eval_mode in {"causal", "snapshot"} and snap is None:
+        snap = cost_model.build_snapshot(depart_t)
+
+    trav = cost_model.traverse(route_edges, depart_t, mode=eval_mode, snapshot=snap)
     if trav.status != "ok":
         return ReplayResult(
             False,
@@ -74,8 +98,18 @@ def replay_journey(
         energy_params.edge_energy_kwh(leg.distance_m, leg.travel_time_s) for leg in trav.legs
     )
 
+    cont_mode = eval_mode
     site_recs = site_requirements_for_destination(
-        graph, cost_model, energy_params, route_edges[-1], arrival_t, sites
+        graph,
+        cost_model,
+        energy_params,
+        route_edges[-1],
+        arrival_t,
+        sites,
+        mode=cont_mode,
+        snapshot=snap if cont_mode in {"causal", "snapshot"} else None,
+        cache=cache,
+        inventory_version=inventory_version,
     )
     energies = [r.continuation_energy_kwh for r in site_recs]
     Ak = compute_Ak(energies, k)
@@ -108,4 +142,6 @@ def replay_journey(
         prefix_ok=prefix.feasible,
         reasons=reasons,
         site_records=[r.__dict__ for r in site_recs],
+        predicted_travel_time_s=trav.total_time_s,
+        imputed_fraction=trav.imputed_fraction,
     )

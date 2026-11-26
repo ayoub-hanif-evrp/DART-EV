@@ -1,0 +1,55 @@
+{
+  "created_utc": "2026-11-26T18:34:32.263605+00:00",
+  "starting_commit": "329ee301c6b9652d4f7a95d28fee969c8fe08b67",
+  "stage01_verdict_unchanged": "REVISE",
+  "artifacts": [
+    {
+      "path": "configs/stage1.yaml",
+      "bytes": 2544,
+      "sha256": "0079892017ce8e1bc6ac2502dc8dcd764eaf04c48674284871d1f713ccdac596",
+      "status": "ok"
+    },
+    {
+      "path": "reports/PROMPT_01_HANDOFF.md",
+      "bytes": 7082,
+      "sha256": "28a9e22115c867fcb7e7e87292de5121d7c35112264c8acd3638c9d57e25bcf3",
+      "status": "ok"
+    },
+    {
+      "path": "reports/OPPORTUNITY_AUDIT.json",
+      "bytes": 2426,
+      "sha256": "8f046f87342ab6a1111f103539514436b81a8e905033dd7aa506abc095f85cd9",
+      "status": "ok"
+    },
+    {
+      "path": "results/stage1/gates_copy.json",
+      "bytes": 2426,
+      "sha256": "8f046f87342ab6a1111f103539514436b81a8e905033dd7aa506abc095f85cd9",
+      "status": "ok"
+    },
+    {
+      "path": "results/stage1/pilot_outcomes.csv",
+      "bytes": 9565134,
+      "sha256": "b6d5a0b39f5c2ccddac79ef6f47aa45b3ac91d64d5126aee68af1e3ddac3cf70",
+      "status": "ok"
+    },
+    {
+      "path": "results/stage1/pilot_od_sample.json",
+      "bytes": 36089,
+      "sha256": "5680e3117fb9b8595290faaee981c6c051a86cf7de724ce2e0b0bdd7b8ae8998",
+      "status": "ok"
+    },
+    {
+      "path": "results/stage1/energy/fitted_params.json",
+      "bytes": 179,
+      "sha256": "97695572db59efe4e8e5d6aae78730a343baa91fc31467bbd479af8d59486762",
+      "status": "ok"
+    },
+    {
+      "path": "results/stage1/energy/validation.json",
+      "bytes": 785,
+      "sha256": "e7ca427af4f255e43fb8862ac900c49385ef02411a3c4319b8a9a5206e398bad",
+      "status": "ok"
+    }
+  ]
+}

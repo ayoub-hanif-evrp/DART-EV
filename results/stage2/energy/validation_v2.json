@@ -1,0 +1,57 @@
+{
+  "status": "ok",
+  "n_probes": 24,
+  "primary_surrogate": {
+    "alpha_kwh_per_km": 0.117249,
+    "p_aux_kw": 0.0,
+    "note": "frozen Stage01 nonnegative fit"
+  },
+  "aux_sensitivity": {
+    "primary_paux0": {
+      "p_aux_kw": 0.0,
+      "mae_all_probes_kwh": 0.10627092600208361,
+      "bias_kwh": 0.012618362479583112,
+      "n_cross_regime_geom": 0,
+      "probe_median_regime_delta_kwh": null,
+      "surrogate_median_regime_delta_on_matched_geom_kwh": 0.0,
+      "holdout_mae_stage1": 0.13030822909924836,
+      "signal_exceeds_mae": false,
+      "note": "Stage01 probe panel largely unmatched across regimes by OD; cross-regime geom count may be 0."
+    },
+    "low": {
+      "p_aux_kw": 0.3,
+      "mae_all_probes_kwh": 0.12123139369736148,
+      "bias_kwh": 0.05261489025736088,
+      "n_cross_regime_geom": 0,
+      "probe_median_regime_delta_kwh": null,
+      "surrogate_median_regime_delta_on_matched_geom_kwh": 0.0,
+      "holdout_mae_stage1": 0.13030822909924836,
+      "signal_exceeds_mae": false,
+      "note": "Stage01 probe panel largely unmatched across regimes by OD; cross-regime geom count may be 0."
+    },
+    "mid": {
+      "p_aux_kw": 0.8,
+      "mae_all_probes_kwh": 0.1558572639342132,
+      "bias_kwh": 0.1192757698869905,
+      "n_cross_regime_geom": 0,
+      "probe_median_regime_delta_kwh": null,
+      "surrogate_median_regime_delta_on_matched_geom_kwh": 0.0,
+      "holdout_mae_stage1": 0.13030822909924836,
+      "signal_exceeds_mae": false,
+      "note": "Stage01 probe panel largely unmatched across regimes by OD; cross-regime geom count may be 0."
+    },
+    "high": {
+      "p_aux_kw": 1.5,
+      "mae_all_probes_kwh": 0.2153502787029166,
+      "bias_kwh": 0.21260100136847193,
+      "n_cross_regime_geom": 0,
+      "probe_median_regime_delta_kwh": null,
+      "surrogate_median_regime_delta_on_matched_geom_kwh": 0.0,
+      "holdout_mae_stage1": 0.13030822909924836,
+      "signal_exceeds_mae": false,
+      "note": "Stage01 probe panel largely unmatched across regimes by OD; cross-regime geom count may be 0."
+    }
+  },
+  "within_distance_energy_spread_median_kwh": 0.018705000000001637,
+  "conclusion": "Primary P_aux=0 makes surrogate congestion-independent on fixed geometry. Probe panel lacks paired cross-regime identical ODs; within-distance energy spreads exist but Stage01 holdout MAE dominates claimed G4 energy threshold. Aux inflation increases MAE without validated physical claim \u2014 not used to pass gates."
+}

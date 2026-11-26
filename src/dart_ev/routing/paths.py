@@ -1,7 +1,6 @@
 """Candidate path pool generation for pilot policies."""
 from __future__ import annotations
 
-import heapq
 import logging
 from dataclasses import dataclass
 from typing import Callable
@@ -10,7 +9,7 @@ import networkx as nx
 
 from dart_ev.energy.model import EnergyParams, path_energy_kwh
 from dart_ev.network.graph import NetworkGraph
-from dart_ev.traffic.costs import EdgeCostModel, PathTraversal
+from dart_ev.traffic.costs import EdgeCostModel, ForecastSnapshot, PathTraversal
 from dart_ev.util.hashing import hash_edge_sequence
 
 logger = logging.getLogger(__name__)
@@ -21,19 +20,6 @@ class CandidatePath:
     edges: tuple[str, ...]
     path_id: str
     generator: str
-
-
-def _dedupe(paths: list[CandidatePath], cap: int) -> list[CandidatePath]:
-    seen: set[tuple[str, ...]] = set()
-    out: list[CandidatePath] = []
-    for p in paths:
-        if p.edges in seen:
-            continue
-        seen.add(p.edges)
-        out.append(p)
-        if len(out) >= cap:
-            break
-    return out
 
 
 def shortest_by_weight(
@@ -78,9 +64,20 @@ def build_candidate_pool(
     cap: int = 6,
     w_time: float = 0.7,
     w_energy: float = 0.3,
+    time_scale_s: float = 3600.0,
+    energy_scale_kwh: float = 1.0,
+    snapshot: ForecastSnapshot | None = None,
 ) -> list[CandidatePath]:
+    """Build candidate pool.
+
+    Named generators are retained as aliases even when geometries coincide.
+    Cap counts unique edge sequences; aliases do not consume extra unique slots
+    beyond the named set, but total returned list may include aliases up to a
+    soft bound of cap + n_named.
+    """
     w_sum = w_time + w_energy
     wt, we = w_time / w_sum, w_energy / w_sum
+    snap = snapshot or cost_model.build_snapshot(depart_t)
 
     def w_dist(_u, v, _d):
         return graph.edges[v].length_m
@@ -89,13 +86,10 @@ def build_candidate_pool(
         return graph.edges[v].free_flow_time_s
 
     def w_causal(_u, v, _d):
-        tt, _ = cost_model._causal_tt(v, depart_t)
+        tt, _, _ = snap.travel_time(v, graph.edges[v].free_flow_time_s)
         return tt
 
-    # Named policy witnesses are retained even if edge sequences coincide
-    # (same geometry may be free-flow and causal-fastest under sparse bins).
     named: list[CandidatePath] = []
-
     defs = [
         ("static_shortest", w_dist),
         ("free_flow_fastest", w_fft),
@@ -106,11 +100,10 @@ def build_candidate_pool(
         if p:
             named.append(CandidatePath(tuple(p), hash_edge_sequence(p), name))
 
-    # Energy-shortest under causal snapshot travel times
     def w_energy(_u, v, _d):
         meta = graph.edges[v]
-        tt, _ = cost_model._causal_tt(v, depart_t)
-        return energy_params.edge_energy_kwh(meta.length_m, tt if tt == tt else meta.free_flow_time_s)
+        tt, _, _ = snap.travel_time(v, meta.free_flow_time_s)
+        return energy_params.edge_energy_kwh(meta.length_m, tt if math_isfinite(tt) else meta.free_flow_time_s)
 
     p_e = shortest_by_weight(graph, origin, dest, w_energy)
     if p_e:
@@ -118,9 +111,12 @@ def build_candidate_pool(
 
     def w_combo(_u, v, _d):
         meta = graph.edges[v]
-        tt, _ = cost_model._causal_tt(v, depart_t)
+        tt, _, _ = snap.travel_time(v, meta.free_flow_time_s)
+        if not math_isfinite(tt):
+            tt = meta.free_flow_time_s
         e = energy_params.edge_energy_kwh(meta.length_m, tt)
-        return wt * tt + we * e
+        # Normalize to comparable dimensionless units before blending.
+        return wt * (tt / time_scale_s) + we * (e / energy_scale_kwh)
 
     p_c = shortest_by_weight(graph, origin, dest, w_combo)
     if p_c:
@@ -130,21 +126,38 @@ def build_candidate_pool(
     for i, p in enumerate(k_shortest_paths(graph, origin, dest, 3, w_causal)):
         extras.append(CandidatePath(tuple(p), hash_edge_sequence(p), f"k_shortest_causal_{i}"))
 
-    # Prefer unique edge sequences; keep all named generators as aliases when identical.
-    out: list[CandidatePath] = []
+    # Unique geometries fill the cap; named aliases preserved separately.
+    unique: list[CandidatePath] = []
     seen_edges: set[tuple[str, ...]] = set()
-    seen_names: set[str] = set()
+    aliases: list[CandidatePath] = []
     for p in named + extras:
+        if p.edges not in seen_edges:
+            if len(seen_edges) >= cap and p.generator.startswith("k_shortest"):
+                continue
+            if len(seen_edges) >= cap and p not in named:
+                continue
+            seen_edges.add(p.edges)
+            unique.append(p)
+        else:
+            # Preserve named alias generators for policy selection by name.
+            if not p.generator.startswith("k_shortest"):
+                aliases.append(p)
+
+    # Ensure every named generator appears (alias ok)
+    out: list[CandidatePath] = []
+    seen_names: set[str] = set()
+    for p in unique + aliases + named:
         if p.generator in seen_names:
-            continue
-        if p.edges in seen_edges and p.generator.startswith("k_shortest"):
             continue
         out.append(p)
         seen_names.add(p.generator)
-        seen_edges.add(p.edges)
-        if len(out) >= cap:
-            break
     return out
+
+
+def math_isfinite(x: float) -> bool:
+    import math
+
+    return math.isfinite(x)
 
 
 def score_path(
@@ -153,7 +166,12 @@ def score_path(
     cost_model: EdgeCostModel,
     energy_params: EnergyParams,
     mode: str = "causal",
+    snapshot: ForecastSnapshot | None = None,
 ) -> tuple[PathTraversal, float]:
-    trav = cost_model.traverse(edges, depart_t, mode=mode)
+    trav = cost_model.traverse(edges, depart_t, mode=mode, snapshot=snapshot)
     e = path_energy_kwh(trav, energy_params)
     return trav, e
+
+
+def unique_path_count(pool: list[CandidatePath]) -> int:
+    return len({p.edges for p in pool})

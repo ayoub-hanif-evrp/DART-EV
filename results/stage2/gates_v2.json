@@ -1,0 +1,122 @@
+{
+  "verdict": "REVISE-TIME-ACCESSIBILITY",
+  "gates_version": "v2",
+  "stage01_verdict_unchanged": "REVISE",
+  "gates": [
+    {
+      "gate": "G1",
+      "version": "v2",
+      "passed": true,
+      "numerator": 8,
+      "denominator": 8,
+      "required_checks": [
+        "five_scenarios_present",
+        "network_file_present",
+        "traffic_workbook_ok",
+        "sim_normal_ok",
+        "sim_rush_hour_ok",
+        "sim_night_ok",
+        "sim_friday_prayer_ok",
+        "sim_ramadan_iftar_ok"
+      ],
+      "details": {
+        "five_scenarios_present": true,
+        "network_file_present": true,
+        "sim_normal_ok": true,
+        "sim_rush_hour_ok": true,
+        "sim_night_ok": true,
+        "sim_friday_prayer_ok": true,
+        "sim_ramadan_iftar_ok": true,
+        "traffic_workbook_ok": true
+      },
+      "evidence": [
+        "reports/DATA_AUDIT.json",
+        "results/stage1/simulations/*/run_summary.json"
+      ]
+    },
+    {
+      "gate": "G2",
+      "version": "v2",
+      "passed": true,
+      "numerator_sites": 3,
+      "denominator_sites_min": 3,
+      "continuation_coverage_numerator": 84,
+      "continuation_coverage_denominator": 84,
+      "continuation_coverage_fraction": 1.0,
+      "denominator_coverage_target": 0.8,
+      "note": "Coverage denom = all development ODs; requires finite A2 under k=2.",
+      "evidence": "datasets/charging_stations/processed/sites_primary_snapped.csv"
+    },
+    {
+      "gate": "G3",
+      "version": "v2",
+      "passed": true,
+      "numerator_ods": 100,
+      "denominator_ods_min": 60,
+      "independent_replay_numerator": 600,
+      "independent_replay_denominator": 600,
+      "independent_replay_fraction": 1.0,
+      "replay_source": "independent_key_join",
+      "energy_validation_ok": true,
+      "note": "G3 no longer counts status==ok as independent replay.",
+      "evidence": [
+        "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\results\\stage1\\pilot_od_sample.json",
+        "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\results\\stage2\\energy\\validation_v2.json"
+      ]
+    },
+    {
+      "gate": "G4",
+      "version": "v2",
+      "passed": false,
+      "tt_numerator": 73,
+      "tt_denominator": 84,
+      "tt_fraction_required": 0.2,
+      "energy_median_between_regime_kwh": 0.0,
+      "probe_validation_mae_kwh": 0.13030822909924836,
+      "components": [
+        {
+          "gate": "G4_tt",
+          "passed": true,
+          "numerator": 73,
+          "denominator": 84
+        },
+        {
+          "gate": "G4_energy",
+          "passed": false,
+          "inconclusive_vs_mae": true,
+          "median_between_regime_kwh": 0.0,
+          "probe_mae_kwh": 0.13030822909924836
+        }
+      ],
+      "config_key_used": "G4_od_tt_fraction",
+      "note": "Fixed-geometry matched S (fallback T); energy must exceed holdout MAE when require_gt_mae.",
+      "evidence": [
+        "results/stage2/pilot_outcomes.csv",
+        "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\results\\stage2\\energy\\validation_v2.json"
+      ]
+    },
+    {
+      "gate": "G5",
+      "version": "v2",
+      "passed": true,
+      "numerator": 40,
+      "denominator": 84,
+      "threshold_kwh": 0.25,
+      "aggregation": "median_across_matched_conditions",
+      "evidence": "results/stage2/pilot_outcomes.csv"
+    },
+    {
+      "gate": "G6",
+      "version": "v2",
+      "passed": false,
+      "numerator": 0,
+      "denominator": 84,
+      "od_fraction_required": 0.1,
+      "matching": "scenario+departure within OD; frontier preferred",
+      "positive_ods_sample": [],
+      "evidence": "results/stage2/g6_frontier.csv or pilot_outcomes.csv"
+    }
+  ],
+  "development_ods": 84,
+  "notes": "Corrected semantics; thresholds unchanged from Stage 01."
+}

@@ -34,6 +34,53 @@ def _find_header_row(df: pd.DataFrame, max_scan: int = 15) -> int:
     return best_i
 
 
+def _merge_multirow_header(df: pd.DataFrame, header_idx: int, lookback: int = 2) -> list[str]:
+    """Combine up to `lookback` rows above densest row for multi-row Excel headers."""
+    start = max(0, header_idx - lookback)
+    rows = [df.iloc[i].tolist() for i in range(start, header_idx + 1)]
+    ncols = max(len(r) for r in rows)
+    merged = []
+    for j in range(ncols):
+        parts = []
+        for r in rows:
+            if j >= len(r):
+                continue
+            v = r[j]
+            if pd.isna(v):
+                continue
+            s = _normalize_col(v)
+            if s and s not in {"none", "nan"} and s not in parts:
+                parts.append(s)
+        merged.append("_".join(parts) if parts else f"col_{j}")
+    # Deduplicate
+    seen: dict[str, int] = {}
+    fixed = []
+    for h in merged:
+        if h in seen:
+            seen[h] += 1
+            fixed.append(f"{h}_{seen[h]}")
+        else:
+            seen[h] = 0
+            fixed.append(h)
+    return fixed
+
+
+def _detect_tti_columns(columns: list[str], body: pd.DataFrame) -> list[str]:
+    tti_cols = [c for c in columns if "tti" in str(c).lower() or "travel_time_index" in str(c).lower()]
+    if tti_cols:
+        return tti_cols
+    # Hourly numeric blocks often unlabeled: detect columns with many values in [0.5, 5]
+    candidates = []
+    for c in columns:
+        s = pd.to_numeric(body[c], errors="coerce")
+        valid = s.dropna()
+        if len(valid) < max(10, int(0.3 * len(body))):
+            continue
+        if ((valid >= 0.5) & (valid <= 5.0)).mean() > 0.7:
+            candidates.append(c)
+    return candidates
+
+
 def parse_workbook(path: Path | None = None) -> dict[str, Any]:
     path = path or find_workbook()
     if path is None or not path.is_file():
@@ -47,6 +94,7 @@ def parse_workbook(path: Path | None = None) -> dict[str, Any]:
     xl = pd.ExcelFile(path)
     all_rows: list[dict[str, Any]] = []
     sheet_reports: list[dict[str, Any]] = []
+    published_tti_values = 0
 
     for sheet in xl.sheet_names:
         df = pd.read_excel(path, sheet_name=sheet, header=None)
@@ -54,23 +102,24 @@ def parse_workbook(path: Path | None = None) -> dict[str, Any]:
             sheet_reports.append({"sheet": sheet, "status": "empty", "rows": 0})
             continue
         header_idx = _find_header_row(df)
-        header = [_normalize_col(c) for c in df.iloc[header_idx].tolist()]
-        # Deduplicate empty/unnamed headers
-        fixed = []
-        for i, h in enumerate(header):
-            if not h or h == "none" or h == "nan":
-                fixed.append(f"col_{i}")
-            else:
-                fixed.append(h)
+        fixed = _merge_multirow_header(df, header_idx)
         body = df.iloc[header_idx + 1 :].copy()
+        # Align column count
+        if body.shape[1] < len(fixed):
+            fixed = fixed[: body.shape[1]]
+        elif body.shape[1] > len(fixed):
+            fixed = fixed + [f"col_{i}" for i in range(len(fixed), body.shape[1])]
         body.columns = fixed
         body = body.dropna(how="all")
         body["sheet_id"] = sheet
         body["source_row"] = body.index.astype(int)
 
-        tti_cols = [c for c in body.columns if "tti" in str(c)]
+        tti_cols = _detect_tti_columns(list(body.columns), body)
         coord_cols = [c for c in body.columns if any(k in str(c) for k in ("lat", "lon", "x", "y", "coord"))]
         od_cols = [c for c in body.columns if any(k in str(c) for k in ("od", "origin", "dest", "trajec"))]
+
+        for c in tti_cols:
+            published_tti_values += int(pd.to_numeric(body[c], errors="coerce").notna().sum())
 
         sheet_reports.append(
             {
@@ -78,15 +127,18 @@ def parse_workbook(path: Path | None = None) -> dict[str, Any]:
                 "status": "parsed",
                 "rows": int(len(body)),
                 "header_row": int(header_idx),
+                "header_mode": "multirow_merge",
                 "columns": fixed,
                 "tti_columns": tti_cols,
                 "coordinate_columns": coord_cols,
                 "od_columns": od_cols,
+                "note": "Raw values preserved; mixed time units flagged, no guessed conversions.",
             }
         )
         for _, row in body.iterrows():
             rec = row.to_dict()
-            rec["has_tti"] = any(pd.notna(rec.get(c)) for c in tti_cols)
+            rec["has_tti"] = any(pd.notna(rec.get(c)) for c in tti_cols) if tti_cols else False
+            rec["od_pair_type"] = "workbook_row"
             all_rows.append(rec)
 
     tidy_path = datasets_dir() / "casablanca_traffic" / "processed" / "workbook_tidy.csv"
@@ -99,6 +151,9 @@ def parse_workbook(path: Path | None = None) -> dict[str, Any]:
         "workbook": str(path),
         "sheets": sheet_reports,
         "row_count": len(all_rows),
+        "published_tti_value_count": published_tti_values,
+        "expected_published_tti_values": 73920,
+        "od_pair_label": "Stage01 sample uses Table0 directed point pairs (synthetic endpoints), not verified observed Waze trajectories",
         "tidy_path": str(tidy_path) if all_rows else None,
     }
 

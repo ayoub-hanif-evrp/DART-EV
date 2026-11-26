@@ -66,6 +66,26 @@ results/stage1/energy/_emclass_test/
 !results/stage1/simulations/**/*.done.json
 !results/stage1/simulations/**/*.meta.json
 
+# Stage 2 compact results (exclude huge logs / caches)
+results/stage2/**/*.pkl
+results/stage2/**/*.xml
+results/stage2/pilot_full.log
+results/stage2/pilot_outcomes.csv
+results/stage2/candidate_table.csv
+!results/stage2/*.json
+!results/stage2/*.csv
+!results/stage2/*.csv.gz
+!results/stage2/*.md
+!results/stage2/plots/
+!results/stage2/plots/*.png
+!results/stage2/energy/*.json
+!results/stage2/energy/*.csv
+# Prefer compact/gzipped redistributable tables
+!results/stage2/pilot_outcomes_compact.csv
+!results/stage2/pilot_outcomes.csv.gz
+!results/stage2/g6_frontier.csv
+!results/stage2/time_accessibility_rows.csv
+
 # Pytest / coverage / mypy
 .pytest_cache/
 .coverage
