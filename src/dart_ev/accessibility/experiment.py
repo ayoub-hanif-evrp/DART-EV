@@ -121,7 +121,7 @@ def run_stage3_experiment(
 
             def time_realized_factory(entry_t: float):
                 def time_realized(eid):
-                    tt, _, _ = cost._realized_tt(eid, entry_t)
+                    tt, _, _, _ = cost._realized_tt(eid, entry_t)
                     return tt if math.isfinite(tt) and tt > 0 else graph.edges[eid].free_flow_time_s
 
                 return time_realized

@@ -45,9 +45,10 @@ def independent_traverse(
             reasons.append("empty_path_but_different_endpoints")
             return VerifyResult(False, reasons, float("inf"), float("inf"), "")
         h = hash_edge_sequence([])
-        if expected_path_id and expected_path_id != h and expected_path_id != hash_edge_sequence([origin_edge]):
-            # allow either convention
-            pass
+        allowed = {h, hash_edge_sequence([origin_edge])}
+        if expected_path_id is not None and expected_path_id not in allowed:
+            reasons.append("path_hash_mismatch_empty")
+            return VerifyResult(False, reasons, 0.0, 0.0, h)
         return VerifyResult(True, [], 0.0, 0.0, h)
 
     # Connectivity: first edge must be successor of origin

@@ -49,6 +49,9 @@ class LegCost:
     source: str
     interval_begin: int | None = None
     interval_end: int | None = None
+    sampled_seconds: float | None = None
+    observation_age_s: float | None = None
+    horizon_crossed: bool = False
 
 
 @dataclass
@@ -58,6 +61,11 @@ class PathTraversal:
     total_distance_m: float
     imputed_fraction: float
     status: str = "ok"
+    arrival_t: float | None = None
+    n_imputed_legs: int = 0
+    n_stale_legs: int = 0
+    n_observed_legs: int = 0
+    censored_at_s: float | None = None
 
 
 @dataclass
@@ -175,23 +183,43 @@ class EdgeCostModel:
             return float("nan"), True
         return tt, imputed
 
-    def _realized_tt(self, edge_id: str, t: float) -> tuple[float, bool, IntervalRecord | None]:
-        """Interval containing entry time: begin <= t < end. No future nearest fill."""
+    def horizon_end_s(self) -> float:
+        """Last simulated interval end, or 0 if empty."""
+        if not self._bin_starts:
+            return 0.0
+        last_begin = self._bin_starts[-1]
+        ends = [rec.end for rec in self.intervals[last_begin].values()]
+        return float(max(ends)) if ends else float(last_begin + self.bin_seconds)
+
+    def _realized_tt(
+        self,
+        edge_id: str,
+        t: float,
+        *,
+        max_age_s: float | None = None,
+        horizon_s: float | None = None,
+    ) -> tuple[float, bool, IntervalRecord | None, str]:
+        """Interval containing entry time: begin <= t < end. No future nearest fill.
+
+        Returns (tt, imputed, record, source_tag).
+        source_tag in {observed, stale_fallback, free_flow, censored}.
+        """
         meta = self.graph.edges.get(edge_id)
         if meta is None:
-            return float("nan"), True, None
+            return float("nan"), True, None, "unknown_edge"
+        if horizon_s is not None and t >= horizon_s:
+            return float("nan"), True, None, "censored"
         if not self._bin_starts:
-            return self._free_flow(meta), True, None
+            return self._free_flow(meta), True, None, "free_flow"
         for begin in reversed(self._bin_starts):
             rec = self.intervals[begin].get(edge_id)
             if rec is None:
                 continue
             if rec.begin <= t < rec.end:
                 if rec.valid:
-                    return rec.traveltime, False, rec
-                # Invalid observation in containing interval → imputed free-flow
-                return self._free_flow(meta), True, rec
-        # No containing interval → last completed with end <= t (age-capped by availability)
+                    return rec.traveltime, False, rec, "observed"
+                return self._free_flow(meta), True, rec, "free_flow"
+        # No containing interval → last completed with end <= t
         last: IntervalRecord | None = None
         for begin in reversed(self._bin_starts):
             rec = self.intervals[begin].get(edge_id)
@@ -201,12 +229,15 @@ class EdgeCostModel:
                 last = rec
                 break
         if last is not None:
-            return last.traveltime, True, last  # age-fallback flagged imputed
-        return self._free_flow(meta), True, None
+            age = t - last.end
+            if max_age_s is not None and age > max_age_s:
+                return self._free_flow(meta), True, last, "free_flow"
+            return last.traveltime, True, last, "stale_fallback"
+        return self._free_flow(meta), True, None, "free_flow"
 
     def _retrospective_tt(self, edge_id: str, t: float) -> tuple[float, bool]:
         """Realized evaluation alias (no nearest-future borrow)."""
-        tt, imputed, _ = self._realized_tt(edge_id, t)
+        tt, imputed, _, _ = self._realized_tt(edge_id, t)
         return tt, imputed
 
     def traverse(
@@ -216,6 +247,9 @@ class EdgeCostModel:
         *,
         mode: str = "causal",
         snapshot: ForecastSnapshot | None = None,
+        horizon_s: float | None = None,
+        max_age_s: float | None = None,
+        censor_beyond_horizon: bool = True,
     ) -> PathTraversal:
         """Traverse a path.
 
@@ -223,13 +257,16 @@ class EdgeCostModel:
         - free_flow: static free-flow times
         - causal / snapshot: frozen ForecastSnapshot at depart_t (or provided snapshot);
           lookup does not advance information with arrival time
-        - realized / retrospective: interval containing each edge entry time
+        - realized / retrospective: interval containing each edge entry time (clock advances)
+        - realized_frozen_departure: Stage-03 style — all edges use departure time field
         """
         t = depart_t
         legs: list[LegCost] = []
         imputed_time = 0.0
         total_time = 0.0
         total_dist = 0.0
+        n_imp = n_stale = n_obs = 0
+        hz = self.horizon_end_s() if horizon_s is None else float(horizon_s)
 
         if mode in {"causal", "snapshot"}:
             snap = snapshot or self.build_snapshot(depart_t)
@@ -241,8 +278,26 @@ class EdgeCostModel:
         for eid in edges:
             meta = self.graph.edges.get(eid)
             if meta is None:
-                return PathTraversal([], 0.0, 0.0, 1.0, status=f"unknown_edge:{eid}")
+                return PathTraversal(
+                    legs, total_time, total_dist, 1.0, status=f"unknown_edge:{eid}", arrival_t=t
+                )
+            if censor_beyond_horizon and mode.startswith("realized") and t >= hz:
+                return PathTraversal(
+                    legs,
+                    total_time,
+                    total_dist,
+                    (imputed_time / total_time) if total_time > 0 else 0.0,
+                    status="censored_horizon",
+                    arrival_t=t,
+                    n_imputed_legs=n_imp,
+                    n_stale_legs=n_stale,
+                    n_observed_legs=n_obs,
+                    censored_at_s=t,
+                )
             ibegin = iend = None
+            sampled = None
+            age = None
+            crossed = False
             if mode == "free_flow":
                 tt, imp = self._free_flow(meta), False
                 src = "free_flow"
@@ -250,21 +305,75 @@ class EdgeCostModel:
                 assert snap is not None
                 tt, imp, rec = snap.travel_time(eid, self._free_flow(meta))
                 if imp and not self.free_flow_fallback:
-                    return PathTraversal(legs, total_time, total_dist, 1.0, status="missing_observation")
+                    return PathTraversal(legs, total_time, total_dist, 1.0, status="missing_observation", arrival_t=t)
                 src = info_mode
                 if rec is not None:
                     ibegin, iend = rec.begin, rec.end
+                    sampled = rec.sampled_seconds
             elif mode in {"realized", "retrospective"}:
-                tt, imp, rec = self._realized_tt(eid, t)
-                src = "realized"
+                tt, imp, rec, src = self._realized_tt(eid, t, max_age_s=max_age_s, horizon_s=hz)
+                if src == "censored":
+                    return PathTraversal(
+                        legs,
+                        total_time,
+                        total_dist,
+                        (imputed_time / total_time) if total_time > 0 else 0.0,
+                        status="censored_horizon",
+                        arrival_t=t,
+                        n_imputed_legs=n_imp,
+                        n_stale_legs=n_stale,
+                        n_observed_legs=n_obs,
+                        censored_at_s=t,
+                    )
                 if rec is not None:
                     ibegin, iend = rec.begin, rec.end
+                    sampled = rec.sampled_seconds
+                    age = t - rec.end
+            elif mode == "realized_frozen_departure":
+                # Stage 03 evaluator: every edge looked up at depart_t (not sequential).
+                tt, imp, rec, src = self._realized_tt(eid, depart_t, max_age_s=max_age_s, horizon_s=None)
+                src = f"frozen_departure:{src}"
+                if rec is not None:
+                    ibegin, iend = rec.begin, rec.end
+                    sampled = rec.sampled_seconds
             else:
                 return PathTraversal([], 0.0, 0.0, 1.0, status=f"unknown_mode:{mode}")
 
             if not math.isfinite(tt) or tt <= 0:
-                return PathTraversal(legs, total_time, total_dist, 1.0, status="invalid_travel_time")
+                return PathTraversal(
+                    legs, total_time, total_dist, 1.0, status="invalid_travel_time", arrival_t=t
+                )
             arrival = t + tt
+            if censor_beyond_horizon and mode in {"realized", "retrospective"} and arrival > hz:
+                crossed = True
+                # Partial: mark censored without inventing post-horizon free-flow
+                leg = LegCost(
+                    edge_id=eid,
+                    depart_t=t,
+                    arrival_t=hz,
+                    travel_time_s=hz - t,
+                    distance_m=meta.length_m,
+                    imputed=True,
+                    source="censored_partial",
+                    interval_begin=ibegin,
+                    interval_end=iend,
+                    sampled_seconds=sampled,
+                    observation_age_s=age,
+                    horizon_crossed=True,
+                )
+                legs.append(leg)
+                return PathTraversal(
+                    legs,
+                    total_time + (hz - t),
+                    total_dist + meta.length_m,
+                    1.0,
+                    status="censored_horizon",
+                    arrival_t=hz,
+                    n_imputed_legs=n_imp + 1,
+                    n_stale_legs=n_stale,
+                    n_observed_legs=n_obs,
+                    censored_at_s=hz,
+                )
             leg = LegCost(
                 edge_id=eid,
                 depart_t=t,
@@ -275,17 +384,34 @@ class EdgeCostModel:
                 source=src,
                 interval_begin=ibegin,
                 interval_end=iend,
+                sampled_seconds=sampled,
+                observation_age_s=age,
+                horizon_crossed=crossed,
             )
             legs.append(leg)
             if imp:
                 imputed_time += tt
+                n_imp += 1
+                if src == "stale_fallback":
+                    n_stale += 1
+            else:
+                n_obs += 1
             total_time += tt
             total_dist += meta.length_m
             t = arrival
 
         imp_frac = imputed_time / total_time if total_time > 0 else 0.0
-        return PathTraversal(legs, total_time, total_dist, imp_frac, status="ok")
-
+        return PathTraversal(
+            legs,
+            total_time,
+            total_dist,
+            imp_frac,
+            status="ok",
+            arrival_t=t,
+            n_imputed_legs=n_imp,
+            n_stale_legs=n_stale,
+            n_observed_legs=n_obs,
+        )
 
 def _parse_edgedata_sparse(
     edgedata_path: Path, bin_seconds: int = 60

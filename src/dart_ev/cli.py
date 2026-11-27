@@ -71,6 +71,30 @@ def build_parser() -> argparse.ArgumentParser:
     s3f.add_argument("--force", action="store_true")
     s3w = s3_sub.add_parser("workbook-tti", help="Reconstruct day-sheet TTI audit")
     s3w.add_argument("--force", action="store_true")
+
+    s4 = sub.add_parser("stage4", help="Stage 4 confirmatory validation")
+    s4_sub = s4.add_subparsers(dest="stage4_cmd", required=True)
+    s4f = s4_sub.add_parser("freeze", help="Freeze protocol and overlap audit")
+    s4f.add_argument("--force", action="store_true")
+    s4d = s4_sub.add_parser("drainage", help="Run drainage-horizon SUMO edgeData")
+    s4d.add_argument("--force", action="store_true")
+    s4d.add_argument("--scenario", action="append", default=[])
+    s4r = s4_sub.add_parser("run", help="Corrected development or holdout cohort")
+    s4r.add_argument("--force", action="store_true")
+    s4r.add_argument("--smoke", type=int, default=None)
+    s4r.add_argument(
+        "--cohort",
+        default="development",
+        choices=["development", "temporal_holdout", "spatial_holdout", "joint_holdout"],
+    )
+    s4p = s4_sub.add_parser("probes", help="Matched B1/B3 SUMO policy probes")
+    s4p.add_argument("--force", action="store_true")
+    s4p.add_argument("--panel", default="development")
+    s4u = s4_sub.add_parser("unseal-holdouts", help="Unseal holdouts after development decision")
+    s4g = s4_sub.add_parser("gates", help="Recompute gates from development artifacts")
+    s4g.add_argument("--force", action="store_true")
+    s4x = s4_sub.add_parser("figures", help="Generate Stage 4 figures")
+    s4x.add_argument("--force", action="store_true")
     return p
 
 
@@ -202,6 +226,96 @@ def main(argv: list[str] | None = None) -> int:
             from dart_ev.data.workbook_tti import run_workbook_tti_audit
 
             run_workbook_tti_audit(force=args.force)
+            return 0
+
+    if args.command == "stage4":
+        if args.stage4_cmd == "freeze":
+            from dart_ev.stage4.freeze import freeze_stage4
+
+            freeze_stage4(force=args.force)
+            return 0
+        if args.stage4_cmd == "drainage":
+            from dart_ev.stage4.drainage import run_all_drainage, run_drainage_scenario
+
+            if args.scenario:
+                for s in args.scenario:
+                    run_drainage_scenario(s, force=args.force)
+            else:
+                run_all_drainage(force=args.force)
+            return 0
+        if args.stage4_cmd == "run":
+            from dart_ev.stage4.experiment import run_stage4_experiment
+
+            run_stage4_experiment(force=args.force, smoke_n=args.smoke, cohort=args.cohort)
+            return 0
+        if args.stage4_cmd == "probes":
+            from dart_ev.stage4.probes import run_matched_policy_probes
+
+            run_matched_policy_probes(force=args.force, panel=args.panel)
+            return 0
+        if args.stage4_cmd == "unseal-holdouts":
+            from dart_ev.stage4.freeze import unseal_holdouts
+
+            unseal_holdouts()
+            return 0
+        if args.stage4_cmd == "gates":
+            import json
+            from pathlib import Path
+
+            import pandas as pd
+            import yaml
+
+            from dart_ev.paths import project_root
+            from dart_ev.stage4.gates import compute_stage4_gates
+            from dart_ev.util.atomic_io import atomic_write_json
+
+            root = project_root()
+            cfg = yaml.safe_load((root / "configs" / "stage4.yaml").read_text(encoding="utf-8"))
+            df = pd.read_csv(root / "results" / "stage4" / "development_cases.csv")
+            verify = json.loads((root / "results" / "stage4" / "development_independent_verify.json").read_text(encoding="utf-8"))
+            probe_p = root / "results" / "stage4" / "probes" / "development" / "probe_summary.json"
+            probe = json.loads(probe_p.read_text(encoding="utf-8")) if probe_p.is_file() else None
+            summary = compute_stage4_gates(
+                df, cfg, elapsed=0.0, n_dest=int(df["dest_edge"].nunique()), verify=verify, cohort="development", probe_summary=probe
+            )
+            # Merge holdout if present
+            hold = {}
+            for name in ("temporal_holdout", "spatial_holdout", "joint_holdout"):
+                sp = root / "results" / "stage4" / f"{name}_summary.json"
+                if sp.is_file():
+                    hold[name] = json.loads(sp.read_text(encoding="utf-8"))
+            summary["holdout"] = hold
+            # Final verdict
+            v = summary["gate_V"]["passed"]
+            p = summary["gate_P"]["passed"]
+            c = summary["gate_C"]["passed"]
+            m = summary["gate_M"].get("passed")
+            h_ok = False
+            if "temporal_holdout" in hold:
+                h_ok = bool(hold["temporal_holdout"].get("gate_C", {}).get("passed"))
+            if not v:
+                final = "BLOCKED"
+            elif p and c and m and h_ok:
+                final = "GO-ANALYSIS-VALIDATED"
+            elif p and c and m is True and not h_ok:
+                final = "INCONCLUSIVE" if "temporal_holdout" not in hold else "DESCRIPTIVE-ONLY"
+            elif p and not c:
+                final = "DESCRIPTIVE-ONLY"
+            elif p and c and m is None:
+                final = "INCONCLUSIVE"
+            else:
+                final = "NO-GO"
+            summary["final_verdict"] = final
+            atomic_write_json(root / "reports" / "stage4" / "DECISION_GATES.json", summary)
+            atomic_write_json(root / "results" / "stage4" / "decision_gates.json", summary)
+            print(final)
+            return 0
+        if args.stage4_cmd == "figures":
+            import runpy
+
+            from dart_ev.paths import project_root
+
+            runpy.run_path(str(project_root() / "scripts" / "stage4_make_figures.py"), run_name="__main__")
             return 0
 
     return 1

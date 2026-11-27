@@ -234,6 +234,7 @@ def policy_DART(
 
 
 def realized_time(path: PathResult, time_of: Callable[[str], float], energy_of: Callable[[str], float], budget_kwh: float) -> PathResult:
+    """Stage-03 static field sum (preserved for historical comparison)."""
     if path.status != "ok":
         return PathResult(path.edges, float("inf"), float("inf"), "infeasible")
     edges = list(path.edges)
@@ -244,11 +245,19 @@ def realized_time(path: PathResult, time_of: Callable[[str], float], energy_of: 
     return PathResult(tuple(edges), tt, ee, "ok")
 
 
+def fixed_pair_worst_loss(times: list[float]) -> tuple[float, str]:
+    """Worst fixed-pair single-site loss = max of the two evaluated option times."""
+    finite = [t for t in times if math.isfinite(t)]
+    if len(finite) < 2:
+        return float("inf"), "insufficient_sites"
+    return float(max(finite)), "ok"
+
+
 def worst_single_site_loss(
     primary: PolicyChoice,
     realized_fn: Callable[[PathResult], PathResult],
 ) -> tuple[float, str]:
-    """Reveal-before-departure: choose best remaining of the two predicted options by realized time."""
+    """Reveal-before-departure reselection: for each deletion take remaining option time; report worst."""
     opts: list[tuple[str, PathResult]] = []
     if primary.site_id and primary.path:
         opts.append((primary.site_id, realized_fn(primary.path)))
@@ -256,11 +265,8 @@ def worst_single_site_loss(
         opts.append((primary.secondary_site_id, realized_fn(primary.secondary_path)))
     if len(opts) < 2:
         return float("inf"), "insufficient_sites"
-    # For each single-site outage, take the other option's realized time; report worst
     worst = float("-inf")
-    for j, (sid_j, _) in enumerate(opts):
-        rest = [realized_fn(p) for i, (s, p) in enumerate(opts) if i != j]
-        # p already realized in opts — use stored
+    for j, (_sid_j, _) in enumerate(opts):
         rest = [opts[i][1] for i in range(len(opts)) if i != j]
         finite = [r.time_s for r in rest if r.status == "ok" and math.isfinite(r.time_s)]
         val = min(finite) if finite else float("inf")

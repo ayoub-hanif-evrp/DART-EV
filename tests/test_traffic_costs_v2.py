@@ -54,11 +54,11 @@ def test_realized_uses_containing_interval_not_nearest_future(tiny_graph):
     }
     model = EdgeCostModel(tiny_graph, scenario_bins=bins, bin_seconds=60)
     # At t=70: no containing interval; last completed end<=70 is bin 0
-    tt, imp, _ = model._realized_tt("e1", 70)
+    tt, imp, _, _ = model._realized_tt("e1", 70)
     assert math.isclose(tt, 100.0)
     assert imp  # age fallback flagged
     # At t=150: containing [120,180)
-    tt2, imp2, _ = model._realized_tt("e1", 150)
+    tt2, imp2, _, _ = model._realized_tt("e1", 150)
     assert math.isclose(tt2, 40.0)
     assert not imp2
 

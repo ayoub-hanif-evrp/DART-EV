@@ -133,7 +133,7 @@ def run_stage3_sensitivities(*, force: bool = False, n_dest: int = 10) -> dict[s
                     return graph.edges[eid].free_flow_time_s
 
                 def time_realized(eid, _entry=float(depart_t)):
-                    tt, _, _ = cost._realized_tt(eid, _entry)
+                    tt, _, _, _ = cost._realized_tt(eid, _entry)
                     return tt if math.isfinite(tt) and tt > 0 else graph.edges[eid].free_flow_time_s
 
                 energy_ff = _energy_fns(alpha, p_aux, graph, time_ff)
