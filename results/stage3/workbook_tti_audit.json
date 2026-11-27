@@ -1,0 +1,113 @@
+{
+  "status": "ok",
+  "workbook": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\datasets\\casablanca_traffic\\raw\\Dataset_for_traffic_analysis_in_Casablanca_Morocco.xlsx",
+  "sha256": "4778abffbe3d7791afa58069fc8a98b6e89995174d4c64401d9367221c42d17d",
+  "expected_tti_values": 73920,
+  "tti_value_count": 74081,
+  "travel_time_value_count": 74088,
+  "missing_tti_cells": 0,
+  "invalid_tti_cells": 7,
+  "sheets": [
+    {
+      "sheet": "Table 5. Monday",
+      "day": "Monday",
+      "status": "ok",
+      "trajectory_rows": 441,
+      "tti_cells": 10583,
+      "header_row": 4
+    },
+    {
+      "sheet": "Table 6. Tuesday",
+      "day": "Tuesday",
+      "status": "ok",
+      "trajectory_rows": 441,
+      "tti_cells": 10583,
+      "header_row": 4
+    },
+    {
+      "sheet": "Table 7. Wednesday",
+      "day": "Wednesday",
+      "status": "ok",
+      "trajectory_rows": 441,
+      "tti_cells": 10583,
+      "header_row": 4
+    },
+    {
+      "sheet": "Table. 8 Thursday",
+      "day": "Thursday",
+      "status": "ok",
+      "trajectory_rows": 441,
+      "tti_cells": 10583,
+      "header_row": 4
+    },
+    {
+      "sheet": "Table. 9 Friday",
+      "day": "Friday",
+      "status": "ok",
+      "trajectory_rows": 441,
+      "tti_cells": 10583,
+      "header_row": 4
+    },
+    {
+      "sheet": "Table. 10 Saturday",
+      "day": "Saturday",
+      "status": "ok",
+      "trajectory_rows": 441,
+      "tti_cells": 10583,
+      "header_row": 4
+    },
+    {
+      "sheet": "Table. 11 Sunday",
+      "day": "Sunday",
+      "status": "ok",
+      "trajectory_rows": 441,
+      "tti_cells": 10583,
+      "header_row": 4
+    }
+  ],
+  "tidy_path": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\datasets\\casablanca_traffic\\processed\\tti_hourly_long.csv",
+  "descriptive": {
+    "tti_median_by_hour": {
+      "0": 2.308,
+      "1": 2.3284,
+      "2": 2.3745,
+      "3": 2.4016,
+      "4": 2.4163,
+      "5": 2.407,
+      "6": 2.4071,
+      "7": 2.3822,
+      "8": 2.4447,
+      "9": 2.3916,
+      "10": 2.3961,
+      "11": 2.4253,
+      "12": 2.4811,
+      "13": 2.4646,
+      "14": 2.4233,
+      "15": 2.4241,
+      "16": 2.4782,
+      "17": 2.522,
+      "18": 2.6154,
+      "19": 2.5657,
+      "20": 2.4482,
+      "21": 2.3368,
+      "22": 2.2928,
+      "23": 2.2947
+    },
+    "tti_median_by_day": {
+      "Friday": 2.387,
+      "Monday": 2.4501,
+      "Saturday": 2.4212,
+      "Sunday": 2.2759,
+      "Thursday": 2.4413,
+      "Tuesday": 2.4604,
+      "Wednesday": 2.4789
+    },
+    "n_unique_od_index_pairs": 441
+  },
+  "notes": [
+    "TTI values are published sheet columns \u2014 no free-flow conversion guessed.",
+    "Travel real-time units are minutes as labeled.",
+    "Not used to calibrate SUMO edge times.",
+    "Stage 1 OD sample remains Table-0 synthetic pairs, not these trajectories."
+  ]
+}

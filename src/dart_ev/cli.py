@@ -61,6 +61,16 @@ def build_parser() -> argparse.ArgumentParser:
     s3r.add_argument("--smoke", type=int, default=None)
     s3t = s3_sub.add_parser("test-rcsp", help="Run RCSP vs enumeration battery")
     s3t.add_argument("--n", type=int, default=100)
+    s3s = s3_sub.add_parser("sensitivities", help="Bounded SOC/margin/age sensitivities")
+    s3s.add_argument("--force", action="store_true")
+    s3s.add_argument("--n-dest", type=int, default=10)
+    s3p = s3_sub.add_parser("paired-probes", help="Paired cross-regime energy probe panel")
+    s3p.add_argument("--force", action="store_true")
+    s3p.add_argument("--n", type=int, default=12)
+    s3f = s3_sub.add_parser("figures", help="Generate Stage 3 figures")
+    s3f.add_argument("--force", action="store_true")
+    s3w = s3_sub.add_parser("workbook-tti", help="Reconstruct day-sheet TTI audit")
+    s3w.add_argument("--force", action="store_true")
     return p
 
 
@@ -171,6 +181,27 @@ def main(argv: list[str] | None = None) -> int:
             from dart_ev.accessibility.rcsp_tests import run_random_rcsp_battery
 
             run_random_rcsp_battery(n=args.n)
+            return 0
+        if args.stage3_cmd == "sensitivities":
+            from dart_ev.accessibility.sensitivities import run_stage3_sensitivities
+
+            run_stage3_sensitivities(force=args.force, n_dest=args.n_dest)
+            return 0
+        if args.stage3_cmd == "paired-probes":
+            from dart_ev.energy.paired_probes import run_paired_cross_regime_probes
+
+            run_paired_cross_regime_probes(force=args.force, n_geometries=args.n)
+            return 0
+        if args.stage3_cmd == "figures":
+            import runpy
+            from dart_ev.paths import project_root
+
+            runpy.run_path(str(project_root() / "scripts" / "stage3_make_figures.py"), run_name="__main__")
+            return 0
+        if args.stage3_cmd == "workbook-tti":
+            from dart_ev.data.workbook_tti import run_workbook_tti_audit
+
+            run_workbook_tti_audit(force=args.force)
             return 0
 
     return 1

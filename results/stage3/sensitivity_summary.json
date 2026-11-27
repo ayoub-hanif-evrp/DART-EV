@@ -1,0 +1,157 @@
+{
+  "status": "ok",
+  "elapsed_s": 616.1104962825775,
+  "n_destinations": 10,
+  "n_rows": 4320,
+  "axes": [
+    {
+      "axis": "primary",
+      "soc": 0.3,
+      "margin": 0.05,
+      "age_s": 300.0
+    },
+    {
+      "axis": "soc",
+      "soc": 0.15,
+      "margin": 0.05,
+      "age_s": 300.0
+    },
+    {
+      "axis": "soc",
+      "soc": 0.2,
+      "margin": 0.05,
+      "age_s": 300.0
+    },
+    {
+      "axis": "soc",
+      "soc": 0.25,
+      "margin": 0.05,
+      "age_s": 300.0
+    },
+    {
+      "axis": "soc",
+      "soc": 0.4,
+      "margin": 0.05,
+      "age_s": 300.0
+    },
+    {
+      "axis": "soc",
+      "soc": 0.5,
+      "margin": 0.05,
+      "age_s": 300.0
+    },
+    {
+      "axis": "soc",
+      "soc": 0.6,
+      "margin": 0.05,
+      "age_s": 300.0
+    },
+    {
+      "axis": "soc",
+      "soc": 0.8,
+      "margin": 0.05,
+      "age_s": 300.0
+    },
+    {
+      "axis": "margin",
+      "soc": 0.3,
+      "margin": 0.02,
+      "age_s": 300.0
+    },
+    {
+      "axis": "margin",
+      "soc": 0.3,
+      "margin": 0.1,
+      "age_s": 300.0
+    },
+    {
+      "axis": "age",
+      "soc": 0.3,
+      "margin": 0.05,
+      "age_s": 60.0
+    },
+    {
+      "axis": "age",
+      "soc": 0.3,
+      "margin": 0.05,
+      "age_s": 600.0
+    }
+  ],
+  "soc_saturation": [
+    {
+      "soc": 0.15,
+      "frac_finite_T2": 1.0,
+      "median_T2_s": 300.4194965238211,
+      "frac_energy_binding": 0.0,
+      "n": 90
+    },
+    {
+      "soc": 0.2,
+      "frac_finite_T2": 1.0,
+      "median_T2_s": 300.4194965238211,
+      "frac_energy_binding": 0.0,
+      "n": 90
+    },
+    {
+      "soc": 0.25,
+      "frac_finite_T2": 1.0,
+      "median_T2_s": 300.4194965238211,
+      "frac_energy_binding": 0.0,
+      "n": 90
+    },
+    {
+      "soc": 0.3,
+      "frac_finite_T2": 1.0,
+      "median_T2_s": 300.4194965238211,
+      "frac_energy_binding": 0.0,
+      "n": 90
+    },
+    {
+      "soc": 0.4,
+      "frac_finite_T2": 1.0,
+      "median_T2_s": 300.4194965238211,
+      "frac_energy_binding": 0.0,
+      "n": 90
+    },
+    {
+      "soc": 0.5,
+      "frac_finite_T2": 1.0,
+      "median_T2_s": 300.4194965238211,
+      "frac_energy_binding": 0.0,
+      "n": 90
+    },
+    {
+      "soc": 0.6,
+      "frac_finite_T2": 1.0,
+      "median_T2_s": 300.4194965238211,
+      "frac_energy_binding": 0.0,
+      "n": 90
+    },
+    {
+      "soc": 0.8,
+      "frac_finite_T2": 1.0,
+      "median_T2_s": 300.4194965238211,
+      "frac_energy_binding": 0.0,
+      "n": 90
+    }
+  ],
+  "age_decision_value": [
+    {
+      "age_s": 60.0,
+      "median_B1_minus_B3_worstloss_s": 56.29442558344141,
+      "n_paired": 90
+    },
+    {
+      "age_s": 300.0,
+      "median_B1_minus_B3_worstloss_s": 137.66248253804963,
+      "n_paired": 90
+    },
+    {
+      "age_s": 600.0,
+      "median_B1_minus_B3_worstloss_s": 197.63056737099197,
+      "n_paired": 90
+    }
+  ],
+  "note": "Controlled sensitivity on first 10 destinations only; primary gates remain those from full 45-dest cohort.",
+  "csv": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\results\\stage3\\sensitivity_cases.csv"
+}

@@ -18,13 +18,15 @@ Exact snapshot RCSP accessibility engine with B1/B2/B3/DART/H on 45 destinations
 | Gate B (matched T2 variation) | 14/45 (≥20%), coverage 100% |
 | Gate C (B3 vs B1 worst-loss) | median **+78 s**; 60% dests ≥60 s; FP −22 pp @15 min |
 | Gate D (DART vs B3) | median 0 s — no method gain |
-| Workbook | Day sheets = travel time (min); TTI conversion unresolved |
-| Paired cross-regime energy probes | Not re-run (budget); Stage1 limitation disclosed |
+| Workbook TTI reconstruction | 74,081 numeric TTI cells (441 traj × 7 × 24; published target 73,920); 7 invalid; descriptive only |
+| Paired cross-regime energy probes | 12 geometries × 3 regimes; median energy spread **0.056 kWh** (<0.2 kWh G4); travel-time spread median 29.5 s |
+| Sensitivities (10 dest controlled) | SOC 15–80%: energy non-binding (0% near budget); age 60/300/600 s median B1−B3 = 56 / 138 / 198 s |
+| Figures | `results/stage3/plots/` (T2, coverage, B3−B1, saturation, outage, inventory map, paired probes) |
 
 ## 2. Novelty / contribution
 
 Supported: value of causal snapshot traffic info for energy-constrained k-site charging access vs static free-flow (B3 vs B1).  
-Not supported: DART extension beats B3; congestion-dependent energy routing (legacy G6); complete Casablanca charger census.
+Not supported: DART extension beats B3; congestion-dependent energy routing for gate G4/G6; complete Casablanca charger census.
 
 ## 3. Next step recommendation
 
@@ -33,6 +35,17 @@ Authorize Stage 04 only for **held-out validation of the analysis findings** (B3
 ## 4. Paths
 
 - Config/protocol: `configs/stage3.yaml`, `reports/stage3/PROTOCOL_STAGE3.md`
-- Results: `results/stage3/primary_cases.csv`, `DECISION_GATES.json`
+- Results: `results/stage3/primary_cases.csv`, `sensitivity_*.csv/json`, `paired_probes/`, `workbook_tti_audit.json`
+- Plots: `results/stage3/plots/`
+- Decision: `reports/stage3/DECISION_GATES.json`
 - Handoff: `reports/PROMPT_03_HANDOFF.md`
 - Holdouts: locked
+
+## 5. Reproduce remaining audits
+
+```powershell
+python -m dart_ev.cli stage3 workbook-tti --force
+python -m dart_ev.cli stage3 paired-probes --force
+python -m dart_ev.cli stage3 sensitivities --force --n-dest 10
+python -m dart_ev.cli stage3 figures
+```

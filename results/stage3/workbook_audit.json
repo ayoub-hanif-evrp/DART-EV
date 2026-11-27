@@ -53,5 +53,10 @@
     }
   },
   "approx_travel_time_cells": 151396,
-  "note_units": "Tables store Travel real-time (min), not precomputed TTI; TTI requires free-flow reference. Do not guess conversions."
+  "note_units": "Tables store Travel real-time (min), not precomputed TTI; TTI requires free-flow reference. Do not guess conversions.",
+  "tti_reconstruction": {
+    "tti_value_count": 74081,
+    "status": "ok",
+    "tidy_path": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\datasets\\casablanca_traffic\\processed\\tti_hourly_long.csv"
+  }
 }

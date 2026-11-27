@@ -90,10 +90,19 @@ results/stage2/candidate_table.csv
 results/stage3/**/*.pkl
 results/stage3/**/*.xml
 results/stage3/*.log
+results/stage3/paired_probes/**/*.rou.xml
+results/stage3/paired_probes/**/*.sumocfg
 !results/stage3/*.json
 !results/stage3/*.csv
 !results/stage3/plots/
 !results/stage3/plots/*.png
+!results/stage3/plots/*.csv
+!results/stage3/paired_probes/*.json
+!results/stage3/paired_probes/*.csv
+!results/stage3/energy/*.json
+
+# Large tidy workbook reconstruction (regenerate via stage3 workbook-tti)
+datasets/casablanca_traffic/processed/tti_hourly_long.csv
 
 # Pytest / coverage / mypy
 .pytest_cache/
