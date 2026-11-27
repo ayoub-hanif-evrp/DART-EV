@@ -101,6 +101,23 @@ results/stage3/paired_probes/**/*.sumocfg
 !results/stage3/paired_probes/*.csv
 !results/stage3/energy/*.json
 
+# Stage 4 (keep compact JSON/CSV/plots; raw SUMO locally)
+results/stage4/**/*.pkl
+results/stage4/**/*.xml
+results/stage4/**/*.sumocfg
+results/stage4/**/*.rou.xml
+results/stage4/**/*.log
+!results/stage4/*.json
+!results/stage4/*.csv
+!results/stage4/plots/
+!results/stage4/plots/*.png
+!results/stage4/plots/*.pdf
+!results/stage4/plots/*.csv
+!results/stage4/probes/**/*.json
+!results/stage4/probes/**/*.csv
+!results/stage4/simulations/**/run_summary.json
+!results/stage4/simulations/*.json
+
 # Large tidy workbook reconstruction (regenerate via stage3 workbook-tti)
 datasets/casablanca_traffic/processed/tti_hourly_long.csv
 

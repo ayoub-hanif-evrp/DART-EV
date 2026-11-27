@@ -1,0 +1,92 @@
+{
+  "status": "ok",
+  "panel": "development",
+  "panel_note": "development_geohash_spread",
+  "n_planned_trips": 132,
+  "n_completed_trips": 132,
+  "completion_fraction": 1.0,
+  "n_contrasts": 36,
+  "median_B1_minus_B3_worst_s": 1.0,
+  "mean_B1_minus_B3_worst_s": 22.305555555555557,
+  "wins_ties_losses": [
+    18,
+    0,
+    18
+  ],
+  "deadline_success_pp_B3_minus_B1": 5.555555555555558,
+  "sign_agreement_with_sequential": 0.6111111111111112,
+  "runs": {
+    "normal_chunk0": {
+      "returncode": 0,
+      "n": 8
+    },
+    "normal_chunk8": {
+      "returncode": 0,
+      "n": 8
+    },
+    "normal_chunk16": {
+      "returncode": 0,
+      "n": 8
+    },
+    "normal_chunk24": {
+      "returncode": 0,
+      "n": 8
+    },
+    "normal_chunk32": {
+      "returncode": 0,
+      "n": 8
+    },
+    "normal_chunk40": {
+      "returncode": 0,
+      "n": 3
+    },
+    "rush_hour_chunk0": {
+      "returncode": 0,
+      "n": 8
+    },
+    "rush_hour_chunk8": {
+      "returncode": 0,
+      "n": 8
+    },
+    "rush_hour_chunk16": {
+      "returncode": 0,
+      "n": 8
+    },
+    "rush_hour_chunk24": {
+      "returncode": 0,
+      "n": 8
+    },
+    "rush_hour_chunk32": {
+      "returncode": 0,
+      "n": 8
+    },
+    "rush_hour_chunk40": {
+      "returncode": 0,
+      "n": 4
+    },
+    "night_chunk0": {
+      "returncode": 0,
+      "n": 8
+    },
+    "night_chunk8": {
+      "returncode": 0,
+      "n": 8
+    },
+    "night_chunk16": {
+      "returncode": 0,
+      "n": 8
+    },
+    "night_chunk24": {
+      "returncode": 0,
+      "n": 8
+    },
+    "night_chunk32": {
+      "returncode": 0,
+      "n": 8
+    },
+    "night_chunk40": {
+      "returncode": 0,
+      "n": 5
+    }
+  }
+}

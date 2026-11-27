@@ -377,8 +377,10 @@ def run_stage4_experiment(
                                             }
                                         )
 
-                        # Independent verify for B1/B3 primary+secondary
+                        # Independent verify for B1/B3 primary+secondary (matching cost field)
                         if policy_name in {"B1", "B3"} and choice.path and choice.path.status == "ok":
+                            v_time = time_ff if policy_name == "B1" else time_causal
+                            v_energy = energy_ff if policy_name == "B1" else energy_c
                             for role, pr, sid in (
                                 ("primary", choice.path, choice.site_id),
                                 ("secondary", choice.secondary_path, choice.secondary_site_id),
@@ -391,8 +393,8 @@ def run_stage4_experiment(
                                     list(pr.edges),
                                     origin_edge=dest,
                                     dest_site_edge=_site_edge(sites, sid),
-                                    time_of=time_causal,
-                                    energy_of=energy_c,
+                                    time_of=v_time,
+                                    energy_of=v_energy,
                                     budget_kwh=B,
                                     expected_path_id=stored_hash,
                                 )

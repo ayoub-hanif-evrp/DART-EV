@@ -1,0 +1,292 @@
+{
+  "sheet": "Table 5. Monday",
+  "n_data_rows_scanned": 442,
+  "n_unique_keys_first8cols": 442,
+  "n_duplicate_keys": 0,
+  "duplicate_examples": [],
+  "suspicious_rows": [
+    {
+      "excel_row": 9,
+      "reason": "sparse_leading",
+      "values": [
+        null,
+        null,
+        null,
+        "Origin",
+        null,
+        null,
+        null,
+        "Destination"
+      ]
+    },
+    {
+      "excel_row": 12,
+      "reason": "sparse_leading",
+      "values": [
+        null,
+        null,
+        null,
+        0,
+        "33.56968640878232,-7.395306348809435",
+        "33.56968640878232",
+        "-7.395306348809435",
+        2
+      ]
+    },
+    {
+      "excel_row": 13,
+      "reason": "sparse_leading",
+      "values": [
+        null,
+        null,
+        null,
+        0,
+        "33.56968640878232,-7.395306348809435",
+        "33.56968640878232",
+        "-7.395306348809435",
+        3
+      ]
+    },
+    {
+      "excel_row": 14,
+      "reason": "sparse_leading",
+      "values": [
+        null,
+        null,
+        null,
+        0,
+        "33.56968640878232,-7.395306348809435",
+        "33.56968640878232",
+        "-7.395306348809435",
+        4
+      ]
+    },
+    {
+      "excel_row": 15,
+      "reason": "sparse_leading",
+      "values": [
+        null,
+        null,
+        null,
+        1,
+        "33.64792053315948,-7.408108582535458",
+        "33.64792053315948",
+        "-7.408108582535458",
+        0
+      ]
+    },
+    {
+      "excel_row": 16,
+      "reason": "sparse_leading",
+      "values": [
+        null,
+        null,
+        null,
+        1,
+        "33.64792053315948,-7.408108582535458",
+        "33.64792053315948",
+        "-7.408108582535458",
+        2
+      ]
+    },
+    {
+      "excel_row": 17,
+      "reason": "sparse_leading",
+      "values": [
+        null,
+        null,
+        null,
+        1,
+        "33.64792053315948,-7.408108582535458",
+        "33.64792053315948",
+        "-7.408108582535458",
+        3
+      ]
+    },
+    {
+      "excel_row": 18,
+      "reason": "sparse_leading",
+      "values": [
+        null,
+        null,
+        null,
+        1,
+        "33.64792053315948,-7.408108582535458",
+        "33.64792053315948",
+        "-7.408108582535458",
+        4
+      ]
+    },
+    {
+      "excel_row": 19,
+      "reason": "sparse_leading",
+      "values": [
+        null,
+        null,
+        null,
+        2,
+        "33.615365940406214,-7.458959071198275",
+        "33.615365940406214",
+        "-7.458959071198275",
+        0
+      ]
+    },
+    {
+      "excel_row": 20,
+      "reason": "sparse_leading",
+      "values": [
+        null,
+        null,
+        null,
+        2,
+        "33.615365940406214,-7.458959071198275",
+        "33.615365940406214",
+        "-7.458959071198275",
+        1
+      ]
+    },
+    {
+      "excel_row": 21,
+      "reason": "sparse_leading",
+      "values": [
+        null,
+        null,
+        null,
+        2,
+        "33.615365940406214,-7.458959071198275",
+        "33.615365940406214",
+        "-7.458959071198275",
+        3
+      ]
+    },
+    {
+      "excel_row": 22,
+      "reason": "sparse_leading",
+      "values": [
+        null,
+        null,
+        null,
+        2,
+        "33.615365940406214,-7.458959071198275",
+        "33.615365940406214",
+        "-7.458959071198275",
+        4
+      ]
+    },
+    {
+      "excel_row": 23,
+      "reason": "sparse_leading",
+      "values": [
+        null,
+        null,
+        null,
+        3,
+        "33.62789799357488,-7.44403942378749",
+        "33.62789799357488",
+        "-7.44403942378749",
+        0
+      ]
+    },
+    {
+      "excel_row": 24,
+      "reason": "sparse_leading",
+      "values": [
+        null,
+        null,
+        null,
+        3,
+        "33.62789799357488,-7.44403942378749",
+        "33.62789799357488",
+        "-7.44403942378749",
+        1
+      ]
+    },
+    {
+      "excel_row": 25,
+      "reason": "sparse_leading",
+      "values": [
+        null,
+        null,
+        null,
+        3,
+        "33.62789799357488,-7.44403942378749",
+        "33.62789799357488",
+        "-7.44403942378749",
+        2
+      ]
+    },
+    {
+      "excel_row": 26,
+      "reason": "sparse_leading",
+      "values": [
+        null,
+        null,
+        null,
+        3,
+        "33.62789799357488,-7.44403942378749",
+        "33.62789799357488",
+        "-7.44403942378749",
+        4
+      ]
+    },
+    {
+      "excel_row": 27,
+      "reason": "sparse_leading",
+      "values": [
+        null,
+        null,
+        null,
+        4,
+        "33.601050398663844,-7.4844428526403695",
+        "33.601050398663844",
+        "-7.4844428526403695",
+        0
+      ]
+    },
+    {
+      "excel_row": 28,
+      "reason": "sparse_leading",
+      "values": [
+        null,
+        null,
+        null,
+        4,
+        "33.601050398663844,-7.4844428526403695",
+        "33.601050398663844",
+        "-7.4844428526403695",
+        1
+      ]
+    },
+    {
+      "excel_row": 29,
+      "reason": "sparse_leading",
+      "values": [
+        null,
+        null,
+        null,
+        4,
+        "33.601050398663844,-7.4844428526403695",
+        "33.601050398663844",
+        "-7.4844428526403695",
+        2
+      ]
+    },
+    {
+      "excel_row": 30,
+      "reason": "sparse_leading",
+      "values": [
+        null,
+        null,
+        null,
+        4,
+        "33.601050398663844,-7.4844428526403695",
+        "33.601050398663844",
+        "-7.4844428526403695",
+        3
+      ]
+    }
+  ],
+  "published_expected_trajectories": 440,
+  "observed_trajectory_rows_stage3": 441,
+  "conclusion": "Sheet contains 441 non-empty trajectory rows vs published 440. Do not force-drop to match; retain raw cell addresses and report both counts. Duplicates/aggregates listed when detected."
+}

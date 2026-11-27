@@ -1,0 +1,53 @@
+{
+  "scenario": "friday_prayer",
+  "status": "ok",
+  "returncode": 0,
+  "end_s": 7200,
+  "drainage_extra_s": 3600,
+  "derived_config": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\results\\stage4\\simulations\\friday_prayer\\friday_prayer_drainage.sumocfg",
+  "edgedata": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\results\\stage4\\simulations\\friday_prayer\\friday_prayer_edgedata.xml",
+  "edgedata_ok": true,
+  "edgedata_sha256": "d03ece9f5e710e8c8841c0987dbdd182d32519664d6c54fd3b67d44952130315",
+  "summary_stats": {
+    "final_step": {
+      "time": "7199.00",
+      "loaded": "1125",
+      "inserted": "1125",
+      "running": "0",
+      "waiting": "0",
+      "ended": "1125",
+      "arrived": "1125",
+      "collisions": "0",
+      "teleports": "0",
+      "halting": "0",
+      "stopped": "0",
+      "meanWaitingTime": "0.83",
+      "meanTravelTime": "405.75",
+      "meanSpeed": "-1.00",
+      "meanSpeedRelative": "-1.00",
+      "discarded": "0",
+      "duration": "0"
+    },
+    "inserted_final": 1125,
+    "arrived_final": 1125,
+    "ended_final": 1125,
+    "running_final": 0,
+    "waiting_final": 0,
+    "teleports_max": 0,
+    "collisions_max": 0,
+    "meanTravelTime_final": 405.75,
+    "meanSpeed_final": -1.0
+  },
+  "tripinfo_stats": {
+    "n_trips": 1125,
+    "n_teleported_trips": 0,
+    "duration_mean": 405.74666666666667
+  },
+  "first_hour_compare": {
+    "status": "skipped",
+    "reason": "missing_file"
+  },
+  "stdout_tail": "",
+  "stderr_tail": "",
+  "note": "No new demand inserted after official hour; routes unchanged; horizon extended for drainage edgeData."
+}

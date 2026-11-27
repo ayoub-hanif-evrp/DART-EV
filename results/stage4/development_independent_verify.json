@@ -1,0 +1,8 @@
+{
+  "status": "ok",
+  "n_checked": 2430,
+  "n_ok": 2430,
+  "match_fraction": 1.0,
+  "time_match_fraction": 1.0,
+  "failures_sample": []
+}
