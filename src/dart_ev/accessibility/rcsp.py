@@ -174,7 +174,15 @@ def energy_constrained_shortest_path(
             matched = k
             break
     if matched is None:
-        return PathResult((), bt, be, status="ok", n_labels=n_labels, certified=True, witness_note="no_pred_chain")
+        return PathResult(
+            (),
+            bt,
+            be,
+            status="unresolved",
+            n_labels=n_labels,
+            certified=False,
+            witness_note="no_pred_chain",
+        )
     chain = []
     cur = matched
     while cur is not None:
@@ -204,9 +212,11 @@ def enumerate_best_path(
     except (nx.NetworkXError, nx.NodeNotFound):
         return PathResult((), float("inf"), float("inf"), status="infeasible", certified=True)
     n = 0
+    capped = False
     for p in paths:
         n += 1
         if n > max_paths:
+            capped = True
             break
         edges = tuple(p[1:])
         tt = sum(time_of(e) for e in edges)
@@ -217,6 +227,20 @@ def enumerate_best_path(
             abs(tt - best.time_s) <= 1e-12 and (ee < best.energy_kwh - 1e-12 or edges < best.edges)
         ):
             best = PathResult(edges, tt, ee, status="ok", certified=True)
+    if capped:
+        # Truncated enumeration cannot certify optimality
+        if best is None:
+            return PathResult(
+                (), float("inf"), float("inf"), status="unresolved", certified=False, witness_note="enum_path_cap"
+            )
+        return PathResult(
+            best.edges,
+            best.time_s,
+            best.energy_kwh,
+            status="unresolved",
+            certified=False,
+            witness_note="enum_path_cap_best_so_far",
+        )
     if best is None:
         return PathResult((), float("inf"), float("inf"), status="infeasible", certified=True)
     return best

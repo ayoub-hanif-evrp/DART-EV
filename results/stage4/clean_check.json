@@ -1,0 +1,18 @@
+{
+  "utc": "2026-11-27T21:13:51.533255+00:00",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "executable": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\.venv\\Scripts\\python.exe",
+  "checks": {
+    "stage4_yaml_no_onedrive_path": true,
+    "import_dart_ev": true,
+    "import_stderr_tail": "",
+    "cli_stage4_help": true,
+    "required_relative_artifacts": {
+      "results/stage4/freeze.json": true,
+      "results/stage4/development_summary.json": true,
+      "reports/PROMPT_04_HANDOFF.md": true,
+      "configs/stage4.yaml": true
+    }
+  },
+  "status": "ok"
+}

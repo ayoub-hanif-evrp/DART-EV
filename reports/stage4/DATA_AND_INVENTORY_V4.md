@@ -2,7 +2,7 @@
 
 ## Inventory
 
-Unchanged Stage 3 partial Type2 cohort (3 sites). Uncertainties 40–150 m. OCM unavailable. Map: `results/stage4/plots/inventory_map.png`.
+Unchanged Stage 3 partial Type2 cohort (3 sites). Uncertainties 40–150 m shown as circles on `results/stage4/plots/inventory_map.png`. OCM unavailable. CCS-expanded / Megane profile run only as labeled sensitivity (`sensitivity_cases.csv` axis=`ccs_inventory`). No invented chargers; primary cohort not swapped for a win. Snap uncertainty retained as disclosure; alternate legal snaps not used to retune primary outcomes.
 
 ## Workbook
 

@@ -95,6 +95,13 @@ def build_parser() -> argparse.ArgumentParser:
     s4g.add_argument("--force", action="store_true")
     s4x = s4_sub.add_parser("figures", help="Generate Stage 4 figures")
     s4x.add_argument("--force", action="store_true")
+    s4s = s4_sub.add_parser("sensitivities", help="Bounded SOC/margin/age/aux/CCS sensitivities")
+    s4s.add_argument("--force", action="store_true")
+    s4s.add_argument("--n-dest", type=int, default=12)
+    s4e = s4_sub.add_parser("extreme-probes", help="Diagnostic probes for Stage3 extremes")
+    s4e.add_argument("--force", action="store_true")
+    s4e.add_argument("--n", type=int, default=6)
+    s4c = s4_sub.add_parser("clean-check", help="Isolated import/CLI smoke for clean clone")
     return p
 
 
@@ -316,6 +323,21 @@ def main(argv: list[str] | None = None) -> int:
             from dart_ev.paths import project_root
 
             runpy.run_path(str(project_root() / "scripts" / "stage4_make_figures.py"), run_name="__main__")
+            return 0
+        if args.stage4_cmd == "sensitivities":
+            from dart_ev.stage4.sensitivities import run_stage4_sensitivities
+
+            run_stage4_sensitivities(force=args.force, n_dest=args.n_dest)
+            return 0
+        if args.stage4_cmd == "extreme-probes":
+            from dart_ev.stage4.extreme_probes import run_extreme_diagnostic_probes
+
+            run_extreme_diagnostic_probes(force=args.force, n_cases=args.n)
+            return 0
+        if args.stage4_cmd == "clean-check":
+            from dart_ev.stage4.clean_check import run_clean_check
+
+            run_clean_check()
             return 0
 
     return 1

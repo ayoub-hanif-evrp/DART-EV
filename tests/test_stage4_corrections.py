@@ -90,3 +90,40 @@ def test_fixed_pair_worst_is_max():
     w, st = fixed_pair_worst_loss([100.0, 250.0])
     assert st == "ok"
     assert w == 250.0
+
+
+def test_enumerate_path_cap_is_unresolved():
+    from dart_ev.accessibility.rcsp import enumerate_best_path
+
+    g = _tiny_graph()
+    # Force tiny max_paths so enumeration caps
+    r = enumerate_best_path(
+        g,
+        "a",
+        "c",
+        time_of=lambda e: 10.0,
+        energy_of=lambda e: 0.0,
+        budget_kwh=10.0,
+        max_paths=0,
+    )
+    assert r.status == "unresolved"
+    assert r.certified is False
+
+
+def test_speed_integrated_differs_when_bins_change():
+    from dart_ev.stage4.speed_integrate import traverse_speed_integrated
+    from dart_ev.traffic.costs import EdgeCostModel, IntervalRecord
+
+    g = _tiny_graph()
+    intervals = {
+        0: {"a": IntervalRecord(0, 60, 100.0, 10.0, 1.0)},  # slow
+        60: {"a": IntervalRecord(60, 120, 10.0, 10.0, 10.0)},  # fast
+    }
+    cost = EdgeCostModel(g, interval_table=intervals, bin_seconds=60)
+    # length 100m; at speed 1 m/s needs 100s → crosses into fast bin
+    spd = traverse_speed_integrated(cost, g, ["a"], 0.0, horizon_s=200.0)
+    seq = cost.traverse(["a"], 0.0, mode="realized", horizon_s=200.0)
+    assert spd.status == "ok"
+    assert seq.status == "ok"
+    # Sequential uses full containing-bin traveltime 100s; speed-integrate finishes faster after bin change
+    assert spd.total_time_s < seq.total_time_s

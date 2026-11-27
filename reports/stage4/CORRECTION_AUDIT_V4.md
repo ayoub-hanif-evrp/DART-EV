@@ -11,5 +11,8 @@
 | Verify B1 with causal times | Stage4 smoke | Match policy cost field (FF for B1, causal for B3) | Gate V time_match | After fix |
 | Drainage edgeData | `simulate.py` end=3600 only | Stage4 derived end=7200, no new demand | first-hour tt diff sample = 0 | `results/stage4/simulations/*/run_summary.json` |
 | Workbook 441 vs 440 | `workbook_tti.py` | Documented; no force-drop | `workbook_row_audit.json` | 441 rows retained |
+| `no_pred_chain` certified ok | `rcsp.py` | → `unresolved`, `certified=False` | code + cert audit | no false-ok |
+| Enum path cap | `enumerate_best_path` | → `unresolved` | `test_enumerate_path_cap_is_unresolved` | not truncated-certified |
+| Speed-integrated alt | `stage4/speed_integrate.py` | Piecewise bin speed integration | `test_speed_integrated_differs_*` | median Δ vs seq ≈ −14.6 s |
 
 Stage 03 artifacts immutable. Old G4/G6 FAIL; Gate D FAIL unchanged (DART negative comparator only).

@@ -1,0 +1,56 @@
+{
+  "status": "ok",
+  "label": "diagnostic_extreme_panel_not_primary",
+  "n_cases": 6,
+  "n_trips": 24,
+  "n_completed": 24,
+  "completion_fraction": 1.0,
+  "median_sumo_max_s": 284.5,
+  "median_stage3_worst_s": 7002.889999999999,
+  "median_seq_max_s": 797.8569834413241,
+  "note": "Explains Stage3 >2h estimates; not mixed into primary Gate M panel.",
+  "cases": [
+    {
+      "dest_edge": "1499532605",
+      "scenario": "rush_hour",
+      "departure_s": 1500,
+      "stage3_worst_s": 7121.340783078308,
+      "stage3_policy_example": "B1"
+    },
+    {
+      "dest_edge": "1499540889",
+      "scenario": "rush_hour",
+      "departure_s": 1500,
+      "stage3_worst_s": 7058.360000000001,
+      "stage3_policy_example": "B1"
+    },
+    {
+      "dest_edge": "38785076",
+      "scenario": "rush_hour",
+      "departure_s": 1500,
+      "stage3_worst_s": 7011.53,
+      "stage3_policy_example": "B1"
+    },
+    {
+      "dest_edge": "1499520578",
+      "scenario": "rush_hour",
+      "departure_s": 1500,
+      "stage3_worst_s": 6994.25,
+      "stage3_policy_example": "B1"
+    },
+    {
+      "dest_edge": "1499541502",
+      "scenario": "normal",
+      "departure_s": 900,
+      "stage3_worst_s": 6874.3855637857305,
+      "stage3_policy_example": "B1"
+    },
+    {
+      "dest_edge": "1499523431",
+      "scenario": "rush_hour",
+      "departure_s": 1500,
+      "stage3_worst_s": 6819.377444204463,
+      "stage3_policy_example": "B3"
+    }
+  ]
+}
