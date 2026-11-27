@@ -1,0 +1,12 @@
+{
+  "proposed_seeds": [
+    20261211,
+    20261212,
+    20261213,
+    20261201,
+    20261202
+  ],
+  "prior_mentions": {},
+  "unexposed": true,
+  "note": "Seeds unused in Stage1\u20134 configs/freeze; outcome-independent."
+}

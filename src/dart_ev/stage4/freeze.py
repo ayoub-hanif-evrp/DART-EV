@@ -150,11 +150,23 @@ V / P / C / M / H as in `configs/stage4.yaml` (no post-outcome threshold changes
     return doc
 
 
-def unseal_holdouts() -> dict[str, Any]:
+def unseal_holdouts(*, override: bool = False) -> dict[str, Any]:
+    from dart_ev.stage5.holdout_guard import (
+        HoldoutReleaseBlockedError,
+        assert_holdout_release_allowed,
+        holdout_release_allowed,
+    )
+
+    try:
+        guard = assert_holdout_release_allowed(override=override)
+    except HoldoutReleaseBlockedError as e:
+        _, detail = holdout_release_allowed(override=override)
+        return {"unsealed": False, "blocked": True, "reason": str(e), "guard": detail}
     root = project_root()
     freeze_path = root / "results" / "stage4" / "freeze.json"
     doc = json.loads(freeze_path.read_text(encoding="utf-8"))
     doc["holdout_unsealed"] = True
     doc["holdout_unseal_utc"] = datetime.now(timezone.utc).isoformat()
+    doc["holdout_unseal_guard"] = guard
     atomic_write_json(freeze_path, doc)
-    return {"unsealed": True, "utc": doc["holdout_unseal_utc"]}
+    return {"unsealed": True, "utc": doc["holdout_unseal_utc"], "guard": guard}
