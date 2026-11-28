@@ -38,7 +38,7 @@ def _one_probe(args: dict[str, Any]) -> dict[str, Any]:
     end_s = int(args["end_s"])
     probe_rou = out_dir / "probe.rou.xml"
     _write_probe_routes(probe_rou, [trip], profiles)
-    proc = _run_scenario_with_probes(scenario, probe_rou, out_dir, rou_src, net, 0, end_s)
+    proc = _run_scenario_with_probes(scenario, probe_rou, out_dir, rou_src, net, 0, end_s, seed=int(trip["seed"]))
     tip = out_dir / f"probe_{scenario}_tripinfo.xml"
     bat = out_dir / f"probe_{scenario}_battery.xml"
     trip_rows = parse_tripinfo_rows(tip) if tip.is_file() else []
@@ -77,7 +77,7 @@ def _one_probe(args: dict[str, Any]) -> dict[str, Any]:
     teleported = None if tele.teleport_count is None else tele.teleport_count > 0
     if vap not in ("", "None", "nan"):
         teleported = True
-    invalid = bool(teleported)
+    invalid = teleported is not False or proc.returncode != 0
     dur = tr.get("duration")
     dep_act = tr.get("depart")
     arr = tr.get("arrival")

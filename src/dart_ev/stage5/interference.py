@@ -89,7 +89,12 @@ def run_interference_check(*, force: bool = False) -> dict[str, Any]:
         bat_dir.mkdir(parents=True, exist_ok=True)
         rou = bat_dir / "probes.rou.xml"
         _write_probe_routes(rou, trips, profiles)
-        _run_scenario_with_probes(scenario, rou, bat_dir, rou_src, net, 0, end_s)
+        seeds = {int(seed) for seed in g["seed"]}
+        if len(seeds) != 1:
+            raise ValueError("interference branches must share one behavioral seed")
+        seed = seeds.pop()
+        proc = _run_scenario_with_probes(scenario, rou, bat_dir, rou_src, net, 0, end_s, seed=seed)
+        proc.check_returncode()
         tip = bat_dir / f"probe_{scenario}_tripinfo.xml"
         bat = {t["id"]: t for t in parse_tripinfo_rows(tip)} if tip.is_file() else {}
         # isolated
@@ -99,11 +104,14 @@ def run_interference_check(*, force: bool = False) -> dict[str, Any]:
             iso_dir.mkdir(parents=True, exist_ok=True)
             rou_i = iso_dir / "probes.rou.xml"
             _write_probe_routes(rou_i, [trip], profiles)
-            _run_scenario_with_probes(scenario, rou_i, iso_dir, rou_src, net, 0, end_s)
+            proc = _run_scenario_with_probes(scenario, rou_i, iso_dir, rou_src, net, 0, end_s, seed=seed)
+            proc.check_returncode()
             tip_i = iso_dir / f"probe_{scenario}_tripinfo.xml"
             parsed = parse_tripinfo_rows(tip_i) if tip_i.is_file() else []
-            if parsed:
-                iso_map[trip["probe_id"]] = parsed[0]
+            matching = [row for row in parsed if row["id"] == trip["probe_id"]]
+            if len(matching) != 1:
+                raise ValueError(f"expected one isolated row for {trip['probe_id']}")
+            iso_map[trip["probe_id"]] = matching[0]
         for trip in trips:
             b = bat.get(trip["probe_id"], {})
             iso = iso_map.get(trip["probe_id"], {})

@@ -141,7 +141,11 @@ def _run_scenario_with_probes(
     net_path: Path,
     begin: int,
     end: int,
+    *,
+    seed: int,
 ) -> subprocess.CompletedProcess[str]:
+    if type(seed) is not int:
+        raise ValueError("SUMO behavioral seed must be an explicit integer")
     sumo = sumo_binary("sumo")
     assert sumo is not None
     cfg = out_dir / f"probe_{scenario}.sumocfg"
@@ -166,7 +170,7 @@ def _run_scenario_with_probes(
     ET.ElementTree(root).write(cfg, encoding="UTF-8", xml_declaration=True)
 
     return subprocess.run(
-        [str(sumo), "-c", str(cfg)],
+        [str(sumo), "-c", str(cfg), "--seed", str(seed)],
         cwd=str(out_dir),
         capture_output=True,
         text=True,
@@ -235,6 +239,7 @@ def run_energy_probes(force: bool = False) -> dict[str, Any]:
             net_path,
             begin=0,
             end=3600,
+            seed=seed,
         )
 
         tripinfo = scen_out / f"probe_{scenario}_tripinfo.xml"

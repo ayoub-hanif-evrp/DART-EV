@@ -139,6 +139,7 @@ def run_matched_policy_probes(
                 net_path,
                 begin=0,
                 end=int(cfg["simulation"]["total_horizon_s"]),
+                seed=int(cfg["seed"]),
             )
             # tripinfo written as probe_{scenario}_tripinfo.xml by helper — rename per chunk
             tripinfo = scen_out / f"probe_{scenario}_tripinfo.xml"

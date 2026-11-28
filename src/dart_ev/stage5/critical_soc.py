@@ -152,9 +152,9 @@ def _fraction_below(vals: list[float], threshold: float) -> float | None:
 def run_critical_soc(*, seed: int = 20261201, force: bool = False) -> dict[str, Any]:
     """Compute critical SOC table and summary for frozen primary destinations."""
     root = project_root()
-    out_csv = root / "results" / "stage5" / "critical_soc.csv"
-    summary_path = root / "results" / "stage5" / "critical_soc_summary.json"
-    report_path = root / "reports" / "stage5" / "CRITICAL_SOC_AND_INVENTORY.md"
+    out_csv = root / "results" / "stage5_1" / "legacy_soc_replay" / "critical_soc.csv"
+    summary_path = out_csv.with_name("critical_soc_summary.json")
+    report_path = root / "reports" / "stage5_1" / "LEGACY_SOC_REPLAY.md"
 
     if out_csv.is_file() and summary_path.is_file() and not force:
         return json.loads(summary_path.read_text(encoding="utf-8"))
@@ -167,7 +167,8 @@ def run_critical_soc(*, seed: int = 20261201, force: bool = False) -> dict[str, 
     alpha = float(cfg["energy"]["alpha_kwh_per_km"])
     p_aux = float(cfg["energy"]["p_aux_kw"])
     capacity = float(cfg["vehicle"]["usable_capacity_kwh"])
-    b_frac = float(cfg["vehicle"]["continuation_soc"]) + float(cfg["vehicle"]["safety_margin"])
+    departure_soc = float(cfg["vehicle"]["continuation_soc"])
+    b_frac = float(cfg["vehicle"]["safety_margin"])
     deadlines = [int(d) * 60 for d in cfg["deadlines_minutes"]]
 
     f5_path = root / "results" / "stage5" / "training" / "f5_field" / "f5_field.json"
@@ -270,18 +271,28 @@ def run_critical_soc(*, seed: int = 20261201, force: bool = False) -> dict[str, 
                         )
                         pr_min = minimum_energy_path(graph, dest, se, energy_of=e_base, time_of=time_of)
 
-                        if pr_fast.status != "ok" or not math.isfinite(pr_fast.energy_kwh):
-                            sf = float("nan")
+                        # The snapshot solver uses continuation edges. The physical
+                        # endpoints travel the whole origin edge, even for origin==site.
+                        origin_time = time_of(dest)
+                        origin_energy = e_base(dest)
+                        fast_energy = pr_fast.energy_kwh + origin_energy
+                        min_energy = pr_min.energy_kwh + origin_energy
+                        fast_time = pr_fast.time_s + origin_time
+                        min_time = pr_min.time_s + origin_time
+                        sf = _soc_threshold(fast_energy, b_frac, capacity)
+                        sm = _soc_threshold(min_energy, b_frac, capacity)
+                        if not (math.isfinite(sm) and math.isfinite(sf)):
+                            classification = "unreachable"
+                        elif sm > departure_soc + 1e-9:
+                            classification = "infeasible"
+                        elif sf > departure_soc + 1e-9:
+                            classification = "binding"
                         else:
-                            sf = _soc_threshold(pr_fast.energy_kwh, b_frac, capacity)
-                        if pr_min.status != "ok" or not math.isfinite(pr_min.energy_kwh):
-                            sm = float("nan")
-                        else:
-                            sm = _soc_threshold(pr_min.energy_kwh, b_frac, capacity)
+                            classification = "nonbinding"
 
                         site_soc_fast.append(sf)
                         site_soc_min.append(sm)
-                        site_times[sid] = pr_fast.time_s if pr_fast.status == "ok" else float("inf")
+                        site_times[sid] = fast_time if pr_fast.status == "ok" else float("inf")
 
                         rows.append(
                             {
@@ -293,16 +304,16 @@ def run_critical_soc(*, seed: int = 20261201, force: bool = False) -> dict[str, 
                                 "background_phase": phase_used,
                                 "site_id": sid,
                                 "site_edge": se,
-                                "status": "ok",
-                                "E_fast_kwh": pr_fast.energy_kwh,
-                                "E_min_kwh": pr_min.energy_kwh,
-                                "path_fast_time_s": pr_fast.time_s,
-                                "path_min_energy_time_s": pr_min.time_s,
+                                "status": classification,
+                                "E_fast_kwh": fast_energy,
+                                "E_min_kwh": min_energy,
+                                "path_fast_time_s": fast_time,
+                                "path_min_energy_time_s": min_time,
                                 "soc_fast": sf,
                                 "soc_min": sm,
                                 "soc_fast_exceeds_1": bool(math.isfinite(sf) and sf > 1.0),
                                 "soc_min_exceeds_1": bool(math.isfinite(sm) and sm > 1.0),
-                                "T_site_s": pr_fast.time_s,
+                                "T_site_s": fast_time,
                                 "b_soc_fraction": b_frac,
                                 "capacity_kwh": capacity,
                                 "alpha_kwh_per_km": alpha,
@@ -355,7 +366,7 @@ def run_critical_soc(*, seed: int = 20261201, force: bool = False) -> dict[str, 
                                     graph, dest, se, time_of=time_of, energy_of=e_pa
                                 )
                                 if pr.status == "ok" and math.isfinite(pr.energy_kwh):
-                                    extras.append(_soc_threshold(pr.energy_kwh, b_frac, capacity))
+                                    extras.append(_soc_threshold(pr.energy_kwh + e_pa(dest), b_frac, capacity))
                             rows.append(
                                 {
                                     "dest_edge": dest,
@@ -377,29 +388,18 @@ def run_critical_soc(*, seed: int = 20261201, force: bool = False) -> dict[str, 
     out_csv.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(out_csv, index=False)
 
-    site_df = df[df["status"] == "ok"]
+    site_df = df[df["site_edge"].fillna("").ne("")]
     agg_df = df[df["site_id"].astype(str).str.startswith("__case")]
     k1_fast = agg_df["soc_fast_k1"].dropna().tolist() if "soc_fast_k1" in agg_df.columns else []
     k1_min = agg_df["soc_min_k1"].dropna().tolist() if "soc_min_k1" in agg_df.columns else []
     k2_fast = agg_df["soc_fast_k2"].dropna().tolist() if "soc_fast_k2" in agg_df.columns else []
     k2_min = agg_df["soc_min_k2"].dropna().tolist() if "soc_min_k2" in agg_df.columns else []
 
-    max_soc_min = float(site_df["soc_min"].max()) if "soc_min" in site_df and not site_df.empty else float("nan")
-    energy_binding = bool(math.isfinite(max_soc_min) and max_soc_min > b_frac + 1e-6)
-    if math.isfinite(max_soc_min) and max_soc_min <= 0.30:
-        nonbinding_note = (
-            "All site SOC_min at or below departure SOC 30%; paths feasible at continuation SOC under this surrogate."
-        )
-    elif math.isfinite(max_soc_min) and max_soc_min <= 0.35:
-        nonbinding_note = (
-            "SOC_min sits between continuation SOC (30%) and reserve floor b=35%; RCSP budget B=6.7 kWh still "
-            "saturated time-feasible paths at SOC 30% (prior gates)."
-        )
-    else:
-        nonbinding_note = (
-            f"Worst-case site SOC_min = {max_soc_min:.3f} exceeds b=0.35; many sites require >35% departure SOC "
-            "for min-energy access, but time-feasibility at SOC 30% with budget B remained non-binding in Stage 3–4."
-        )
+    energy_binding = bool(site_df["status"].eq("binding").any())
+    nonbinding_note = (
+        f"Modeled route feasibility at departure SOC {departure_soc:.0%}: "
+        f"{site_df['status'].value_counts().to_dict()}. These are legacy snapshot fields and a geometry-based surrogate."
+    )
 
     summary = {
         "status": "ok",
@@ -412,6 +412,7 @@ def run_critical_soc(*, seed: int = 20261201, force: bool = False) -> dict[str, 
         "estimators": list(EVAL_ESTIMATORS),
         "b_soc_fraction": b_frac,
         "capacity_kwh": capacity,
+        "departure_soc": departure_soc,
         "alpha_kwh_per_km": alpha,
         "p_aux_kw_default": p_aux,
         "p_aux_sensitivity_kw": list(P_AUX_SENSITIVITY),
@@ -456,7 +457,7 @@ def _write_report(path: Path, summary: dict[str, Any], df: pd.DataFrame, freeze:
         f"Generated: {summary.get('generated_utc')}",
         "",
         "## Parameters",
-        f"- Reserve fraction **b** = continuation SOC + safety margin = **{summary['b_soc_fraction']:.3f}**",
+        f"- Terminal safety reserve **b** = **{summary['b_soc_fraction']:.3f}**",
         f"- Usable capacity **C** = {summary['capacity_kwh']} kWh (Dacia representative)",
         f"- α = {summary['alpha_kwh_per_km']} kWh/km; P_aux = {summary['p_aux_kw_default']} kW (default)",
         f"- Primary Type2 sites: {', '.join(freeze.get('site_ids', []))}",
@@ -477,14 +478,14 @@ def _write_report(path: Path, summary: dict[str, Any], df: pd.DataFrame, freeze:
         "## P_aux engineering sensitivity",
         f"Tested P_aux ∈ {summary.get('p_aux_sensitivity_kw')} on a frozen subset "
         "(two destinations per regime at first departure). Rows tagged `__p_aux_sensitivity__` in "
-        "`results/stage5/critical_soc.csv`. This adjusts the routing surrogate only; not validated against battery traces.",
+        "`results/stage5_1/legacy_soc_replay/critical_soc.csv`. This adjusts the routing surrogate using engineering assumptions.",
         "",
         "## Inventory uncertainty",
         "Three documented Type2-compatible sites with directory-listed coordinates and snap uncertainty "
         "(see `snap_sensitivity.py` / `site_snap_candidates.csv`). No claim of live charger availability.",
         "",
         "## Files",
-        "- `results/stage5/critical_soc.csv`",
-        "- `results/stage5/critical_soc_summary.json`",
+        "- `results/stage5_1/legacy_soc_replay/critical_soc.csv`",
+        "- `results/stage5_1/legacy_soc_replay/critical_soc_summary.json`",
     ]
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")

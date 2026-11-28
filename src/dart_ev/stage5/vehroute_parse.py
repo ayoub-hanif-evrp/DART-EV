@@ -68,7 +68,7 @@ def _parse_floats(space_sep: str | None) -> list[float]:
         try:
             out.append(float(tok))
         except ValueError:
-            continue
+            return []
     return out
 
 

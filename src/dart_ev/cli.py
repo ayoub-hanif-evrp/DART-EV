@@ -150,6 +150,9 @@ def build_parser() -> argparse.ArgumentParser:
     s5snap = s5_sub.add_parser("snap-sensitivity", help="Site snap audit and T1/T2 sensitivity (§4.5)")
     s5snap.add_argument("--force", action="store_true")
     s5snap.add_argument("--seed", type=int, default=20261201)
+    s51 = sub.add_parser("stage5-1", help="Stage 5.1 integrity correction and bounded integration")
+    s51_sub = s51.add_subparsers(dest="stage51_cmd", required=True)
+    s51_sub.add_parser("audit", help="Read-only source audit of historical Stage 5 evidence")
     return p
 
 
@@ -490,6 +493,19 @@ def main(argv: list[str] | None = None) -> int:
 
             print(json.dumps(run_snap_sensitivity(force=args.force, seed=args.seed), indent=2))
             return 0
+
+    if args.command == "stage5-1":
+        import json
+
+        from dart_ev.paths import project_root
+        from dart_ev.stage5_1.legacy_audit import audit_baseline
+        from dart_ev.stage5_1.protocol import checked_protocol
+
+        root = project_root()
+        config, _ = checked_protocol(root, "P0")
+        result = audit_baseline(root, root / "results" / "stage5_1" / "audit", config)
+        print(json.dumps({key: result[key] for key in ("seed_and_teleport", "interference", "soc", "statistics")}, indent=2))
+        return 0
 
     return 1
 

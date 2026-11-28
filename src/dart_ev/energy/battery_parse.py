@@ -36,10 +36,15 @@ def parse_tripinfo_rows(path: Path) -> list[dict[str, Any]]:
         return []
     root = ET.parse(path).getroot()
     rows: list[dict[str, Any]] = []
+    seen = set()
     for trip in root.findall("tripinfo"):
         attrs = dict(trip.attrib)
+        vehicle_id = attrs.get("id")
+        if not vehicle_id or vehicle_id in seen:
+            raise ValueError(f"{path.name}: missing or duplicate tripinfo ID {vehicle_id!r}")
+        seen.add(vehicle_id)
         row: dict[str, Any] = {
-            "id": attrs.get("id"),
+            "id": vehicle_id,
             "duration": float(attrs.get("duration", "nan")),
             "routeLength": float(attrs.get("routeLength", "nan")),
             "timeLoss": float(attrs.get("timeLoss", "0")),

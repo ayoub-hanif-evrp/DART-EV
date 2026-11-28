@@ -109,7 +109,8 @@ def run_extreme_diagnostic_probes(*, force: bool = False, n_cases: int = 6) -> d
             _write_probe_routes(probe_rou, chunk, profiles_doc)
             rou_src = scen_dir.parent / "routes" / f"{scenario}.rou.xml"
             proc = _run_scenario_with_probes(
-                scenario, probe_rou, scen_out, rou_src, net_path, begin=0, end=int(cfg["simulation"]["total_horizon_s"])
+                scenario, probe_rou, scen_out, rou_src, net_path, begin=0,
+                end=int(cfg["simulation"]["total_horizon_s"]), seed=int(cfg["seed"]),
             )
             tip = scen_out / f"probe_{scenario}_tripinfo.xml"
             bat = scen_out / f"probe_{scenario}_battery.xml"

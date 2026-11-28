@@ -1,0 +1,160 @@
+{
+  "baseline_commit": "34c67b97f97da358e3647eb1d1b785a2c9a837a7",
+  "historical_inputs": {
+    "results/stage5/analysis/route_errors_primary_test.csv": "ac9a932efec110ed1df22affd6ff505c04486d07a58ec53d750b71da13221c97",
+    "results/stage5/calibration/probe_results.csv": "f0aa66e03fc264c1b60d9992f97a81f59ce30108d360c0f26a2a1c1700d5138a",
+    "results/stage5/critical_soc.csv": "fb3718f721d31876210d92cce07ae70b8d8a661fffafcb064c75d4ccb6918d7f",
+    "results/stage5/diagnostic/interference/interference_paired.csv": "85eee9bfaecdf8d4e237feb98e42598cc7eb7a4450e6e9acdae5feba08a58909",
+    "results/stage5/diagnostic/interference/interference_sample.csv": "aaff46349a5b09874153a4c638a85127f226db478f4899b969be66c766c66b60",
+    "results/stage5/gates_v5.json": "4dac9758fedf4f010be62370f1db70675c5213cbf958ff4079cd84333ad2c6bb",
+    "results/stage5/planned_cases_br_subset.csv": "a63f20f7425606010364e3782eb3d43a2d8746eabf6212e00d3d69246b8b2cac",
+    "results/stage5/primary_test/policy_contrasts.csv": "f4d1fe5c56ea9b3c9217bd6caf8f5771846b2cd60fd775a1d191dac4436939b5",
+    "results/stage5/primary_test/probe_results.csv": "a835a3b720df3f1b7f2ba98add94cff2f8bcc3ef2c149ea5e6ed599aa0741865",
+    "results/stage5/spatial_test/probe_results.csv": "1a634e2572d7e20b8ee78ae61582e73721041f317b4a5093abc86d70b281328f"
+  },
+  "interference": {
+    "archived_median_abs_s": 524.0,
+    "corrected_abs_by_scenario": {
+      "night": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "normal": [
+        1.0,
+        35.0,
+        120.0
+      ],
+      "rush_hour": [
+        11.0,
+        5.0,
+        1.0
+      ]
+    },
+    "corrected_max_abs_s": 120.0,
+    "corrected_median_abs_s": 2.0,
+    "corrected_over_30_s": 2,
+    "corrected_p90_abs_s": 52.000000000000014,
+    "pair_count": 9,
+    "xml_count": 12,
+    "xml_sha256": {
+      "batched/night/probe_night_tripinfo.xml": "bdafb7859627b91cfa48fd36f27bf2b95a0c3358fd9bece80ffeeff6d2ac3bef",
+      "batched/normal/probe_normal_tripinfo.xml": "d1f9f1aeeda66a9ba585af86fecc7ca6551a5d018292f7b9f84c9a3f343c8f2a",
+      "batched/rush_hour/probe_rush_hour_tripinfo.xml": "3da4870ab2ff71006142a4d3194724d10e30ea1b76da56d2cefe4914a8d2f99e",
+      "isolated/night/t0/probe_night_tripinfo.xml": "88a4e34bef99a08b1dd9319d084efbd714687eba0b662c96d660d168ef3c9c2e",
+      "isolated/night/t1/probe_night_tripinfo.xml": "e17bb9cc9a932a6fbd5dffe2680b6bbafbccf88e13a387d443ab642a0c2f8c59",
+      "isolated/night/t2/probe_night_tripinfo.xml": "f6b06090c8f37dfccc49df7f9dc7e5ecfa0c1dc5659ef89efdf7a3a5da22d918",
+      "isolated/normal/t0/probe_normal_tripinfo.xml": "82cd6f7f17aa34a1a852d566241c19541e3da637e9c353d4765a526ef4416464",
+      "isolated/normal/t1/probe_normal_tripinfo.xml": "cd46a684a29cd90ef716f0687e12b3a4643df933c7a2575cf7a044b5e78d637d",
+      "isolated/normal/t2/probe_normal_tripinfo.xml": "8ba41db1f7ad01f1fc59170d0833358d451712cd11109d96451e236a46cbc113",
+      "isolated/rush_hour/t0/probe_rush_hour_tripinfo.xml": "6bad42439292e844bc9c2ef9c0b6f4825d97f48714069e7548b4e033d01fb030",
+      "isolated/rush_hour/t1/probe_rush_hour_tripinfo.xml": "4e76652342b0f7bda6fa7699c4a3a741dec465ef36f21765664e24a9e209f013",
+      "isolated/rush_hour/t2/probe_rush_hour_tripinfo.xml": "91a549d78a9047dbeb3e5d55b111acd567d3b1234ef325a670cefdbcd19b027d"
+    }
+  },
+  "seed_and_teleport": {
+    "panels": {
+      "calibration": {
+        "completed_with_blank_teleport": 302,
+        "rows": 302,
+        "rows_per_seed": {
+          "20261213": 302
+        }
+      },
+      "primary_test": {
+        "completed_with_blank_teleport": 1237,
+        "cross_seed_matches": 486,
+        "equal_by_measure": {
+          "arrival_actual": 486,
+          "depart_actual": 486,
+          "duration_s": 486,
+          "insertion_delay_s": 486,
+          "probe_energy_kwh": 486
+        },
+        "equals_all_measures": 486,
+        "rows": 1237,
+        "rows_per_seed": {
+          "20261201": 610,
+          "20261202": 627
+        }
+      },
+      "spatial_test": {
+        "completed_with_blank_teleport": 525,
+        "cross_seed_matches": 216,
+        "equal_by_measure": {
+          "arrival_actual": 216,
+          "depart_actual": 216,
+          "duration_s": 216,
+          "insertion_delay_s": 216,
+          "probe_energy_kwh": 216
+        },
+        "equals_all_measures": 216,
+        "rows": 525,
+        "rows_per_seed": {
+          "20261201": 257,
+          "20261202": 268
+        }
+      }
+    },
+    "status": "PROVISIONAL_INVALID_FOR_CLAIMED_MATCHED_REPLICATION"
+  },
+  "soc": {
+    "available_kwh": 6.7,
+    "capacity_kwh": 26.8,
+    "classes": {
+      "nonbinding": 972
+    },
+    "departure_soc": 0.3,
+    "n": 972,
+    "origin_inclusive_regeneration": {
+      "classes": {
+        "nonbinding": 972
+      },
+      "full_origin_and_terminal_edges": true,
+      "network_sha256": "819f3120d9f32eaa51b7e949b81511c5a638fa58105ef0fbbb96bc8e04c0e2c2",
+      "origin_count": 12,
+      "soc_fast": {
+        "max": 0.09281561608171641,
+        "median": 0.0746090338630597
+      },
+      "soc_min": {
+        "max": 0.08666686852350747,
+        "median": 0.07238887154850747
+      }
+    },
+    "reserve_soc": 0.05,
+    "soc_fast": {
+      "max": 0.09204374141492538,
+      "median": 0.07324977670597016
+    },
+    "soc_min": {
+      "max": 0.08589499385671642,
+      "median": 0.07124394381343284
+    },
+    "status": "ARITHMETIC_ONLY_LEGACY_GEOMETRY"
+  },
+  "statistics": {
+    "all_planned_cases": 216,
+    "archived_f1_bootstrap": {
+      "n_destinations": 12,
+      "n_resamples": 2000,
+      "p2_5": 241.796862214616,
+      "p97_5": 467.56235141955267,
+      "point": 361.564330712677,
+      "seed": 20261201
+    },
+    "archived_verdict": "DESCRIPTIVE-ONLY",
+    "br_observed_paired_cases": 36,
+    "br_planned_cases": 36,
+    "legacy_gates_reopened": false,
+    "multiplicity_corrected_f1_bootstrap": {
+      "n_destinations": 12,
+      "n_resamples": 2000,
+      "p2_5": 233.31933163081592,
+      "p97_5": 554.7851896339196,
+      "point": 361.564330712677,
+      "seed": 20261201
+    },
+    "status": "DESCRIPTIVE_AUDIT_ON_PROVISIONAL_HISTORICAL_LABELS"
+  }
+}

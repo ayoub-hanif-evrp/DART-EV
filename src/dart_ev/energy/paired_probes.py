@@ -120,6 +120,7 @@ def run_paired_cross_regime_probes(*, force: bool = False, n_geometries: int = N
             net_path,
             begin=0,
             end=3600,
+            seed=seed,
         )
         tripinfo = scen_out / f"probe_{scenario}_tripinfo.xml"
         battery = scen_out / f"probe_{scenario}_battery.xml"

@@ -580,9 +580,8 @@ def run_probes(phase: str, *, force: bool = False, chunk_size: int | None = None
                 net_path,
                 begin=0,
                 end=end_s,
+                seed=seed,
             )
-            # pass seed to SUMO via re-run if needed — probe interference background uses default seed;
-            # primary outcome uses request-to-arrival against this background
             tip = scen_out / f"probe_{scenario}_tripinfo.xml"
             bat = scen_out / f"probe_{scenario}_battery.xml"
             tip_c = scen_out / f"probe_{scenario}_tripinfo_{i}.xml"
@@ -604,9 +603,7 @@ def run_probes(phase: str, *, force: bool = False, chunk_size: int | None = None
                 teleported = None if tele.teleport_count is None else tele.teleport_count > 0
                 if vap not in ("", "None", "nan"):
                     teleported = True
-                # Missing teleport attr is inconclusive; completed non-vaporized trips remain
-                # valid when no positive teleport evidence (do not fabricate zero counts).
-                invalid = bool(teleported)
+                invalid = teleported is not False or proc.returncode != 0
                 dur = tr.get("duration")
                 dep_act = tr.get("depart")
                 arr = tr.get("arrival")

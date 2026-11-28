@@ -51,7 +51,7 @@ def destination_cluster_bootstrap(
     seed: int,
     n_resamples: int = 2000,
 ) -> dict[str, float]:
-    """Resample destination IDs; include all rows for each drawn cluster."""
+    """Include every cluster draw, with a distinct group label for repeated destinations."""
     if errors.empty or dest_col not in errors.columns:
         return {"point": float("nan"), "p2_5": float("nan"), "p97_5": float("nan"), "n_destinations": 0}
     dests = errors[dest_col].astype(str).unique()
@@ -63,7 +63,7 @@ def destination_cluster_bootstrap(
     boots: list[float] = []
     for _ in range(n_resamples):
         sample_dests = rng.choice(dests, size=len(dests), replace=True)
-        parts = [grouped[str(d)] for d in sample_dests]
+        parts = [grouped[str(d)].assign(**{dest_col: draw}) for draw, d in enumerate(sample_dests)]
         sample_df = pd.concat(parts, ignore_index=True) if parts else errors.iloc[0:0]
         boots.append(float(stat(sample_df)))
     return {

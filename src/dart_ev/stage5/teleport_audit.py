@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 import xml.etree.ElementTree as ET
+import math
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -127,7 +128,7 @@ def parse_vehroute_teleports(path: Path) -> TeleportAudit:
         return TeleportAudit("vehroute", None, notes=["file_not_found"])
     text = path.read_text(encoding="utf-8", errors="replace")
     if "<teleport" not in text.lower():
-        return TeleportAudit("vehroute", 0, valid=True, source="vehroute")
+        return TeleportAudit("vehroute", None, invalid_reason="vehroute_silence_is_unknown")
     root = ET.fromstring(text)
     ids = [el.attrib.get("id", "?") for el in root.iter() if el.tag.lower() == "teleport"]
     return TeleportAudit(
@@ -150,9 +151,9 @@ def classify_probe_completion(
     reasons: list[str] = []
     if not completed:
         reasons.append("incomplete_trip")
-    if duration_s is None or not (duration_s == duration_s) or duration_s <= 0:
+    if duration_s is None or not math.isfinite(duration_s) or duration_s <= 0:
         reasons.append("invalid_duration")
-    if arrival_s is None or not (arrival_s == arrival_s):
+    if arrival_s is None or not math.isfinite(arrival_s) or arrival_s < 0:
         reasons.append("invalid_arrival")
     if not teleport.valid:
         if teleport.invalid_reason:
