@@ -39,6 +39,16 @@ class Restriction:
 
 
 @dataclass(frozen=True)
+class CorridorRestriction:
+    """An explicit list of lanes from the frozen P2 geometry."""
+
+    start_s: int
+    end_s: int
+    multiplier: float
+    lane_ids: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class RunSpec:
     directory: Path
     net: Path
@@ -50,7 +60,7 @@ class RunSpec:
     horizon_s: int
     monitor_edges: tuple[str, ...]
     checkpoints: tuple[int, ...] = ()
-    restriction: Restriction | None = None
+    restriction: Restriction | CorridorRestriction | None = None
     probe: PhysicalRoute | None = None
     restore: Path | None = None
     save: bool = False
@@ -58,6 +68,8 @@ class RunSpec:
     probe_depart_lane: str = "best"
     dense_trace: bool = False
     edge_period_s: int | None = None
+    lane_data_edges: tuple[str, ...] = ()
+    observed_speed_limits: tuple[tuple[str, float], ...] = ()
 
 
 def _now() -> str:
@@ -79,6 +91,11 @@ def _configuration(spec: RunSpec, config: dict, profile_xml: str) -> tuple[bytes
         "id": "monitored", "file": "edge_data.xml", "period": str(spec.edge_period_s or config["bin_s"]),
         "edges": " ".join(spec.monitor_edges), "excludeEmpty": "true",
     })
+    if spec.lane_data_edges:
+        ET.SubElement(add, "laneData", {
+            "id": "monitored_lanes", "file": "lane_data.xml", "period": str(spec.edge_period_s or config["bin_s"]),
+            "edges": " ".join(spec.lane_data_edges), "excludeEmpty": "true",
+        })
     options = {
         "input": {"net-file": _relative(spec.net, spec.directory), "route-files": _relative(spec.demand, spec.directory),
                   "additional-files": "additional.xml"},
@@ -149,8 +166,22 @@ def _collect(api, spec: RunSpec, config: dict, trip_profile: str, events_stream)
     simulation.subscribe(list(fields.values()))
     restriction = spec.restriction
     restrictions = {}
-    if restriction:
+    if isinstance(restriction, CorridorRestriction):
+        restrictions = {lane: api.lane.getMaxSpeed(lane) for lane in restriction.lane_ids}
+    elif isinstance(restriction, Restriction):
         restrictions = {lane: api.lane.getMaxSpeed(lane) for lane in _lanes(api, restriction.edge)}
+    observed_limits = dict(spec.observed_speed_limits)
+    permitted = {}
+    if observed_limits:
+        if any(abs(api.lane.getMaxSpeed(lane) - speed) > 1e-6 for lane, speed in observed_limits.items()):
+            raise ValueError("actual posted lane speed differs from frozen geometry")
+        if isinstance(restriction, CorridorRestriction) and set(restrictions) != set(observed_limits):
+            raise ValueError("intervention lanes differ from frozen observed lanes")
+        permitted = {
+            lane: [sorted(api.lane.getAllowed(lane)), sorted(api.lane.getDisallowed(lane))] for lane in observed_limits
+        }
+        for lane in observed_limits:
+            api.lane.subscribe(lane, [constants.VAR_MAXSPEED])
     event_active = bool(restriction and restriction.start_s <= start < restriction.end_s)
     if event_active:
         for lane, speed in restrictions.items():
@@ -160,6 +191,10 @@ def _collect(api, spec: RunSpec, config: dict, trip_profile: str, events_stream)
         "start_s": start, "end_s": spec.horizon_s, "states": {}, "probe_trace": [], "traffic_trace": [],
         "endpoint_lanes": {}, "interventions": [], "dense_vehicle_trace": [],
     }
+    if observed_limits:
+        observations["monitored_lane_ids"] = list(observed_limits)
+        observations["lane_permission_snapshots"] = {}
+        observations["lane_speed_trace"] = []
     if spec.probe:
         for edge in (spec.probe.edges[0], spec.probe.edges[-1]):
             for lane in _lanes(api, edge):
@@ -176,7 +211,12 @@ def _collect(api, spec: RunSpec, config: dict, trip_profile: str, events_stream)
                 "t": sec, "active": event_active, "lanes": {lane: api.lane.getMaxSpeed(lane) for lane in restrictions},
             })
         if sec in capture:
-            observations["states"][str(sec)] = _observable_state(api, restrictions, event_active)
+            observations["states"][str(sec)] = _observable_state(api, observed_limits or restrictions, event_active)
+            if observed_limits:
+                permissions = {lane: values[1:] for lane, values in observations["states"][str(sec)]["restrictions"].items()}
+                if permissions != permitted:
+                    raise ValueError("intervention changed passenger lane permissions")
+                observations["lane_permission_snapshots"][str(sec)] = permissions
         if sec == spec.decision_s:
             if spec.save:
                 simulation.saveState(str(spec.directory / "state.xml.gz"))
@@ -212,7 +252,15 @@ def _collect(api, spec: RunSpec, config: dict, trip_profile: str, events_stream)
                 "signals": {sid: api.trafficlight.getRedYellowGreenState(sid)
                             for sid in sorted(api.trafficlight.getIDList())},
             })
-        if restriction:
+        if observed_limits:
+            subscriptions = api.lane.getAllSubscriptionResults()
+            values = [subscriptions[lane][constants.VAR_MAXSPEED] for lane in observed_limits]
+            factor = restriction.multiplier if event_active else 1.0
+            if any(abs(actual - nominal * factor) > 1e-6
+                   for actual, nominal in zip(values, observed_limits.values(), strict=True)):
+                raise ValueError(f"actual corridor lane speed deviates during step {sec}")
+            observations["lane_speed_trace"].append({"t": after, "speed_mps": values})
+        if isinstance(restriction, Restriction):
             observations["traffic_trace"].append({
                 "t": after, "edge": restriction.edge,
                 "n": api.edge.getLastStepVehicleNumber(restriction.edge),
@@ -245,12 +293,13 @@ def run(spec: RunSpec, config: dict, vehicle_config: dict, *, version: str, prot
         "additional_sha256": hashlib.sha256(additional_bytes).hexdigest(),
         "vehicle_and_surrogate_sha256": fingerprint(vehicle_config),
         "decision_s": spec.decision_s, "horizon_s": spec.horizon_s,
-        "restriction": vars(spec.restriction) if spec.restriction else None,
+        "restriction": json.loads(canonical_json(vars(spec.restriction))) if spec.restriction else None,
         "probe_depart_lane": spec.probe_depart_lane, "checkpoints": list(spec.checkpoints),
         "save_state": spec.save, "dense_trace": spec.dense_trace,
+        **({"observed_speed_limits": [list(lane) for lane in spec.observed_speed_limits]} if spec.observed_speed_limits else {}),
     }, spec.probe)
     directory = spec.directory
-    required = RAW_OUTPUTS + (("state.xml.gz",) if spec.save else ())
+    required = RAW_OUTPUTS + (("state.xml.gz",) if spec.save else ()) + (("lane_data.xml",) if spec.lane_data_edges else ())
     if (directory / "manifest.json").is_file():
         verified_manifest(directory, identity, required)
     else:
