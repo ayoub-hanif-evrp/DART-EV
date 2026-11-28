@@ -1,0 +1,92 @@
+version: stage5.1-p2-v1
+reviewed_p1_commit: dc9715d54fac929525354ca81844bf656334121a
+parent_protocol: prompts/PROMPT_05_1_DART_EV_FINAL_SCIENTIFIC_CAMPAIGN.md
+authorization: P2-only
+demand:
+  archetype: rush_hour
+  generator: fixed OD route and volume with independent uniform integer departure jitter
+  jitter_s: 45
+  source_end_s: 3599
+  training:
+    - {id: train01, demand_seed: 521101, behavior_seed: 521201}
+    - {id: train02, demand_seed: 521102, behavior_seed: 521202}
+    - {id: train03, demand_seed: 521103, behavior_seed: 521203}
+    - {id: train04, demand_seed: 521104, behavior_seed: 521204}
+  pilot:
+    - {id: pilot01, demand_seed: 522101, behavior_seed: 522201}
+    - {id: pilot02, demand_seed: 522102, behavior_seed: 522202}
+    - {id: pilot03, demand_seed: 522103, behavior_seed: 522203}
+  proposed_confirmatory:
+    - {id: test01, demand_seed: 523101, behavior_seed: 523201}
+    - {id: test02, demand_seed: 523102, behavior_seed: 523202}
+    - {id: test03, demand_seed: 523103, behavior_seed: 523203}
+    - {id: test04, demand_seed: 523104, behavior_seed: 523204}
+    - {id: test05, demand_seed: 523105, behavior_seed: 523205}
+    - {id: test06, demand_seed: 523106, behavior_seed: 523206}
+    - {id: test07, demand_seed: 523107, behavior_seed: 523207}
+    - {id: test08, demand_seed: 523108, behavior_seed: 523208}
+    - {id: test09, demand_seed: 523109, behavior_seed: 523209}
+    - {id: test10, demand_seed: 523110, behavior_seed: 523210}
+  sealed_contingency:
+    - {id: test11, demand_seed: 523111, behavior_seed: 523211}
+    - {id: test12, demand_seed: 523112, behavior_seed: 523212}
+execution:
+  architecture: from_zero_traci_at_t0
+  step_s: 1
+  processes_max: 4
+  sumo_threads_per_process: 1
+  decision_s: [1500, 2100]
+  latency_s: 60
+  observation_s: 300
+  interval_s: 60
+  restricted_loss_horizon_s: 1800
+  teleport_s: 300
+vehicle:
+  profile: dacia_spring_representative
+  usable_capacity_kwh: 26.8
+  reserve_soc: 0.05
+  primary_soc: 0.30
+  sensitivity_soc: [0.08, 0.10, 0.15]
+  alpha_kwh_per_km: 0.117249
+  auxiliary_kw: 0.0
+  site_edges:
+    curated/fastvolt_afriquia_panoramique: '1308568107'
+    curated/fastvolt_marina_shopping: '422535963'
+    curated/plugshare_massira_corner: '1499517989'
+screening:
+  geometry_pool_size_max: 150
+  distance_nearest_site_m: [1000, 7500]
+  min_retained_origin_separation_m: 800
+  primary_origins: 5
+  min_exposed: 2
+  min_unexposed: 2
+  base_alternative_length_ratio_max: 1.50
+  alternative_free_flow_time_ratio_max: 1.60
+  alternative_weighted_jaccard_max: 0.80
+  alternative_penalties: [2.0, 4.0]
+  corridor_length_m: [600, 1500]
+  corridor_speed_multiplier: 0.35
+  corridor_nominal_additional_ff_s_min: 50
+  corridor_demand_contiguous_routes_min: 30
+  corridor_training_entry_min_per_edge_per_draw_window: 8
+  corridor_exposure_min_m: 400
+  corridor_avoidance_max_m: 100
+  event_start_s: 1020
+  event_end_s: 3900
+estimators:
+  cells: [H-A, H-T, C-A, C-T]
+  baseline: F0
+  aggregate_min_vehicle_seconds_per_edge_window: 30
+  traversal_min_complete_traversals_per_edge_window: 3
+  aggregate_speed_floor_mps: 0.5
+  fallback: common_free_flow
+  junction: common_static_legal_internal_connector_time
+budget:
+  primary_confirmatory_route_ceiling: 1152
+  proposed_max_candidate_routes_total: 28
+  pilot_draws: 3
+  pilot_diagnostic_processes_max: 24
+  pilot_wall_clock_stop_h: 3
+  pilot_raw_storage_stop_gb: 18
+  confirmatory_provisional_wall_clock_h: 8
+  confirmatory_provisional_raw_storage_gb: 55
