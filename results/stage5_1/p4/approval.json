@@ -1,0 +1,20 @@
+{
+  "authorization_attachment_sha256": "1d9d597cc33415578985682d7dfd4d85e7e6e4913483171548c37a6515ae0dcb",
+  "authorization_source": "researcher-provided independent scientific review",
+  "authorized_allocations": [
+    20,
+    16
+  ],
+  "conditional_authorization": "P4_conditional_after_committed_preflight_and_lock",
+  "conditionally_allows_test_generation_after_lock": true,
+  "decision": "CONDITIONAL_GO",
+  "not_authorized": [
+    "P5",
+    "P6"
+  ],
+  "preferred_raw_gb": 60,
+  "reserved_seeds_preserved": true,
+  "reviewed_commit": "32e59efbee4ae38f43c77da1b438ec0c4efed5cb",
+  "reviewed_phase": "P3-R1",
+  "wall_h": 8
+}

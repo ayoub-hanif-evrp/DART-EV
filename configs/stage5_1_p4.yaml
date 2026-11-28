@@ -1,0 +1,15 @@
+version: stage5.1-p4-v1
+reviewed_pilot_commit: 32e59efbee4ae38f43c77da1b438ec0c4efed5cb
+authorization: P4_conditional_after_committed_preflight_and_lock
+preferred_draws: 20
+fallback_draws: 16
+reserved_seed_pairs: 12
+seed_namespace: {demand_base: 523100, behavior_base: 523200}
+bootstrap: {seed: 524001, repetitions: 10000}
+coverage_minimum: 0.90
+practical_effect_s: [30, 60]
+preferred_budget: {raw_gb: 60, archive_gb: 18, temporary_gb: 6, free_reserve_gb: 6}
+fallback_budget: {raw_gb: 48, archive_gb: 15, temporary_gb: 6, free_reserve_gb: 6}
+wall_h: 8
+processes_max: 4
+descriptive_origin: '1499539057'

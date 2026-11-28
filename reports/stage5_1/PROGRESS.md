@@ -8,7 +8,8 @@
 | P2 design freeze | FROZEN_REVIEW_ACCEPTED | `P2_PILOT_PROTOCOL.md`, `P2_DESIGN_EVIDENCE.md`, `results/stage5_1/p2/freeze.json`. Independent acceptance at `3ef5f13`. |
 | P3 pilot | STOP_MANIPULATION_FAILED | `P3_MANIPULATION_CHECK.md`, `results/stage5_1/p3/status.json`. Controls completed. Intervention revision requires renewed researcher authorization. |
 | P3-R1 early-window pilot | COMPLETE_AWAITING_INDEPENDENT_REVIEW | `P3_R1_PILOT_RESULTS.md`, `P3_R1_REPRODUCIBILITY.md`, `results/stage5_1/p3_r1/status.json`. All 204 planned simulation processes were accounted for. |
-| P4 confirmatory through P6 manuscript | NOT_RUN | Independent P3-R1 review and explicit researcher authorization required. |
+| P4 confirmatory | CONDITIONAL_PREFLIGHT | `P4_PROTOCOL.md`, `P4_PREFLIGHT.md`, `results/stage5_1/p4/approval.json`. Generation requires a passing committed preflight and final approval lock. |
+| P5 audit and P6 manuscript | NOT_AUTHORIZED | Stop after P4 for independent scientific review. |
 
 The reviewed baseline is commit `34c67b97f97da358e3647eb1d1b785a2c9a837a7`. P0 and P1 were developed on `stage5-1-integrity-final` and consolidated into `main` at the researcher's request. Use `main` for the P2 checkpoint to preserve the one-branch GitHub setup. Historical raw results and untracked helper scripts stay outside the P2 commits.
 
@@ -29,3 +30,4 @@ The reviewed baseline is commit `34c67b97f97da358e3647eb1d1b785a2c9a837a7`. P0 a
 - P3-R1 passed fresh early manipulation in 3/3 draws, with 12 raw controls independently verified. The revised attempt uses `results/stage5_1/raw/p3-r1-v1/` for simulator evidence and execution status. Run only the core and diagnostics registered in the pre-outcome freeze. The early-window controls do not validate estimator performance.
 - All 168 core probes and 24 diagnostic processes completed within the revised attempt budget. The independent physical and forecast checks recovered all planned results. The draw-level interactions were +19.4, −10.1 and −5.8 s. The equal draw mean was +1.17 s, with a 95% t interval of [−38.42, +40.75] s. Known-selected and complete-oracle denominators were each 15/15.
 - Stop P3-R1 for independent review. The proposed 20-draw allocation requires a raw-storage provision above the old provisional envelope. The published evidence packages and workspace archive are indexed. Confirmatory seeds were never activated, and no confirmatory demand, predictions or outcomes were created or inspected.
+- The reviewer accepted P3-R1 at `32e59ef` and authorized P4 subject to a committed preflight, verified resource provision and a final lock. The preflight uses only the committed developmental outputs. Preserve the original selection as primary and record lexicographic and one-site policies as registered secondary analyses.
