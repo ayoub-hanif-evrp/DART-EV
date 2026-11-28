@@ -1,0 +1,7 @@
+{
+  "phase": "spatial_test",
+  "n_prediction_rows": 5250,
+  "sha256": "c1852121616dfbdf0e884a8054fbb3686e99c4699110dff70b69463488ad9e77",
+  "frozen_before_probes": true,
+  "elapsed_s": 200.91522812843323
+}

@@ -1,0 +1,7 @@
+{
+  "phase": "primary_test",
+  "n_prediction_rows": 12370,
+  "sha256": "0b203bb4b235e77ad825b5480722971e4b8f27f2f12b1b0eaa0267b2035a511a",
+  "frozen_before_probes": true,
+  "elapsed_s": 296.04111313819885
+}

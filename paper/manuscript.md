@@ -3,15 +3,15 @@
 **Authors:** [AUTHOR NAME], [AUTHOR NAME]  
 **Affiliations:** [AFFILIATION]  
 **Correspondence:** [EMAIL]  
-**Status:** Draft for supervisor review — not submitted. Stage 05 decision pending final primary/spatial isolated probe completion.
+**Status:** Draft for supervisor review — not submitted. Stage 05 decision: **DESCRIPTIVE-ONLY**.
 
 ## Abstract
 
-Aggregate traffic measures are widely used to estimate travel times for routing and accessibility analysis, yet their fidelity for electric-vehicle (EV) multi-site charging access under microscopic traffic remains unclear. Using a Casablanca SUMO network, a documented partial Type2-compatible inventory, and matched microscopic probe trips, we quantify when causal edgeData fields (F1), completed-traversal estimators (F4), historical baselines (F5), and reliability-weighted shrinkage (F6) agree with experienced journey times and accessibility decisions. Policies B1–B3 and historical BH / reliability-weighted BR isolate site choice, route choice, and the value of fresh information beyond typical congestion. Energy remains non-binding at the representative 30% continuation SOC under the modeled surrogate. Final quantitative screens and publication recommendation are reported in `reports/stage5/FINAL_DECISION.json` after the isolated-probe campaign.
+Aggregate traffic measures are widely used to estimate travel times for routing and accessibility analysis, yet their fidelity for electric-vehicle (EV) multi-site charging access under microscopic traffic remains unclear. Using a Casablanca SUMO network, a documented partial Type2-compatible inventory, and 1237 matched isolated microscopic probe trips on a frozen 216-case primary panel, we find that causal edgeData predictions (F1) have large absolute errors (destination-balanced MAE ≈ 362 s) while a historical traversal baseline (F5) achieves ≈ 57 s. Reliability-weighted F6 and completed-traversal F4 improve on F1 but do not beat F5. Fresh causal routing (B3) does not improve experienced request-to-arrival times over historical BH (median −6 s). Energy remains non-binding at 30% continuation SOC. We recommend a modest measurement-validation report rather than an algorithmic contribution (`DESCRIPTIVE-ONLY`).
 
 ## 1. Introduction
 
-[To be finalized with verified primary-panel denominators.]
+Dynamic traffic information is often assumed to improve EV charging accessibility estimates. Prior project stages showed non-binding energy and failed routing gates; this final stage tests measurement reliability against microscopic journeys under a frozen protocol (216 primary cases; seeds 20261201/02).
 
 ## 2. Related work
 
@@ -29,7 +29,7 @@ See `reports/stage5/LITERATURE_POSITIONING_V5.md` and `references.bib`. Establis
 
 ## 4. Results
 
-Historical Stage 04 audit (corrected): microscopic median duration contrast −1 s; Gate C remained FAIL at 77.5% pair coverage. Critical SOC medians ~0.37 (above 30%). Snap sensitivity: median |ΔT|≈0 s with isolated max ~107 s. Primary/spatial isolated-panel tables: see `results/stage5/primary_test/` and `spatial_test/` after campaign completion.
+Historical Stage 04 audit (corrected): microscopic median duration contrast −1 s; Gate C remained FAIL at 77.5% pair coverage. Primary integrity 1800/1800 roles. Estimator dest-balanced MAE (s): F0 200, F1 362, F4 141, F5 57, F6 62. Diagnosis and mitigation screens fail under frozen thresholds (deadline disagreement 5.1%; F4/F6 lose to F5). B3−BH median request-to-arrival −6 s. Critical SOC medians ~0.37 (above 30%). Snap sensitivity: median |ΔT|≈0 s (max ~107 s). Spatial replication reported separately in `results/stage5/spatial_test/`.
 
 ## 5. Limitations
 
@@ -37,7 +37,7 @@ Partial inventory; synthetic demand; street-edge charger proxies; two evaluation
 
 ## 6. Conclusion
 
-[Filled after FINAL_DECISION screens.]
+Under this controlled Casablanca simulation, historical expected travel times outperform sparse causal edgeData for charging-access path timing, and fresh aggregate information does not improve experienced multi-site accessibility over a historical router. The study supports descriptive measurement documentation (`DESCRIPTIVE-ONLY`), not a mitigation or routing-algorithm claim.
 
 ## Data and code
 

@@ -1,0 +1,12 @@
+{
+  "status": "ok",
+  "phase": "primary_test",
+  "n_cases": 216,
+  "n_path_roles": 1800,
+  "n_unique_executions": 1237,
+  "predictions_sha256": "0b203bb4b235e77ad825b5480722971e4b8f27f2f12b1b0eaa0267b2035a511a",
+  "elapsed_s": 296.2130546569824,
+  "include_br": true,
+  "skipped_background_chunks": [],
+  "smoke": false
+}

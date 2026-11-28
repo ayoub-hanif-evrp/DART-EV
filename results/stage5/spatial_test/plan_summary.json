@@ -1,0 +1,12 @@
+{
+  "status": "ok",
+  "phase": "spatial_test",
+  "n_cases": 108,
+  "n_path_roles": 864,
+  "n_unique_executions": 525,
+  "predictions_sha256": "c1852121616dfbdf0e884a8054fbb3686e99c4699110dff70b69463488ad9e77",
+  "elapsed_s": 201.0074496269226,
+  "include_br": false,
+  "skipped_background_chunks": [],
+  "smoke": false
+}

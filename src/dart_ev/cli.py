@@ -138,6 +138,8 @@ def build_parser() -> argparse.ArgumentParser:
     s5rc.add_argument("--br", action="store_true", help="Include BR on frozen primary subset when F6 locked")
     s5g = s5_sub.add_parser("gates", help="Stage 5 validation gates (config-driven)")
     s5g.add_argument("--force", action="store_true")
+    s5a = s5_sub.add_parser("analyze", help="Estimator validation reports and analysis tables")
+    s5a.add_argument("--force", action="store_true")
     s5x = s5_sub.add_parser("figures", help="Stage 5 figure manifest")
     s5x.add_argument("--force", action="store_true")
     s5h = s5_sub.add_parser("historical-audit", help="Reproduce corrected Stage 4 historical audit")
@@ -454,6 +456,13 @@ def main(argv: list[str] | None = None) -> int:
             from dart_ev.stage5.gates_v5 import compute_gates_v5
 
             print(json.dumps(compute_gates_v5(force=args.force), indent=2))
+            return 0
+        if args.stage5_cmd == "analyze":
+            import json
+
+            from dart_ev.stage5.analyze import run_stage5_analysis
+
+            print(json.dumps(run_stage5_analysis(force=args.force), indent=2))
             return 0
         if args.stage5_cmd == "figures":
             import json

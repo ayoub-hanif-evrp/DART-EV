@@ -1,0 +1,25 @@
+{
+  "phase": "calibration",
+  "n_planned_assignments": 432,
+  "n_role_rows": 432,
+  "n_completed": 432,
+  "n_finite_duration": 432,
+  "completion_fraction": 1.0,
+  "k2_policy_groups_with_two_completed_roles": 216,
+  "k2_finite_paired_duration_groups": 216,
+  "paired_fraction_of_k2_groups": 1.0,
+  "cardinality_audit": {
+    "n_role_assignments": 432,
+    "n_unique_executions": 302,
+    "dedupe_ratio": 1.4304635761589404,
+    "many_to_one_execution_groups": 100,
+    "max_assignments_per_execution": 4,
+    "duplicate_assignment_ids": 0,
+    "k2_groups_missing_secondary": [],
+    "k2_distinct_sites_ok": true,
+    "k2_duplicate_site_groups": [],
+    "outcome_rows_joined": 0,
+    "outcome_rows_missing": 432,
+    "accounting_complete": false
+  }
+}

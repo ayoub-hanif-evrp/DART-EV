@@ -1,0 +1,14 @@
+{
+  "n_role_assignments": 864,
+  "n_unique_executions": 525,
+  "dedupe_ratio": 1.6457142857142857,
+  "many_to_one_execution_groups": 177,
+  "max_assignments_per_execution": 4,
+  "duplicate_assignment_ids": 0,
+  "k2_groups_missing_secondary": [],
+  "k2_distinct_sites_ok": true,
+  "k2_duplicate_site_groups": [],
+  "outcome_rows_joined": 0,
+  "outcome_rows_missing": 864,
+  "accounting_complete": false
+}

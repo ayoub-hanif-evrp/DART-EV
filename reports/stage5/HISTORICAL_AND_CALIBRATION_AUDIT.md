@@ -1,37 +1,37 @@
-# Historical and calibration audit (Stage 05)
+# Historical and calibration audit
 
-## Historical Stage 04 reproduction
+Generated UTC: 2026-11-28T08:35:08.212610+00:00
 
-Independent reproduction is in `reports/stage5/RESEARCHER_AUDIT_REPRODUCTION.md` and `results/stage5/historical_audit/`.
+Retrospective Stage 4 microscopic audit is **separate** from the frozen Stage 5 test campaign.
 
-| Quantity | Reproduced |
-|----------|------------|
-| Gate C finite pairs | 314/405 (77.53%) |
-| Gate C median B1−B3 | +75.506 s |
-| W/T/L | 237/10/67 |
-| Corrected probe duration median | −1.0 s (16/2/18) |
-| Corrected request-to-arrival median | −6.5 s (15/2/19) |
-| Common sequential∩micro subset | 26 cases; sign agree 17/26 |
+## Stage 4 historical microscopic audit (reproduced)
 
-Stage 04 DESCRIPTIVE-ONLY and Gate C FAIL holdouts remain locked.
+Source: `results/stage5/historical_audit/historical_audit_summary.json`
 
-## Training / F5
+- Corrected 36-case duration delta median: **-1.0 s** (wins/ties/losses [16, 2, 18]).
+- Corrected request-to-arrival delta median: **-6.5 s**.
+- Legacy Gate C pair coverage: **0.7753086419753087** (unchanged FAIL).
 
-- Seeds: 20261211, 20261212 × normal/rush_hour/night
-- edgeData hashes differ across seeds (stochastic variation present; still not independent demand days)
-- F5 field: 103595 bin cells, 36179 pooled edges; provenance in `results/stage5/training/f5_field/`
+## F6 calibration (pre-test freeze)
 
-## Calibration
+- Locked parameters: `results/stage5/calibration/f6_locked.json`
 
-- Seed 20261213; 6 destinations from freeze (`1499537699`, …)
-- Planned 54 cases; 432 role assignments; 302 unique executions
-- Probe completion: 420/432 roles (97.2%)
-- Labels: 293 unique completed routes → `calibration_labels.csv`
-- F6 locked (`results/stage5/calibration/f6_locked.json`): **λ=200 veh·s, θ=60 s**, calibrated=true, complete fraction=1.0
-- Default (50,180) dest-balanced MAE ≈ 83.2 s; selected (200,60) ≈ 79.9 s
+- Status: **ok**, calibrated=True, λ=200.0, θ=60.0 s, complete fraction=1.0.
+- Lowest grid MAE (top 3):
+  - λ=200.0, θ=60.0: dest-balanced MAE **64.62 s** (n=302)
+  - λ=100.0, θ=60.0: dest-balanced MAE **65.04 s** (n=302)
+  - λ=200.0, θ=180.0: dest-balanced MAE **65.09 s** (n=302)
 
-## Leakage controls
+## Calibration probe censoring
 
-- Test seeds 20261201/20261202 unused until after F6 lock commit `b4c413a`
-- Calibration destinations disjoint from primary 12 and spatial 6
-- Legacy Friday/Ramadan and Stage 04 spatial holdouts not unsealed
+- Role completion fraction: **1.0** (432/432).
+- k=2 finite paired duration groups: **216** / 216.
+
+## Calibration policy contrasts (descriptive)
+
+| baseline | comparator | metric | n | median_delta_s | mean_delta_s | wins_ties_losses | positive_fraction |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| B3 | B1 | T2_request_arrival_s | 54 | 0.00 | 18.24 | [26, 6, 22] | 0.48 |
+| B3 | B2 | T2_request_arrival_s | 54 | 0.00 | 14.70 | [26, 7, 21] | 0.48 |
+| B3 | BH | T2_request_arrival_s | 54 | -0.50 | -12.31 | [25, 2, 27] | 0.46 |
+

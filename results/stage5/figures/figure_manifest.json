@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "primary_outcomes_present": true,
+  "files": [
+    "results\\stage5\\figures\\estimator_median_ae_calibration.png",
+    "results\\stage5\\figures\\estimator_median_ae_calibration.pdf",
+    "paper\\figures\\estimator_median_ae_calibration.png",
+    "paper\\figures\\estimator_median_ae_calibration.pdf",
+    "results\\stage5\\figures\\pred_vs_actual_calibration.png",
+    "results\\stage5\\figures\\pred_vs_actual_calibration.pdf",
+    "paper\\figures\\pred_vs_actual_calibration.png",
+    "paper\\figures\\pred_vs_actual_calibration.pdf",
+    "results\\stage5\\figures\\estimator_median_ae_primary_test.png",
+    "results\\stage5\\figures\\estimator_median_ae_primary_test.pdf",
+    "paper\\figures\\estimator_median_ae_primary_test.png",
+    "paper\\figures\\estimator_median_ae_primary_test.pdf",
+    "results\\stage5\\figures\\pred_vs_actual_primary_test.png",
+    "results\\stage5\\figures\\pred_vs_actual_primary_test.pdf",
+    "paper\\figures\\pred_vs_actual_primary_test.png",
+    "paper\\figures\\pred_vs_actual_primary_test.pdf",
+    "results\\stage5\\figures\\fig01_study_map_placeholder.png",
+    "results\\stage5\\figures\\fig01_study_map_placeholder.pdf",
+    "paper\\figures\\fig01_study_map_placeholder.png",
+    "paper\\figures\\fig01_study_map_placeholder.pdf"
+  ],
+  "output_dirs": [
+    "results\\stage5\\figures",
+    "paper\\figures"
+  ]
+}
