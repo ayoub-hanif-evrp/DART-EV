@@ -42,9 +42,9 @@
       "k2_groups_missing_secondary": [],
       "k2_distinct_sites_ok": true,
       "k2_duplicate_site_groups": [],
-      "outcome_rows_joined": 0,
-      "outcome_rows_missing": 1800,
-      "accounting_complete": false
+      "outcome_rows_joined": 1800,
+      "outcome_rows_missing": 0,
+      "accounting_complete": true
     },
     "n_planned_assignments": 1800
   },
@@ -178,6 +178,6 @@
   },
   "n_route_error_rows": 8659,
   "title": "Evaluating the Reliability of Dynamic Traffic Information for Electric Vehicle Charging Accessibility: A Microscopic Simulation Study in Casablanca",
-  "generated_utc": "2026-11-28T08:35:21.654589+00:00",
+  "generated_utc": "2026-11-28T10:50:05.512885+00:00",
   "legacy_stage4_note": "Stage 4 routing Gate C/M/H outcomes remain locked; these are new measurement screens only."
 }

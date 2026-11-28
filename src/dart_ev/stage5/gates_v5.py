@@ -72,7 +72,7 @@ def _pair_max_actual(g: pd.DataFrame, col: str) -> float:
 
 def _integrity_gate(roles: pd.DataFrame, planned: pd.DataFrame | None, gates: dict[str, Any]) -> dict[str, Any]:
     min_frac = float(gates.get("integrity_min_valid_paired_fraction", 0.90))
-    card = audit_cardinality(roles) if not roles.empty else {}
+    card = audit_cardinality(roles, joined=roles) if not roles.empty else {}
     k2 = roles[roles.get("k", 0) == 2] if not roles.empty and "k" in roles.columns else pd.DataFrame()
     groups = 0
     paired_finite = 0

@@ -46,3 +46,19 @@ python -m pytest tests/test_stage5_corrections.py tests/test_stage5_estimators.p
 ```powershell
 python -m dart_ev.cli stage5 plan-routes --phase calibration --smoke 3
 ```
+
+## Clean-clone check
+
+```powershell
+$env:SUMO_HOME="C:\Program Files (x86)\SUMO"
+$env:PYTHONPATH="src;$env:SUMO_HOME\tools"
+python scripts/stage5_clean_clone_repro.py
+```
+
+Writes `reports/stage5/CLEAN_CLONE_REPRO.json` and `.md`. Uses a detached git worktree at `HEAD`, reruns Stage 5 unit tests, regenerates figures, and recomputes gates from committed compact CSVs. Full multi-hour SUMO regeneration remains the end-to-end sequence above.
+
+## Microscopic snap subset
+
+```powershell
+python -m dart_ev.stage5.snap_microscopic --workers 6
+```

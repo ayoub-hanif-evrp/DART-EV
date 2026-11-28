@@ -18,13 +18,40 @@
     "results\\stage5\\figures\\pred_vs_actual_primary_test.pdf",
     "paper\\figures\\pred_vs_actual_primary_test.png",
     "paper\\figures\\pred_vs_actual_primary_test.pdf",
-    "results\\stage5\\figures\\fig01_study_map_placeholder.png",
-    "results\\stage5\\figures\\fig01_study_map_placeholder.pdf",
-    "paper\\figures\\fig01_study_map_placeholder.png",
-    "paper\\figures\\fig01_study_map_placeholder.pdf"
+    "results\\stage5\\figures\\fig03_mechanism_primary_test.png",
+    "results\\stage5\\figures\\fig03_mechanism_primary_test.pdf",
+    "paper\\figures\\fig03_mechanism_primary_test.png",
+    "paper\\figures\\fig03_mechanism_primary_test.pdf",
+    "results\\stage5\\figures\\fig04_deadline_accessibility.png",
+    "results\\stage5\\figures\\fig04_deadline_accessibility.pdf",
+    "paper\\figures\\fig04_deadline_accessibility.png",
+    "paper\\figures\\fig04_deadline_accessibility.pdf",
+    "results\\stage5\\figures\\critical_soc_fast_threshold.png",
+    "results\\stage5\\figures\\critical_soc_fast_threshold.pdf",
+    "paper\\figures\\critical_soc_fast_threshold.png",
+    "paper\\figures\\critical_soc_fast_threshold.pdf",
+    "results\\stage5\\figures\\snap_sensitivity_delta_T2.png",
+    "results\\stage5\\figures\\snap_sensitivity_delta_T2.pdf",
+    "paper\\figures\\snap_sensitivity_delta_T2.png",
+    "paper\\figures\\snap_sensitivity_delta_T2.pdf",
+    "results\\stage5\\figures\\fig01_study_map.png",
+    "results\\stage5\\figures\\fig01_study_map.pdf",
+    "paper\\figures\\fig01_study_map.png",
+    "paper\\figures\\fig01_study_map.pdf"
   ],
   "output_dirs": [
     "results\\stage5\\figures",
     "paper\\figures"
+  ],
+  "main_figures": [
+    "fig01_study_map",
+    "pred_vs_actual_primary_test",
+    "fig03_mechanism_primary_test",
+    "fig04_deadline_accessibility"
+  ],
+  "supplementary": [
+    "critical_soc_fast_threshold",
+    "snap_sensitivity_delta_T2",
+    "estimator_median_ae_*"
   ]
 }

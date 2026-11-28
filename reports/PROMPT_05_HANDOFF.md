@@ -16,33 +16,41 @@
 | Interference → isolated probes | median \|Δ\|≈524 s; `diagnostic/interference/` |
 | Primary 216 cases / 1800 roles / 1237 trips | `results/stage5/primary_test/` |
 | Spatial 108 cases / 864 roles / 525 trips | `results/stage5/spatial_test/` |
-| Critical SOC + snap sensitivity | `critical_soc*`, `snap_sensitivity*`, reports |
+| Critical SOC + snap sensitivity | modeled + **microscopic 6/6** (`diagnostic/snap_microscopic/`) |
 | Literature + paper draft | `LITERATURE_POSITIONING_V5.md`, `paper/` |
-| Gates / claim matrix / repro | `FINAL_DECISION.json`, `CLAIM_EVIDENCE_MATRIX.md`, `REPRODUCIBILITY.md` |
+| Main figures 1–4 + supplements | `fig01_study_map`, pred-vs-actual, `fig03_mechanism_*`, `fig04_deadline_accessibility` |
+| Gates / claim matrix / repro | `FINAL_DECISION.json` (`accounting_complete=true`), `CLAIM_EVIDENCE_MATRIX.md`, `REPRODUCIBILITY.md`, `CLEAN_CLONE_REPRO.*` |
 | Unit tests | 23 passed (`test_stage5_*.py`) |
 
 ## Headline findings (denominators)
 
-- Integrity: **100%** finite k=2 pairs (900/900; both seeds).
-- F1 dest-balanced MAE: **361.6 s** (seed1 282 / seed2 438); bootstrap ~[344, 623] historically on prior run — see `gates_v5.json`.
+- Integrity: **100%** finite k=2 pairs (900/900; both seeds); **1800/1800** outcomes joined.
+- F1 dest-balanced MAE: **361.6 s** (seed1 282 / seed2 438).
 - F5 MAE **56.8 s**; F6 **62.3 s**; F4 **140.6 s** (unique routes n=1237).
 - Diagnosis: **FAIL** (deadline disagree 5.1% < 10% despite large MAE).
 - Mitigation: **FAIL** (F4/F6 beat F1 not F5).
 - Operational: **FAIL** (B3−BH median **−6 s**; BR−BH **0 s** on 36).
 - Energy: SOC thresholds median ~0.37 > 30% continuation.
+- Snap microscopic: median Δ duration **−22 s** (max \|Δ\| 31 s) on 6 paired cases.
 
 ## Supported vs unsupported claims
 
-**Supported:** corrected historical −1/−6.5 s medians; Gate C fail preserved; F5 dominates causal estimators; fresh info does not beat BH; energy non-binding under assumptions; isolated-probe necessity after interference.
+**Supported:** corrected historical −1/−6.5 s medians; Gate C fail preserved; F5 dominates causal estimators; fresh info does not beat BH; energy non-binding under assumptions; isolated-probe necessity after interference; snap geometry uncertainty is secondary to aggregate TT error on the 6-case micro panel.
 
 **Unsupported:** VALIDATED-MEASUREMENT-CONTRIBUTION; mitigation success; operational ≥60 s benefit; batched-probe validity; citywide/field generalization.
 
-## Blocked / limited
+## Previously blocked — now closed
 
-- Clean-clone full multi-hour SUMO regeneration not re-run in isolation at closeout (commands documented).
-- Microscopic snap-sensitivity replay: modeled only (`not_run`).
-- Raw edgedata/vehroute/probes_isolated retained locally; compact CSVs committed.
-- Official DTA 2027 template still pending on site (reverify dates before submit).
+- Integrity accounting false-negative (`outcome_rows_missing=1800`) → fixed; `accounting_complete=true`.
+- Main publication figures 3–4 + study map schematic → generated.
+- Microscopic alternative-snap subset → executed (6/6).
+- Clean-clone worktree check → `scripts/stage5_clean_clone_repro.py` + reports.
+
+## Remaining limits (not blockers for closeout)
+
+- Full multi-hour SUMO regeneration in a fresh clone is documented, not re-executed at closeout (resource).
+- Raw edgedata/vehroute/`probes_isolated` retained locally; compact CSVs committed.
+- Official DTA 2027 template still pending on site.
 
 ## Reproduce
 
@@ -50,8 +58,4 @@ See `reports/stage5/REPRODUCIBILITY.md`. Critical: join tripinfo by `probe_id` v
 
 ## Git
 
-Push target: `https://github.com/ayoub-hanif-evrp/DART-EV.git` (`main`). Verify remote HEAD after push; report hash in agent final response (not self-referentially inside the same commit).
-
-## Post-closeout fix
-
-Committed `unconstrained_fastest_path` / `minimum_energy_path` in `src/dart_ev/accessibility/rcsp.py` so clean-clone imports of `stage5.critical_soc` and `stage5.snap_sensitivity` resolve (Prompt 05 §4.4 helpers accidentally left unstaged in the prior closeout commit).
+Push target: `https://github.com/ayoub-hanif-evrp/DART-EV.git` (`main`). Verify remote HEAD after push; report hash in agent final response.

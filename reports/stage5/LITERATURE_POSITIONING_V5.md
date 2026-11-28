@@ -30,9 +30,9 @@ Controlled microscopic **measurement-validation** study: same fixed routes score
 | Potential contribution | Status |
 |---------------------|--------|
 | Quantifying aggregate vs microscopic travel-time error on **charging-access** paths | **Conditional** — only if ≥90% valid primary probe accounting and prespecified diagnosis/mitigation screens pass on frozen outcomes. |
-| Reliability-weighted edge fields (F6) improving routing | **Uncertain / likely weak** — calibration blocked in current artifact; defaults used. Prior stages failed routing gates. |
-| Critical SOC explaining energy non-binding | **Supported descriptively** if thresholds stay below continuation SOC under documented surrogate (see `critical_soc_summary.json`). |
-| Alternative snap sensitivity | **Supported as sensitivity analysis**; microscopic replay not run. |
+| Reliability-weighted edge fields (F6) improving routing | **Not supported** — F6 locked at λ=200, θ=60 on isolated calibration; primary MAE does not beat F5; operational BR−BH median 0 s. |
+| Critical SOC explaining energy non-binding | **Supported descriptively** — SOC_fast thresholds stay below continuation SOC under documented surrogate (see `critical_soc_summary.json`). |
+| Alternative snap sensitivity | **Supported as sensitivity** — modeled panel + microscopic 6-case replay (median Δ duration −22 s; max |Δ| 31 s). |
 | Algorithmic / DTA novelty | **Not claimed** — DTA 2027 scope is time-dependent networks broadly, not proof of a new assignment algorithm. |
 
 If diagnosis and mitigation screens both fail, the defensible gap narrows to a **reproducible negative measurement study** (sparse aggregate fields vs probes under inventory uncertainty), suitable as a short technical report rather than an optimization paper.

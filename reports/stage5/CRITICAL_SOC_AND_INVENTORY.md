@@ -27,6 +27,12 @@ Tested P_aux ∈ [0.3, 0.8, 1.5] on a frozen subset (two destinations per regime
 ## Inventory uncertainty
 Three documented Type2-compatible sites with directory-listed coordinates and snap uncertainty (see `snap_sensitivity.py` / `site_snap_candidates.csv`). No claim of live charger availability.
 
+### Alternative-snap sensitivity
+- Modeled one-site-at-a-time panel: `snap_sensitivity_cases.csv` / `snap_sensitivity_summary.json` (max |ΔT2| ≈ 107 s).
+- Microscopic paired replay (P2): 6 cases (2 destinations × 3 regimes, seed 20261201, t=1500) — B3-primary baseline vs first alternative snap edge for the selected site. **6/6 completed**; median Δ duration **−22 s**; max |Δ| **31 s** (`results/stage5/diagnostic/snap_microscopic/`).
+
 ## Files
 - `results/stage5/critical_soc.csv`
 - `results/stage5/critical_soc_summary.json`
+- `results/stage5/snap_sensitivity_summary.json`
+- `results/stage5/diagnostic/snap_microscopic/snap_microscopic_summary.json`

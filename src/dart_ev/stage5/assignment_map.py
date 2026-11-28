@@ -168,12 +168,17 @@ def audit_cardinality(
             if "secondary" not in roles:
                 missing_secondary.append("|".join(str(x) for x in (case_key if isinstance(case_key, tuple) else (case_key,))))
 
+    # Prefer explicit joined table; otherwise treat assignments that already
+    # carry outcome columns (e.g. role_outcomes) as the join result.
+    join_src = joined if joined is not None and not joined.empty else None
+    if join_src is None and "duration_s" in assign.columns:
+        join_src = assign
     outcome_joined = 0
     outcome_missing = n_assign
-    if joined is not None and not joined.empty:
-        ok_col = joined.get("outcome_joined")
-        if ok_col is None and "duration_s" in joined.columns:
-            outcome_joined = int(joined["duration_s"].notna().sum())
+    if join_src is not None and not join_src.empty:
+        ok_col = join_src.get("outcome_joined")
+        if ok_col is None and "duration_s" in join_src.columns:
+            outcome_joined = int(join_src["duration_s"].notna().sum())
         elif ok_col is not None:
             outcome_joined = int(ok_col.sum())
         outcome_missing = n_assign - outcome_joined

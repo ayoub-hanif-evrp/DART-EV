@@ -22,6 +22,9 @@ Primary panel: 12 destinations × 3 regimes × 3 departures × 2 seeds = **216**
 - **Diagnosis screen:** FAIL — F1 MAE ≫ 60 s on both seeds, but B3/F1 15‑min deadline disagreement only **5.1%** (<10% threshold).
 - **Mitigation screen:** FAIL — F4/F6 improve on F1, but **neither beats F5** (historical baseline); bootstrap CI for MAE reduction vs F5 does not stay above zero.
 - **Operational screen:** FAIL — B3 vs BH median request-to-arrival benefit **−6 s** (fresh aggregate information does not beat historical routing); BR vs BH median **0 s** on the 36-case subset.
+- **Integrity accounting:** 1800/1800 role outcomes joined (`accounting_complete=true`).
+- **Snap microscopic (P2):** 6/6 paired alternative-snap probes completed; median duration Δ **−22 s** (geometry uncertainty ≪ F1 MAE).
+- **Figures:** four main panels regenerated (`fig01_study_map`, pred-vs-actual, `fig03_mechanism_primary_test`, `fig04_deadline_accessibility`) plus SOC CDF and snap-sensitivity supplements.
 - **Critical SOC:** site SOC_min / SOC_fast medians ~0.37; none below 30% continuation SOC (energy non-binding under stated assumptions).
 - **Interference:** batched probes material (median |Δ|≈524 s) → confirmatory runs isolated; tripinfo must be joined by `probe_id` (background-first-row bug fixed before final panel).
 

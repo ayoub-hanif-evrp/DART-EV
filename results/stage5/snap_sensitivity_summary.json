@@ -15,8 +15,8 @@
   "n_baseline_rows": 108,
   "n_alternative_rows": 648,
   "site_snap_candidates": "results\\stage5\\site_snap_candidates.csv",
-  "microscopic_replay": "not_run",
-  "microscopic_note": "Paired microscopic replay on 6 geographic cases optional per Prompt 05; not executed in this run.",
+  "microscopic_replay": "completed",
+  "microscopic_note": "Paired B3-primary baseline (existing primary_test probe) vs F1-routed first alternative snap edge for the same selected site; six cases = 2 destinations \u00d7 3 regimes at t=1500.",
   "median_abs_delta_T1_s_by_estimator": {
     "F1": 0.0,
     "F5": 0.0,
@@ -31,5 +31,7 @@
   "outputs": {
     "cases_csv": "results\\stage5\\snap_sensitivity_cases.csv",
     "summary_json": "results\\stage5\\snap_sensitivity_summary.json"
-  }
+  },
+  "microscopic_summary": "results\\stage5\\diagnostic\\snap_microscopic\\snap_microscopic_summary.json",
+  "microscopic_median_delta_duration_s": -22.0
 }
