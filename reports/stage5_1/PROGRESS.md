@@ -5,8 +5,9 @@
 | Baseline and pre-outcome validation plan | FROZEN | `BASELINE_AND_REVIEW_RESPONSE.md`, `PROTOCOL.md`, `configs/stage5_1.yaml` |
 | P0 scientific integrity | PASS_INTEGRITY | `INTEGRITY_CORRECTIONS.md`, `results/stage5_1/p0_integrity.json`, `results/stage5_1/audit/` |
 | P1 SUMO integration | PASS_INTEGRITY | `INTEGRATION_AUDIT.md`, `results/stage5_1/integration_p1-02/`. From-zero TraCI replay is the verified architecture for this checkpoint. |
-| P2 design freeze | FROZEN_AWAITING_P3_APPROVAL | `P2_PILOT_PROTOCOL.md`, `P2_DESIGN_EVIDENCE.md`, `results/stage5_1/p2/freeze.json` |
-| P3 pilot through P6 manuscript | NOT_RUN | Independent P2 review and explicit researcher authorization required |
+| P2 design freeze | FROZEN_REVIEW_ACCEPTED | `P2_PILOT_PROTOCOL.md`, `P2_DESIGN_EVIDENCE.md`, `results/stage5_1/p2/freeze.json`. Independent acceptance at `3ef5f13`. |
+| P3 pilot | STOP_MANIPULATION_FAILED | `P3_MANIPULATION_CHECK.md`, `results/stage5_1/p3/status.json`. Controls completed. Intervention revision requires renewed researcher authorization. |
+| P4 confirmatory through P6 manuscript | NOT_RUN | Successful P3 and independent review required. Further phases require explicit researcher authorization. |
 
 The reviewed baseline is commit `34c67b97f97da358e3647eb1d1b785a2c9a837a7`. P0 and P1 were developed on `stage5-1-integrity-final` and consolidated into `main` at the researcher's request. Use `main` for the P2 checkpoint to preserve the one-branch GitHub setup. Historical raw results and untracked helper scripts stay outside the P2 commits.
 
@@ -20,3 +21,6 @@ The reviewed baseline is commit `34c67b97f97da358e3647eb1d1b785a2c9a837a7`. P0 a
 - The independent reviewer accepted `dc9715d` within its demonstrated scope and the researcher authorized P2. P2 used eight recurring, no-probe training runs and recorded an initial and amended disruption screen. The final design specifies 28 routes, five origins, ten proposed evaluation draws and a three-draw pilot. A portable archive supports independent replay of representative P1 raw observations and recomputation of all eight P2 traffic windows.
 - `daebc2f` records the P2 selection code, training evidence, static route witnesses and archive index. The P2 freeze binds 19 text artifacts. The archive verifier checked 199 indexed files and reproduced all eight training windows and the representative failed restore. The suite returned 93 passed and one opt-in long simulator test skipped. Focused lint checks passed.
 - Stop at P2 for review. The next decision concerns the specified P3 pilot. The proposed disruption has training support and static geometry evidence. Its realized severity, signal in route choices, and attainable precision remain pilot questions. P2 generated no pilot or test demand, probe outcomes or predictions.
+- The reviewer accepted P2 and the researcher authorized P3 conditionally. Commit `352c15c` recorded the gate order and the selected-loss amendment before P3 outcomes.
+- `p3-disruption-v1` completed and independently verified all 18 matched no-probe controls. The frozen gate required at least two qualifying draws per window. The observed counts were 3/3 at 1440 s and 0/3 at 2040 s. All 27 lane settings were verified through activation and restoration. Exact raw records are preserved locally and in the checksum-indexed P3 review archive.
+- P3 stopped at the manipulation gate. The 336 conditional route executions and up to 24 mechanism diagnostics remain unlaunched. The provisional confirmatory allocation has no P3 precision estimate. GitHub uses `main` for the report and archive. Resume with an explicit researcher decision on whether to authorize an intervention revision.

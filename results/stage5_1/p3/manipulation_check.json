@@ -1,0 +1,4411 @@
+{
+  "background_teleports": [
+    {
+      "R": {
+        "arrived": 5568,
+        "departed": 5998,
+        "teleport_fraction": 0.00266755585195065,
+        "teleported": 16
+      },
+      "U": {
+        "arrived": 5583,
+        "departed": 5998,
+        "teleport_fraction": 0.003167722574191397,
+        "teleported": 19
+      },
+      "draw": "pilot01",
+      "review_flag": false
+    },
+    {
+      "R": {
+        "arrived": 5614,
+        "departed": 5998,
+        "teleport_fraction": 0.0010003334444814939,
+        "teleported": 6
+      },
+      "U": {
+        "arrived": 5615,
+        "departed": 6000,
+        "teleport_fraction": 0.001,
+        "teleported": 6
+      },
+      "draw": "pilot02",
+      "review_flag": false
+    },
+    {
+      "R": {
+        "arrived": 5607,
+        "departed": 5998,
+        "teleport_fraction": 0.0025008336112037344,
+        "teleported": 15
+      },
+      "U": {
+        "arrived": 5599,
+        "departed": 5999,
+        "teleport_fraction": 0.002667111185197533,
+        "teleported": 16
+      },
+      "draw": "pilot03",
+      "review_flag": false
+    }
+  ],
+  "binding": {
+    "p2_freeze_id": "a50235d2bb033bb33ef7e783688df6f32108e8f68236099206543abbe39fcddf",
+    "p3_gate_config_sha256": "89b554acc6d1f1e0c8361d3103ad6a0cb8a1cc7927801b37363b5d605c5bad8d",
+    "pre_outcome_amendment_sha256": "2bc961ffdc8e8d219448bd6862cdf29fbca4f22d8c860059859c719f2edc0ce6"
+  },
+  "checks": {
+    "both_windows_minimum_qualifying_draws": false,
+    "continuing_controls_observed_restored_posted_limits": true,
+    "exact_pre_intervention_pairing": true,
+    "lane_operation_and_permissions": true,
+    "resource_limits": true,
+    "same_environment_cutoff_replay": true,
+    "teleport_review_clear": true
+  },
+  "continuing_end_s": 3960,
+  "control_execution_status": {
+    "pilot01_R_1440": {
+      "manifest_sha256": "d50351062245f85ea17c1bfbc723fd5677ae711a657199796848bcce8933473c",
+      "status": "verified_control",
+      "wall_s": 22.125
+    },
+    "pilot01_R_2040": {
+      "manifest_sha256": "b8373a983b0ac2d632aa0548c2125bbd8418e145646f55d7b32d748e67ac0317",
+      "status": "verified_control",
+      "wall_s": 29.233999999938533
+    },
+    "pilot01_R_3960": {
+      "manifest_sha256": "73de88e70e8417b768d0c8ef77925e18e04d13a14f7b7b8f36e2e4d8b9e8743c",
+      "status": "verified_control",
+      "wall_s": 51.23399999993853
+    },
+    "pilot01_U_1440": {
+      "manifest_sha256": "6155218c6bc80e4adffca7cec399d588193fe741014654f5c4a8cbe82895b1c2",
+      "status": "verified_control",
+      "wall_s": 22.108999999938533
+    },
+    "pilot01_U_2040": {
+      "manifest_sha256": "d1577305ef9bdc871924144c2032c7741d3ff9a2b68a18a82254f135f9e2f212",
+      "status": "verified_control",
+      "wall_s": 27.844000000040978
+    },
+    "pilot01_U_3960": {
+      "manifest_sha256": "ddf967f1206958b9ffcd2a31359b445717f9ccc367ac9f01e6a50c0d1e99bb68",
+      "status": "verified_control",
+      "wall_s": 49.45299999997951
+    },
+    "pilot02_R_1440": {
+      "manifest_sha256": "a200b6c25c1fa339cf6ce575a2eb49fb537fa5b74c0251c6f62b6a226979d2a6",
+      "status": "verified_control",
+      "wall_s": 20.29700000002049
+    },
+    "pilot02_R_2040": {
+      "manifest_sha256": "837c6e0d5d6286171293530f91676e3f5ac2f5bd034bfff45a2d4b9c8cbe9372",
+      "status": "verified_control",
+      "wall_s": 27.57799999997951
+    },
+    "pilot02_R_3960": {
+      "manifest_sha256": "6c2a862d5e8a314a737ed66c03bc83afc60e587475d0942765a4f3d10db1de6a",
+      "status": "verified_control",
+      "wall_s": 50.67200000002049
+    },
+    "pilot02_U_1440": {
+      "manifest_sha256": "e08e5b8b2212ba2a504d9ebccbbe420bd260c9b92b993b2627539108695504ad",
+      "status": "verified_control",
+      "wall_s": 20.0
+    },
+    "pilot02_U_2040": {
+      "manifest_sha256": "a290b32e38304dfbb1ee49ca91e286e52f2d85f4c860e65f07175541fec80240",
+      "status": "verified_control",
+      "wall_s": 28.937999999849126
+    },
+    "pilot02_U_3960": {
+      "manifest_sha256": "706cf09a17cb2e3580541c70853f7122d26c82c5ac3072d49afc4f011b2fd385",
+      "status": "verified_control",
+      "wall_s": 53.25
+    },
+    "pilot03_R_1440": {
+      "manifest_sha256": "ef3e664b28fa249b05076d338db426b0656e53b21339bd808d42e382e7ec5f03",
+      "status": "verified_control",
+      "wall_s": 21.265999999828637
+    },
+    "pilot03_R_2040": {
+      "manifest_sha256": "e52d76a02d9d48588e0283ec95f0b743e6770acccf93c4aed0f8b36189470114",
+      "status": "verified_control",
+      "wall_s": 31.375
+    },
+    "pilot03_R_3960": {
+      "manifest_sha256": "b773cea1f21ae859b0d35c6356b124b29d98a32af6b272c20abb57719074b765",
+      "status": "verified_control",
+      "wall_s": 53.75
+    },
+    "pilot03_U_1440": {
+      "manifest_sha256": "a185b867fc3ebe3052a0a616981a78acdfc46dd5beb8f0016fc94861a9f1c3ff",
+      "status": "verified_control",
+      "wall_s": 23.42200000002049
+    },
+    "pilot03_U_2040": {
+      "manifest_sha256": "d471060360e6e2ecc337853374dd0976be548d016ceec32d5f77baa60429f13e",
+      "status": "verified_control",
+      "wall_s": 29.030999999959022
+    },
+    "pilot03_U_3960": {
+      "manifest_sha256": "28cd59dc210f9bdd14cd12c2ae4ada356f66e2e0f0c136c956fc9b7f73e0b281",
+      "status": "verified_control",
+      "wall_s": 50.67199999978766
+    }
+  },
+  "core_probe_accounting": {
+    "censored": 0,
+    "invalid": 0,
+    "launched": 0,
+    "missing": 0,
+    "not_activated": 336,
+    "planned_if_manipulation_passes": 336,
+    "valid": 0
+  },
+  "cutoff_replay_matches": {
+    "pilot01_1440": true,
+    "pilot01_2040": true,
+    "pilot02_1440": true,
+    "pilot02_2040": true,
+    "pilot03_1440": true,
+    "pilot03_2040": true
+  },
+  "event_timing_s": [
+    1020,
+    3900
+  ],
+  "gate_config": {
+    "authorization": "P3_conditional_manipulation_first",
+    "budget": {
+      "continuing_controls": 6,
+      "core_probes": 336,
+      "mechanism_processes": 24,
+      "raw_gb": 18,
+      "stopped_controls": 12,
+      "wall_h": 3
+    },
+    "continuing_end_s": 3960,
+    "cutoffs_s": [
+      1440,
+      2040
+    ],
+    "max_corridor_speed_ratio": 0.8,
+    "min_median_paired_passage_increase_s": 25,
+    "min_qualifying_draws_per_window": 2,
+    "min_shared_complete_corridor_passages": 5,
+    "observation_window_s": 300,
+    "p2_freeze_id": "a50235d2bb033bb33ef7e783688df6f32108e8f68236099206543abbe39fcddf",
+    "reviewed_p2_commit": "3ef5f139b374bf34a4b1ca879a36eba6f452e4ba",
+    "teleport_armed_rate_max": 0.02,
+    "teleport_assessment_end_s": 3900,
+    "teleport_rate_increase_max": 0.01,
+    "teleport_review_draws": 2,
+    "version": "stage5.1-p3-disruption-v1"
+  },
+  "manipulation_windows": [
+    {
+      "arms": {
+        "R": {
+          "event": {
+            "first_edge_entries": 27,
+            "halting_share": 0.38095300909170987,
+            "halting_vehicle_s": 1183.0,
+            "last_edge_discharges": 40,
+            "sampled_vehicle_s": 3105.369879662,
+            "weighted_speed_mps": 9.088474369154016
+          },
+          "event_passage_counts": {
+            "entry_not_witnessed_by_cutoff": 13,
+            "incomplete_after_witnessed_entry": 7,
+            "intended_corridor_users": 186,
+            "physical_exit_outside_window": 39,
+            "undeparted_by_cutoff": 111,
+            "valid_full_passages_in_window": 16
+          },
+          "lane_occupancies": {
+            "1111195675_0": {
+              "max_bin_occupancy_percent": 62.229911941,
+              "mean_occupancy_percent": 41.79112357899999
+            },
+            "1111195675_1": {
+              "max_bin_occupancy_percent": 68.444048245,
+              "mean_occupancy_percent": 46.3889440198
+            },
+            "1111195675_2": {
+              "max_bin_occupancy_percent": 61.22600361,
+              "mean_occupancy_percent": 40.6956086912
+            },
+            "1111195677_0": {
+              "max_bin_occupancy_percent": 26.749228118,
+              "mean_occupancy_percent": 12.6305402776
+            },
+            "1111195677_1": {
+              "max_bin_occupancy_percent": 61.219528082,
+              "mean_occupancy_percent": 15.1823143918
+            },
+            "1111195677_2": {
+              "max_bin_occupancy_percent": 35.490717496,
+              "mean_occupancy_percent": 8.316440165000001
+            },
+            "1111195678_0": {
+              "max_bin_occupancy_percent": 75.157429747,
+              "mean_occupancy_percent": 47.7104773876
+            },
+            "1111195678_1": {
+              "max_bin_occupancy_percent": 72.870921777,
+              "mean_occupancy_percent": 26.770140575800003
+            },
+            "1111195678_2": {
+              "max_bin_occupancy_percent": 39.388926016,
+              "mean_occupancy_percent": 16.421609473
+            },
+            "1111195681_0": {
+              "max_bin_occupancy_percent": 7.995212022,
+              "mean_occupancy_percent": 6.558681763999999
+            },
+            "1111195681_1": {
+              "max_bin_occupancy_percent": 0.622732423,
+              "mean_occupancy_percent": 0.24055927099999996
+            },
+            "1499524670_0": {
+              "max_bin_occupancy_percent": 0.784244089,
+              "mean_occupancy_percent": 0.37691995600000006
+            },
+            "1499524670_1": {
+              "max_bin_occupancy_percent": 2.516647269,
+              "mean_occupancy_percent": 0.713535003
+            },
+            "1499528646_0": {
+              "max_bin_occupancy_percent": 2.152489275,
+              "mean_occupancy_percent": 0.8527977272000001
+            },
+            "1499528647_0": {
+              "max_bin_occupancy_percent": 2.528787538,
+              "mean_occupancy_percent": 1.2042411374
+            },
+            "1499528648_0": {
+              "max_bin_occupancy_percent": 2.46158359,
+              "mean_occupancy_percent": 1.1493750517999999
+            },
+            "1499528649_0": {
+              "max_bin_occupancy_percent": 2.130252013,
+              "mean_occupancy_percent": 0.9561546378000001
+            },
+            "1499528650_0": {
+              "max_bin_occupancy_percent": 2.143927817,
+              "mean_occupancy_percent": 0.9653616376
+            },
+            "1499528651_0": {
+              "max_bin_occupancy_percent": 2.881017176,
+              "mean_occupancy_percent": 1.3432714265999999
+            },
+            "1499528652_0": {
+              "max_bin_occupancy_percent": 1.682020546,
+              "mean_occupancy_percent": 0.9384179016000002
+            },
+            "1499528653_0": {
+              "max_bin_occupancy_percent": 1.837073971,
+              "mean_occupancy_percent": 0.9241903372
+            },
+            "1499528654_0": {
+              "max_bin_occupancy_percent": 2.811342631,
+              "mean_occupancy_percent": 1.2800393502
+            },
+            "1499528655_0": {
+              "max_bin_occupancy_percent": 2.899979099,
+              "mean_occupancy_percent": 1.1162812923999998
+            },
+            "1499528656_0": {
+              "max_bin_occupancy_percent": 3.049932679,
+              "mean_occupancy_percent": 1.0764974706
+            },
+            "1499528657_0": {
+              "max_bin_occupancy_percent": 3.051083671,
+              "mean_occupancy_percent": 1.0787422456
+            },
+            "1499528658_0": {
+              "max_bin_occupancy_percent": 3.325020926,
+              "mean_occupancy_percent": 1.1302130209999999
+            },
+            "1499528659_0": {
+              "max_bin_occupancy_percent": 2.124740796,
+              "mean_occupancy_percent": 1.0770187722000002
+            },
+            "1499530092_0": {
+              "max_bin_occupancy_percent": 3.282121901,
+              "mean_occupancy_percent": 1.8826109880000002
+            },
+            "1499530092_1": {
+              "max_bin_occupancy_percent": 0.551591744,
+              "mean_occupancy_percent": 0.2931540972
+            },
+            "1499530092_2": {
+              "max_bin_occupancy_percent": 0.577805441,
+              "mean_occupancy_percent": 0.11556108819999998
+            },
+            "1499537416_0": {
+              "max_bin_occupancy_percent": 0.940537596,
+              "mean_occupancy_percent": 0.1881075192
+            },
+            "1499538179_0": {
+              "max_bin_occupancy_percent": 0.678630955,
+              "mean_occupancy_percent": 0.13572619100000002
+            },
+            "1499538179_1": {
+              "max_bin_occupancy_percent": 0.83185525,
+              "mean_occupancy_percent": 0.16637105
+            },
+            "1499538973_0": {
+              "max_bin_occupancy_percent": 3.844594135,
+              "mean_occupancy_percent": 2.150660344
+            },
+            "1499538988_0": {
+              "max_bin_occupancy_percent": 6.589979279,
+              "mean_occupancy_percent": 3.3514124201999995
+            },
+            "1499538988_1": {
+              "max_bin_occupancy_percent": 0.429945022,
+              "mean_occupancy_percent": 0.0859890044
+            },
+            "1499538989_0": {
+              "max_bin_occupancy_percent": 3.982194611,
+              "mean_occupancy_percent": 2.7823551308
+            },
+            "1499538989_1": {
+              "max_bin_occupancy_percent": 0.361071727,
+              "mean_occupancy_percent": 0.1358617272
+            },
+            "1499539340_0": {
+              "max_bin_occupancy_percent": 2.183364636,
+              "mean_occupancy_percent": 0.8643091624000001
+            },
+            "1499539340_1": {
+              "max_bin_occupancy_percent": 0.446394973,
+              "mean_occupancy_percent": 0.0892789946
+            },
+            "1499539341_0": {
+              "max_bin_occupancy_percent": 2.133714993,
+              "mean_occupancy_percent": 0.8468494381999999
+            },
+            "1499539341_1": {
+              "max_bin_occupancy_percent": 0.809159429,
+              "mean_occupancy_percent": 0.16183188580000002
+            },
+            "421403853_0": {
+              "max_bin_occupancy_percent": 5.933836255,
+              "mean_occupancy_percent": 4.1244450672
+            },
+            "421403853_1": {
+              "max_bin_occupancy_percent": 2.26695687,
+              "mean_occupancy_percent": 1.3262398038
+            },
+            "421403853_2": {
+              "max_bin_occupancy_percent": 1.420400742,
+              "mean_occupancy_percent": 0.7591595104
+            },
+            "421569486_0": {
+              "max_bin_occupancy_percent": 7.621520059,
+              "mean_occupancy_percent": 5.6776461256
+            },
+            "421569486_1": {
+              "max_bin_occupancy_percent": 2.481562611,
+              "mean_occupancy_percent": 0.7534344462
+            },
+            "422535937_0": {
+              "max_bin_occupancy_percent": 1.684246186,
+              "mean_occupancy_percent": 0.8801789336
+            },
+            "422535937_1": {
+              "max_bin_occupancy_percent": 2.086101056,
+              "mean_occupancy_percent": 1.045885733
+            },
+            "572160831_0": {
+              "max_bin_occupancy_percent": 8.335762915,
+              "mean_occupancy_percent": 7.014323383999999
+            },
+            "572160831_1": {
+              "max_bin_occupancy_percent": 1.587756173,
+              "mean_occupancy_percent": 0.6105858837999999
+            },
+            "723290325_0": {
+              "max_bin_occupancy_percent": 3.144374656,
+              "mean_occupancy_percent": 1.5069472344000001
+            },
+            "723290325_1": {
+              "max_bin_occupancy_percent": 4.519665349,
+              "mean_occupancy_percent": 2.0916873164000003
+            },
+            "723290326_0": {
+              "max_bin_occupancy_percent": 4.869186196,
+              "mean_occupancy_percent": 2.3514593340000003
+            },
+            "730228873_0": {
+              "max_bin_occupancy_percent": 1.601665304,
+              "mean_occupancy_percent": 0.8637445720000001
+            },
+            "730228873_1": {
+              "max_bin_occupancy_percent": 9.36263163,
+              "mean_occupancy_percent": 6.1423575353999995
+            }
+          },
+          "reference": {
+            "first_edge_entries": 12,
+            "halting_share": 0.0,
+            "halting_vehicle_s": 0.0,
+            "last_edge_discharges": 18,
+            "sampled_vehicle_s": 657.997738221,
+            "weighted_speed_mps": 16.939455551002357
+          },
+          "reference_passage_counts": {
+            "entry_not_witnessed_by_cutoff": 8,
+            "intended_corridor_users": 99,
+            "physical_exit_outside_window": 19,
+            "undeparted_by_cutoff": 65,
+            "valid_full_passages_in_window": 7
+          },
+          "upstream_event": {
+            "first_edge_entries": 5,
+            "halting_share": 0.1042526038559006,
+            "halting_vehicle_s": 29.0,
+            "last_edge_discharges": 19,
+            "sampled_vehicle_s": 278.170510159,
+            "weighted_speed_mps": 15.51112950691251
+          },
+          "upstream_reference": {
+            "first_edge_entries": 1,
+            "halting_share": 0.0,
+            "halting_vehicle_s": 0.0,
+            "last_edge_discharges": 11,
+            "sampled_vehicle_s": 25.563719791,
+            "weighted_speed_mps": 17.286607880098387
+          }
+        },
+        "U": {
+          "event": {
+            "first_edge_entries": 26,
+            "halting_share": 0.2619124692735436,
+            "halting_vehicle_s": 1118.0,
+            "last_edge_discharges": 35,
+            "sampled_vehicle_s": 4268.60165574,
+            "weighted_speed_mps": 5.675488975230639
+          },
+          "event_passage_counts": {
+            "entry_not_witnessed_by_cutoff": 14,
+            "incomplete_after_witnessed_entry": 10,
+            "intended_corridor_users": 186,
+            "physical_exit_outside_window": 39,
+            "undeparted_by_cutoff": 111,
+            "valid_full_passages_in_window": 12
+          },
+          "lane_occupancies": {
+            "1111195675_0": {
+              "max_bin_occupancy_percent": 59.514751953,
+              "mean_occupancy_percent": 38.17990592979999
+            },
+            "1111195675_1": {
+              "max_bin_occupancy_percent": 70.673314802,
+              "mean_occupancy_percent": 49.012978631799996
+            },
+            "1111195675_2": {
+              "max_bin_occupancy_percent": 69.291505035,
+              "mean_occupancy_percent": 42.965211093200004
+            },
+            "1111195677_0": {
+              "max_bin_occupancy_percent": 21.493736909,
+              "mean_occupancy_percent": 12.224235689399999
+            },
+            "1111195677_1": {
+              "max_bin_occupancy_percent": 36.014111124,
+              "mean_occupancy_percent": 15.498702905999998
+            },
+            "1111195677_2": {
+              "max_bin_occupancy_percent": 4.999708188,
+              "mean_occupancy_percent": 1.0414864578
+            },
+            "1111195678_0": {
+              "max_bin_occupancy_percent": 74.052460558,
+              "mean_occupancy_percent": 33.4374962908
+            },
+            "1111195678_1": {
+              "max_bin_occupancy_percent": 88.264582676,
+              "mean_occupancy_percent": 53.114900373
+            },
+            "1111195678_2": {
+              "max_bin_occupancy_percent": 33.196816092,
+              "mean_occupancy_percent": 12.4605674198
+            },
+            "1111195681_0": {
+              "max_bin_occupancy_percent": 7.802345642,
+              "mean_occupancy_percent": 3.325425894
+            },
+            "1111195681_1": {
+              "max_bin_occupancy_percent": 10.351183797,
+              "mean_occupancy_percent": 4.2000871234
+            },
+            "1111195681_2": {
+              "max_bin_occupancy_percent": 3.57314954,
+              "mean_occupancy_percent": 1.56316008
+            },
+            "1499524670_0": {
+              "max_bin_occupancy_percent": 1.120105738,
+              "mean_occupancy_percent": 0.5256017554
+            },
+            "1499524670_1": {
+              "max_bin_occupancy_percent": 2.575344795,
+              "mean_occupancy_percent": 0.7037751818
+            },
+            "1499528646_0": {
+              "max_bin_occupancy_percent": 1.646679966,
+              "mean_occupancy_percent": 0.7406796090000001
+            },
+            "1499528647_0": {
+              "max_bin_occupancy_percent": 2.537391012,
+              "mean_occupancy_percent": 1.0852006176
+            },
+            "1499528648_0": {
+              "max_bin_occupancy_percent": 2.553655004,
+              "mean_occupancy_percent": 1.168641546
+            },
+            "1499528649_0": {
+              "max_bin_occupancy_percent": 2.131461443,
+              "mean_occupancy_percent": 0.9559816531999998
+            },
+            "1499528650_0": {
+              "max_bin_occupancy_percent": 2.133096585,
+              "mean_occupancy_percent": 0.9574729332
+            },
+            "1499528651_0": {
+              "max_bin_occupancy_percent": 2.825933546,
+              "mean_occupancy_percent": 1.3042561366
+            },
+            "1499528652_0": {
+              "max_bin_occupancy_percent": 2.045118964,
+              "mean_occupancy_percent": 0.9362146178
+            },
+            "1499528653_0": {
+              "max_bin_occupancy_percent": 1.650387487,
+              "mean_occupancy_percent": 0.9210028793999999
+            },
+            "1499528654_0": {
+              "max_bin_occupancy_percent": 2.475613072,
+              "mean_occupancy_percent": 1.2959216273999998
+            },
+            "1499528655_0": {
+              "max_bin_occupancy_percent": 2.385199697,
+              "mean_occupancy_percent": 1.1151752042
+            },
+            "1499528656_0": {
+              "max_bin_occupancy_percent": 2.573128465,
+              "mean_occupancy_percent": 1.0869184691999998
+            },
+            "1499528657_0": {
+              "max_bin_occupancy_percent": 2.548550919,
+              "mean_occupancy_percent": 1.0801245428000001
+            },
+            "1499528658_0": {
+              "max_bin_occupancy_percent": 2.664607823,
+              "mean_occupancy_percent": 1.1474308728
+            },
+            "1499528659_0": {
+              "max_bin_occupancy_percent": 2.124517236,
+              "mean_occupancy_percent": 1.093465115
+            },
+            "1499530092_0": {
+              "max_bin_occupancy_percent": 4.829978385,
+              "mean_occupancy_percent": 2.011580226
+            },
+            "1499530092_1": {
+              "max_bin_occupancy_percent": 0.54913681,
+              "mean_occupancy_percent": 0.32242677840000006
+            },
+            "1499530092_2": {
+              "max_bin_occupancy_percent": 0.402727089,
+              "mean_occupancy_percent": 0.0805454178
+            },
+            "1499537416_0": {
+              "max_bin_occupancy_percent": 0.940566281,
+              "mean_occupancy_percent": 0.18811325619999997
+            },
+            "1499538179_0": {
+              "max_bin_occupancy_percent": 0.662723872,
+              "mean_occupancy_percent": 0.1325447744
+            },
+            "1499538179_1": {
+              "max_bin_occupancy_percent": 0.856256663,
+              "mean_occupancy_percent": 0.1712513326
+            },
+            "1499538973_0": {
+              "max_bin_occupancy_percent": 3.12007661,
+              "mean_occupancy_percent": 1.8732325738000002
+            },
+            "1499538988_0": {
+              "max_bin_occupancy_percent": 8.826095127,
+              "mean_occupancy_percent": 5.860670511
+            },
+            "1499538988_1": {
+              "max_bin_occupancy_percent": 1.565411508,
+              "mean_occupancy_percent": 0.7513146498000001
+            },
+            "1499538989_0": {
+              "max_bin_occupancy_percent": 1.714103648,
+              "mean_occupancy_percent": 1.1545617322
+            },
+            "1499538989_1": {
+              "max_bin_occupancy_percent": 4.244632655,
+              "mean_occupancy_percent": 2.7802921718
+            },
+            "1499538989_2": {
+              "max_bin_occupancy_percent": 2.41102074,
+              "mean_occupancy_percent": 1.535547149
+            },
+            "1499539340_0": {
+              "max_bin_occupancy_percent": 2.165331347,
+              "mean_occupancy_percent": 0.7714179684
+            },
+            "1499539340_1": {
+              "max_bin_occupancy_percent": 0.44466576,
+              "mean_occupancy_percent": 0.088933152
+            },
+            "1499539341_0": {
+              "max_bin_occupancy_percent": 1.852686015,
+              "mean_occupancy_percent": 0.7615830678000001
+            },
+            "1499539341_1": {
+              "max_bin_occupancy_percent": 0.865135344,
+              "mean_occupancy_percent": 0.1730270688
+            },
+            "421403853_0": {
+              "max_bin_occupancy_percent": 6.381655132,
+              "mean_occupancy_percent": 3.919252382
+            },
+            "421403853_1": {
+              "max_bin_occupancy_percent": 3.957150706,
+              "mean_occupancy_percent": 3.2427611333999997
+            },
+            "421403853_2": {
+              "max_bin_occupancy_percent": 1.514949544,
+              "mean_occupancy_percent": 1.1679236892
+            },
+            "421569486_0": {
+              "max_bin_occupancy_percent": 2.691326349,
+              "mean_occupancy_percent": 1.3013216322
+            },
+            "421569486_1": {
+              "max_bin_occupancy_percent": 9.840217162,
+              "mean_occupancy_percent": 4.3018417876
+            },
+            "421569486_2": {
+              "max_bin_occupancy_percent": 2.757113156,
+              "mean_occupancy_percent": 1.5676794924
+            },
+            "422535937_0": {
+              "max_bin_occupancy_percent": 1.747769709,
+              "mean_occupancy_percent": 0.8831380294
+            },
+            "422535937_1": {
+              "max_bin_occupancy_percent": 2.015523462,
+              "mean_occupancy_percent": 1.0333404412
+            },
+            "572160831_0": {
+              "max_bin_occupancy_percent": 2.405373573,
+              "mean_occupancy_percent": 1.5220640406
+            },
+            "572160831_1": {
+              "max_bin_occupancy_percent": 6.209477709,
+              "mean_occupancy_percent": 3.8260100684
+            },
+            "572160831_2": {
+              "max_bin_occupancy_percent": 2.947313808,
+              "mean_occupancy_percent": 1.6837138803999998
+            },
+            "723290325_0": {
+              "max_bin_occupancy_percent": 3.113215207,
+              "mean_occupancy_percent": 1.4672684382
+            },
+            "723290325_1": {
+              "max_bin_occupancy_percent": 4.447015616,
+              "mean_occupancy_percent": 2.068196289
+            },
+            "723290326_0": {
+              "max_bin_occupancy_percent": 4.497640172,
+              "mean_occupancy_percent": 2.2185934852
+            },
+            "730228873_0": {
+              "max_bin_occupancy_percent": 1.678461216,
+              "mean_occupancy_percent": 1.0783476224
+            },
+            "730228873_1": {
+              "max_bin_occupancy_percent": 8.417917936,
+              "mean_occupancy_percent": 6.5575925692
+            }
+          },
+          "reference": {
+            "first_edge_entries": 11,
+            "halting_share": 0.0,
+            "halting_vehicle_s": 0.0,
+            "last_edge_discharges": 18,
+            "sampled_vehicle_s": 650.186102171,
+            "weighted_speed_mps": 16.95662953894347
+          },
+          "reference_passage_counts": {
+            "entry_not_witnessed_by_cutoff": 8,
+            "intended_corridor_users": 99,
+            "physical_exit_outside_window": 19,
+            "undeparted_by_cutoff": 65,
+            "valid_full_passages_in_window": 7
+          },
+          "upstream_event": {
+            "first_edge_entries": 5,
+            "halting_share": 0.11566811369919996,
+            "halting_vehicle_s": 34.0,
+            "last_edge_discharges": 19,
+            "sampled_vehicle_s": 293.944449448,
+            "weighted_speed_mps": 14.559215046091067
+          },
+          "upstream_reference": {
+            "first_edge_entries": 1,
+            "halting_share": 0.0,
+            "halting_vehicle_s": 0.0,
+            "last_edge_discharges": 10,
+            "sampled_vehicle_s": 23.587461154,
+            "weighted_speed_mps": 17.19006540572903
+          }
+        }
+      },
+      "criteria": {
+        "paired_duration": true,
+        "paired_passage_support": true,
+        "relative_speed": true
+      },
+      "cutoff_s": 1440,
+      "draw": "pilot01",
+      "event_speed_ratio": 0.624471032728338,
+      "pairing": {
+        "event": {
+          "matched_passages": [
+            {
+              "R_s": 113.0,
+              "U_s": 159.0,
+              "id": "1256"
+            },
+            {
+              "R_s": 122.0,
+              "U_s": 149.0,
+              "id": "1389"
+            },
+            {
+              "R_s": 110.0,
+              "U_s": 157.0,
+              "id": "1418"
+            },
+            {
+              "R_s": 85.0,
+              "U_s": 128.0,
+              "id": "1472"
+            },
+            {
+              "R_s": 84.0,
+              "U_s": 150.0,
+              "id": "1493"
+            },
+            {
+              "R_s": 112.0,
+              "U_s": 115.0,
+              "id": "1509"
+            },
+            {
+              "R_s": 111.0,
+              "U_s": 151.0,
+              "id": "1520"
+            },
+            {
+              "R_s": 89.0,
+              "U_s": 125.0,
+              "id": "1526"
+            },
+            {
+              "R_s": 90.0,
+              "U_s": 133.0,
+              "id": "1614"
+            },
+            {
+              "R_s": 107.0,
+              "U_s": 132.0,
+              "id": "1618"
+            },
+            {
+              "R_s": 124.0,
+              "U_s": 177.0,
+              "id": "1704"
+            },
+            {
+              "R_s": 154.0,
+              "U_s": 189.0,
+              "id": "1940"
+            }
+          ],
+          "median_paired_increase_s": 41.5,
+          "shared_passages": 12,
+          "valid_R": 16,
+          "valid_U": 12
+        },
+        "reference": {
+          "matched_passages": [
+            {
+              "R_s": 65.0,
+              "U_s": 65.0,
+              "id": "1078"
+            },
+            {
+              "R_s": 60.0,
+              "U_s": 57.0,
+              "id": "1296"
+            },
+            {
+              "R_s": 61.0,
+              "U_s": 62.0,
+              "id": "1517"
+            },
+            {
+              "R_s": 58.0,
+              "U_s": 58.0,
+              "id": "1528"
+            },
+            {
+              "R_s": 51.0,
+              "U_s": 50.0,
+              "id": "1570"
+            },
+            {
+              "R_s": 63.0,
+              "U_s": 61.0,
+              "id": "1620"
+            },
+            {
+              "R_s": 58.0,
+              "U_s": 58.0,
+              "id": "1745"
+            }
+          ],
+          "median_paired_increase_s": 0.0,
+          "shared_passages": 7,
+          "valid_R": 7,
+          "valid_U": 7
+        }
+      },
+      "qualifies": true
+    },
+    {
+      "arms": {
+        "R": {
+          "event": {
+            "first_edge_entries": 29,
+            "halting_share": 0.590021055393776,
+            "halting_vehicle_s": 2665.592010234,
+            "last_edge_discharges": 35,
+            "sampled_vehicle_s": 4517.791332811,
+            "weighted_speed_mps": 4.843074289231531
+          },
+          "event_passage_counts": {
+            "entry_not_witnessed_by_cutoff": 14,
+            "incomplete_after_witnessed_entry": 11,
+            "intended_corridor_users": 186,
+            "physical_exit_outside_window": 71,
+            "undeparted_by_cutoff": 76,
+            "valid_full_passages_in_window": 14
+          },
+          "lane_occupancies": {
+            "1111195675_0": {
+              "max_bin_occupancy_percent": 61.208247051,
+              "mean_occupancy_percent": 44.614854999
+            },
+            "1111195675_1": {
+              "max_bin_occupancy_percent": 68.279069513,
+              "mean_occupancy_percent": 55.803040394199996
+            },
+            "1111195675_2": {
+              "max_bin_occupancy_percent": 63.478301043,
+              "mean_occupancy_percent": 34.3609720016
+            },
+            "1111195677_0": {
+              "max_bin_occupancy_percent": 55.571603895,
+              "mean_occupancy_percent": 21.9495060686
+            },
+            "1111195677_1": {
+              "max_bin_occupancy_percent": 37.023414755,
+              "mean_occupancy_percent": 17.7473443232
+            },
+            "1111195677_2": {
+              "max_bin_occupancy_percent": 5.036732382,
+              "mean_occupancy_percent": 2.5713293414
+            },
+            "1111195678_0": {
+              "max_bin_occupancy_percent": 76.297149126,
+              "mean_occupancy_percent": 53.6993476812
+            },
+            "1111195678_1": {
+              "max_bin_occupancy_percent": 64.722276495,
+              "mean_occupancy_percent": 23.749754988000003
+            },
+            "1111195678_2": {
+              "max_bin_occupancy_percent": 71.73374225,
+              "mean_occupancy_percent": 36.2892876752
+            },
+            "1111195681_0": {
+              "max_bin_occupancy_percent": 7.777974574,
+              "mean_occupancy_percent": 4.798141559
+            },
+            "1111195681_1": {
+              "max_bin_occupancy_percent": 1.719257193,
+              "mean_occupancy_percent": 0.8916434203999999
+            },
+            "1499524670_0": {
+              "max_bin_occupancy_percent": 1.088517097,
+              "mean_occupancy_percent": 0.3302761102
+            },
+            "1499524670_1": {
+              "max_bin_occupancy_percent": 2.087029284,
+              "mean_occupancy_percent": 0.7612011318
+            },
+            "1499528646_0": {
+              "max_bin_occupancy_percent": 2.823850251,
+              "mean_occupancy_percent": 1.0157308976
+            },
+            "1499528647_0": {
+              "max_bin_occupancy_percent": 3.36602182,
+              "mean_occupancy_percent": 1.351270014
+            },
+            "1499528648_0": {
+              "max_bin_occupancy_percent": 1.992238727,
+              "mean_occupancy_percent": 1.0262064020000001
+            },
+            "1499528649_0": {
+              "max_bin_occupancy_percent": 2.715448872,
+              "mean_occupancy_percent": 1.3610603916000001
+            },
+            "1499528650_0": {
+              "max_bin_occupancy_percent": 1.556464585,
+              "mean_occupancy_percent": 1.0706131112
+            },
+            "1499528651_0": {
+              "max_bin_occupancy_percent": 2.024668926,
+              "mean_occupancy_percent": 1.4340505818
+            },
+            "1499528652_0": {
+              "max_bin_occupancy_percent": 2.212581798,
+              "mean_occupancy_percent": 0.9627965769999999
+            },
+            "1499528653_0": {
+              "max_bin_occupancy_percent": 2.051959032,
+              "mean_occupancy_percent": 1.2078839935999999
+            },
+            "1499528654_0": {
+              "max_bin_occupancy_percent": 3.153975455,
+              "mean_occupancy_percent": 1.4144619766
+            },
+            "1499528655_0": {
+              "max_bin_occupancy_percent": 2.108584776,
+              "mean_occupancy_percent": 1.1575595849999998
+            },
+            "1499528656_0": {
+              "max_bin_occupancy_percent": 3.374293169,
+              "mean_occupancy_percent": 1.8462699136
+            },
+            "1499528657_0": {
+              "max_bin_occupancy_percent": 2.032296856,
+              "mean_occupancy_percent": 0.8192969558
+            },
+            "1499528658_0": {
+              "max_bin_occupancy_percent": 2.036957639,
+              "mean_occupancy_percent": 0.7839331672000001
+            },
+            "1499528659_0": {
+              "max_bin_occupancy_percent": 2.219791138,
+              "mean_occupancy_percent": 1.1052998822
+            },
+            "1499530092_0": {
+              "max_bin_occupancy_percent": 4.642031814,
+              "mean_occupancy_percent": 2.2199039058000003
+            },
+            "1499530092_1": {
+              "max_bin_occupancy_percent": 1.243420917,
+              "mean_occupancy_percent": 0.7022795734
+            },
+            "1499530092_2": {
+              "max_bin_occupancy_percent": 0.380364299,
+              "mean_occupancy_percent": 0.1506720858
+            },
+            "1499538973_0": {
+              "max_bin_occupancy_percent": 4.946302988,
+              "mean_occupancy_percent": 2.1772278363999997
+            },
+            "1499538973_2": {
+              "max_bin_occupancy_percent": 1.424405456,
+              "mean_occupancy_percent": 0.2848810912
+            },
+            "1499538988_0": {
+              "max_bin_occupancy_percent": 4.296630068,
+              "mean_occupancy_percent": 2.7111600672
+            },
+            "1499538989_0": {
+              "max_bin_occupancy_percent": 3.532761354,
+              "mean_occupancy_percent": 1.7011284411999998
+            },
+            "1499538989_1": {
+              "max_bin_occupancy_percent": 0.320457397,
+              "mean_occupancy_percent": 0.1272517066
+            },
+            "1499539340_0": {
+              "max_bin_occupancy_percent": 2.939231089,
+              "mean_occupancy_percent": 1.007081104
+            },
+            "1499539340_1": {
+              "max_bin_occupancy_percent": 0.401649509,
+              "mean_occupancy_percent": 0.0803299018
+            },
+            "1499539341_0": {
+              "max_bin_occupancy_percent": 2.836438846,
+              "mean_occupancy_percent": 0.9437929936
+            },
+            "1499539341_1": {
+              "max_bin_occupancy_percent": 0.811300507,
+              "mean_occupancy_percent": 0.1622601014
+            },
+            "421403853_0": {
+              "max_bin_occupancy_percent": 12.78692883,
+              "mean_occupancy_percent": 7.4531940538
+            },
+            "421403853_1": {
+              "max_bin_occupancy_percent": 7.129177165,
+              "mean_occupancy_percent": 5.1466891802
+            },
+            "421403853_2": {
+              "max_bin_occupancy_percent": 5.744731891,
+              "mean_occupancy_percent": 3.6903721742
+            },
+            "421569486_0": {
+              "max_bin_occupancy_percent": 6.904051709,
+              "mean_occupancy_percent": 3.8032614366
+            },
+            "421569486_1": {
+              "max_bin_occupancy_percent": 0.714343033,
+              "mean_occupancy_percent": 0.2829325396
+            },
+            "422535937_0": {
+              "max_bin_occupancy_percent": 1.702934862,
+              "mean_occupancy_percent": 0.9137085733999999
+            },
+            "422535937_1": {
+              "max_bin_occupancy_percent": 2.840043929,
+              "mean_occupancy_percent": 1.0816469986000001
+            },
+            "572160831_0": {
+              "max_bin_occupancy_percent": 8.078095588,
+              "mean_occupancy_percent": 5.6963925926000005
+            },
+            "572160831_1": {
+              "max_bin_occupancy_percent": 0.814839273,
+              "mean_occupancy_percent": 0.45815474179999993
+            },
+            "723290325_0": {
+              "max_bin_occupancy_percent": 3.392188371,
+              "mean_occupancy_percent": 1.6487168302000001
+            },
+            "723290325_1": {
+              "max_bin_occupancy_percent": 3.887697858,
+              "mean_occupancy_percent": 1.6610096135999999
+            },
+            "723290326_0": {
+              "max_bin_occupancy_percent": 4.448650553,
+              "mean_occupancy_percent": 2.4565552544
+            },
+            "730228873_0": {
+              "max_bin_occupancy_percent": 3.783087087,
+              "mean_occupancy_percent": 2.388456185
+            },
+            "730228873_1": {
+              "max_bin_occupancy_percent": 9.733021117,
+              "mean_occupancy_percent": 6.719866903000001
+            }
+          },
+          "reference": {
+            "first_edge_entries": 13,
+            "halting_share": 0.002954800969143402,
+            "halting_vehicle_s": 2.0,
+            "last_edge_discharges": 18,
+            "sampled_vehicle_s": 676.864540416,
+            "weighted_speed_mps": 17.05812434887303
+          },
+          "reference_passage_counts": {
+            "entry_not_witnessed_by_cutoff": 11,
+            "incomplete_after_witnessed_entry": 1,
+            "intended_corridor_users": 99,
+            "physical_exit_outside_window": 33,
+            "undeparted_by_cutoff": 46,
+            "valid_full_passages_in_window": 8
+          },
+          "upstream_event": {
+            "first_edge_entries": 6,
+            "halting_share": 0.04647709319943197,
+            "halting_vehicle_s": 15.0,
+            "last_edge_discharges": 19,
+            "sampled_vehicle_s": 322.739632955,
+            "weighted_speed_mps": 14.593218554785668
+          },
+          "upstream_reference": {
+            "first_edge_entries": 0,
+            "halting_share": 0.0,
+            "halting_vehicle_s": 0.0,
+            "last_edge_discharges": 13,
+            "sampled_vehicle_s": 23.81766912,
+            "weighted_speed_mps": 19.889435763736714
+          }
+        },
+        "U": {
+          "event": {
+            "first_edge_entries": 27,
+            "halting_share": 0.3715037007421459,
+            "halting_vehicle_s": 1840.0,
+            "last_edge_discharges": 43,
+            "sampled_vehicle_s": 4952.844335936,
+            "weighted_speed_mps": 4.714029273866626
+          },
+          "event_passage_counts": {
+            "entry_not_witnessed_by_cutoff": 15,
+            "incomplete_after_witnessed_entry": 7,
+            "intended_corridor_users": 186,
+            "physical_exit_outside_window": 68,
+            "undeparted_by_cutoff": 76,
+            "valid_full_passages_in_window": 20
+          },
+          "lane_occupancies": {
+            "1111195675_0": {
+              "max_bin_occupancy_percent": 63.57332889,
+              "mean_occupancy_percent": 46.292604306600005
+            },
+            "1111195675_1": {
+              "max_bin_occupancy_percent": 63.730841015,
+              "mean_occupancy_percent": 52.4373645532
+            },
+            "1111195675_2": {
+              "max_bin_occupancy_percent": 61.120665064,
+              "mean_occupancy_percent": 43.007870174800004
+            },
+            "1111195677_0": {
+              "max_bin_occupancy_percent": 57.258940537,
+              "mean_occupancy_percent": 25.5020203274
+            },
+            "1111195677_1": {
+              "max_bin_occupancy_percent": 42.894563873,
+              "mean_occupancy_percent": 19.891193203
+            },
+            "1111195677_2": {
+              "max_bin_occupancy_percent": 5.827808217,
+              "mean_occupancy_percent": 2.413547638
+            },
+            "1111195678_0": {
+              "max_bin_occupancy_percent": 78.204819469,
+              "mean_occupancy_percent": 53.0172874812
+            },
+            "1111195678_1": {
+              "max_bin_occupancy_percent": 79.741421237,
+              "mean_occupancy_percent": 54.3901972626
+            },
+            "1111195678_2": {
+              "max_bin_occupancy_percent": 68.914929999,
+              "mean_occupancy_percent": 47.193662646199996
+            },
+            "1111195681_0": {
+              "max_bin_occupancy_percent": 3.271743501,
+              "mean_occupancy_percent": 2.5340698618000004
+            },
+            "1111195681_1": {
+              "max_bin_occupancy_percent": 6.450607303,
+              "mean_occupancy_percent": 4.9558210232
+            },
+            "1111195681_2": {
+              "max_bin_occupancy_percent": 3.642222932,
+              "mean_occupancy_percent": 1.8015338714
+            },
+            "1499524670_0": {
+              "max_bin_occupancy_percent": 1.152979508,
+              "mean_occupancy_percent": 0.3489737894
+            },
+            "1499524670_1": {
+              "max_bin_occupancy_percent": 2.361750737,
+              "mean_occupancy_percent": 0.8361935384
+            },
+            "1499528646_0": {
+              "max_bin_occupancy_percent": 2.464158799,
+              "mean_occupancy_percent": 1.0154154629999999
+            },
+            "1499528647_0": {
+              "max_bin_occupancy_percent": 3.172535674,
+              "mean_occupancy_percent": 1.2789713120000001
+            },
+            "1499528648_0": {
+              "max_bin_occupancy_percent": 1.975025664,
+              "mean_occupancy_percent": 0.9625859876
+            },
+            "1499528649_0": {
+              "max_bin_occupancy_percent": 2.598197732,
+              "mean_occupancy_percent": 1.2827885118
+            },
+            "1499528650_0": {
+              "max_bin_occupancy_percent": 1.530314328,
+              "mean_occupancy_percent": 0.9937455912
+            },
+            "1499528651_0": {
+              "max_bin_occupancy_percent": 2.131923558,
+              "mean_occupancy_percent": 1.3223231618
+            },
+            "1499528652_0": {
+              "max_bin_occupancy_percent": 2.105262102,
+              "mean_occupancy_percent": 0.9388880216000001
+            },
+            "1499528653_0": {
+              "max_bin_occupancy_percent": 2.03812988,
+              "mean_occupancy_percent": 1.1736841524000001
+            },
+            "1499528654_0": {
+              "max_bin_occupancy_percent": 3.162560733,
+              "mean_occupancy_percent": 1.3198440534
+            },
+            "1499528655_0": {
+              "max_bin_occupancy_percent": 2.043354863,
+              "mean_occupancy_percent": 0.9772144526
+            },
+            "1499528656_0": {
+              "max_bin_occupancy_percent": 2.715966038,
+              "mean_occupancy_percent": 1.4104685436
+            },
+            "1499528657_0": {
+              "max_bin_occupancy_percent": 2.067076369,
+              "mean_occupancy_percent": 0.7906118082
+            },
+            "1499528658_0": {
+              "max_bin_occupancy_percent": 1.896536689,
+              "mean_occupancy_percent": 0.7892052818
+            },
+            "1499528659_0": {
+              "max_bin_occupancy_percent": 2.377268909,
+              "mean_occupancy_percent": 1.1294530856
+            },
+            "1499530092_0": {
+              "max_bin_occupancy_percent": 4.875610728,
+              "mean_occupancy_percent": 2.2458890985999997
+            },
+            "1499530092_1": {
+              "max_bin_occupancy_percent": 1.377825487,
+              "mean_occupancy_percent": 0.600735553
+            },
+            "1499530092_2": {
+              "max_bin_occupancy_percent": 0.362676929,
+              "mean_occupancy_percent": 0.12512768059999999
+            },
+            "1499538973_0": {
+              "max_bin_occupancy_percent": 5.222797601,
+              "mean_occupancy_percent": 2.3010156118
+            },
+            "1499538973_2": {
+              "max_bin_occupancy_percent": 1.286930451,
+              "mean_occupancy_percent": 0.2573860902
+            },
+            "1499538988_0": {
+              "max_bin_occupancy_percent": 7.69321649,
+              "mean_occupancy_percent": 4.659327138199999
+            },
+            "1499538988_1": {
+              "max_bin_occupancy_percent": 2.071389876,
+              "mean_occupancy_percent": 0.9319768749999999
+            },
+            "1499538989_0": {
+              "max_bin_occupancy_percent": 1.652309176,
+              "mean_occupancy_percent": 0.8992856043999999
+            },
+            "1499538989_1": {
+              "max_bin_occupancy_percent": 3.328493977,
+              "mean_occupancy_percent": 2.5531776703999998
+            },
+            "1499538989_2": {
+              "max_bin_occupancy_percent": 2.234240745,
+              "mean_occupancy_percent": 1.7863547744000001
+            },
+            "1499539340_0": {
+              "max_bin_occupancy_percent": 2.555403091,
+              "mean_occupancy_percent": 0.9326590464000001
+            },
+            "1499539341_0": {
+              "max_bin_occupancy_percent": 2.422913281,
+              "mean_occupancy_percent": 0.9460598171999999
+            },
+            "421403853_0": {
+              "max_bin_occupancy_percent": 10.087873426,
+              "mean_occupancy_percent": 5.9168001949999995
+            },
+            "421403853_1": {
+              "max_bin_occupancy_percent": 5.492216204,
+              "mean_occupancy_percent": 3.6276338437999995
+            },
+            "421403853_2": {
+              "max_bin_occupancy_percent": 3.69304193,
+              "mean_occupancy_percent": 1.8746291816
+            },
+            "421569486_0": {
+              "max_bin_occupancy_percent": 1.901725089,
+              "mean_occupancy_percent": 1.084722719
+            },
+            "421569486_1": {
+              "max_bin_occupancy_percent": 5.593625038,
+              "mean_occupancy_percent": 4.0409960834000005
+            },
+            "421569486_2": {
+              "max_bin_occupancy_percent": 4.220350628,
+              "mean_occupancy_percent": 2.1509755405999997
+            },
+            "422535937_0": {
+              "max_bin_occupancy_percent": 1.620842575,
+              "mean_occupancy_percent": 0.9691019276000001
+            },
+            "422535937_1": {
+              "max_bin_occupancy_percent": 2.608046838,
+              "mean_occupancy_percent": 1.0435847081999998
+            },
+            "572160831_0": {
+              "max_bin_occupancy_percent": 3.507262658,
+              "mean_occupancy_percent": 1.8155169025999998
+            },
+            "572160831_1": {
+              "max_bin_occupancy_percent": 5.291948638,
+              "mean_occupancy_percent": 3.8980939274
+            },
+            "572160831_2": {
+              "max_bin_occupancy_percent": 2.954865924,
+              "mean_occupancy_percent": 1.9371260372000003
+            },
+            "723290325_0": {
+              "max_bin_occupancy_percent": 3.62840499,
+              "mean_occupancy_percent": 1.6911464172
+            },
+            "723290325_1": {
+              "max_bin_occupancy_percent": 3.392257524,
+              "mean_occupancy_percent": 1.6384922306
+            },
+            "723290326_0": {
+              "max_bin_occupancy_percent": 4.375913865,
+              "mean_occupancy_percent": 2.2026949258000004
+            },
+            "730228873_0": {
+              "max_bin_occupancy_percent": 2.461777645,
+              "mean_occupancy_percent": 1.2007978316
+            },
+            "730228873_1": {
+              "max_bin_occupancy_percent": 10.312556377,
+              "mean_occupancy_percent": 6.3816279004
+            }
+          },
+          "reference": {
+            "first_edge_entries": 12,
+            "halting_share": 0.0,
+            "halting_vehicle_s": 0.0,
+            "last_edge_discharges": 19,
+            "sampled_vehicle_s": 641.963010113,
+            "weighted_speed_mps": 17.296604737898978
+          },
+          "reference_passage_counts": {
+            "entry_not_witnessed_by_cutoff": 11,
+            "incomplete_after_witnessed_entry": 1,
+            "intended_corridor_users": 99,
+            "physical_exit_outside_window": 33,
+            "undeparted_by_cutoff": 46,
+            "valid_full_passages_in_window": 8
+          },
+          "upstream_event": {
+            "first_edge_entries": 6,
+            "halting_share": 0.05260703575732529,
+            "halting_vehicle_s": 17.0,
+            "last_edge_discharges": 20,
+            "sampled_vehicle_s": 323.150691828,
+            "weighted_speed_mps": 13.583297505372535
+          },
+          "upstream_reference": {
+            "first_edge_entries": 0,
+            "halting_share": 0.0,
+            "halting_vehicle_s": 0.0,
+            "last_edge_discharges": 11,
+            "sampled_vehicle_s": 20.431367501,
+            "weighted_speed_mps": 19.61885321678424
+          }
+        }
+      },
+      "criteria": {
+        "paired_duration": false,
+        "paired_passage_support": true,
+        "relative_speed": false
+      },
+      "cutoff_s": 2040,
+      "draw": "pilot01",
+      "event_speed_ratio": 0.9733547313837755,
+      "pairing": {
+        "event": {
+          "matched_passages": [
+            {
+              "R_s": 121.0,
+              "U_s": 220.0,
+              "id": "2162"
+            },
+            {
+              "R_s": 111.0,
+              "U_s": 191.0,
+              "id": "2286"
+            },
+            {
+              "R_s": 162.0,
+              "U_s": 141.0,
+              "id": "2292"
+            },
+            {
+              "R_s": 110.0,
+              "U_s": 141.0,
+              "id": "2369"
+            },
+            {
+              "R_s": 200.0,
+              "U_s": 153.0,
+              "id": "2384"
+            },
+            {
+              "R_s": 183.0,
+              "U_s": 173.0,
+              "id": "2402"
+            },
+            {
+              "R_s": 208.0,
+              "U_s": 161.0,
+              "id": "2507"
+            },
+            {
+              "R_s": 228.0,
+              "U_s": 136.0,
+              "id": "2514"
+            },
+            {
+              "R_s": 109.0,
+              "U_s": 197.0,
+              "id": "2538"
+            },
+            {
+              "R_s": 174.0,
+              "U_s": 165.0,
+              "id": "2547"
+            },
+            {
+              "R_s": 137.0,
+              "U_s": 153.0,
+              "id": "2665"
+            },
+            {
+              "R_s": 128.0,
+              "U_s": 206.0,
+              "id": "2681"
+            },
+            {
+              "R_s": 260.0,
+              "U_s": 195.0,
+              "id": "2781"
+            },
+            {
+              "R_s": 106.0,
+              "U_s": 220.0,
+              "id": "2816"
+            }
+          ],
+          "median_paired_increase_s": 3.5,
+          "shared_passages": 14,
+          "valid_R": 14,
+          "valid_U": 20
+        },
+        "reference": {
+          "matched_passages": [
+            {
+              "R_s": 53.0,
+              "U_s": 53.0,
+              "id": "2379"
+            },
+            {
+              "R_s": 56.0,
+              "U_s": 54.0,
+              "id": "2517"
+            },
+            {
+              "R_s": 54.0,
+              "U_s": 53.0,
+              "id": "2612"
+            },
+            {
+              "R_s": 52.0,
+              "U_s": 54.0,
+              "id": "2616"
+            },
+            {
+              "R_s": 57.0,
+              "U_s": 60.0,
+              "id": "2675"
+            },
+            {
+              "R_s": 66.0,
+              "U_s": 59.0,
+              "id": "2719"
+            },
+            {
+              "R_s": 58.0,
+              "U_s": 58.0,
+              "id": "2800"
+            },
+            {
+              "R_s": 69.0,
+              "U_s": 69.0,
+              "id": "2862"
+            }
+          ],
+          "median_paired_increase_s": 0.0,
+          "shared_passages": 8,
+          "valid_R": 8,
+          "valid_U": 8
+        }
+      },
+      "qualifies": false
+    },
+    {
+      "arms": {
+        "R": {
+          "event": {
+            "first_edge_entries": 24,
+            "halting_share": 0.33963732278635456,
+            "halting_vehicle_s": 945.0,
+            "last_edge_discharges": 43,
+            "sampled_vehicle_s": 2782.3797227210002,
+            "weighted_speed_mps": 9.874249431900038
+          },
+          "event_passage_counts": {
+            "entry_not_witnessed_by_cutoff": 16,
+            "incomplete_after_witnessed_entry": 5,
+            "intended_corridor_users": 186,
+            "physical_exit_outside_window": 40,
+            "undeparted_by_cutoff": 110,
+            "valid_full_passages_in_window": 15
+          },
+          "lane_occupancies": {
+            "1111195675_0": {
+              "max_bin_occupancy_percent": 62.167916838,
+              "mean_occupancy_percent": 38.96615008679999
+            },
+            "1111195675_1": {
+              "max_bin_occupancy_percent": 66.017494382,
+              "mean_occupancy_percent": 42.567502535799996
+            },
+            "1111195675_2": {
+              "max_bin_occupancy_percent": 45.754264243,
+              "mean_occupancy_percent": 33.8964940642
+            },
+            "1111195677_0": {
+              "max_bin_occupancy_percent": 23.041856734,
+              "mean_occupancy_percent": 13.5447128214
+            },
+            "1111195677_1": {
+              "max_bin_occupancy_percent": 49.182797176,
+              "mean_occupancy_percent": 21.4984411594
+            },
+            "1111195677_2": {
+              "max_bin_occupancy_percent": 36.232903558,
+              "mean_occupancy_percent": 9.374496063
+            },
+            "1111195678_0": {
+              "max_bin_occupancy_percent": 75.953700739,
+              "mean_occupancy_percent": 32.9417466662
+            },
+            "1111195678_1": {
+              "max_bin_occupancy_percent": 58.893719733,
+              "mean_occupancy_percent": 33.887694020199994
+            },
+            "1111195678_2": {
+              "max_bin_occupancy_percent": 38.422287375,
+              "mean_occupancy_percent": 16.45464775
+            },
+            "1111195681_0": {
+              "max_bin_occupancy_percent": 8.611772368,
+              "mean_occupancy_percent": 6.8506438666000005
+            },
+            "1111195681_1": {
+              "max_bin_occupancy_percent": 1.092069583,
+              "mean_occupancy_percent": 0.48094365539999995
+            },
+            "1111195681_2": {
+              "max_bin_occupancy_percent": 0.533593653,
+              "mean_occupancy_percent": 0.10671873059999998
+            },
+            "1499524670_0": {
+              "max_bin_occupancy_percent": 1.379282854,
+              "mean_occupancy_percent": 0.38032033319999997
+            },
+            "1499524670_1": {
+              "max_bin_occupancy_percent": 1.821655395,
+              "mean_occupancy_percent": 0.364331079
+            },
+            "1499528646_0": {
+              "max_bin_occupancy_percent": 1.231482418,
+              "mean_occupancy_percent": 0.7805259319999999
+            },
+            "1499528647_0": {
+              "max_bin_occupancy_percent": 1.933034175,
+              "mean_occupancy_percent": 0.9408460018
+            },
+            "1499528648_0": {
+              "max_bin_occupancy_percent": 2.341402463,
+              "mean_occupancy_percent": 1.0650418138000002
+            },
+            "1499528649_0": {
+              "max_bin_occupancy_percent": 2.074157841,
+              "mean_occupancy_percent": 0.8959730445999999
+            },
+            "1499528650_0": {
+              "max_bin_occupancy_percent": 2.006137945,
+              "mean_occupancy_percent": 0.8885344348
+            },
+            "1499528651_0": {
+              "max_bin_occupancy_percent": 2.909028323,
+              "mean_occupancy_percent": 1.3372608921999998
+            },
+            "1499528652_0": {
+              "max_bin_occupancy_percent": 1.603518163,
+              "mean_occupancy_percent": 0.8729839979999999
+            },
+            "1499528653_0": {
+              "max_bin_occupancy_percent": 1.24519272,
+              "mean_occupancy_percent": 0.8545459387999998
+            },
+            "1499528654_0": {
+              "max_bin_occupancy_percent": 1.723795083,
+              "mean_occupancy_percent": 1.2353283493999998
+            },
+            "1499528655_0": {
+              "max_bin_occupancy_percent": 1.456399336,
+              "mean_occupancy_percent": 1.0611980902
+            },
+            "1499528656_0": {
+              "max_bin_occupancy_percent": 1.726085055,
+              "mean_occupancy_percent": 1.0526417101999999
+            },
+            "1499528657_0": {
+              "max_bin_occupancy_percent": 1.718760175,
+              "mean_occupancy_percent": 1.0401577052000002
+            },
+            "1499528658_0": {
+              "max_bin_occupancy_percent": 1.808895624,
+              "mean_occupancy_percent": 1.0826138886
+            },
+            "1499528659_0": {
+              "max_bin_occupancy_percent": 1.595466526,
+              "mean_occupancy_percent": 0.8674237063999999
+            },
+            "1499530092_0": {
+              "max_bin_occupancy_percent": 3.465009326,
+              "mean_occupancy_percent": 1.8298275268000002
+            },
+            "1499530092_1": {
+              "max_bin_occupancy_percent": 0.509361012,
+              "mean_occupancy_percent": 0.10187220239999999
+            },
+            "1499530092_2": {
+              "max_bin_occupancy_percent": 0.586054875,
+              "mean_occupancy_percent": 0.117210975
+            },
+            "1499537416_0": {
+              "max_bin_occupancy_percent": 0.936680483,
+              "mean_occupancy_percent": 0.1873360966
+            },
+            "1499538179_0": {
+              "max_bin_occupancy_percent": 0.611532823,
+              "mean_occupancy_percent": 0.12233882680000001
+            },
+            "1499538179_1": {
+              "max_bin_occupancy_percent": 2.292124559,
+              "mean_occupancy_percent": 0.46518931480000003
+            },
+            "1499538973_0": {
+              "max_bin_occupancy_percent": 3.795672823,
+              "mean_occupancy_percent": 1.9614468626
+            },
+            "1499538988_0": {
+              "max_bin_occupancy_percent": 5.819673702,
+              "mean_occupancy_percent": 3.403414588
+            },
+            "1499538988_1": {
+              "max_bin_occupancy_percent": 0.280437881,
+              "mean_occupancy_percent": 0.056087576199999996
+            },
+            "1499538989_0": {
+              "max_bin_occupancy_percent": 3.903664786,
+              "mean_occupancy_percent": 2.6553341896
+            },
+            "1499538989_1": {
+              "max_bin_occupancy_percent": 0.412103723,
+              "mean_occupancy_percent": 0.15120172619999997
+            },
+            "1499539340_0": {
+              "max_bin_occupancy_percent": 1.325925476,
+              "mean_occupancy_percent": 0.8486389344
+            },
+            "1499539340_1": {
+              "max_bin_occupancy_percent": 0.394049955,
+              "mean_occupancy_percent": 0.07880999100000001
+            },
+            "1499539341_0": {
+              "max_bin_occupancy_percent": 1.252976428,
+              "mean_occupancy_percent": 0.800091639
+            },
+            "1499539341_1": {
+              "max_bin_occupancy_percent": 1.874148284,
+              "mean_occupancy_percent": 0.3748296568
+            },
+            "421403853_0": {
+              "max_bin_occupancy_percent": 4.641193627,
+              "mean_occupancy_percent": 3.3967386425999995
+            },
+            "421403853_1": {
+              "max_bin_occupancy_percent": 2.818320144,
+              "mean_occupancy_percent": 1.1948052186
+            },
+            "421403853_2": {
+              "max_bin_occupancy_percent": 0.862923105,
+              "mean_occupancy_percent": 0.49822611859999993
+            },
+            "421569486_0": {
+              "max_bin_occupancy_percent": 6.828522074,
+              "mean_occupancy_percent": 5.782436324
+            },
+            "421569486_1": {
+              "max_bin_occupancy_percent": 1.10820298,
+              "mean_occupancy_percent": 0.7250404812
+            },
+            "421569486_2": {
+              "max_bin_occupancy_percent": 0.588146822,
+              "mean_occupancy_percent": 0.11762936439999999
+            },
+            "422535937_0": {
+              "max_bin_occupancy_percent": 2.111425456,
+              "mean_occupancy_percent": 0.9622616062000001
+            },
+            "422535937_1": {
+              "max_bin_occupancy_percent": 2.107289326,
+              "mean_occupancy_percent": 1.0396037558
+            },
+            "572160831_0": {
+              "max_bin_occupancy_percent": 8.128537134,
+              "mean_occupancy_percent": 6.4911095020000005
+            },
+            "572160831_1": {
+              "max_bin_occupancy_percent": 1.679349738,
+              "mean_occupancy_percent": 1.022855425
+            },
+            "572160831_2": {
+              "max_bin_occupancy_percent": 0.505655233,
+              "mean_occupancy_percent": 0.10113104660000001
+            },
+            "723290325_0": {
+              "max_bin_occupancy_percent": 3.516949696,
+              "mean_occupancy_percent": 1.5774777942
+            },
+            "723290325_1": {
+              "max_bin_occupancy_percent": 3.286756446,
+              "mean_occupancy_percent": 1.986323409
+            },
+            "723290326_0": {
+              "max_bin_occupancy_percent": 4.364496818,
+              "mean_occupancy_percent": 2.1903004100000003
+            },
+            "730228873_0": {
+              "max_bin_occupancy_percent": 2.020465596,
+              "mean_occupancy_percent": 1.1149883308
+            },
+            "730228873_1": {
+              "max_bin_occupancy_percent": 9.597232419,
+              "mean_occupancy_percent": 5.218247850400001
+            }
+          },
+          "reference": {
+            "first_edge_entries": 12,
+            "halting_share": 0.0,
+            "halting_vehicle_s": 0.0,
+            "last_edge_discharges": 19,
+            "sampled_vehicle_s": 626.398425886,
+            "weighted_speed_mps": 17.419878651684026
+          },
+          "reference_passage_counts": {
+            "entry_not_witnessed_by_cutoff": 7,
+            "intended_corridor_users": 99,
+            "physical_exit_outside_window": 19,
+            "undeparted_by_cutoff": 65,
+            "valid_full_passages_in_window": 8
+          },
+          "upstream_event": {
+            "first_edge_entries": 4,
+            "halting_share": 0.11098337444308684,
+            "halting_vehicle_s": 28.0,
+            "last_edge_discharges": 17,
+            "sampled_vehicle_s": 252.290040202,
+            "weighted_speed_mps": 14.962864292461267
+          },
+          "upstream_reference": {
+            "first_edge_entries": 1,
+            "halting_share": 0.0,
+            "halting_vehicle_s": 0.0,
+            "last_edge_discharges": 11,
+            "sampled_vehicle_s": 24.950147087,
+            "weighted_speed_mps": 17.711719231523464
+          }
+        },
+        "U": {
+          "event": {
+            "first_edge_entries": 26,
+            "halting_share": 0.2064949956684162,
+            "halting_vehicle_s": 809.0,
+            "last_edge_discharges": 36,
+            "sampled_vehicle_s": 3917.770488245,
+            "weighted_speed_mps": 6.214033238216058
+          },
+          "event_passage_counts": {
+            "entry_not_witnessed_by_cutoff": 16,
+            "incomplete_after_witnessed_entry": 10,
+            "intended_corridor_users": 186,
+            "physical_exit_outside_window": 40,
+            "undeparted_by_cutoff": 110,
+            "valid_full_passages_in_window": 10
+          },
+          "lane_occupancies": {
+            "1111195675_0": {
+              "max_bin_occupancy_percent": 58.985791505,
+              "mean_occupancy_percent": 36.7457519148
+            },
+            "1111195675_1": {
+              "max_bin_occupancy_percent": 64.315599585,
+              "mean_occupancy_percent": 41.50085554060001
+            },
+            "1111195675_2": {
+              "max_bin_occupancy_percent": 61.869855171,
+              "mean_occupancy_percent": 37.8830706876
+            },
+            "1111195677_0": {
+              "max_bin_occupancy_percent": 19.037136727,
+              "mean_occupancy_percent": 10.4835377298
+            },
+            "1111195677_1": {
+              "max_bin_occupancy_percent": 24.535008341,
+              "mean_occupancy_percent": 11.480644395399999
+            },
+            "1111195677_2": {
+              "max_bin_occupancy_percent": 5.117177521,
+              "mean_occupancy_percent": 2.6001735083999997
+            },
+            "1111195678_0": {
+              "max_bin_occupancy_percent": 63.309860288,
+              "mean_occupancy_percent": 41.7535663334
+            },
+            "1111195678_1": {
+              "max_bin_occupancy_percent": 46.924070322,
+              "mean_occupancy_percent": 24.419932191199997
+            },
+            "1111195678_2": {
+              "max_bin_occupancy_percent": 42.829419674,
+              "mean_occupancy_percent": 12.3353286336
+            },
+            "1111195681_0": {
+              "max_bin_occupancy_percent": 6.596609914,
+              "mean_occupancy_percent": 3.9633268758
+            },
+            "1111195681_1": {
+              "max_bin_occupancy_percent": 4.768966534,
+              "mean_occupancy_percent": 2.4261822818
+            },
+            "1111195681_2": {
+              "max_bin_occupancy_percent": 2.723390835,
+              "mean_occupancy_percent": 1.0634629734
+            },
+            "1499524670_0": {
+              "max_bin_occupancy_percent": 1.358994596,
+              "mean_occupancy_percent": 0.3835527072
+            },
+            "1499524670_1": {
+              "max_bin_occupancy_percent": 1.643095113,
+              "mean_occupancy_percent": 0.3286190226
+            },
+            "1499528646_0": {
+              "max_bin_occupancy_percent": 1.142222155,
+              "mean_occupancy_percent": 0.6960581490000001
+            },
+            "1499528647_0": {
+              "max_bin_occupancy_percent": 1.952533935,
+              "mean_occupancy_percent": 0.8564761759999999
+            },
+            "1499528648_0": {
+              "max_bin_occupancy_percent": 2.540960575,
+              "mean_occupancy_percent": 1.017035881
+            },
+            "1499528649_0": {
+              "max_bin_occupancy_percent": 2.451546615,
+              "mean_occupancy_percent": 0.8804376167999999
+            },
+            "1499528650_0": {
+              "max_bin_occupancy_percent": 2.286215921,
+              "mean_occupancy_percent": 0.9231130383999999
+            },
+            "1499528651_0": {
+              "max_bin_occupancy_percent": 3.487479654,
+              "mean_occupancy_percent": 1.3790238772
+            },
+            "1499528652_0": {
+              "max_bin_occupancy_percent": 1.645414182,
+              "mean_occupancy_percent": 0.7959957322000001
+            },
+            "1499528653_0": {
+              "max_bin_occupancy_percent": 1.091030282,
+              "mean_occupancy_percent": 0.8207958004
+            },
+            "1499528654_0": {
+              "max_bin_occupancy_percent": 1.976275819,
+              "mean_occupancy_percent": 1.214172418
+            },
+            "1499528655_0": {
+              "max_bin_occupancy_percent": 1.252697458,
+              "mean_occupancy_percent": 1.0179017822
+            },
+            "1499528656_0": {
+              "max_bin_occupancy_percent": 1.795142064,
+              "mean_occupancy_percent": 0.9972645227999999
+            },
+            "1499528657_0": {
+              "max_bin_occupancy_percent": 1.812611259,
+              "mean_occupancy_percent": 0.9987604356
+            },
+            "1499528658_0": {
+              "max_bin_occupancy_percent": 1.824298333,
+              "mean_occupancy_percent": 1.0354503354
+            },
+            "1499528659_0": {
+              "max_bin_occupancy_percent": 1.827026608,
+              "mean_occupancy_percent": 0.8265067002
+            },
+            "1499530092_0": {
+              "max_bin_occupancy_percent": 5.785058282,
+              "mean_occupancy_percent": 2.1481667928
+            },
+            "1499530092_1": {
+              "max_bin_occupancy_percent": 1.023846355,
+              "mean_occupancy_percent": 0.3596950654
+            },
+            "1499530092_2": {
+              "max_bin_occupancy_percent": 0.596840046,
+              "mean_occupancy_percent": 0.19205405939999998
+            },
+            "1499537416_0": {
+              "max_bin_occupancy_percent": 0.882847777,
+              "mean_occupancy_percent": 0.1765695554
+            },
+            "1499538179_0": {
+              "max_bin_occupancy_percent": 0.576157043,
+              "mean_occupancy_percent": 0.11556268640000002
+            },
+            "1499538179_1": {
+              "max_bin_occupancy_percent": 2.308959672,
+              "mean_occupancy_percent": 0.61590271
+            },
+            "1499538973_0": {
+              "max_bin_occupancy_percent": 2.91326002,
+              "mean_occupancy_percent": 1.7586505695999999
+            },
+            "1499538988_0": {
+              "max_bin_occupancy_percent": 9.613992216,
+              "mean_occupancy_percent": 5.6571783454
+            },
+            "1499538988_1": {
+              "max_bin_occupancy_percent": 2.487712454,
+              "mean_occupancy_percent": 1.2669919716
+            },
+            "1499538989_0": {
+              "max_bin_occupancy_percent": 2.006060063,
+              "mean_occupancy_percent": 1.3272372607999998
+            },
+            "1499538989_1": {
+              "max_bin_occupancy_percent": 4.036216249,
+              "mean_occupancy_percent": 2.6670886232
+            },
+            "1499538989_2": {
+              "max_bin_occupancy_percent": 2.404680995,
+              "mean_occupancy_percent": 1.5628063166
+            },
+            "1499539340_0": {
+              "max_bin_occupancy_percent": 1.281518539,
+              "mean_occupancy_percent": 0.7660915762
+            },
+            "1499539340_1": {
+              "max_bin_occupancy_percent": 0.421614832,
+              "mean_occupancy_percent": 0.08432296639999999
+            },
+            "1499539341_0": {
+              "max_bin_occupancy_percent": 1.146278095,
+              "mean_occupancy_percent": 0.7381592118
+            },
+            "1499539341_1": {
+              "max_bin_occupancy_percent": 1.837392151,
+              "mean_occupancy_percent": 0.3674784302
+            },
+            "421403853_0": {
+              "max_bin_occupancy_percent": 7.23973008,
+              "mean_occupancy_percent": 3.8986906324000006
+            },
+            "421403853_1": {
+              "max_bin_occupancy_percent": 2.824611811,
+              "mean_occupancy_percent": 2.3188765399999998
+            },
+            "421403853_2": {
+              "max_bin_occupancy_percent": 1.112618021,
+              "mean_occupancy_percent": 0.7129189254
+            },
+            "421569486_0": {
+              "max_bin_occupancy_percent": 4.810714093,
+              "mean_occupancy_percent": 2.4305616577999998
+            },
+            "421569486_1": {
+              "max_bin_occupancy_percent": 4.415827473,
+              "mean_occupancy_percent": 2.7499175918
+            },
+            "421569486_2": {
+              "max_bin_occupancy_percent": 3.260118859,
+              "mean_occupancy_percent": 1.6857338696
+            },
+            "422535937_0": {
+              "max_bin_occupancy_percent": 2.187627474,
+              "mean_occupancy_percent": 0.9825088690000001
+            },
+            "422535937_1": {
+              "max_bin_occupancy_percent": 2.089732506,
+              "mean_occupancy_percent": 0.9467593072
+            },
+            "572160831_0": {
+              "max_bin_occupancy_percent": 4.702098683,
+              "mean_occupancy_percent": 1.8235294003999998
+            },
+            "572160831_1": {
+              "max_bin_occupancy_percent": 4.779242794,
+              "mean_occupancy_percent": 3.1142695035999997
+            },
+            "572160831_2": {
+              "max_bin_occupancy_percent": 4.071380896,
+              "mean_occupancy_percent": 1.9357681546
+            },
+            "723290325_0": {
+              "max_bin_occupancy_percent": 3.686964462,
+              "mean_occupancy_percent": 1.6126994412000002
+            },
+            "723290325_1": {
+              "max_bin_occupancy_percent": 3.141409597,
+              "mean_occupancy_percent": 1.8165568664
+            },
+            "723290326_0": {
+              "max_bin_occupancy_percent": 4.328772566,
+              "mean_occupancy_percent": 1.9888803981999998
+            },
+            "730228873_0": {
+              "max_bin_occupancy_percent": 1.666692437,
+              "mean_occupancy_percent": 0.9212631800000001
+            },
+            "730228873_1": {
+              "max_bin_occupancy_percent": 11.463464158,
+              "mean_occupancy_percent": 5.071953495400001
+            }
+          },
+          "reference": {
+            "first_edge_entries": 11,
+            "halting_share": 0.0,
+            "halting_vehicle_s": 0.0,
+            "last_edge_discharges": 18,
+            "sampled_vehicle_s": 603.309598215,
+            "weighted_speed_mps": 16.734496503288703
+          },
+          "reference_passage_counts": {
+            "entry_not_witnessed_by_cutoff": 8,
+            "intended_corridor_users": 99,
+            "physical_exit_outside_window": 19,
+            "undeparted_by_cutoff": 65,
+            "valid_full_passages_in_window": 7
+          },
+          "upstream_event": {
+            "first_edge_entries": 4,
+            "halting_share": 0.10582263443200886,
+            "halting_vehicle_s": 32.0,
+            "last_edge_discharges": 17,
+            "sampled_vehicle_s": 302.392774209,
+            "weighted_speed_mps": 12.810075075486546
+          },
+          "upstream_reference": {
+            "first_edge_entries": 1,
+            "halting_share": 0.0,
+            "halting_vehicle_s": 0.0,
+            "last_edge_discharges": 10,
+            "sampled_vehicle_s": 23.031457562,
+            "weighted_speed_mps": 17.60505165206563
+          }
+        }
+      },
+      "criteria": {
+        "paired_duration": true,
+        "paired_passage_support": true,
+        "relative_speed": true
+      },
+      "cutoff_s": 1440,
+      "draw": "pilot02",
+      "event_speed_ratio": 0.629317021113607,
+      "pairing": {
+        "event": {
+          "matched_passages": [
+            {
+              "R_s": 102.0,
+              "U_s": 139.0,
+              "id": "1389"
+            },
+            {
+              "R_s": 113.0,
+              "U_s": 149.0,
+              "id": "1418"
+            },
+            {
+              "R_s": 82.0,
+              "U_s": 162.0,
+              "id": "1472"
+            },
+            {
+              "R_s": 121.0,
+              "U_s": 174.0,
+              "id": "1493"
+            },
+            {
+              "R_s": 130.0,
+              "U_s": 147.0,
+              "id": "1509"
+            },
+            {
+              "R_s": 101.0,
+              "U_s": 129.0,
+              "id": "1520"
+            },
+            {
+              "R_s": 109.0,
+              "U_s": 128.0,
+              "id": "1526"
+            },
+            {
+              "R_s": 92.0,
+              "U_s": 132.0,
+              "id": "1618"
+            },
+            {
+              "R_s": 109.0,
+              "U_s": 131.0,
+              "id": "1704"
+            },
+            {
+              "R_s": 101.0,
+              "U_s": 145.0,
+              "id": "1892"
+            }
+          ],
+          "median_paired_increase_s": 36.5,
+          "shared_passages": 10,
+          "valid_R": 15,
+          "valid_U": 10
+        },
+        "reference": {
+          "matched_passages": [
+            {
+              "R_s": 55.0,
+              "U_s": 56.0,
+              "id": "1078"
+            },
+            {
+              "R_s": 56.0,
+              "U_s": 56.0,
+              "id": "1296"
+            },
+            {
+              "R_s": 62.0,
+              "U_s": 66.0,
+              "id": "1517"
+            },
+            {
+              "R_s": 52.0,
+              "U_s": 54.0,
+              "id": "1528"
+            },
+            {
+              "R_s": 52.0,
+              "U_s": 63.0,
+              "id": "1570"
+            },
+            {
+              "R_s": 58.0,
+              "U_s": 58.0,
+              "id": "1620"
+            },
+            {
+              "R_s": 54.0,
+              "U_s": 66.0,
+              "id": "1745"
+            }
+          ],
+          "median_paired_increase_s": 2.0,
+          "shared_passages": 7,
+          "valid_R": 8,
+          "valid_U": 7
+        }
+      },
+      "qualifies": true
+    },
+    {
+      "arms": {
+        "R": {
+          "event": {
+            "first_edge_entries": 29,
+            "halting_share": 0.5923834666487479,
+            "halting_vehicle_s": 2999.302284259,
+            "last_edge_discharges": 33,
+            "sampled_vehicle_s": 5063.109376139,
+            "weighted_speed_mps": 4.049449852911532
+          },
+          "event_passage_counts": {
+            "entry_not_witnessed_by_cutoff": 13,
+            "incomplete_after_witnessed_entry": 13,
+            "intended_corridor_users": 186,
+            "physical_exit_outside_window": 71,
+            "undeparted_by_cutoff": 75,
+            "valid_full_passages_in_window": 14
+          },
+          "lane_occupancies": {
+            "1111195675_0": {
+              "max_bin_occupancy_percent": 64.156730128,
+              "mean_occupancy_percent": 44.297922412
+            },
+            "1111195675_1": {
+              "max_bin_occupancy_percent": 68.439481903,
+              "mean_occupancy_percent": 51.82241076100001
+            },
+            "1111195675_2": {
+              "max_bin_occupancy_percent": 61.21287752,
+              "mean_occupancy_percent": 44.264096454800004
+            },
+            "1111195677_0": {
+              "max_bin_occupancy_percent": 52.496094947,
+              "mean_occupancy_percent": 20.646877751799998
+            },
+            "1111195677_1": {
+              "max_bin_occupancy_percent": 51.601173705,
+              "mean_occupancy_percent": 20.35377555
+            },
+            "1111195677_2": {
+              "max_bin_occupancy_percent": 55.661306457,
+              "mean_occupancy_percent": 15.911605659000001
+            },
+            "1111195678_0": {
+              "max_bin_occupancy_percent": 80.417411071,
+              "mean_occupancy_percent": 48.6453947974
+            },
+            "1111195678_1": {
+              "max_bin_occupancy_percent": 72.730359826,
+              "mean_occupancy_percent": 27.076065560799996
+            },
+            "1111195678_2": {
+              "max_bin_occupancy_percent": 71.916003155,
+              "mean_occupancy_percent": 33.658946356600005
+            },
+            "1111195681_0": {
+              "max_bin_occupancy_percent": 7.53868364,
+              "mean_occupancy_percent": 4.9107365148
+            },
+            "1111195681_1": {
+              "max_bin_occupancy_percent": 1.876277585,
+              "mean_occupancy_percent": 0.8420013496
+            },
+            "1499524670_0": {
+              "max_bin_occupancy_percent": 0.632094357,
+              "mean_occupancy_percent": 0.3471940058
+            },
+            "1499524670_1": {
+              "max_bin_occupancy_percent": 0.732027171,
+              "mean_occupancy_percent": 0.35924889899999995
+            },
+            "1499528646_0": {
+              "max_bin_occupancy_percent": 3.028029539,
+              "mean_occupancy_percent": 1.1715104978
+            },
+            "1499528647_0": {
+              "max_bin_occupancy_percent": 3.921640935,
+              "mean_occupancy_percent": 1.4580743688
+            },
+            "1499528648_0": {
+              "max_bin_occupancy_percent": 2.632508119,
+              "mean_occupancy_percent": 1.1099674448
+            },
+            "1499528649_0": {
+              "max_bin_occupancy_percent": 2.209311532,
+              "mean_occupancy_percent": 1.3465966922
+            },
+            "1499528650_0": {
+              "max_bin_occupancy_percent": 1.735455115,
+              "mean_occupancy_percent": 1.0471142802
+            },
+            "1499528651_0": {
+              "max_bin_occupancy_percent": 3.444802012,
+              "mean_occupancy_percent": 1.4320527991999998
+            },
+            "1499528652_0": {
+              "max_bin_occupancy_percent": 2.72012441,
+              "mean_occupancy_percent": 1.1155494921999998
+            },
+            "1499528653_0": {
+              "max_bin_occupancy_percent": 2.52928803,
+              "mean_occupancy_percent": 1.265706947
+            },
+            "1499528654_0": {
+              "max_bin_occupancy_percent": 2.65961621,
+              "mean_occupancy_percent": 1.3648869674000002
+            },
+            "1499528655_0": {
+              "max_bin_occupancy_percent": 2.52563404,
+              "mean_occupancy_percent": 1.1670341556
+            },
+            "1499528656_0": {
+              "max_bin_occupancy_percent": 3.141907118,
+              "mean_occupancy_percent": 1.7169933206
+            },
+            "1499528657_0": {
+              "max_bin_occupancy_percent": 2.524330607,
+              "mean_occupancy_percent": 1.0069067558
+            },
+            "1499528658_0": {
+              "max_bin_occupancy_percent": 2.537402407,
+              "mean_occupancy_percent": 1.0141311406
+            },
+            "1499528659_0": {
+              "max_bin_occupancy_percent": 3.042890395,
+              "mean_occupancy_percent": 1.2324360772
+            },
+            "1499530092_0": {
+              "max_bin_occupancy_percent": 3.334965956,
+              "mean_occupancy_percent": 2.2468029554
+            },
+            "1499530092_1": {
+              "max_bin_occupancy_percent": 1.374322234,
+              "mean_occupancy_percent": 0.6493511228000001
+            },
+            "1499530092_2": {
+              "max_bin_occupancy_percent": 0.348359591,
+              "mean_occupancy_percent": 0.12670650860000002
+            },
+            "1499538973_0": {
+              "max_bin_occupancy_percent": 3.445966538,
+              "mean_occupancy_percent": 2.466934058
+            },
+            "1499538973_2": {
+              "max_bin_occupancy_percent": 0.67025684,
+              "mean_occupancy_percent": 0.13405136799999998
+            },
+            "1499538988_0": {
+              "max_bin_occupancy_percent": 4.199206224,
+              "mean_occupancy_percent": 2.511436711
+            },
+            "1499538989_0": {
+              "max_bin_occupancy_percent": 2.781577568,
+              "mean_occupancy_percent": 1.5508406921999998
+            },
+            "1499538989_1": {
+              "max_bin_occupancy_percent": 0.688443236,
+              "mean_occupancy_percent": 0.20143610899999997
+            },
+            "1499539340_0": {
+              "max_bin_occupancy_percent": 3.066289365,
+              "mean_occupancy_percent": 1.1521487562
+            },
+            "1499539341_0": {
+              "max_bin_occupancy_percent": 2.998980216,
+              "mean_occupancy_percent": 1.0812503762
+            },
+            "421403853_0": {
+              "max_bin_occupancy_percent": 11.851711301,
+              "mean_occupancy_percent": 8.851851324400002
+            },
+            "421403853_1": {
+              "max_bin_occupancy_percent": 8.332755712,
+              "mean_occupancy_percent": 6.0781752986
+            },
+            "421403853_2": {
+              "max_bin_occupancy_percent": 7.165132634,
+              "mean_occupancy_percent": 4.6377211924
+            },
+            "421569486_0": {
+              "max_bin_occupancy_percent": 4.573716641,
+              "mean_occupancy_percent": 3.3481141682
+            },
+            "421569486_1": {
+              "max_bin_occupancy_percent": 2.180671695,
+              "mean_occupancy_percent": 0.7351804984
+            },
+            "422535937_0": {
+              "max_bin_occupancy_percent": 1.146115491,
+              "mean_occupancy_percent": 0.7550991804
+            },
+            "422535937_1": {
+              "max_bin_occupancy_percent": 3.080974753,
+              "mean_occupancy_percent": 0.9392422536
+            },
+            "572160831_0": {
+              "max_bin_occupancy_percent": 6.281179232,
+              "mean_occupancy_percent": 5.1277955356
+            },
+            "572160831_1": {
+              "max_bin_occupancy_percent": 1.825560133,
+              "mean_occupancy_percent": 0.8707276404000001
+            },
+            "723290325_0": {
+              "max_bin_occupancy_percent": 1.884299375,
+              "mean_occupancy_percent": 1.1174787112000002
+            },
+            "723290325_1": {
+              "max_bin_occupancy_percent": 4.974117159,
+              "mean_occupancy_percent": 1.6773671298
+            },
+            "723290326_0": {
+              "max_bin_occupancy_percent": 6.632205759,
+              "mean_occupancy_percent": 2.0920675946
+            },
+            "730228873_0": {
+              "max_bin_occupancy_percent": 1.816932394,
+              "mean_occupancy_percent": 1.1820727521999999
+            },
+            "730228873_1": {
+              "max_bin_occupancy_percent": 14.168091246,
+              "mean_occupancy_percent": 5.2268436254
+            }
+          },
+          "reference": {
+            "first_edge_entries": 13,
+            "halting_share": 0.0,
+            "halting_vehicle_s": 0.0,
+            "last_edge_discharges": 16,
+            "sampled_vehicle_s": 689.787397919,
+            "weighted_speed_mps": 16.81168719765104
+          },
+          "reference_passage_counts": {
+            "entry_not_witnessed_by_cutoff": 7,
+            "incomplete_after_witnessed_entry": 3,
+            "intended_corridor_users": 99,
+            "physical_exit_outside_window": 33,
+            "undeparted_by_cutoff": 48,
+            "valid_full_passages_in_window": 8
+          },
+          "upstream_event": {
+            "first_edge_entries": 6,
+            "halting_share": 0.0,
+            "halting_vehicle_s": 0.0,
+            "last_edge_discharges": 21,
+            "sampled_vehicle_s": 296.312119134,
+            "weighted_speed_mps": 15.6250780881835
+          },
+          "upstream_reference": {
+            "first_edge_entries": 0,
+            "halting_share": 0.0,
+            "halting_vehicle_s": 0.0,
+            "last_edge_discharges": 13,
+            "sampled_vehicle_s": 25.250486472,
+            "weighted_speed_mps": 18.760826668513154
+          }
+        },
+        "U": {
+          "event": {
+            "first_edge_entries": 28,
+            "halting_share": 0.3473953402439509,
+            "halting_vehicle_s": 1676.0,
+            "last_edge_discharges": 43,
+            "sampled_vehicle_s": 4824.474613917,
+            "weighted_speed_mps": 4.731416433337368
+          },
+          "event_passage_counts": {
+            "entry_not_witnessed_by_cutoff": 14,
+            "incomplete_after_witnessed_entry": 8,
+            "intended_corridor_users": 186,
+            "physical_exit_outside_window": 71,
+            "undeparted_by_cutoff": 75,
+            "valid_full_passages_in_window": 18
+          },
+          "lane_occupancies": {
+            "1111195675_0": {
+              "max_bin_occupancy_percent": 63.058828398,
+              "mean_occupancy_percent": 46.643195804
+            },
+            "1111195675_1": {
+              "max_bin_occupancy_percent": 65.403663307,
+              "mean_occupancy_percent": 48.9778065264
+            },
+            "1111195675_2": {
+              "max_bin_occupancy_percent": 60.534041243,
+              "mean_occupancy_percent": 48.2629197388
+            },
+            "1111195677_0": {
+              "max_bin_occupancy_percent": 29.530935366,
+              "mean_occupancy_percent": 15.838954324200001
+            },
+            "1111195677_1": {
+              "max_bin_occupancy_percent": 29.093314332,
+              "mean_occupancy_percent": 9.813534356999998
+            },
+            "1111195677_2": {
+              "max_bin_occupancy_percent": 13.043048625,
+              "mean_occupancy_percent": 7.7731693262
+            },
+            "1111195678_0": {
+              "max_bin_occupancy_percent": 73.460533071,
+              "mean_occupancy_percent": 54.3858778218
+            },
+            "1111195678_1": {
+              "max_bin_occupancy_percent": 71.783945825,
+              "mean_occupancy_percent": 50.309738169
+            },
+            "1111195678_2": {
+              "max_bin_occupancy_percent": 77.504445495,
+              "mean_occupancy_percent": 26.8106279074
+            },
+            "1111195681_0": {
+              "max_bin_occupancy_percent": 8.160205684,
+              "mean_occupancy_percent": 3.5025333342
+            },
+            "1111195681_1": {
+              "max_bin_occupancy_percent": 5.856097971,
+              "mean_occupancy_percent": 3.8955026382
+            },
+            "1111195681_2": {
+              "max_bin_occupancy_percent": 3.297350753,
+              "mean_occupancy_percent": 1.6853002934
+            },
+            "1499524670_0": {
+              "max_bin_occupancy_percent": 0.644902627,
+              "mean_occupancy_percent": 0.34030796820000003
+            },
+            "1499524670_1": {
+              "max_bin_occupancy_percent": 0.995128855,
+              "mean_occupancy_percent": 0.4083227776
+            },
+            "1499528646_0": {
+              "max_bin_occupancy_percent": 3.474572805,
+              "mean_occupancy_percent": 1.283934947
+            },
+            "1499528647_0": {
+              "max_bin_occupancy_percent": 4.360184584,
+              "mean_occupancy_percent": 1.5208470163999999
+            },
+            "1499528648_0": {
+              "max_bin_occupancy_percent": 2.644226198,
+              "mean_occupancy_percent": 1.2219545044
+            },
+            "1499528649_0": {
+              "max_bin_occupancy_percent": 2.125482726,
+              "mean_occupancy_percent": 1.4762147952
+            },
+            "1499528650_0": {
+              "max_bin_occupancy_percent": 1.843922372,
+              "mean_occupancy_percent": 1.1569081777999999
+            },
+            "1499528651_0": {
+              "max_bin_occupancy_percent": 4.168416633,
+              "mean_occupancy_percent": 1.4878740197999998
+            },
+            "1499528652_0": {
+              "max_bin_occupancy_percent": 3.093307669,
+              "mean_occupancy_percent": 1.0946450628
+            },
+            "1499528653_0": {
+              "max_bin_occupancy_percent": 3.054266365,
+              "mean_occupancy_percent": 1.2703291544000002
+            },
+            "1499528654_0": {
+              "max_bin_occupancy_percent": 3.034712155,
+              "mean_occupancy_percent": 1.3981392116
+            },
+            "1499528655_0": {
+              "max_bin_occupancy_percent": 3.067272616,
+              "mean_occupancy_percent": 1.218285968
+            },
+            "1499528656_0": {
+              "max_bin_occupancy_percent": 3.135831098,
+              "mean_occupancy_percent": 1.7301569324
+            },
+            "1499528657_0": {
+              "max_bin_occupancy_percent": 3.094989003,
+              "mean_occupancy_percent": 1.0253416276
+            },
+            "1499528658_0": {
+              "max_bin_occupancy_percent": 2.568647124,
+              "mean_occupancy_percent": 1.0304494478
+            },
+            "1499528659_0": {
+              "max_bin_occupancy_percent": 2.505246337,
+              "mean_occupancy_percent": 1.278400088
+            },
+            "1499530092_0": {
+              "max_bin_occupancy_percent": 2.924676388,
+              "mean_occupancy_percent": 2.1926627767999998
+            },
+            "1499530092_1": {
+              "max_bin_occupancy_percent": 1.506072468,
+              "mean_occupancy_percent": 0.7593737916
+            },
+            "1499530092_2": {
+              "max_bin_occupancy_percent": 0.315087002,
+              "mean_occupancy_percent": 0.1228016024
+            },
+            "1499538973_0": {
+              "max_bin_occupancy_percent": 4.602518197,
+              "mean_occupancy_percent": 2.4925612428
+            },
+            "1499538973_2": {
+              "max_bin_occupancy_percent": 0.634848954,
+              "mean_occupancy_percent": 0.12696979079999998
+            },
+            "1499538988_0": {
+              "max_bin_occupancy_percent": 9.022040552,
+              "mean_occupancy_percent": 5.018989019799999
+            },
+            "1499538988_1": {
+              "max_bin_occupancy_percent": 1.218064115,
+              "mean_occupancy_percent": 0.6243337127999999
+            },
+            "1499538989_0": {
+              "max_bin_occupancy_percent": 1.878469965,
+              "mean_occupancy_percent": 0.8735169834000001
+            },
+            "1499538989_1": {
+              "max_bin_occupancy_percent": 3.337362163,
+              "mean_occupancy_percent": 2.4388375239999998
+            },
+            "1499538989_2": {
+              "max_bin_occupancy_percent": 2.703725559,
+              "mean_occupancy_percent": 1.8483683882000002
+            },
+            "1499539340_0": {
+              "max_bin_occupancy_percent": 3.461644671,
+              "mean_occupancy_percent": 1.2690344707999999
+            },
+            "1499539341_0": {
+              "max_bin_occupancy_percent": 3.443141889,
+              "mean_occupancy_percent": 1.2498635608000002
+            },
+            "421403853_0": {
+              "max_bin_occupancy_percent": 9.070750598,
+              "mean_occupancy_percent": 5.6632732752
+            },
+            "421403853_1": {
+              "max_bin_occupancy_percent": 5.520847536,
+              "mean_occupancy_percent": 3.7733554636
+            },
+            "421403853_2": {
+              "max_bin_occupancy_percent": 2.777685796,
+              "mean_occupancy_percent": 1.7459433926
+            },
+            "421569486_0": {
+              "max_bin_occupancy_percent": 2.010771695,
+              "mean_occupancy_percent": 1.5064715034
+            },
+            "421569486_1": {
+              "max_bin_occupancy_percent": 5.53707242,
+              "mean_occupancy_percent": 3.2521857091999995
+            },
+            "421569486_2": {
+              "max_bin_occupancy_percent": 2.983826124,
+              "mean_occupancy_percent": 1.5223799172
+            },
+            "422535937_0": {
+              "max_bin_occupancy_percent": 1.12025529,
+              "mean_occupancy_percent": 0.78038205
+            },
+            "422535937_1": {
+              "max_bin_occupancy_percent": 3.642639529,
+              "mean_occupancy_percent": 0.9264314676
+            },
+            "572160831_0": {
+              "max_bin_occupancy_percent": 4.40463684,
+              "mean_occupancy_percent": 2.574682026
+            },
+            "572160831_1": {
+              "max_bin_occupancy_percent": 5.057928675,
+              "mean_occupancy_percent": 2.8487150640000003
+            },
+            "572160831_2": {
+              "max_bin_occupancy_percent": 4.818271322,
+              "mean_occupancy_percent": 2.8598454164000002
+            },
+            "723290325_0": {
+              "max_bin_occupancy_percent": 1.982229483,
+              "mean_occupancy_percent": 1.323088708
+            },
+            "723290325_1": {
+              "max_bin_occupancy_percent": 5.741797683,
+              "mean_occupancy_percent": 1.6734532383999998
+            },
+            "723290326_0": {
+              "max_bin_occupancy_percent": 7.848026723,
+              "mean_occupancy_percent": 2.0194374842
+            },
+            "730228873_0": {
+              "max_bin_occupancy_percent": 11.630125147,
+              "mean_occupancy_percent": 3.0688161625999997
+            },
+            "730228873_1": {
+              "max_bin_occupancy_percent": 17.317344775,
+              "mean_occupancy_percent": 5.7443710736
+            }
+          },
+          "reference": {
+            "first_edge_entries": 15,
+            "halting_share": 0.008258418249235669,
+            "halting_vehicle_s": 6.0,
+            "last_edge_discharges": 16,
+            "sampled_vehicle_s": 726.531379124,
+            "weighted_speed_mps": 16.47250145158996
+          },
+          "reference_passage_counts": {
+            "entry_not_witnessed_by_cutoff": 7,
+            "incomplete_after_witnessed_entry": 3,
+            "intended_corridor_users": 99,
+            "physical_exit_outside_window": 33,
+            "undeparted_by_cutoff": 48,
+            "valid_full_passages_in_window": 8
+          },
+          "upstream_event": {
+            "first_edge_entries": 6,
+            "halting_share": 0.0,
+            "halting_vehicle_s": 0.0,
+            "last_edge_discharges": 21,
+            "sampled_vehicle_s": 303.747769224,
+            "weighted_speed_mps": 15.242581079156874
+          },
+          "upstream_reference": {
+            "first_edge_entries": 0,
+            "halting_share": 0.0,
+            "halting_vehicle_s": 0.0,
+            "last_edge_discharges": 15,
+            "sampled_vehicle_s": 27.800282704,
+            "weighted_speed_mps": 19.661670558852304
+          }
+        }
+      },
+      "criteria": {
+        "paired_duration": false,
+        "paired_passage_support": true,
+        "relative_speed": false
+      },
+      "cutoff_s": 2040,
+      "draw": "pilot02",
+      "event_speed_ratio": 1.1684096865492744,
+      "pairing": {
+        "event": {
+          "matched_passages": [
+            {
+              "R_s": 169.0,
+              "U_s": 235.0,
+              "id": "2162"
+            },
+            {
+              "R_s": 200.0,
+              "U_s": 163.0,
+              "id": "2286"
+            },
+            {
+              "R_s": 211.0,
+              "U_s": 218.0,
+              "id": "2369"
+            },
+            {
+              "R_s": 163.0,
+              "U_s": 141.0,
+              "id": "2384"
+            },
+            {
+              "R_s": 184.0,
+              "U_s": 205.0,
+              "id": "2402"
+            },
+            {
+              "R_s": 121.0,
+              "U_s": 174.0,
+              "id": "2470"
+            },
+            {
+              "R_s": 127.0,
+              "U_s": 154.0,
+              "id": "2507"
+            },
+            {
+              "R_s": 266.0,
+              "U_s": 151.0,
+              "id": "2538"
+            },
+            {
+              "R_s": 202.0,
+              "U_s": 166.0,
+              "id": "2653"
+            },
+            {
+              "R_s": 188.0,
+              "U_s": 231.0,
+              "id": "2681"
+            },
+            {
+              "R_s": 185.0,
+              "U_s": 202.0,
+              "id": "2759"
+            },
+            {
+              "R_s": 169.0,
+              "U_s": 205.0,
+              "id": "2781"
+            },
+            {
+              "R_s": 121.0,
+              "U_s": 143.0,
+              "id": "3052"
+            }
+          ],
+          "median_paired_increase_s": 21.0,
+          "shared_passages": 13,
+          "valid_R": 14,
+          "valid_U": 18
+        },
+        "reference": {
+          "matched_passages": [
+            {
+              "R_s": 65.0,
+              "U_s": 66.0,
+              "id": "2379"
+            },
+            {
+              "R_s": 57.0,
+              "U_s": 57.0,
+              "id": "2517"
+            },
+            {
+              "R_s": 62.0,
+              "U_s": 57.0,
+              "id": "2612"
+            },
+            {
+              "R_s": 63.0,
+              "U_s": 64.0,
+              "id": "2616"
+            },
+            {
+              "R_s": 63.0,
+              "U_s": 66.0,
+              "id": "2675"
+            },
+            {
+              "R_s": 59.0,
+              "U_s": 64.0,
+              "id": "2719"
+            },
+            {
+              "R_s": 63.0,
+              "U_s": 71.0,
+              "id": "2800"
+            },
+            {
+              "R_s": 61.0,
+              "U_s": 64.0,
+              "id": "2862"
+            }
+          ],
+          "median_paired_increase_s": 2.0,
+          "shared_passages": 8,
+          "valid_R": 8,
+          "valid_U": 8
+        }
+      },
+      "qualifies": false
+    },
+    {
+      "arms": {
+        "R": {
+          "event": {
+            "first_edge_entries": 26,
+            "halting_share": 0.40262924965660074,
+            "halting_vehicle_s": 1170.0,
+            "last_edge_discharges": 39,
+            "sampled_vehicle_s": 2905.899164052,
+            "weighted_speed_mps": 8.588315077172192
+          },
+          "event_passage_counts": {
+            "entry_not_witnessed_by_cutoff": 18,
+            "incomplete_after_witnessed_entry": 4,
+            "intended_corridor_users": 186,
+            "physical_exit_outside_window": 41,
+            "undeparted_by_cutoff": 109,
+            "valid_full_passages_in_window": 14
+          },
+          "lane_occupancies": {
+            "1111195675_0": {
+              "max_bin_occupancy_percent": 64.271041523,
+              "mean_occupancy_percent": 38.785319347999994
+            },
+            "1111195675_1": {
+              "max_bin_occupancy_percent": 64.430858928,
+              "mean_occupancy_percent": 43.688897022199995
+            },
+            "1111195675_2": {
+              "max_bin_occupancy_percent": 68.935922543,
+              "mean_occupancy_percent": 38.1746441682
+            },
+            "1111195677_0": {
+              "max_bin_occupancy_percent": 27.8196663,
+              "mean_occupancy_percent": 12.834446162799999
+            },
+            "1111195677_1": {
+              "max_bin_occupancy_percent": 60.918168854,
+              "mean_occupancy_percent": 19.105279837
+            },
+            "1111195677_2": {
+              "max_bin_occupancy_percent": 13.897888973,
+              "mean_occupancy_percent": 5.752425503
+            },
+            "1111195678_0": {
+              "max_bin_occupancy_percent": 76.81441571,
+              "mean_occupancy_percent": 42.8238316254
+            },
+            "1111195678_1": {
+              "max_bin_occupancy_percent": 66.824129322,
+              "mean_occupancy_percent": 32.7766270184
+            },
+            "1111195678_2": {
+              "max_bin_occupancy_percent": 73.035774747,
+              "mean_occupancy_percent": 34.1878974522
+            },
+            "1111195681_0": {
+              "max_bin_occupancy_percent": 7.706987714,
+              "mean_occupancy_percent": 6.2067884434
+            },
+            "1111195681_1": {
+              "max_bin_occupancy_percent": 1.239886294,
+              "mean_occupancy_percent": 0.39311870839999996
+            },
+            "1499524670_0": {
+              "max_bin_occupancy_percent": 0.767724721,
+              "mean_occupancy_percent": 0.5127610402
+            },
+            "1499524670_1": {
+              "max_bin_occupancy_percent": 1.055254651,
+              "mean_occupancy_percent": 0.3171947592
+            },
+            "1499528646_0": {
+              "max_bin_occupancy_percent": 1.278904244,
+              "mean_occupancy_percent": 0.643655529
+            },
+            "1499528647_0": {
+              "max_bin_occupancy_percent": 1.278996219,
+              "mean_occupancy_percent": 0.6475218736
+            },
+            "1499528648_0": {
+              "max_bin_occupancy_percent": 2.371239736,
+              "mean_occupancy_percent": 1.1437902642
+            },
+            "1499528649_0": {
+              "max_bin_occupancy_percent": 1.68957841,
+              "mean_occupancy_percent": 0.961173055
+            },
+            "1499528650_0": {
+              "max_bin_occupancy_percent": 1.627745543,
+              "mean_occupancy_percent": 0.942654238
+            },
+            "1499528651_0": {
+              "max_bin_occupancy_percent": 2.177109057,
+              "mean_occupancy_percent": 1.4458403328
+            },
+            "1499528652_0": {
+              "max_bin_occupancy_percent": 1.661539531,
+              "mean_occupancy_percent": 0.718982914
+            },
+            "1499528653_0": {
+              "max_bin_occupancy_percent": 1.760428599,
+              "mean_occupancy_percent": 0.7686947184
+            },
+            "1499528654_0": {
+              "max_bin_occupancy_percent": 1.624108453,
+              "mean_occupancy_percent": 1.1241920212
+            },
+            "1499528655_0": {
+              "max_bin_occupancy_percent": 1.721721868,
+              "mean_occupancy_percent": 1.0159397528
+            },
+            "1499528656_0": {
+              "max_bin_occupancy_percent": 1.64187502,
+              "mean_occupancy_percent": 0.9655688842000001
+            },
+            "1499528657_0": {
+              "max_bin_occupancy_percent": 1.675416276,
+              "mean_occupancy_percent": 0.9751957852
+            },
+            "1499528658_0": {
+              "max_bin_occupancy_percent": 1.667861592,
+              "mean_occupancy_percent": 1.0135887611999999
+            },
+            "1499528659_0": {
+              "max_bin_occupancy_percent": 1.660759273,
+              "mean_occupancy_percent": 0.921700944
+            },
+            "1499530092_0": {
+              "max_bin_occupancy_percent": 3.050124837,
+              "mean_occupancy_percent": 1.7811086711999997
+            },
+            "1499530092_1": {
+              "max_bin_occupancy_percent": 0.528395799,
+              "mean_occupancy_percent": 0.322657982
+            },
+            "1499530092_2": {
+              "max_bin_occupancy_percent": 0.434748625,
+              "mean_occupancy_percent": 0.08694972499999999
+            },
+            "1499537416_0": {
+              "max_bin_occupancy_percent": 0.933402521,
+              "mean_occupancy_percent": 0.1866805042
+            },
+            "1499538179_0": {
+              "max_bin_occupancy_percent": 0.665492705,
+              "mean_occupancy_percent": 0.13309854100000001
+            },
+            "1499538179_1": {
+              "max_bin_occupancy_percent": 1.449502584,
+              "mean_occupancy_percent": 0.2899005168
+            },
+            "1499538973_0": {
+              "max_bin_occupancy_percent": 3.391847692,
+              "mean_occupancy_percent": 1.6164529508000003
+            },
+            "1499538973_2": {
+              "max_bin_occupancy_percent": 0.589677887,
+              "mean_occupancy_percent": 0.11793557739999999
+            },
+            "1499538988_0": {
+              "max_bin_occupancy_percent": 5.721622901,
+              "mean_occupancy_percent": 3.1420157588000004
+            },
+            "1499538989_0": {
+              "max_bin_occupancy_percent": 3.753699818,
+              "mean_occupancy_percent": 2.2973762648
+            },
+            "1499538989_1": {
+              "max_bin_occupancy_percent": 0.863488734,
+              "mean_occupancy_percent": 0.20079170940000002
+            },
+            "1499539340_0": {
+              "max_bin_occupancy_percent": 1.276418028,
+              "mean_occupancy_percent": 0.6751886478
+            },
+            "1499539340_1": {
+              "max_bin_occupancy_percent": 0.431072501,
+              "mean_occupancy_percent": 0.1671485108
+            },
+            "1499539341_0": {
+              "max_bin_occupancy_percent": 1.248705769,
+              "mean_occupancy_percent": 0.63913206
+            },
+            "1499539341_1": {
+              "max_bin_occupancy_percent": 2.177858767,
+              "mean_occupancy_percent": 0.5983937605999999
+            },
+            "421403853_0": {
+              "max_bin_occupancy_percent": 5.379764643,
+              "mean_occupancy_percent": 3.7132074924
+            },
+            "421403853_1": {
+              "max_bin_occupancy_percent": 2.560777816,
+              "mean_occupancy_percent": 1.373706858
+            },
+            "421403853_2": {
+              "max_bin_occupancy_percent": 1.956996578,
+              "mean_occupancy_percent": 0.7481787951999999
+            },
+            "421569486_0": {
+              "max_bin_occupancy_percent": 6.58131433,
+              "mean_occupancy_percent": 4.9850108976000005
+            },
+            "421569486_1": {
+              "max_bin_occupancy_percent": 1.462669767,
+              "mean_occupancy_percent": 0.47627293579999996
+            },
+            "422535937_0": {
+              "max_bin_occupancy_percent": 1.063710809,
+              "mean_occupancy_percent": 0.4347462638
+            },
+            "422535937_1": {
+              "max_bin_occupancy_percent": 2.059437209,
+              "mean_occupancy_percent": 1.1483093454
+            },
+            "572160831_0": {
+              "max_bin_occupancy_percent": 8.367435013,
+              "mean_occupancy_percent": 5.9933044742
+            },
+            "572160831_1": {
+              "max_bin_occupancy_percent": 2.467874628,
+              "mean_occupancy_percent": 0.9724735878000001
+            },
+            "723290325_0": {
+              "max_bin_occupancy_percent": 1.834379756,
+              "mean_occupancy_percent": 0.6976436655999999
+            },
+            "723290325_1": {
+              "max_bin_occupancy_percent": 3.410936631,
+              "mean_occupancy_percent": 2.0627368703999998
+            },
+            "723290326_0": {
+              "max_bin_occupancy_percent": 4.658697204,
+              "mean_occupancy_percent": 2.2495810886
+            },
+            "730228873_0": {
+              "max_bin_occupancy_percent": 1.234083634,
+              "mean_occupancy_percent": 0.8344183100000001
+            },
+            "730228873_1": {
+              "max_bin_occupancy_percent": 9.091503437,
+              "mean_occupancy_percent": 5.5587766366
+            }
+          },
+          "reference": {
+            "first_edge_entries": 11,
+            "halting_share": 0.0,
+            "halting_vehicle_s": 0.0,
+            "last_edge_discharges": 15,
+            "sampled_vehicle_s": 589.589910569,
+            "weighted_speed_mps": 17.05943080141036
+          },
+          "reference_passage_counts": {
+            "entry_not_witnessed_by_cutoff": 8,
+            "intended_corridor_users": 99,
+            "physical_exit_outside_window": 19,
+            "undeparted_by_cutoff": 65,
+            "valid_full_passages_in_window": 7
+          },
+          "upstream_event": {
+            "first_edge_entries": 6,
+            "halting_share": 0.02334766426032541,
+            "halting_vehicle_s": 6.0,
+            "last_edge_discharges": 16,
+            "sampled_vehicle_s": 256.98502141800003,
+            "weighted_speed_mps": 15.613960381585636
+          },
+          "upstream_reference": {
+            "first_edge_entries": 1,
+            "halting_share": 0.0,
+            "halting_vehicle_s": 0.0,
+            "last_edge_discharges": 10,
+            "sampled_vehicle_s": 23.170089873,
+            "weighted_speed_mps": 17.49971632528369
+          }
+        },
+        "U": {
+          "event": {
+            "first_edge_entries": 28,
+            "halting_share": 0.20692453142643075,
+            "halting_vehicle_s": 789.0,
+            "last_edge_discharges": 35,
+            "sampled_vehicle_s": 3812.984350193,
+            "weighted_speed_mps": 6.209671802031628
+          },
+          "event_passage_counts": {
+            "entry_not_witnessed_by_cutoff": 17,
+            "incomplete_after_witnessed_entry": 9,
+            "intended_corridor_users": 186,
+            "physical_exit_outside_window": 41,
+            "undeparted_by_cutoff": 109,
+            "valid_full_passages_in_window": 10
+          },
+          "lane_occupancies": {
+            "1111195675_0": {
+              "max_bin_occupancy_percent": 61.196459615,
+              "mean_occupancy_percent": 38.8719301438
+            },
+            "1111195675_1": {
+              "max_bin_occupancy_percent": 62.027509265,
+              "mean_occupancy_percent": 40.514324091599995
+            },
+            "1111195675_2": {
+              "max_bin_occupancy_percent": 59.167038429,
+              "mean_occupancy_percent": 35.461495961
+            },
+            "1111195677_0": {
+              "max_bin_occupancy_percent": 19.186491748,
+              "mean_occupancy_percent": 11.1739657936
+            },
+            "1111195677_1": {
+              "max_bin_occupancy_percent": 29.895945381,
+              "mean_occupancy_percent": 11.0355440604
+            },
+            "1111195677_2": {
+              "max_bin_occupancy_percent": 8.330144524,
+              "mean_occupancy_percent": 4.8693893274
+            },
+            "1111195678_0": {
+              "max_bin_occupancy_percent": 70.050802609,
+              "mean_occupancy_percent": 34.7086309198
+            },
+            "1111195678_1": {
+              "max_bin_occupancy_percent": 70.596977295,
+              "mean_occupancy_percent": 40.5547678076
+            },
+            "1111195678_2": {
+              "max_bin_occupancy_percent": 5.758498792,
+              "mean_occupancy_percent": 2.3072257152
+            },
+            "1111195681_0": {
+              "max_bin_occupancy_percent": 12.594589035,
+              "mean_occupancy_percent": 5.927163043599999
+            },
+            "1111195681_1": {
+              "max_bin_occupancy_percent": 4.866311018,
+              "mean_occupancy_percent": 3.1612610404
+            },
+            "1111195681_2": {
+              "max_bin_occupancy_percent": 5.670855191,
+              "mean_occupancy_percent": 2.04912039
+            },
+            "1499524670_0": {
+              "max_bin_occupancy_percent": 0.766603369,
+              "mean_occupancy_percent": 0.49988847459999997
+            },
+            "1499524670_1": {
+              "max_bin_occupancy_percent": 0.90935693,
+              "mean_occupancy_percent": 0.2920203352
+            },
+            "1499528646_0": {
+              "max_bin_occupancy_percent": 1.262720313,
+              "mean_occupancy_percent": 0.644186986
+            },
+            "1499528647_0": {
+              "max_bin_occupancy_percent": 1.285571024,
+              "mean_occupancy_percent": 0.6539708508000001
+            },
+            "1499528648_0": {
+              "max_bin_occupancy_percent": 2.378287877,
+              "mean_occupancy_percent": 1.1249244654000001
+            },
+            "1499528649_0": {
+              "max_bin_occupancy_percent": 1.676976352,
+              "mean_occupancy_percent": 0.9554682448
+            },
+            "1499528650_0": {
+              "max_bin_occupancy_percent": 1.62723254,
+              "mean_occupancy_percent": 0.9473266046000002
+            },
+            "1499528651_0": {
+              "max_bin_occupancy_percent": 2.275457951,
+              "mean_occupancy_percent": 1.4871196776
+            },
+            "1499528652_0": {
+              "max_bin_occupancy_percent": 1.750536796,
+              "mean_occupancy_percent": 0.7419716914
+            },
+            "1499528653_0": {
+              "max_bin_occupancy_percent": 1.30388857,
+              "mean_occupancy_percent": 0.7911078277999999
+            },
+            "1499528654_0": {
+              "max_bin_occupancy_percent": 1.967742642,
+              "mean_occupancy_percent": 1.1161395192
+            },
+            "1499528655_0": {
+              "max_bin_occupancy_percent": 1.789767393,
+              "mean_occupancy_percent": 1.0201802016000001
+            },
+            "1499528656_0": {
+              "max_bin_occupancy_percent": 1.698705309,
+              "mean_occupancy_percent": 0.980892154
+            },
+            "1499528657_0": {
+              "max_bin_occupancy_percent": 1.667043847,
+              "mean_occupancy_percent": 0.9716508747999999
+            },
+            "1499528658_0": {
+              "max_bin_occupancy_percent": 1.641460439,
+              "mean_occupancy_percent": 1.0030052917999999
+            },
+            "1499528659_0": {
+              "max_bin_occupancy_percent": 1.668644282,
+              "mean_occupancy_percent": 0.9279864518
+            },
+            "1499530092_0": {
+              "max_bin_occupancy_percent": 3.08362452,
+              "mean_occupancy_percent": 1.8197480596
+            },
+            "1499530092_1": {
+              "max_bin_occupancy_percent": 1.354834069,
+              "mean_occupancy_percent": 0.49272639639999993
+            },
+            "1499530092_2": {
+              "max_bin_occupancy_percent": 0.568738669,
+              "mean_occupancy_percent": 0.18650094520000002
+            },
+            "1499537416_0": {
+              "max_bin_occupancy_percent": 1.004759961,
+              "mean_occupancy_percent": 0.2009519922
+            },
+            "1499538179_0": {
+              "max_bin_occupancy_percent": 1.895426454,
+              "mean_occupancy_percent": 0.5599460048
+            },
+            "1499538179_1": {
+              "max_bin_occupancy_percent": 0.856290344,
+              "mean_occupancy_percent": 0.17125806880000002
+            },
+            "1499538973_0": {
+              "max_bin_occupancy_percent": 3.274203191,
+              "mean_occupancy_percent": 1.5526995869999998
+            },
+            "1499538973_2": {
+              "max_bin_occupancy_percent": 0.600283217,
+              "mean_occupancy_percent": 0.12005664340000001
+            },
+            "1499538988_0": {
+              "max_bin_occupancy_percent": 8.636884588,
+              "mean_occupancy_percent": 5.8143657984
+            },
+            "1499538988_1": {
+              "max_bin_occupancy_percent": 1.921961682,
+              "mean_occupancy_percent": 0.8422384596000001
+            },
+            "1499538989_0": {
+              "max_bin_occupancy_percent": 2.21816582,
+              "mean_occupancy_percent": 1.4361903076
+            },
+            "1499538989_1": {
+              "max_bin_occupancy_percent": 3.802221639,
+              "mean_occupancy_percent": 2.4273705594
+            },
+            "1499538989_2": {
+              "max_bin_occupancy_percent": 2.940452075,
+              "mean_occupancy_percent": 1.5298862128
+            },
+            "1499539340_0": {
+              "max_bin_occupancy_percent": 1.285966259,
+              "mean_occupancy_percent": 0.6724162790000001
+            },
+            "1499539340_1": {
+              "max_bin_occupancy_percent": 0.443282056,
+              "mean_occupancy_percent": 0.17052546619999998
+            },
+            "1499539341_0": {
+              "max_bin_occupancy_percent": 1.250090547,
+              "mean_occupancy_percent": 0.639791397
+            },
+            "1499539341_1": {
+              "max_bin_occupancy_percent": 2.055938547,
+              "mean_occupancy_percent": 0.5678905157999999
+            },
+            "421403853_0": {
+              "max_bin_occupancy_percent": 4.279524322,
+              "mean_occupancy_percent": 3.2503431667999996
+            },
+            "421403853_1": {
+              "max_bin_occupancy_percent": 3.768714607,
+              "mean_occupancy_percent": 2.449936631
+            },
+            "421403853_2": {
+              "max_bin_occupancy_percent": 1.546658586,
+              "mean_occupancy_percent": 0.8486432002000001
+            },
+            "421569486_0": {
+              "max_bin_occupancy_percent": 6.474218518,
+              "mean_occupancy_percent": 2.8324007222
+            },
+            "421569486_1": {
+              "max_bin_occupancy_percent": 4.542857683,
+              "mean_occupancy_percent": 2.5829050566
+            },
+            "421569486_2": {
+              "max_bin_occupancy_percent": 4.050669279,
+              "mean_occupancy_percent": 1.8324998936
+            },
+            "422535937_0": {
+              "max_bin_occupancy_percent": 1.08589314,
+              "mean_occupancy_percent": 0.4457832252
+            },
+            "422535937_1": {
+              "max_bin_occupancy_percent": 2.064393895,
+              "mean_occupancy_percent": 1.135511695
+            },
+            "572160831_0": {
+              "max_bin_occupancy_percent": 4.174581282,
+              "mean_occupancy_percent": 1.9539971216
+            },
+            "572160831_1": {
+              "max_bin_occupancy_percent": 5.850240549,
+              "mean_occupancy_percent": 3.0676150862
+            },
+            "572160831_2": {
+              "max_bin_occupancy_percent": 3.824671619,
+              "mean_occupancy_percent": 1.7796575273999997
+            },
+            "723290325_0": {
+              "max_bin_occupancy_percent": 1.811666613,
+              "mean_occupancy_percent": 0.7354177472
+            },
+            "723290325_1": {
+              "max_bin_occupancy_percent": 3.272272015,
+              "mean_occupancy_percent": 2.2114909728
+            },
+            "723290326_0": {
+              "max_bin_occupancy_percent": 4.444955576,
+              "mean_occupancy_percent": 2.3891335402
+            },
+            "730228873_0": {
+              "max_bin_occupancy_percent": 1.497811824,
+              "mean_occupancy_percent": 0.8751347366000001
+            },
+            "730228873_1": {
+              "max_bin_occupancy_percent": 10.070879494,
+              "mean_occupancy_percent": 5.839936559
+            }
+          },
+          "reference": {
+            "first_edge_entries": 11,
+            "halting_share": 0.0,
+            "halting_vehicle_s": 0.0,
+            "last_edge_discharges": 15,
+            "sampled_vehicle_s": 595.905676987,
+            "weighted_speed_mps": 16.989482071208
+          },
+          "reference_passage_counts": {
+            "entry_not_witnessed_by_cutoff": 8,
+            "intended_corridor_users": 99,
+            "physical_exit_outside_window": 19,
+            "undeparted_by_cutoff": 65,
+            "valid_full_passages_in_window": 7
+          },
+          "upstream_event": {
+            "first_edge_entries": 6,
+            "halting_share": 0.07161067360907605,
+            "halting_vehicle_s": 21.0,
+            "last_edge_discharges": 16,
+            "sampled_vehicle_s": 293.252373447,
+            "weighted_speed_mps": 13.826667314896868
+          },
+          "upstream_reference": {
+            "first_edge_entries": 1,
+            "halting_share": 0.0,
+            "halting_vehicle_s": 0.0,
+            "last_edge_discharges": 10,
+            "sampled_vehicle_s": 23.472978644,
+            "weighted_speed_mps": 17.273904865570447
+          }
+        }
+      },
+      "criteria": {
+        "paired_duration": true,
+        "paired_passage_support": true,
+        "relative_speed": true
+      },
+      "cutoff_s": 1440,
+      "draw": "pilot03",
+      "event_speed_ratio": 0.723037260071767,
+      "pairing": {
+        "event": {
+          "matched_passages": [
+            {
+              "R_s": 113.0,
+              "U_s": 150.0,
+              "id": "1256"
+            },
+            {
+              "R_s": 119.0,
+              "U_s": 137.0,
+              "id": "1418"
+            },
+            {
+              "R_s": 113.0,
+              "U_s": 155.0,
+              "id": "1472"
+            },
+            {
+              "R_s": 87.0,
+              "U_s": 118.0,
+              "id": "1509"
+            },
+            {
+              "R_s": 97.0,
+              "U_s": 152.0,
+              "id": "1520"
+            },
+            {
+              "R_s": 119.0,
+              "U_s": 150.0,
+              "id": "1526"
+            },
+            {
+              "R_s": 105.0,
+              "U_s": 131.0,
+              "id": "1618"
+            },
+            {
+              "R_s": 125.0,
+              "U_s": 162.0,
+              "id": "1704"
+            },
+            {
+              "R_s": 116.0,
+              "U_s": 128.0,
+              "id": "1892"
+            },
+            {
+              "R_s": 85.0,
+              "U_s": 134.0,
+              "id": "1940"
+            }
+          ],
+          "median_paired_increase_s": 34.0,
+          "shared_passages": 10,
+          "valid_R": 14,
+          "valid_U": 10
+        },
+        "reference": {
+          "matched_passages": [
+            {
+              "R_s": 52.0,
+              "U_s": 55.0,
+              "id": "1078"
+            },
+            {
+              "R_s": 55.0,
+              "U_s": 54.0,
+              "id": "1296"
+            },
+            {
+              "R_s": 62.0,
+              "U_s": 63.0,
+              "id": "1517"
+            },
+            {
+              "R_s": 62.0,
+              "U_s": 61.0,
+              "id": "1528"
+            },
+            {
+              "R_s": 65.0,
+              "U_s": 64.0,
+              "id": "1620"
+            },
+            {
+              "R_s": 55.0,
+              "U_s": 56.0,
+              "id": "1745"
+            },
+            {
+              "R_s": 57.0,
+              "U_s": 55.0,
+              "id": "2082"
+            }
+          ],
+          "median_paired_increase_s": -1.0,
+          "shared_passages": 7,
+          "valid_R": 7,
+          "valid_U": 7
+        }
+      },
+      "qualifies": true
+    },
+    {
+      "arms": {
+        "R": {
+          "event": {
+            "first_edge_entries": 27,
+            "halting_share": 0.5669634001029965,
+            "halting_vehicle_s": 2589.0,
+            "last_edge_discharges": 34,
+            "sampled_vehicle_s": 4566.432329723,
+            "weighted_speed_mps": 4.703848857988419
+          },
+          "event_passage_counts": {
+            "entry_not_witnessed_by_cutoff": 13,
+            "incomplete_after_witnessed_entry": 11,
+            "intended_corridor_users": 186,
+            "physical_exit_outside_window": 72,
+            "undeparted_by_cutoff": 76,
+            "valid_full_passages_in_window": 14
+          },
+          "lane_occupancies": {
+            "1111195675_0": {
+              "max_bin_occupancy_percent": 67.480598227,
+              "mean_occupancy_percent": 52.956225411599995
+            },
+            "1111195675_1": {
+              "max_bin_occupancy_percent": 63.665021578,
+              "mean_occupancy_percent": 50.9564481024
+            },
+            "1111195675_2": {
+              "max_bin_occupancy_percent": 64.359587857,
+              "mean_occupancy_percent": 39.2425485418
+            },
+            "1111195677_0": {
+              "max_bin_occupancy_percent": 61.57571633,
+              "mean_occupancy_percent": 25.3261671248
+            },
+            "1111195677_1": {
+              "max_bin_occupancy_percent": 33.700640128,
+              "mean_occupancy_percent": 15.538126069
+            },
+            "1111195677_2": {
+              "max_bin_occupancy_percent": 11.586823808,
+              "mean_occupancy_percent": 4.8167459248
+            },
+            "1111195678_0": {
+              "max_bin_occupancy_percent": 80.78843399,
+              "mean_occupancy_percent": 55.846568388600005
+            },
+            "1111195678_1": {
+              "max_bin_occupancy_percent": 69.321749695,
+              "mean_occupancy_percent": 40.8869718506
+            },
+            "1111195678_2": {
+              "max_bin_occupancy_percent": 58.621417806,
+              "mean_occupancy_percent": 19.564688796
+            },
+            "1111195681_0": {
+              "max_bin_occupancy_percent": 9.588024071,
+              "mean_occupancy_percent": 5.5043112249999995
+            },
+            "1111195681_1": {
+              "max_bin_occupancy_percent": 1.187736876,
+              "mean_occupancy_percent": 0.3688632272
+            },
+            "1499524670_0": {
+              "max_bin_occupancy_percent": 1.10591177,
+              "mean_occupancy_percent": 0.45385136859999997
+            },
+            "1499524670_1": {
+              "max_bin_occupancy_percent": 2.238169629,
+              "mean_occupancy_percent": 0.6759599986000001
+            },
+            "1499528646_0": {
+              "max_bin_occupancy_percent": 3.108770636,
+              "mean_occupancy_percent": 1.1242153956
+            },
+            "1499528647_0": {
+              "max_bin_occupancy_percent": 3.79499434,
+              "mean_occupancy_percent": 1.322658773
+            },
+            "1499528648_0": {
+              "max_bin_occupancy_percent": 1.592900386,
+              "mean_occupancy_percent": 0.8995977148
+            },
+            "1499528649_0": {
+              "max_bin_occupancy_percent": 3.751440632,
+              "mean_occupancy_percent": 1.396409929
+            },
+            "1499528650_0": {
+              "max_bin_occupancy_percent": 1.841856644,
+              "mean_occupancy_percent": 0.9967629840000001
+            },
+            "1499528651_0": {
+              "max_bin_occupancy_percent": 3.078208629,
+              "mean_occupancy_percent": 1.3368580148
+            },
+            "1499528652_0": {
+              "max_bin_occupancy_percent": 2.788963384,
+              "mean_occupancy_percent": 0.9807860266
+            },
+            "1499528653_0": {
+              "max_bin_occupancy_percent": 2.735819487,
+              "mean_occupancy_percent": 0.9983836526000001
+            },
+            "1499528654_0": {
+              "max_bin_occupancy_percent": 2.330499797,
+              "mean_occupancy_percent": 1.17831133
+            },
+            "1499528655_0": {
+              "max_bin_occupancy_percent": 1.975006972,
+              "mean_occupancy_percent": 0.9635488781999999
+            },
+            "1499528656_0": {
+              "max_bin_occupancy_percent": 3.715595748,
+              "mean_occupancy_percent": 1.7443151427999999
+            },
+            "1499528657_0": {
+              "max_bin_occupancy_percent": 1.968724835,
+              "mean_occupancy_percent": 0.7448894704
+            },
+            "1499528658_0": {
+              "max_bin_occupancy_percent": 1.966879325,
+              "mean_occupancy_percent": 0.7478734884
+            },
+            "1499528659_0": {
+              "max_bin_occupancy_percent": 1.732181248,
+              "mean_occupancy_percent": 0.9730360114
+            },
+            "1499530092_0": {
+              "max_bin_occupancy_percent": 3.554867974,
+              "mean_occupancy_percent": 1.8652267953999997
+            },
+            "1499530092_1": {
+              "max_bin_occupancy_percent": 1.361700724,
+              "mean_occupancy_percent": 0.6703926032
+            },
+            "1499530092_2": {
+              "max_bin_occupancy_percent": 0.376094475,
+              "mean_occupancy_percent": 0.21520473359999998
+            },
+            "1499538973_0": {
+              "max_bin_occupancy_percent": 5.030656211,
+              "mean_occupancy_percent": 2.365280056
+            },
+            "1499538973_2": {
+              "max_bin_occupancy_percent": 0.599085399,
+              "mean_occupancy_percent": 0.1198170798
+            },
+            "1499538988_0": {
+              "max_bin_occupancy_percent": 5.270033146,
+              "mean_occupancy_percent": 2.7334946278
+            },
+            "1499538989_0": {
+              "max_bin_occupancy_percent": 4.746373844,
+              "mean_occupancy_percent": 1.7516147354000002
+            },
+            "1499538989_1": {
+              "max_bin_occupancy_percent": 0.200603817,
+              "mean_occupancy_percent": 0.06381940479999999
+            },
+            "1499539340_0": {
+              "max_bin_occupancy_percent": 3.344701999,
+              "mean_occupancy_percent": 1.1905774778
+            },
+            "1499539341_0": {
+              "max_bin_occupancy_percent": 3.088801083,
+              "mean_occupancy_percent": 1.1251997120000001
+            },
+            "421403853_0": {
+              "max_bin_occupancy_percent": 9.3682685,
+              "mean_occupancy_percent": 7.430376412799999
+            },
+            "421403853_1": {
+              "max_bin_occupancy_percent": 6.139536707,
+              "mean_occupancy_percent": 4.8099206484
+            },
+            "421403853_2": {
+              "max_bin_occupancy_percent": 4.488105206,
+              "mean_occupancy_percent": 3.4083956576
+            },
+            "421569486_0": {
+              "max_bin_occupancy_percent": 9.984079423,
+              "mean_occupancy_percent": 3.6186550574000003
+            },
+            "421569486_1": {
+              "max_bin_occupancy_percent": 1.736465996,
+              "mean_occupancy_percent": 0.4835247968
+            },
+            "422535937_0": {
+              "max_bin_occupancy_percent": 1.561081384,
+              "mean_occupancy_percent": 0.6465308578
+            },
+            "422535937_1": {
+              "max_bin_occupancy_percent": 3.60779756,
+              "mean_occupancy_percent": 0.9358459344
+            },
+            "572160831_0": {
+              "max_bin_occupancy_percent": 11.299462437,
+              "mean_occupancy_percent": 5.6115624686
+            },
+            "572160831_1": {
+              "max_bin_occupancy_percent": 3.257309372,
+              "mean_occupancy_percent": 0.9220918866
+            },
+            "723290325_0": {
+              "max_bin_occupancy_percent": 2.507411006,
+              "mean_occupancy_percent": 1.0260441072
+            },
+            "723290325_1": {
+              "max_bin_occupancy_percent": 5.837727799,
+              "mean_occupancy_percent": 1.5275195818
+            },
+            "723290326_0": {
+              "max_bin_occupancy_percent": 7.330168259,
+              "mean_occupancy_percent": 2.0542439744000003
+            },
+            "730228873_0": {
+              "max_bin_occupancy_percent": 2.092024832,
+              "mean_occupancy_percent": 1.0350262946
+            },
+            "730228873_1": {
+              "max_bin_occupancy_percent": 16.572910138,
+              "mean_occupancy_percent": 5.5943589948
+            }
+          },
+          "reference": {
+            "first_edge_entries": 14,
+            "halting_share": 0.0,
+            "halting_vehicle_s": 0.0,
+            "last_edge_discharges": 15,
+            "sampled_vehicle_s": 606.70079413,
+            "weighted_speed_mps": 17.101108736439986
+          },
+          "reference_passage_counts": {
+            "entry_not_witnessed_by_cutoff": 9,
+            "incomplete_after_witnessed_entry": 1,
+            "intended_corridor_users": 99,
+            "physical_exit_outside_window": 34,
+            "undeparted_by_cutoff": 48,
+            "valid_full_passages_in_window": 7
+          },
+          "upstream_event": {
+            "first_edge_entries": 7,
+            "halting_share": 0.039586682588791874,
+            "halting_vehicle_s": 12.0,
+            "last_edge_discharges": 20,
+            "sampled_vehicle_s": 303.132245878,
+            "weighted_speed_mps": 13.8292001498599
+          },
+          "upstream_reference": {
+            "first_edge_entries": 0,
+            "halting_share": 0.0,
+            "halting_vehicle_s": 0.0,
+            "last_edge_discharges": 14,
+            "sampled_vehicle_s": 26.048383175999998,
+            "weighted_speed_mps": 19.585092731904524
+          }
+        },
+        "U": {
+          "event": {
+            "first_edge_entries": 27,
+            "halting_share": 0.431463019447455,
+            "halting_vehicle_s": 2445.0,
+            "last_edge_discharges": 41,
+            "sampled_vehicle_s": 5666.7660721679995,
+            "weighted_speed_mps": 3.906809076822597
+          },
+          "event_passage_counts": {
+            "entry_not_witnessed_by_cutoff": 13,
+            "incomplete_after_witnessed_entry": 11,
+            "intended_corridor_users": 186,
+            "physical_exit_outside_window": 68,
+            "undeparted_by_cutoff": 76,
+            "valid_full_passages_in_window": 18
+          },
+          "lane_occupancies": {
+            "1111195675_0": {
+              "max_bin_occupancy_percent": 69.418790382,
+              "mean_occupancy_percent": 52.460270248600004
+            },
+            "1111195675_1": {
+              "max_bin_occupancy_percent": 65.126371216,
+              "mean_occupancy_percent": 53.6395605462
+            },
+            "1111195675_2": {
+              "max_bin_occupancy_percent": 57.326447869,
+              "mean_occupancy_percent": 36.6199441148
+            },
+            "1111195677_0": {
+              "max_bin_occupancy_percent": 61.810245118,
+              "mean_occupancy_percent": 24.464658665
+            },
+            "1111195677_1": {
+              "max_bin_occupancy_percent": 37.009673068,
+              "mean_occupancy_percent": 13.8956585424
+            },
+            "1111195677_2": {
+              "max_bin_occupancy_percent": 9.841050893,
+              "mean_occupancy_percent": 3.2249829356
+            },
+            "1111195678_0": {
+              "max_bin_occupancy_percent": 74.491313596,
+              "mean_occupancy_percent": 50.368160665599994
+            },
+            "1111195678_1": {
+              "max_bin_occupancy_percent": 72.526388048,
+              "mean_occupancy_percent": 53.48740486740001
+            },
+            "1111195678_2": {
+              "max_bin_occupancy_percent": 74.441601727,
+              "mean_occupancy_percent": 38.232647655200005
+            },
+            "1111195681_0": {
+              "max_bin_occupancy_percent": 9.48712181,
+              "mean_occupancy_percent": 3.5296419188000003
+            },
+            "1111195681_1": {
+              "max_bin_occupancy_percent": 6.84208777,
+              "mean_occupancy_percent": 3.7592710783999994
+            },
+            "1111195681_2": {
+              "max_bin_occupancy_percent": 5.787642906,
+              "mean_occupancy_percent": 2.1700958878
+            },
+            "1499524670_0": {
+              "max_bin_occupancy_percent": 1.184603224,
+              "mean_occupancy_percent": 0.5555084512
+            },
+            "1499524670_1": {
+              "max_bin_occupancy_percent": 2.521301741,
+              "mean_occupancy_percent": 0.7752180876
+            },
+            "1499528646_0": {
+              "max_bin_occupancy_percent": 3.540586441,
+              "mean_occupancy_percent": 1.1116814504
+            },
+            "1499528647_0": {
+              "max_bin_occupancy_percent": 4.017214815,
+              "mean_occupancy_percent": 1.3565154192
+            },
+            "1499528648_0": {
+              "max_bin_occupancy_percent": 1.538680761,
+              "mean_occupancy_percent": 0.8846930394
+            },
+            "1499528649_0": {
+              "max_bin_occupancy_percent": 3.046867433,
+              "mean_occupancy_percent": 1.2349203084
+            },
+            "1499528650_0": {
+              "max_bin_occupancy_percent": 1.532313016,
+              "mean_occupancy_percent": 0.9192005518
+            },
+            "1499528651_0": {
+              "max_bin_occupancy_percent": 2.379161871,
+              "mean_occupancy_percent": 1.1896511533999998
+            },
+            "1499528652_0": {
+              "max_bin_occupancy_percent": 2.820654135,
+              "mean_occupancy_percent": 0.984915028
+            },
+            "1499528653_0": {
+              "max_bin_occupancy_percent": 2.691964825,
+              "mean_occupancy_percent": 0.9891169134000001
+            },
+            "1499528654_0": {
+              "max_bin_occupancy_percent": 2.677258999,
+              "mean_occupancy_percent": 1.1472969786
+            },
+            "1499528655_0": {
+              "max_bin_occupancy_percent": 2.441166727,
+              "mean_occupancy_percent": 0.9071596923999999
+            },
+            "1499528656_0": {
+              "max_bin_occupancy_percent": 2.333302369,
+              "mean_occupancy_percent": 1.6923005302
+            },
+            "1499528657_0": {
+              "max_bin_occupancy_percent": 2.346478404,
+              "mean_occupancy_percent": 0.723881092
+            },
+            "1499528658_0": {
+              "max_bin_occupancy_percent": 2.135934652,
+              "mean_occupancy_percent": 0.7237193416000001
+            },
+            "1499528659_0": {
+              "max_bin_occupancy_percent": 1.905217013,
+              "mean_occupancy_percent": 0.9577603512
+            },
+            "1499530092_0": {
+              "max_bin_occupancy_percent": 3.861975643,
+              "mean_occupancy_percent": 2.1067668031999998
+            },
+            "1499530092_1": {
+              "max_bin_occupancy_percent": 1.571263662,
+              "mean_occupancy_percent": 0.41854907939999997
+            },
+            "1499530092_2": {
+              "max_bin_occupancy_percent": 0.259211512,
+              "mean_occupancy_percent": 0.0518423024
+            },
+            "1499538973_0": {
+              "max_bin_occupancy_percent": 4.665855662,
+              "mean_occupancy_percent": 2.5916737362
+            },
+            "1499538973_2": {
+              "max_bin_occupancy_percent": 1.205305429,
+              "mean_occupancy_percent": 0.24106108580000002
+            },
+            "1499538988_0": {
+              "max_bin_occupancy_percent": 10.724614048,
+              "mean_occupancy_percent": 4.837291490199999
+            },
+            "1499538988_1": {
+              "max_bin_occupancy_percent": 0.837987907,
+              "mean_occupancy_percent": 0.44980093579999997
+            },
+            "1499538989_0": {
+              "max_bin_occupancy_percent": 2.22936795,
+              "mean_occupancy_percent": 1.0219385702
+            },
+            "1499538989_1": {
+              "max_bin_occupancy_percent": 3.656248423,
+              "mean_occupancy_percent": 2.3948662432
+            },
+            "1499538989_2": {
+              "max_bin_occupancy_percent": 2.952824252,
+              "mean_occupancy_percent": 1.9539356220000001
+            },
+            "1499539340_0": {
+              "max_bin_occupancy_percent": 3.770336303,
+              "mean_occupancy_percent": 1.1899285054000002
+            },
+            "1499539341_0": {
+              "max_bin_occupancy_percent": 3.486173326,
+              "mean_occupancy_percent": 1.1106104752000001
+            },
+            "421403853_0": {
+              "max_bin_occupancy_percent": 10.566910304,
+              "mean_occupancy_percent": 8.1960921974
+            },
+            "421403853_1": {
+              "max_bin_occupancy_percent": 5.981785337,
+              "mean_occupancy_percent": 4.9990894866
+            },
+            "421403853_2": {
+              "max_bin_occupancy_percent": 3.972593368,
+              "mean_occupancy_percent": 2.8338231994
+            },
+            "421569486_0": {
+              "max_bin_occupancy_percent": 3.266020168,
+              "mean_occupancy_percent": 1.0186781868
+            },
+            "421569486_1": {
+              "max_bin_occupancy_percent": 3.910906746,
+              "mean_occupancy_percent": 2.8914902632
+            },
+            "421569486_2": {
+              "max_bin_occupancy_percent": 7.532076343,
+              "mean_occupancy_percent": 2.7502265912
+            },
+            "422535937_0": {
+              "max_bin_occupancy_percent": 1.752878249,
+              "mean_occupancy_percent": 0.6668055284
+            },
+            "422535937_1": {
+              "max_bin_occupancy_percent": 3.556690654,
+              "mean_occupancy_percent": 0.9322606026000002
+            },
+            "572160831_0": {
+              "max_bin_occupancy_percent": 5.556920956,
+              "mean_occupancy_percent": 2.1256297967999997
+            },
+            "572160831_1": {
+              "max_bin_occupancy_percent": 4.771003998,
+              "mean_occupancy_percent": 3.0653426868
+            },
+            "572160831_2": {
+              "max_bin_occupancy_percent": 6.459958039,
+              "mean_occupancy_percent": 2.7328173302
+            },
+            "723290325_0": {
+              "max_bin_occupancy_percent": 2.935230843,
+              "mean_occupancy_percent": 1.1316010137999999
+            },
+            "723290325_1": {
+              "max_bin_occupancy_percent": 5.111163347,
+              "mean_occupancy_percent": 1.5065927938
+            },
+            "723290326_0": {
+              "max_bin_occupancy_percent": 6.28742832,
+              "mean_occupancy_percent": 1.9597476381999999
+            },
+            "730228873_0": {
+              "max_bin_occupancy_percent": 4.456226261,
+              "mean_occupancy_percent": 1.7757442746
+            },
+            "730228873_1": {
+              "max_bin_occupancy_percent": 15.720004567,
+              "mean_occupancy_percent": 5.3051737932
+            }
+          },
+          "reference": {
+            "first_edge_entries": 14,
+            "halting_share": 0.0017001476719076282,
+            "halting_vehicle_s": 1.0,
+            "last_edge_discharges": 15,
+            "sampled_vehicle_s": 588.18420101,
+            "weighted_speed_mps": 17.48297489051034
+          },
+          "reference_passage_counts": {
+            "entry_not_witnessed_by_cutoff": 9,
+            "incomplete_after_witnessed_entry": 1,
+            "intended_corridor_users": 99,
+            "physical_exit_outside_window": 34,
+            "undeparted_by_cutoff": 48,
+            "valid_full_passages_in_window": 7
+          },
+          "upstream_event": {
+            "first_edge_entries": 7,
+            "halting_share": 0.07149410470022184,
+            "halting_vehicle_s": 22.0,
+            "last_edge_discharges": 23,
+            "sampled_vehicle_s": 307.717679552,
+            "weighted_speed_mps": 13.89039986007933
+          },
+          "upstream_reference": {
+            "first_edge_entries": 0,
+            "halting_share": 0.0,
+            "halting_vehicle_s": 0.0,
+            "last_edge_discharges": 14,
+            "sampled_vehicle_s": 26.063597837000003,
+            "weighted_speed_mps": 19.573659906979778
+          }
+        }
+      },
+      "criteria": {
+        "paired_duration": true,
+        "paired_passage_support": true,
+        "relative_speed": false
+      },
+      "cutoff_s": 2040,
+      "draw": "pilot03",
+      "event_speed_ratio": 0.8305558266796284,
+      "pairing": {
+        "event": {
+          "matched_passages": [
+            {
+              "R_s": 207.0,
+              "U_s": 169.0,
+              "id": "2286"
+            },
+            {
+              "R_s": 153.0,
+              "U_s": 246.0,
+              "id": "2292"
+            },
+            {
+              "R_s": 170.0,
+              "U_s": 181.0,
+              "id": "2369"
+            },
+            {
+              "R_s": 159.0,
+              "U_s": 195.0,
+              "id": "2384"
+            },
+            {
+              "R_s": 202.0,
+              "U_s": 199.0,
+              "id": "2402"
+            },
+            {
+              "R_s": 198.0,
+              "U_s": 148.0,
+              "id": "2505"
+            },
+            {
+              "R_s": 127.0,
+              "U_s": 185.0,
+              "id": "2507"
+            },
+            {
+              "R_s": 178.0,
+              "U_s": 252.0,
+              "id": "2514"
+            },
+            {
+              "R_s": 179.0,
+              "U_s": 233.0,
+              "id": "2538"
+            },
+            {
+              "R_s": 203.0,
+              "U_s": 234.0,
+              "id": "2547"
+            },
+            {
+              "R_s": 201.0,
+              "U_s": 232.0,
+              "id": "2653"
+            },
+            {
+              "R_s": 125.0,
+              "U_s": 224.0,
+              "id": "2665"
+            },
+            {
+              "R_s": 134.0,
+              "U_s": 208.0,
+              "id": "2759"
+            },
+            {
+              "R_s": 154.0,
+              "U_s": 190.0,
+              "id": "2781"
+            }
+          ],
+          "median_paired_increase_s": 36.0,
+          "shared_passages": 14,
+          "valid_R": 14,
+          "valid_U": 18
+        },
+        "reference": {
+          "matched_passages": [
+            {
+              "R_s": 56.0,
+              "U_s": 58.0,
+              "id": "2517"
+            },
+            {
+              "R_s": 57.0,
+              "U_s": 55.0,
+              "id": "2612"
+            },
+            {
+              "R_s": 72.0,
+              "U_s": 72.0,
+              "id": "2616"
+            },
+            {
+              "R_s": 59.0,
+              "U_s": 52.0,
+              "id": "2675"
+            },
+            {
+              "R_s": 56.0,
+              "U_s": 54.0,
+              "id": "2719"
+            },
+            {
+              "R_s": 61.0,
+              "U_s": 51.0,
+              "id": "2800"
+            },
+            {
+              "R_s": 59.0,
+              "U_s": 62.0,
+              "id": "2862"
+            }
+          ],
+          "median_paired_increase_s": -2.0,
+          "shared_passages": 7,
+          "valid_R": 7,
+          "valid_U": 7
+        }
+      },
+      "qualifies": false
+    }
+  ],
+  "planned_controls": 18,
+  "pre_intervention_matches": {
+    "pilot01": true,
+    "pilot02": true,
+    "pilot03": true
+  },
+  "qualifying_draws_by_cutoff": {
+    "1440": 3,
+    "2040": 0
+  },
+  "resources": {
+    "eighteen_gb_cap": true,
+    "elapsed_s": 176.588338,
+    "raw_bytes": 451837802,
+    "three_hour_cap": true
+  },
+  "run_wall_s": {
+    "pilot01_R_1440": 22.125,
+    "pilot01_R_2040": 29.233999999938533,
+    "pilot01_R_3960": 51.23399999993853,
+    "pilot01_U_1440": 22.108999999938533,
+    "pilot01_U_2040": 27.844000000040978,
+    "pilot01_U_3960": 49.45299999997951,
+    "pilot02_R_1440": 20.29700000002049,
+    "pilot02_R_2040": 27.57799999997951,
+    "pilot02_R_3960": 50.67200000002049,
+    "pilot02_U_1440": 20.0,
+    "pilot02_U_2040": 28.937999999849126,
+    "pilot02_U_3960": 53.25,
+    "pilot03_R_1440": 21.265999999828637,
+    "pilot03_R_2040": 31.375,
+    "pilot03_R_3960": 53.75,
+    "pilot03_U_1440": 23.42200000002049,
+    "pilot03_U_2040": 29.030999999959022,
+    "pilot03_U_3960": 50.67199999978766
+  },
+  "status": "STOP_MANIPULATION_FAILED",
+  "teleport_review_flagged_draws": 0,
+  "verified_control_manifests": {
+    "pilot01_R_1440": {
+      "horizon_s": 1440,
+      "manifest_sha256": "d50351062245f85ea17c1bfbc723fd5677ae711a657199796848bcce8933473c"
+    },
+    "pilot01_R_2040": {
+      "horizon_s": 2040,
+      "manifest_sha256": "b8373a983b0ac2d632aa0548c2125bbd8418e145646f55d7b32d748e67ac0317"
+    },
+    "pilot01_R_3960": {
+      "horizon_s": 3960,
+      "manifest_sha256": "73de88e70e8417b768d0c8ef77925e18e04d13a14f7b7b8f36e2e4d8b9e8743c"
+    },
+    "pilot01_U_1440": {
+      "horizon_s": 1440,
+      "manifest_sha256": "6155218c6bc80e4adffca7cec399d588193fe741014654f5c4a8cbe82895b1c2"
+    },
+    "pilot01_U_2040": {
+      "horizon_s": 2040,
+      "manifest_sha256": "d1577305ef9bdc871924144c2032c7741d3ff9a2b68a18a82254f135f9e2f212"
+    },
+    "pilot01_U_3960": {
+      "horizon_s": 3960,
+      "manifest_sha256": "ddf967f1206958b9ffcd2a31359b445717f9ccc367ac9f01e6a50c0d1e99bb68"
+    },
+    "pilot02_R_1440": {
+      "horizon_s": 1440,
+      "manifest_sha256": "a200b6c25c1fa339cf6ce575a2eb49fb537fa5b74c0251c6f62b6a226979d2a6"
+    },
+    "pilot02_R_2040": {
+      "horizon_s": 2040,
+      "manifest_sha256": "837c6e0d5d6286171293530f91676e3f5ac2f5bd034bfff45a2d4b9c8cbe9372"
+    },
+    "pilot02_R_3960": {
+      "horizon_s": 3960,
+      "manifest_sha256": "6c2a862d5e8a314a737ed66c03bc83afc60e587475d0942765a4f3d10db1de6a"
+    },
+    "pilot02_U_1440": {
+      "horizon_s": 1440,
+      "manifest_sha256": "e08e5b8b2212ba2a504d9ebccbbe420bd260c9b92b993b2627539108695504ad"
+    },
+    "pilot02_U_2040": {
+      "horizon_s": 2040,
+      "manifest_sha256": "a290b32e38304dfbb1ee49ca91e286e52f2d85f4c860e65f07175541fec80240"
+    },
+    "pilot02_U_3960": {
+      "horizon_s": 3960,
+      "manifest_sha256": "706cf09a17cb2e3580541c70853f7122d26c82c5ac3072d49afc4f011b2fd385"
+    },
+    "pilot03_R_1440": {
+      "horizon_s": 1440,
+      "manifest_sha256": "ef3e664b28fa249b05076d338db426b0656e53b21339bd808d42e382e7ec5f03"
+    },
+    "pilot03_R_2040": {
+      "horizon_s": 2040,
+      "manifest_sha256": "e52d76a02d9d48588e0283ec95f0b743e6770acccf93c4aed0f8b36189470114"
+    },
+    "pilot03_R_3960": {
+      "horizon_s": 3960,
+      "manifest_sha256": "b773cea1f21ae859b0d35c6356b124b29d98a32af6b272c20abb57719074b765"
+    },
+    "pilot03_U_1440": {
+      "horizon_s": 1440,
+      "manifest_sha256": "a185b867fc3ebe3052a0a616981a78acdfc46dd5beb8f0016fc94861a9f1c3ff"
+    },
+    "pilot03_U_2040": {
+      "horizon_s": 2040,
+      "manifest_sha256": "d471060360e6e2ecc337853374dd0976be548d016ceec32d5f77baa60429f13e"
+    },
+    "pilot03_U_3960": {
+      "horizon_s": 3960,
+      "manifest_sha256": "28cd59dc210f9bdd14cd12c2ae4ada356f66e2e0f0c136c956fc9b7f73e0b281"
+    }
+  }
+}

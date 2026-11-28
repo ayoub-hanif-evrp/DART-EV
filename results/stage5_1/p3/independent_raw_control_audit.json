@@ -1,0 +1,62 @@
+{
+  "archive_bytes": 10458404,
+  "controls_verified": 18,
+  "gate_passed": false,
+  "qualifying_by_cutoff": {
+    "1440": 3,
+    "2040": 0
+  },
+  "status": "VERIFIED_RAW_CONTROL_EVIDENCE",
+  "teleport_review_flagged_draws": 0,
+  "verified_archive_members": 207,
+  "window_rows": [
+    {
+      "cutoff_s": 1440,
+      "draw": "pilot01",
+      "median_duration_increase_s": 41.5,
+      "pairs": 12,
+      "qualifies": true,
+      "speed_ratio_U_to_R": 0.6244710327283381
+    },
+    {
+      "cutoff_s": 2040,
+      "draw": "pilot01",
+      "median_duration_increase_s": 3.5,
+      "pairs": 14,
+      "qualifies": false,
+      "speed_ratio_U_to_R": 0.9733547313837757
+    },
+    {
+      "cutoff_s": 1440,
+      "draw": "pilot02",
+      "median_duration_increase_s": 36.5,
+      "pairs": 10,
+      "qualifies": true,
+      "speed_ratio_U_to_R": 0.6293170211136068
+    },
+    {
+      "cutoff_s": 2040,
+      "draw": "pilot02",
+      "median_duration_increase_s": 21.0,
+      "pairs": 13,
+      "qualifies": false,
+      "speed_ratio_U_to_R": 1.1684096865492741
+    },
+    {
+      "cutoff_s": 1440,
+      "draw": "pilot03",
+      "median_duration_increase_s": 34.0,
+      "pairs": 10,
+      "qualifies": true,
+      "speed_ratio_U_to_R": 0.7230372600717672
+    },
+    {
+      "cutoff_s": 2040,
+      "draw": "pilot03",
+      "median_duration_increase_s": 36.0,
+      "pairs": 14,
+      "qualifies": false,
+      "speed_ratio_U_to_R": 0.8305558266796281
+    }
+  ]
+}

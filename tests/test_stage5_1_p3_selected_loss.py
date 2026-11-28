@@ -1,10 +1,11 @@
 import pytest
 
+from dart_ev.stage5_1.outcomes import bounded_regret
 from dart_ev.stage5_1.p3_selected_loss import freshness_bounds, loss_interval, verify_complete_interaction
 
 
 def choice(*keys):
-    return [{"site_id": str(index), "execution_id": key} for index, key in enumerate(keys)]
+    return [{"site_id": key, "execution_id": key} for key in keys]
 
 
 def test_oracle_cancels_and_selected_cov_is_separate():
@@ -28,3 +29,21 @@ def test_common_unknown_is_used_once():
 def test_distinct_sites_required():
     with pytest.raises(ValueError, match="distinct"):
         loss_interval([{"site_id": "a", "execution_id": "p"}, {"site_id": "a", "execution_id": "q"}], {}, 60)
+
+
+def test_independent_selected_loss_matches_enumerated_complete_oracle():
+    regimes = {"R": {"a": 10, "b": 20, "c": 30, "d": 40}, "U": {"a": 15, "b": 50, "c": 18, "d": 22}}
+    predictions = {"H-A": ["a", "b", "c", "d"], "C-A": ["a", "c", "d", "b"],
+                   "H-T": ["b", "d", "a", "c"], "C-T": ["c", "d", "b", "a"]}
+    regrets = {}
+    selected = {}
+    for arm, losses in regimes.items():
+        results = {}
+        for policy, ranking in predictions.items():
+            full = [{"site_id": key, "path_hash": key, "prediction_s": i, "restricted_loss_s": losses[key]}
+                    for i, key in enumerate(ranking)]
+            results[policy] = bounded_regret(full, 2)
+        regrets[arm] = sum(results[f"H-{p}"]["regret_s"] - results[f"C-{p}"]["regret_s"] for p in ("A", "T")) / 2
+        selected[arm] = {**{policy: choice(*row["selected_sites"]) for policy, row in results.items()},
+                         "losses": {key: (value, value) for key, value in losses.items()}}
+    assert verify_complete_interaction(selected, regrets["U"] - regrets["R"], 1800) == 35
