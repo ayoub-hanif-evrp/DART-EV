@@ -1,0 +1,20 @@
+version: stage5.1-p3-r1-v1
+authorization: P3_R1_single_window_conditional_pilot
+reviewed_p3_commit: 93e5e119fd8b0c1d9e55ce91deea436f5ea71ea7
+decision_s: 1500
+cutoff_s: 1440
+observation_window_s: 300
+information_latency_s: 60
+loss_horizon_s: 1800
+continuing_end_s: 3960
+draws:
+  - {id: r1pilot01, demand_seed: 525101, behavior_seed: 525201}
+  - {id: r1pilot02, demand_seed: 525102, behavior_seed: 525202}
+  - {id: r1pilot03, demand_seed: 525103, behavior_seed: 525203}
+budget:
+  stopped_controls: 6
+  continuing_controls: 6
+  core_probes: 168
+  mechanism_processes: 24
+  wall_h: 3
+  raw_gb: 18
