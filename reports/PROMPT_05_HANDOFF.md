@@ -51,3 +51,7 @@ See `reports/stage5/REPRODUCIBILITY.md`. Critical: join tripinfo by `probe_id` v
 ## Git
 
 Push target: `https://github.com/ayoub-hanif-evrp/DART-EV.git` (`main`). Verify remote HEAD after push; report hash in agent final response (not self-referentially inside the same commit).
+
+## Post-closeout fix
+
+Committed `unconstrained_fastest_path` / `minimum_energy_path` in `src/dart_ev/accessibility/rcsp.py` so clean-clone imports of `stage5.critical_soc` and `stage5.snap_sensitivity` resolve (Prompt 05 §4.4 helpers accidentally left unstaged in the prior closeout commit).

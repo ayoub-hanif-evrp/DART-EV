@@ -246,6 +246,72 @@ def enumerate_best_path(
     return best
 
 
+def _sum_path_costs(
+    graph: NetworkGraph,
+    path_nodes: list[str],
+    time_of: Callable[[str], float],
+    energy_of: Callable[[str], float],
+) -> tuple[float, float]:
+    edges = path_nodes[1:] if len(path_nodes) > 1 else ()
+    tt = sum(time_of(e) for e in edges)
+    ee = sum(energy_of(e) for e in edges)
+    return tt, ee
+
+
+def unconstrained_fastest_path(
+    graph: NetworkGraph,
+    origin: str,
+    dest: str,
+    *,
+    time_of: Callable[[str], float],
+    energy_of: Callable[[str], float],
+    tol: float = 1e-12,
+) -> PathResult:
+    """Min-time path; among time ties pick minimum energy (Prompt 05 §4.4)."""
+    if origin not in graph.edges or dest not in graph.edges:
+        return PathResult((), float("inf"), float("inf"), status="infeasible", certified=True)
+    if origin == dest:
+        return PathResult((), 0.0, 0.0, status="ok", certified=True, witness_note="same_edge")
+    try:
+        max_t = max((time_of(e) for e in graph.edges), default=1.0)
+        max_e = max((energy_of(e) for e in graph.edges), default=1.0)
+        tie_scale = max(max_t * len(graph.edges), 1.0) * 1e-12 * max(max_e, 1e-9)
+
+        def lex_weight(_u, _v, _d):
+            return time_of(_v) + energy_of(_v) * tie_scale
+
+        path = nx.dijkstra_path(graph.nx_digraph, origin, dest, weight=lex_weight)
+    except nx.NetworkXNoPath:
+        return PathResult((), float("inf"), float("inf"), status="infeasible", certified=True)
+    tt, ee = _sum_path_costs(graph, path, time_of, energy_of)
+    return PathResult(tuple(path[1:]), tt, ee, status="ok", certified=True, witness_note="time_then_energy_lex")
+
+
+def minimum_energy_path(
+    graph: NetworkGraph,
+    origin: str,
+    dest: str,
+    *,
+    energy_of: Callable[[str], float],
+    time_of: Callable[[str], float] | None = None,
+    tol: float = 1e-12,
+) -> PathResult:
+    """Unconstrained minimum-energy path."""
+    _time = time_of or (lambda e: graph.edges[e].free_flow_time_s)
+    if origin not in graph.edges or dest not in graph.edges:
+        return PathResult((), float("inf"), float("inf"), status="infeasible", certified=True)
+    if origin == dest:
+        return PathResult((), 0.0, 0.0, status="ok", certified=True, witness_note="same_edge")
+    try:
+        e_path = nx.dijkstra_path(graph.nx_digraph, origin, dest, weight=lambda _u, _v, d: energy_of(_v))
+    except nx.NetworkXNoPath:
+        return PathResult((), float("inf"), float("inf"), status="infeasible", certified=True)
+    tt, ee = _sum_path_costs(graph, e_path, _time, energy_of)
+    if not math.isfinite(ee) or ee < 0:
+        return PathResult((), float("inf"), float("inf"), status="infeasible", certified=True)
+    return PathResult(tuple(e_path[1:]), tt, ee, status="ok", certified=True)
+
+
 def site_Ls(
     graph: NetworkGraph,
     dest_edge: str,
