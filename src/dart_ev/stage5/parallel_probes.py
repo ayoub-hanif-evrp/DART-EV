@@ -43,7 +43,34 @@ def _one_probe(args: dict[str, Any]) -> dict[str, Any]:
     bat = out_dir / f"probe_{scenario}_battery.xml"
     trip_rows = parse_tripinfo_rows(tip) if tip.is_file() else []
     batt = parse_battery_totals(bat) if bat.is_file() else {}
-    tr = trip_rows[0] if trip_rows else {}
+    by_id = {t.get("id"): t for t in trip_rows}
+    tr = by_id.get(trip["probe_id"]) or {}
+    if not tr:
+        # Never fall back to an arbitrary background vehicle.
+        return {
+            "phase": args["phase"],
+            "probe_id": trip["probe_id"],
+            "seed": trip["seed"],
+            "scenario": scenario,
+            "requested_dep_s": trip["departure_s"],
+            "execution_key": trip["execution_key"],
+            "path_hash": trip["path_hash"],
+            "origin_edge": trip["origin_edge"],
+            "duration_s": None,
+            "depart_actual": None,
+            "arrival_actual": None,
+            "insertion_delay_s": None,
+            "request_to_arrival_s": None,
+            "teleported": None,
+            "teleport_invalid": True,
+            "probe_energy_kwh": None,
+            "route_length_m": None,
+            "completed": False,
+            "returncode": proc.returncode,
+            "chunk": 0,
+            "error": "probe_id_missing_in_tripinfo",
+            "n_tripinfo_rows": len(trip_rows),
+        }
     attrs = {k: str(v) for k, v in tr.items() if v is not None}
     tele = audit_tripinfo_row(attrs, is_probe=True)
     vap = attrs.get("vaporized", "")

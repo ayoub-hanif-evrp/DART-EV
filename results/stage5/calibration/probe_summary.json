@@ -2,7 +2,7 @@
   "status": "ok",
   "phase": "calibration",
   "mode": "isolated_parallel",
-  "workers": 4,
+  "workers": 6,
   "n_unique_probes": 302,
   "n_role_assignments": 432,
   "n_role_completed": 432,

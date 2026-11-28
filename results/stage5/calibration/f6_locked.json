@@ -11,82 +11,81 @@
     {
       "lambda_veh_s": 25.0,
       "theta_s": 60.0,
-      "dest_balanced_mae_s": 376.7489674595816,
+      "dest_balanced_mae_s": 67.91479199878178,
       "n_rows": 302
     },
     {
       "lambda_veh_s": 25.0,
       "theta_s": 180.0,
-      "dest_balanced_mae_s": 379.0327131808828,
+      "dest_balanced_mae_s": 70.13011501504504,
       "n_rows": 302
     },
     {
       "lambda_veh_s": 25.0,
       "theta_s": 300.0,
-      "dest_balanced_mae_s": 380.4490366902028,
+      "dest_balanced_mae_s": 71.59736626254171,
       "n_rows": 302
     },
     {
       "lambda_veh_s": 50.0,
       "theta_s": 60.0,
-      "dest_balanced_mae_s": 377.5513653669084,
+      "dest_balanced_mae_s": 66.14081588684756,
       "n_rows": 302
     },
     {
       "lambda_veh_s": 50.0,
       "theta_s": 180.0,
-      "dest_balanced_mae_s": 379.33372403116346,
+      "dest_balanced_mae_s": 67.63055807126231,
       "n_rows": 302
     },
     {
       "lambda_veh_s": 50.0,
       "theta_s": 300.0,
-      "dest_balanced_mae_s": 380.4011300944474,
+      "dest_balanced_mae_s": 68.62387461647755,
       "n_rows": 302
     },
     {
       "lambda_veh_s": 100.0,
       "theta_s": 60.0,
-      "dest_balanced_mae_s": 377.31209835133865,
+      "dest_balanced_mae_s": 65.04151151361641,
       "n_rows": 302
     },
     {
       "lambda_veh_s": 100.0,
       "theta_s": 180.0,
-      "dest_balanced_mae_s": 378.50710804657956,
+      "dest_balanced_mae_s": 65.96297837385838,
       "n_rows": 302
     },
     {
       "lambda_veh_s": 100.0,
       "theta_s": 300.0,
-      "dest_balanced_mae_s": 379.2055414270895,
+      "dest_balanced_mae_s": 66.58198565761838,
       "n_rows": 302
     },
     {
       "lambda_veh_s": 200.0,
       "theta_s": 60.0,
-      "dest_balanced_mae_s": 376.624769061647,
+      "dest_balanced_mae_s": 64.61684212922195,
       "n_rows": 302
     },
     {
       "lambda_veh_s": 200.0,
       "theta_s": 180.0,
-      "dest_balanced_mae_s": 377.3385863905734,
+      "dest_balanced_mae_s": 65.09350206802061,
       "n_rows": 302
     },
     {
       "lambda_veh_s": 200.0,
       "theta_s": 300.0,
-      "dest_balanced_mae_s": 377.74902683581513,
+      "dest_balanced_mae_s": 65.44594234838094,
       "n_rows": 302
     }
   ],
   "n_calibration_labels": 302,
   "n_finite_pairs": 302,
   "config_hash": "62ecd2a7f199fb9e4ea61103f622fbb2a58609baeb321d4557b7d8bb0c4a5613",
-  "generated_utc": "2026-11-28T02:24:09.059338+00:00",
+  "generated_utc": "2026-11-28T05:43:25.705778+00:00",
   "note": "Frozen only via run_calibrate_f6; never fit on test outcomes.",
-  "probe_mode": "isolated_parallel",
-  "supersedes": "batched_calibration_invalidated_by_interference_median_abs_diff_524s",
-  "interference_summary": "results/stage5/diagnostic/interference/interference_summary.json"
+  "probe_mode": "isolated_parallel_probe_id_fixed",
+  "bugfix": "parallel_probes used tripinfo[0] background vehicle; now selects by probe_id"
 }
