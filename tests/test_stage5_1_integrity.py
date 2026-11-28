@@ -103,7 +103,8 @@ def _outcome(overrides=None, *, route_xml=None, event_overrides=None, pending=()
     return probe_outcome(
         "p", route, {**trip, **(overrides or {})}, vehicle, {**events, **(event_overrides or {})},
         requested_s=10, horizon_s=21, clock_tolerance_s=1, endpoint_tolerance_m=0.001,
-        endpoint_lanes={"b_0": 90}, at_horizon=set(pending), trace=[{"edge": "a"}, {"edge": "b"}],
+        endpoint_lanes={"b_0": 90}, at_horizon=set(pending),
+        trace=[{"t": time, "edge": "a" if time < 14 else "b"} for time in range(12, 21)],
     )
 
 
@@ -127,7 +128,7 @@ def test_outcome_success_route_mismatch_teleport_and_censoring():
     assert _outcome(route_xml=wrong)["reason"] == "physical_route_mismatch"
     assert _outcome(event_overrides={"teleport_start": None})["reason"] == "unknown_teleport_evidence"
     assert _outcome(event_overrides={"teleport_start": {"p": [15]}})["reason"] == "teleported"
-    assert _outcome({"arrival": "-1"}, event_overrides={"arrived": {}}, pending={"p"})["status"] == "censored"
+    assert _outcome({"arrival": "-1", "vaporized": "end"}, event_overrides={"arrived": {}}, pending={"p"})["status"] == "censored"
     assert _outcome({"arrival": "-1"}, event_overrides={"arrived": {}})["status"] == "invalid"
 
 

@@ -40,9 +40,8 @@ def probe_outcome(
         return invalid("unknown_teleport_evidence")
     if vehicle_id in events["teleport_start"] or vehicle_id in events["teleport_end"]:
         return invalid("teleported")
-    if trip.get("vaporized") != "":
-        return invalid("removed_or_unknown_removal_status")
-
+    if trip.get("vType") != f"ev_{route.profile}":
+        return invalid("wrong_vehicle_profile")
     try:
         depart, arrival, duration, delay = (number(trip[key]) for key in ("depart", "arrival", "duration", "departDelay"))
         reroutes = number(trip["rerouteNo"])
@@ -50,10 +49,18 @@ def probe_outcome(
             return invalid("unexpected_reroute")
         departed = events["departed"].get(vehicle_id, [])
         arrived = events["arrived"].get(vehicle_id, [])
-        if arrival == -1 and not arrived:
+        sample_times = [number(sample["t"]) for sample in trace]
+        if sample_times and (
+            not departed or sample_times[0] != departed[0]
+            or any(b - a != clock_tolerance_s for a, b in zip(sample_times, sample_times[1:]))
+        ):
+            return invalid("discontinuous_probe_trace")
+        if arrival == -1 and not arrived and trip.get("vaporized") in ("end", ""):
             if vehicle_id in at_horizon and ((depart == -1 and not departed) or (departed and trace)):
                 return {"status": "censored", "reason": "tracked_at_horizon", "horizon_s": horizon_s}
             return invalid("unfinished_without_horizon_evidence")
+        if trip.get("vaporized") != "":
+            return invalid("removed_or_unknown_removal_status")
         if len(departed) != 1 or len(arrived) != 1:
             return invalid("missing_or_duplicate_clock_event")
         if depart < requested_s or arrival < depart or arrival > horizon_s or duration < 0 or delay < 0:
@@ -64,6 +71,8 @@ def probe_outcome(
             return invalid("clock_mismatch")
         if not trace or vehicle is None or vehicle.attrib.get("id") != vehicle_id:
             return invalid("missing_physical_trace")
+        if not 0 <= arrived[0] - sample_times[-1] <= clock_tolerance_s:
+            return invalid("missing_final_trace")
         entries = vehicle.findall("route")
         if len(entries) != 1 or vehicle.find("routeDistribution") is not None:
             return invalid("missing_route_or_reroute")
@@ -82,9 +91,6 @@ def probe_outcome(
             if road != last and not any(road == edge for edge in remaining):
                 return invalid("trace_route_mismatch")
             last = road
-        expected_type = f"ev_{route.profile}"
-        if trip.get("vType") != expected_type:
-            return invalid("wrong_vehicle_profile")
         depart_lane, arrival_lane = trip["departLane"], trip["arrivalLane"]
         if depart_lane.rsplit("_", 1)[0] != route.edges[0] or arrival_lane.rsplit("_", 1)[0] != route.edges[-1]:
             return invalid("endpoint_lane_mismatch")
@@ -123,11 +129,11 @@ def join_roles(roles: list[dict], outcomes: list[dict]) -> list[dict]:
         if assignment in assignment_keys:
             raise ValueError(f"duplicate role: {assignment}")
         assignment_keys.add(assignment)
-        outcome = by_execution.get(row["execution_id"])
-        if outcome is None or outcome["path_hash"] != row["path_hash"]:
+        matched_outcome = by_execution.get(row["execution_id"])
+        if matched_outcome is None or matched_outcome["path_hash"] != row["path_hash"]:
             raise ValueError(f"missing or inconsistent execution: {assignment}")
         groups.setdefault(group, []).append(row)
-        joined.append({**row, "outcome": outcome})
+        joined.append({**row, "outcome": matched_outcome})
     for group, rows in groups.items():
         k = group[-1]
         expected = {1: {"primary"}, 2: {"primary", "secondary"}}.get(k)

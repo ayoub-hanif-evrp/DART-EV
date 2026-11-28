@@ -171,22 +171,26 @@ def test_vehroute_excludes_teleport_and_partial(tmp_path):
     _write_vehroute(
         tmp_path / "vr.xml",
         """
-  <vehicle id="ok" depart="0">
-    <route edges="e1 e2" exitTimes="10 25"/>
+  <vehicle id="ok" depart="0" wasTeleported="false">
+    <route edges="e1 e2 e3" exitTimes="10 25 40"/>
   </vehicle>
   <vehicle id="bad" depart="0" wasTeleported="true">
     <route edges="e1 e2" exitTimes="5 20"/>
   </vehicle>
-  <vehicle id="part" depart="0">
+  <vehicle id="part" depart="0" wasTeleported="false">
     <route edges="e1 e2" exitTimes="8"/>
+  </vehicle>
+  <vehicle id="unknown" depart="0">
+    <route edges="e1 e2 e3" exitTimes="10 25 40"/>
   </vehicle>
 """,
     )
     obs, summary = parse_vehroute_traversals(tmp_path / "vr.xml")
-    assert summary.n_valid_traversals == 2
+    assert summary.n_valid_traversals == 1
     assert summary.n_excluded_teleport >= 2
     assert summary.n_excluded_partial >= 1
-    assert len(obs) == 2
+    assert summary.n_excluded_unknown_teleport == 3
+    assert [row.edge_id for row in obs] == ["e2"]
 
 
 def test_f6_ablations(tiny_graph):

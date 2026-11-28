@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import os
 import subprocess
 import time
@@ -17,7 +18,7 @@ from dart_ev.energy.probes import _vtype_xml
 from dart_ev.paths import sumo_binary
 
 from .evidence import (
-    PhysicalRoute, canonical_json, exact_trip, execution_identity, file_hash, fingerprint,
+    PhysicalRoute, canonical_json, exact_trip, execution_identity, file_hash, fingerprint, normalized_text_hash,
     unique_xml, verified_events, verified_manifest, write_json,
 )
 from .outcomes import probe_outcome
@@ -55,9 +56,8 @@ class RunSpec:
     save: bool = False
     teleport_seconds: int = 300
     probe_depart_lane: str = "best"
-    freeze_signal: str | None = None
-    blocked_vehicle: str | None = None
     dense_trace: bool = False
+    edge_period_s: int | None = None
 
 
 def _now() -> str:
@@ -76,13 +76,13 @@ def _configuration(spec: RunSpec, config: dict, profile_xml: str) -> tuple[bytes
     add = ET.Element("additional")
     add.append(ET.fromstring(profile_xml))
     ET.SubElement(add, "edgeData", {
-        "id": "monitored", "file": "edge_data.xml", "period": str(config["bin_s"]),
+        "id": "monitored", "file": "edge_data.xml", "period": str(spec.edge_period_s or config["bin_s"]),
         "edges": " ".join(spec.monitor_edges), "excludeEmpty": "true",
     })
     options = {
         "input": {"net-file": _relative(spec.net, spec.directory), "route-files": _relative(spec.demand, spec.directory),
                   "additional-files": "additional.xml"},
-        "time": {"begin": 0, "end": spec.horizon_s, "step-length": config["step_s"]},
+        "time": {"begin": spec.decision_s if spec.restore else 0, "end": spec.horizon_s, "step-length": config["step_s"]},
         "processing": {"threads": config["threads"], "route-steps": 0, "time-to-teleport": spec.teleport_seconds},
         "output": {
             "precision": 9, "tripinfo-output": "tripinfo.xml", "tripinfo-output.write-undeparted": "true",
@@ -165,13 +165,6 @@ def _collect(api, spec: RunSpec, config: dict, trip_profile: str, events_stream)
             for lane in _lanes(api, edge):
                 observations["endpoint_lanes"][lane] = api.lane.getLength(lane)
     capture = {start, spec.decision_s, spec.horizon_s, *spec.checkpoints}
-    if spec.freeze_signal:
-        # This deterministic fixture keeps the unsigned red phase of its only signal.
-        api.trafficlight.setRedYellowGreenState(spec.freeze_signal, "r")
-    if spec.blocked_vehicle:
-        # Only the teleport negative fixture uses a stopped background leader.
-        capture.add(1)
-
     probe_vars = (constants.VAR_ROAD_ID, constants.VAR_LANE_ID, constants.VAR_LANEPOSITION, constants.VAR_SPEED)
     step_s = config["step_s"]
     for sec in range(start, spec.horizon_s + 1, step_s):
@@ -184,8 +177,6 @@ def _collect(api, spec: RunSpec, config: dict, trip_profile: str, events_stream)
             })
         if sec in capture:
             observations["states"][str(sec)] = _observable_state(api, restrictions, event_active)
-        if spec.blocked_vehicle and sec == 1:
-            api.vehicle.setStop(spec.blocked_vehicle, "in", pos=83, duration=120)
         if sec == spec.decision_s:
             if spec.save:
                 simulation.saveState(str(spec.directory / "state.xml.gz"))
@@ -194,7 +185,7 @@ def _collect(api, spec: RunSpec, config: dict, trip_profile: str, events_stream)
                 api.vehicle.add(
                     PROBE_ID, PROBE_ID, typeID=trip_profile, depart=str(sec), departLane=spec.probe_depart_lane,
                     departPos=str(spec.probe.depart_pos_m), departSpeed="0",
-                    arrivalPos=str(spec.probe.arrival_pos),
+                    arrivalPos="max" if spec.probe.arrival_pos == "end" else str(spec.probe.arrival_pos),
                 )
         if sec == spec.horizon_s:
             break
@@ -243,20 +234,18 @@ def run(spec: RunSpec, config: dict, vehicle_config: dict, *, version: str, prot
     profile = vehicle_config["profile"]
     profile_xml = _vtype_xml(profile, load_profiles()["profiles"][profile])
     cfg_bytes, additional_bytes = _configuration(spec, config, profile_xml)
-    import hashlib
-
     identity = execution_identity({
         "protocol_hash": protocol_hash, "version": version, "environment": spec.environment,
         "demand_seed": spec.demand_seed, "behavior_seed": spec.behavior_seed,
         "demand_sha256": file_hash(spec.demand), "network_sha256": file_hash(spec.net),
         "binary_sha256": file_hash(binary), "sumo_version": str(config["sumo_version"]),
+        "runner_sha256": normalized_text_hash(Path(__file__)),
         "state_sha256": file_hash(spec.restore) if spec.restore else None,
         "configuration_sha256": hashlib.sha256(cfg_bytes).hexdigest(),
         "additional_sha256": hashlib.sha256(additional_bytes).hexdigest(),
         "vehicle_and_surrogate_sha256": fingerprint(vehicle_config),
         "decision_s": spec.decision_s, "horizon_s": spec.horizon_s,
         "restriction": vars(spec.restriction) if spec.restriction else None,
-        "fixture_signal": spec.freeze_signal, "fixture_blocked_vehicle": spec.blocked_vehicle,
         "probe_depart_lane": spec.probe_depart_lane, "checkpoints": list(spec.checkpoints),
         "save_state": spec.save, "dense_trace": spec.dense_trace,
     }, spec.probe)

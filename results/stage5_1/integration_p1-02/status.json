@@ -1,0 +1,20 @@
+{
+  "attempt": "p1-02",
+  "checks": {
+    "all_core_executions_accounted": true,
+    "common_predecision_proven": true,
+    "distinct_demand_and_behavior": true,
+    "fixture_checks": true,
+    "no_unknown_or_malformed_core_outcome": true,
+    "nonempty_causal_traversals_at_cutoff": true,
+    "paired_perturbation_realized": true,
+    "reproducible_replays": true
+  },
+  "core_real_executions": 12,
+  "execution_architecture": "verified_from_zero_replay",
+  "independent_raw_checker_returncode": 0,
+  "protocol_sha256": "edc246fd7106e8e88de2718cdf5ff50d78c4c3eb61de1684124593e97f222946",
+  "raw_bytes": 643969740,
+  "status": "PASS_INTEGRITY",
+  "sumo_processes": 43
+}

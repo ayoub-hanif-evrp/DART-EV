@@ -25,3 +25,14 @@ The workstation reported Windows 11 build 26200, Python 3.12.10, 24 logical CPUs
 | Teleports | 1,237 primary, 302 calibration and 525 spatial completions had blank status. | Shared legacy classifiers fail on unknown evidence. New runner captures exact vehicle-level starts and ends at each step. Background traversal requires a verified event stream and excludes partial outer edges. Regression rejects truncated frames, NaN, malformed clocks and teleported paths. | Historical audit and regressions verified. P1 actual event fixtures pending. |
 | SOC | 972 usable legacy site rows had a uniform 30-percentage-point reserve error. | Use 5% reserve and full origin geometry. Validate unreachable, infeasible, binding and equality cases. Regenerate threshold arithmetic from archived energies plus pinned origin lengths. The old Stage 5 replay command writes corrected derivatives under Stage 5.1. | Arithmetic and fixture verified. P1 independent geometry check pending. |
 | Uncertainty and gates | Preserved the old F1 interval and independently counted 36/36 BR planned cases. | Give each bootstrap draw a distinct cluster label. The deterministic A,A,C draw yields 106.6667. Do not recompute a legacy outcome verdict using invalid or provisional physical labels. | Historical diagnostic and unit regression verified. |
+
+## P1 verification of the implemented corrections
+
+| Control | Raw evidence | Result |
+|---|---|---|
+| Seed, identity and clocks | All 43 process manifests and tripinfo headers, two same-demand fixture seeds, 12 real route witnesses | PASS_INTEGRITY. Raw checker reproduced all 24 role joins. |
+| Validity and support | Positive teleport fixture, right-censored fixture, full-link timestamps and cutoff XML | PASS_INTEGRITY. Archived Stage 5 vehroute parsing also rejects unknown teleport evidence and unsupported outer edges by default. |
+| Geometry and SOC | Independent network-lane lengths and candidate energy arithmetic, actual endpoints from TraCI and tripinfo | PASS_INTEGRITY for the modeled geometry and clock convention. |
+| State and interference | No-probe restore controls, three repeated real branches and paired post-injection background diagnostics | Restore failed. From-zero replay matched decision-time observables. Background effects after injection remain material in some cases. |
+
+See `INTEGRATION_AUDIT.md` for counts, exceptions, measured resource use and limitations. The independent raw checker is a different code path from the main outcome aggregator.

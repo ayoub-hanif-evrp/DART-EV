@@ -153,6 +153,9 @@ def build_parser() -> argparse.ArgumentParser:
     s51 = sub.add_parser("stage5-1", help="Stage 5.1 integrity correction and bounded integration")
     s51_sub = s51.add_subparsers(dest="stage51_cmd", required=True)
     s51_sub.add_parser("audit", help="Read-only source audit of historical Stage 5 evidence")
+    integration = s51_sub.add_parser("integration", help="Run the authorized P1 validation panel")
+    integration.add_argument("--attempt", required=True)
+    integration.add_argument("--force", action="store_true", help="Run independently and retain the earlier attempt")
     return p
 
 
@@ -498,14 +501,23 @@ def main(argv: list[str] | None = None) -> int:
         import json
 
         from dart_ev.paths import project_root
-        from dart_ev.stage5_1.legacy_audit import audit_baseline
         from dart_ev.stage5_1.protocol import checked_protocol
 
         root = project_root()
-        config, _ = checked_protocol(root, "P0")
-        result = audit_baseline(root, root / "results" / "stage5_1" / "audit", config)
-        print(json.dumps({key: result[key] for key in ("seed_and_teleport", "interference", "soc", "statistics")}, indent=2))
-        return 0
+        if args.stage51_cmd == "audit":
+            from dart_ev.stage5_1.legacy_audit import audit_baseline
+
+            config, _ = checked_protocol(root, "P0")
+            result = audit_baseline(root, root / "results" / "stage5_1" / "audit", config)
+            print(json.dumps({key: result[key] for key in ("seed_and_teleport", "interference", "soc", "statistics")}, indent=2))
+            return 0
+
+        from dart_ev.stage5_1.integration import run_integration
+
+        config, protocol_hash = checked_protocol(root, "P1")
+        result = run_integration(root, config, protocol_hash, attempt=args.attempt, force=args.force)
+        print(json.dumps(result, indent=2, allow_nan=False))
+        return 0 if result["status"] == "PASS_INTEGRITY" else 1
 
     return 1
 

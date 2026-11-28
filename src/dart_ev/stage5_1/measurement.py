@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from math import fsum
 from pathlib import Path
-from collections import Counter
 
 from dart_ev.energy.model import EnergyParams
 
@@ -89,7 +89,7 @@ def physical_traversals(path: Path, events: dict, *, observation_end_s: int, ste
             exits = [number(value) for value in exit_values]
             depart = number(vehicle.attrib["depart"])
             if (len(exits) > len(edges)
-                    or any(value < -1 or value > observation_end_s for value in exits)
+                    or any((value < 0 and value != -1) or value > observation_end_s for value in exits)
                     or sorted(exits, key=lambda value: (value < 0, value)) != exits
                     or depart < 0 or abs(depart - events["departed"][vehicle_id][0]) > step_s):
                 raise ValueError("invalid exit series or departure identity")

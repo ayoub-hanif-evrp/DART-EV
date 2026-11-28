@@ -34,6 +34,7 @@ class VehrouteParseSummary:
     n_vehicles: int = 0
     n_valid_traversals: int = 0
     n_excluded_teleport: int = 0
+    n_excluded_unknown_teleport: int = 0
     n_excluded_partial: int = 0
     n_excluded_invalid: int = 0
     source_path: str | None = None
@@ -43,21 +44,25 @@ class VehrouteParseSummary:
             "n_vehicles": self.n_vehicles,
             "n_valid_traversals": self.n_valid_traversals,
             "n_excluded_teleport": self.n_excluded_teleport,
+            "n_excluded_unknown_teleport": self.n_excluded_unknown_teleport,
             "n_excluded_partial": self.n_excluded_partial,
             "n_excluded_invalid": self.n_excluded_invalid,
             "source_path": self.source_path,
         }
 
 
-def _vehicle_teleported(vehicle: ET.Element) -> bool:
+def _vehicle_teleported(vehicle: ET.Element) -> bool | None:
+    explicit_zero = False
     for key in ("wasTeleported", "teleported"):
         val = vehicle.attrib.get(key, "").lower()
         if val in ("true", "1", "yes"):
             return True
+        if val in ("false", "0", "no"):
+            explicit_zero = True
     for route in vehicle.findall("route"):
         if route.attrib.get("state", "").lower() == "teleport":
             return True
-    return False
+    return False if explicit_zero else None
 
 
 def _parse_floats(space_sep: str | None) -> list[float]:
@@ -66,7 +71,10 @@ def _parse_floats(space_sep: str | None) -> list[float]:
     out: list[float] = []
     for tok in space_sep.split():
         try:
-            out.append(float(tok))
+            value = float(tok)
+            if not math.isfinite(value):
+                return []
+            out.append(value)
         except ValueError:
             return []
     return out
@@ -103,10 +111,13 @@ def parse_vehroute_traversals(
             continue
         summary.n_vehicles += 1
         vid = elem.attrib.get("id", "")
-        teleported = _vehicle_teleported(elem)
+        teleport = _vehicle_teleported(elem)
 
         for edges, exit_times, depart in _iter_route_segments(elem):
-            if exclude_teleports and teleported:
+            if exclude_teleports and teleport is None:
+                summary.n_excluded_unknown_teleport += len(edges)
+                continue
+            if exclude_teleports and teleport:
                 summary.n_excluded_teleport += len(edges)
                 continue
             partial = len(exit_times) < len(edges) or len(exit_times) == 0
@@ -121,13 +132,17 @@ def parse_vehroute_traversals(
                     continue
                 exit_s = float(exit_times[i])
                 dur = exit_s - entry
+                if exclude_partials and (i == 0 or i == len(edges) - 1):
+                    summary.n_excluded_partial += 1
+                    entry = exit_s
+                    continue
                 obs = EdgeTraversalObservation(
                     vehicle_id=vid,
                     edge_id=eid,
                     entry_s=entry,
                     exit_s=exit_s,
                     duration_s=dur,
-                    teleported=teleported,
+                    teleported=teleport is True,
                     partial=partial,
                 )
                 if not obs.valid:

@@ -134,3 +134,6 @@ htmlcov/
 # Temporary
 tmp/
 *.tmp
+
+# Stage 5.1 raw attempts remain available locally. Commit compact audit artifacts.
+results/stage5_1/raw/

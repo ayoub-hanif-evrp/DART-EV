@@ -150,7 +150,7 @@ def verified_events(rows: list[dict], start_s: int, horizon_s: int, step_s: int)
         raise ValueError("missing or excess step event frames")
     events: dict[str, dict[str, list[int]]] = {key: {} for key in EVENT_FIELDS}
     for time, row in zip(expected, rows, strict=True):
-        if row.get("t") != time:
+        if type(row.get("t")) is not int or row["t"] != time:
             raise ValueError(f"event gap or duplicate at {time}")
         for key in EVENT_FIELDS:
             ids = row.get(key)

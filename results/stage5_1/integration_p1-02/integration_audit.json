@@ -1,0 +1,2921 @@
+{
+  "cases": {
+    "draw1_normal": {
+      "control_background": {
+        "arrivals": 1790,
+        "arrivals_per_hour": 3580.0,
+        "background_departed_since_start": 2699,
+        "background_ever_teleported": 6,
+        "background_ever_teleported_fraction": 0.002223045572434235,
+        "background_teleport_starts": 6,
+        "background_teleported_vehicles": 6,
+        "departures": 1800,
+        "mean_completed_physical_duration_s": 421.3497757847534,
+        "physical_duration_n": 1784
+      },
+      "cutoff_background_traversal_counts": {
+        "accepted": 34087,
+        "partial_outer_edges_excluded": 1798,
+        "unfinished_edge": 17271,
+        "unresolved_duration": 7683
+      },
+      "cutoff_completed_window_hash": "509f39d6340f541da265c8b06ebe1df4f340149779bc05118d70f8fdbd69659b",
+      "cutoff_completed_window_n": 15147,
+      "cutoff_vs_control": {
+        "causal_edge_hashes": [
+          "18da9a6b3e99746b1613aba7ebddacddb7ecbafa366663ece31b9f99df2ed963",
+          "18da9a6b3e99746b1613aba7ebddacddb7ecbafa366663ece31b9f99df2ed963"
+        ],
+        "event_frames_match": true,
+        "match": true,
+        "state": {
+          "base_fingerprint": "9e45932ca60cd1a299205a34f90cad3301561217a263f26bf93e8fca3d2bc3b0",
+          "differing_state_fields": [],
+          "extra_ids_n": 0,
+          "first_different_ids": [],
+          "max_position_difference_m": 0.0,
+          "max_speed_difference_mps": 0.0,
+          "missing_ids_n": 0,
+          "other_fingerprint": "9e45932ca60cd1a299205a34f90cad3301561217a263f26bf93e8fca3d2bc3b0",
+          "path_or_lane_differences_n": 0,
+          "vehicle_count_base": 407,
+          "vehicle_count_comparison": 407,
+          "within_tolerance": true
+        }
+      },
+      "probes": {
+        "draw1_normal_site1": {
+          "arrival_change": -7,
+          "background": {
+            "arrivals": 1783,
+            "arrivals_per_hour": 3566.0,
+            "background_departed_since_start": 2699,
+            "background_ever_teleported": 1,
+            "background_ever_teleported_fraction": 0.0003705075954057058,
+            "background_teleport_starts": 1,
+            "background_teleported_vehicles": 1,
+            "departures": 1800,
+            "mean_completed_physical_duration_s": 419.92648709315375,
+            "physical_duration_n": 1782
+          },
+          "departure_change": 0,
+          "max_abs_paired_duration_change_s": 359.0,
+          "mean_paired_duration_change_s": -1.8406531531531531,
+          "predecision": {
+            "causal_edge_hashes": [
+              "18da9a6b3e99746b1613aba7ebddacddb7ecbafa366663ece31b9f99df2ed963",
+              "18da9a6b3e99746b1613aba7ebddacddb7ecbafa366663ece31b9f99df2ed963"
+            ],
+            "event_frames_match": true,
+            "match": true,
+            "state": {
+              "base_fingerprint": "9e45932ca60cd1a299205a34f90cad3301561217a263f26bf93e8fca3d2bc3b0",
+              "differing_state_fields": [],
+              "extra_ids_n": 0,
+              "first_different_ids": [],
+              "max_position_difference_m": 0.0,
+              "max_speed_difference_mps": 0.0,
+              "missing_ids_n": 0,
+              "other_fingerprint": "9e45932ca60cd1a299205a34f90cad3301561217a263f26bf93e8fca3d2bc3b0",
+              "path_or_lane_differences_n": 0,
+              "vehicle_count_base": 407,
+              "vehicle_count_comparison": 407,
+              "within_tolerance": true
+            }
+          },
+          "shared_physical_completions": 1776
+        },
+        "draw1_normal_site2": {
+          "arrival_change": -1,
+          "background": {
+            "arrivals": 1789,
+            "arrivals_per_hour": 3578.0,
+            "background_departed_since_start": 2699,
+            "background_ever_teleported": 2,
+            "background_ever_teleported_fraction": 0.0007410151908114116,
+            "background_teleport_starts": 2,
+            "background_teleported_vehicles": 2,
+            "departures": 1800,
+            "mean_completed_physical_duration_s": 421.71012870733074,
+            "physical_duration_n": 1787
+          },
+          "departure_change": 0,
+          "max_abs_paired_duration_change_s": 361.0,
+          "mean_paired_duration_change_s": -0.12296462661426165,
+          "predecision": {
+            "causal_edge_hashes": [
+              "18da9a6b3e99746b1613aba7ebddacddb7ecbafa366663ece31b9f99df2ed963",
+              "18da9a6b3e99746b1613aba7ebddacddb7ecbafa366663ece31b9f99df2ed963"
+            ],
+            "event_frames_match": true,
+            "match": true,
+            "state": {
+              "base_fingerprint": "9e45932ca60cd1a299205a34f90cad3301561217a263f26bf93e8fca3d2bc3b0",
+              "differing_state_fields": [],
+              "extra_ids_n": 0,
+              "first_different_ids": [],
+              "max_position_difference_m": 0.0,
+              "max_speed_difference_mps": 0.0,
+              "missing_ids_n": 0,
+              "other_fingerprint": "9e45932ca60cd1a299205a34f90cad3301561217a263f26bf93e8fca3d2bc3b0",
+              "path_or_lane_differences_n": 0,
+              "vehicle_count_base": 407,
+              "vehicle_count_comparison": 407,
+              "within_tolerance": true
+            }
+          },
+          "shared_physical_completions": 1781
+        }
+      }
+    },
+    "draw1_rush": {
+      "control_background": {
+        "arrivals": 2921,
+        "arrivals_per_hour": 5842.0,
+        "background_departed_since_start": 4500,
+        "background_ever_teleported": 18,
+        "background_ever_teleported_fraction": 0.004,
+        "background_teleport_starts": 18,
+        "background_teleported_vehicles": 18,
+        "departures": 3003,
+        "mean_completed_physical_duration_s": 450.0110192837466,
+        "physical_duration_n": 2904
+      },
+      "cutoff_background_traversal_counts": {
+        "accepted": 56336,
+        "partial_outer_edges_excluded": 2994,
+        "unfinished_edge": 29570,
+        "unresolved_duration": 12505
+      },
+      "cutoff_completed_window_hash": "22c403e35b332feafa820ef5bbdb882843ec3154f62e29de61df25208a580f36",
+      "cutoff_completed_window_n": 25158,
+      "cutoff_vs_control": {
+        "causal_edge_hashes": [
+          "46cbe561d2207a7d68f4dd6f1facfeb689ba2293a66f0feea104851769f24b36",
+          "46cbe561d2207a7d68f4dd6f1facfeb689ba2293a66f0feea104851769f24b36"
+        ],
+        "event_frames_match": true,
+        "match": true,
+        "state": {
+          "base_fingerprint": "4fca8fb049baa6d8eeeb3ab057a5029ebd66786b957793640d7e3e5b8c9bd871",
+          "differing_state_fields": [],
+          "extra_ids_n": 0,
+          "first_different_ids": [],
+          "max_position_difference_m": 0.0,
+          "max_speed_difference_mps": 0.0,
+          "missing_ids_n": 0,
+          "other_fingerprint": "4fca8fb049baa6d8eeeb3ab057a5029ebd66786b957793640d7e3e5b8c9bd871",
+          "path_or_lane_differences_n": 0,
+          "vehicle_count_base": 718,
+          "vehicle_count_comparison": 718,
+          "within_tolerance": true
+        }
+      },
+      "probes": {
+        "draw1_rush_site1": {
+          "arrival_change": -28,
+          "background": {
+            "arrivals": 2893,
+            "arrivals_per_hour": 5786.0,
+            "background_departed_since_start": 4498,
+            "background_ever_teleported": 20,
+            "background_ever_teleported_fraction": 0.004446420631391729,
+            "background_teleport_starts": 21,
+            "background_teleported_vehicles": 20,
+            "departures": 3001,
+            "mean_completed_physical_duration_s": 457.187543493389,
+            "physical_duration_n": 2874
+          },
+          "departure_change": -2,
+          "max_abs_paired_duration_change_s": 820.0,
+          "mean_paired_duration_change_s": 7.445416375087474,
+          "predecision": {
+            "causal_edge_hashes": [
+              "46cbe561d2207a7d68f4dd6f1facfeb689ba2293a66f0feea104851769f24b36",
+              "46cbe561d2207a7d68f4dd6f1facfeb689ba2293a66f0feea104851769f24b36"
+            ],
+            "event_frames_match": true,
+            "match": true,
+            "state": {
+              "base_fingerprint": "4fca8fb049baa6d8eeeb3ab057a5029ebd66786b957793640d7e3e5b8c9bd871",
+              "differing_state_fields": [],
+              "extra_ids_n": 0,
+              "first_different_ids": [],
+              "max_position_difference_m": 0.0,
+              "max_speed_difference_mps": 0.0,
+              "missing_ids_n": 0,
+              "other_fingerprint": "4fca8fb049baa6d8eeeb3ab057a5029ebd66786b957793640d7e3e5b8c9bd871",
+              "path_or_lane_differences_n": 0,
+              "vehicle_count_base": 718,
+              "vehicle_count_comparison": 718,
+              "within_tolerance": true
+            }
+          },
+          "shared_physical_completions": 2858
+        },
+        "draw1_rush_site2": {
+          "arrival_change": -125,
+          "background": {
+            "arrivals": 2796,
+            "arrivals_per_hour": 5592.0,
+            "background_departed_since_start": 4498,
+            "background_ever_teleported": 47,
+            "background_ever_teleported_fraction": 0.010449088483770564,
+            "background_teleport_starts": 49,
+            "background_teleported_vehicles": 47,
+            "departures": 3001,
+            "mean_completed_physical_duration_s": 460.4261343012704,
+            "physical_duration_n": 2755
+          },
+          "departure_change": -2,
+          "max_abs_paired_duration_change_s": 963.0,
+          "mean_paired_duration_change_s": 16.9024926686217,
+          "predecision": {
+            "causal_edge_hashes": [
+              "46cbe561d2207a7d68f4dd6f1facfeb689ba2293a66f0feea104851769f24b36",
+              "46cbe561d2207a7d68f4dd6f1facfeb689ba2293a66f0feea104851769f24b36"
+            ],
+            "event_frames_match": true,
+            "match": true,
+            "state": {
+              "base_fingerprint": "4fca8fb049baa6d8eeeb3ab057a5029ebd66786b957793640d7e3e5b8c9bd871",
+              "differing_state_fields": [],
+              "extra_ids_n": 0,
+              "first_different_ids": [],
+              "max_position_difference_m": 0.0,
+              "max_speed_difference_mps": 0.0,
+              "missing_ids_n": 0,
+              "other_fingerprint": "4fca8fb049baa6d8eeeb3ab057a5029ebd66786b957793640d7e3e5b8c9bd871",
+              "path_or_lane_differences_n": 0,
+              "vehicle_count_base": 718,
+              "vehicle_count_comparison": 718,
+              "within_tolerance": true
+            }
+          },
+          "shared_physical_completions": 2728
+        }
+      }
+    },
+    "draw1_rush_restricted": {
+      "control_background": {
+        "arrivals": 2913,
+        "arrivals_per_hour": 5826.0,
+        "background_departed_since_start": 4497,
+        "background_ever_teleported": 6,
+        "background_ever_teleported_fraction": 0.00133422281521014,
+        "background_teleport_starts": 6,
+        "background_teleported_vehicles": 6,
+        "departures": 3000,
+        "mean_completed_physical_duration_s": 442.22661623108667,
+        "physical_duration_n": 2908
+      },
+      "cutoff_background_traversal_counts": {
+        "accepted": 56350,
+        "partial_outer_edges_excluded": 2994,
+        "unfinished_edge": 29522,
+        "unresolved_duration": 12539
+      },
+      "cutoff_completed_window_hash": "4447ef56b5bae3e168b7b17a87a3abc3660be3061ff81419ab520a3497b1f15d",
+      "cutoff_completed_window_n": 25172,
+      "cutoff_vs_control": {
+        "causal_edge_hashes": [
+          "c2bc6fe06906987d8aa2d7e84832f2bf98e1a7a7f2bae3ffebc891b7e098ad12",
+          "c2bc6fe06906987d8aa2d7e84832f2bf98e1a7a7f2bae3ffebc891b7e098ad12"
+        ],
+        "event_frames_match": true,
+        "match": true,
+        "state": {
+          "base_fingerprint": "87bd5ed6a8693ca52329cebfed18b41fa2d91ae0f19b2c3be9ef93c656876303",
+          "differing_state_fields": [],
+          "extra_ids_n": 0,
+          "first_different_ids": [],
+          "max_position_difference_m": 0.0,
+          "max_speed_difference_mps": 0.0,
+          "missing_ids_n": 0,
+          "other_fingerprint": "87bd5ed6a8693ca52329cebfed18b41fa2d91ae0f19b2c3be9ef93c656876303",
+          "path_or_lane_differences_n": 0,
+          "vehicle_count_base": 718,
+          "vehicle_count_comparison": 718,
+          "within_tolerance": true
+        }
+      },
+      "intervention": {
+        "matched_demand_and_seed": true,
+        "realized_settings": [
+          {
+            "active": true,
+            "lanes": {
+              "-1368227328_0": 13.89,
+              "-1368227328_1": 13.89
+            },
+            "t": 540
+          },
+          {
+            "active": false,
+            "lanes": {
+              "-1368227328_0": 27.78,
+              "-1368227328_1": 27.78
+            },
+            "t": 1800
+          }
+        ],
+        "recurring_edgedata_sampled_seconds": 19.011746135,
+        "recurring_edgedata_speed_mps": 22.40562213386856,
+        "restricted_edgedata_sampled_seconds": 33.125185442,
+        "restricted_edgedata_speed_mps": 12.85939970788948,
+        "restricted_occupied_step_n": 29,
+        "restricted_vehicle_weighted_speed_mps": 13.371869020750797
+      },
+      "probes": {
+        "draw1_rush_restricted_site1": {
+          "arrival_change": 12,
+          "background": {
+            "arrivals": 2925,
+            "arrivals_per_hour": 5850.0,
+            "background_departed_since_start": 4499,
+            "background_ever_teleported": 6,
+            "background_ever_teleported_fraction": 0.0013336296954878863,
+            "background_teleport_starts": 6,
+            "background_teleported_vehicles": 6,
+            "departures": 3002,
+            "mean_completed_physical_duration_s": 443.741095890411,
+            "physical_duration_n": 2920
+          },
+          "departure_change": 2,
+          "max_abs_paired_duration_change_s": 305.0,
+          "mean_paired_duration_change_s": 0.6365205384880911,
+          "predecision": {
+            "causal_edge_hashes": [
+              "c2bc6fe06906987d8aa2d7e84832f2bf98e1a7a7f2bae3ffebc891b7e098ad12",
+              "c2bc6fe06906987d8aa2d7e84832f2bf98e1a7a7f2bae3ffebc891b7e098ad12"
+            ],
+            "event_frames_match": true,
+            "match": true,
+            "state": {
+              "base_fingerprint": "87bd5ed6a8693ca52329cebfed18b41fa2d91ae0f19b2c3be9ef93c656876303",
+              "differing_state_fields": [],
+              "extra_ids_n": 0,
+              "first_different_ids": [],
+              "max_position_difference_m": 0.0,
+              "max_speed_difference_mps": 0.0,
+              "missing_ids_n": 0,
+              "other_fingerprint": "87bd5ed6a8693ca52329cebfed18b41fa2d91ae0f19b2c3be9ef93c656876303",
+              "path_or_lane_differences_n": 0,
+              "vehicle_count_base": 718,
+              "vehicle_count_comparison": 718,
+              "within_tolerance": true
+            }
+          },
+          "shared_physical_completions": 2897
+        },
+        "draw1_rush_restricted_site2": {
+          "arrival_change": 14,
+          "background": {
+            "arrivals": 2927,
+            "arrivals_per_hour": 5854.0,
+            "background_departed_since_start": 4497,
+            "background_ever_teleported": 7,
+            "background_ever_teleported_fraction": 0.00155659328441183,
+            "background_teleport_starts": 7,
+            "background_teleported_vehicles": 7,
+            "departures": 3000,
+            "mean_completed_physical_duration_s": 442.72269770626497,
+            "physical_duration_n": 2921
+          },
+          "departure_change": 0,
+          "max_abs_paired_duration_change_s": 230.0,
+          "mean_paired_duration_change_s": -0.23586206896551723,
+          "predecision": {
+            "causal_edge_hashes": [
+              "c2bc6fe06906987d8aa2d7e84832f2bf98e1a7a7f2bae3ffebc891b7e098ad12",
+              "c2bc6fe06906987d8aa2d7e84832f2bf98e1a7a7f2bae3ffebc891b7e098ad12"
+            ],
+            "event_frames_match": true,
+            "match": true,
+            "state": {
+              "base_fingerprint": "87bd5ed6a8693ca52329cebfed18b41fa2d91ae0f19b2c3be9ef93c656876303",
+              "differing_state_fields": [],
+              "extra_ids_n": 0,
+              "first_different_ids": [],
+              "max_position_difference_m": 0.0,
+              "max_speed_difference_mps": 0.0,
+              "missing_ids_n": 0,
+              "other_fingerprint": "87bd5ed6a8693ca52329cebfed18b41fa2d91ae0f19b2c3be9ef93c656876303",
+              "path_or_lane_differences_n": 0,
+              "vehicle_count_base": 718,
+              "vehicle_count_comparison": 718,
+              "within_tolerance": true
+            }
+          },
+          "shared_physical_completions": 2900
+        }
+      }
+    },
+    "draw2_normal": {
+      "control_background": {
+        "arrivals": 1776,
+        "arrivals_per_hour": 3552.0,
+        "background_departed_since_start": 2698,
+        "background_ever_teleported": 7,
+        "background_ever_teleported_fraction": 0.0025945144551519643,
+        "background_teleport_starts": 7,
+        "background_teleported_vehicles": 7,
+        "departures": 1801,
+        "mean_completed_physical_duration_s": 419.06840022611647,
+        "physical_duration_n": 1769
+      },
+      "cutoff_background_traversal_counts": {
+        "accepted": 34037,
+        "partial_outer_edges_excluded": 1794,
+        "unfinished_edge": 17117,
+        "unresolved_duration": 7757
+      },
+      "cutoff_completed_window_hash": "1d83dc159af8e879381dacdb86b33294edd6bc4b2cac103fb97eb81fbf4a6da3",
+      "cutoff_completed_window_n": 15251,
+      "cutoff_vs_control": {
+        "causal_edge_hashes": [
+          "da8b799cebedb2c5608db5dffb0d5f463aa1b8728840b347e1dadfaf44d6ce0c",
+          "da8b799cebedb2c5608db5dffb0d5f463aa1b8728840b347e1dadfaf44d6ce0c"
+        ],
+        "event_frames_match": true,
+        "match": true,
+        "state": {
+          "base_fingerprint": "5665f1ce3d48092ea7db4b62b8c6d01d1628116bfe38883cd95974f8bf7f6ed7",
+          "differing_state_fields": [],
+          "extra_ids_n": 0,
+          "first_different_ids": [],
+          "max_position_difference_m": 0.0,
+          "max_speed_difference_mps": 0.0,
+          "missing_ids_n": 0,
+          "other_fingerprint": "5665f1ce3d48092ea7db4b62b8c6d01d1628116bfe38883cd95974f8bf7f6ed7",
+          "path_or_lane_differences_n": 0,
+          "vehicle_count_base": 401,
+          "vehicle_count_comparison": 401,
+          "within_tolerance": true
+        }
+      },
+      "probes": {
+        "draw2_normal_site1": {
+          "arrival_change": 3,
+          "background": {
+            "arrivals": 1779,
+            "arrivals_per_hour": 3558.0,
+            "background_departed_since_start": 2698,
+            "background_ever_teleported": 3,
+            "background_ever_teleported_fraction": 0.001111934766493699,
+            "background_teleport_starts": 3,
+            "background_teleported_vehicles": 3,
+            "departures": 1801,
+            "mean_completed_physical_duration_s": 418.14743950478334,
+            "physical_duration_n": 1777
+          },
+          "departure_change": 0,
+          "max_abs_paired_duration_change_s": 449.0,
+          "mean_paired_duration_change_s": -1.0164399092970522,
+          "predecision": {
+            "causal_edge_hashes": [
+              "da8b799cebedb2c5608db5dffb0d5f463aa1b8728840b347e1dadfaf44d6ce0c",
+              "da8b799cebedb2c5608db5dffb0d5f463aa1b8728840b347e1dadfaf44d6ce0c"
+            ],
+            "event_frames_match": true,
+            "match": true,
+            "state": {
+              "base_fingerprint": "5665f1ce3d48092ea7db4b62b8c6d01d1628116bfe38883cd95974f8bf7f6ed7",
+              "differing_state_fields": [],
+              "extra_ids_n": 0,
+              "first_different_ids": [],
+              "max_position_difference_m": 0.0,
+              "max_speed_difference_mps": 0.0,
+              "missing_ids_n": 0,
+              "other_fingerprint": "5665f1ce3d48092ea7db4b62b8c6d01d1628116bfe38883cd95974f8bf7f6ed7",
+              "path_or_lane_differences_n": 0,
+              "vehicle_count_base": 401,
+              "vehicle_count_comparison": 401,
+              "within_tolerance": true
+            }
+          },
+          "shared_physical_completions": 1764
+        },
+        "draw2_normal_site2": {
+          "arrival_change": 5,
+          "background": {
+            "arrivals": 1781,
+            "arrivals_per_hour": 3562.0,
+            "background_departed_since_start": 2698,
+            "background_ever_teleported": 4,
+            "background_ever_teleported_fraction": 0.0014825796886582653,
+            "background_teleport_starts": 4,
+            "background_teleported_vehicles": 4,
+            "departures": 1801,
+            "mean_completed_physical_duration_s": 420.82395950506185,
+            "physical_duration_n": 1778
+          },
+          "departure_change": 0,
+          "max_abs_paired_duration_change_s": 358.0,
+          "mean_paired_duration_change_s": 0.8431483578708947,
+          "predecision": {
+            "causal_edge_hashes": [
+              "da8b799cebedb2c5608db5dffb0d5f463aa1b8728840b347e1dadfaf44d6ce0c",
+              "da8b799cebedb2c5608db5dffb0d5f463aa1b8728840b347e1dadfaf44d6ce0c"
+            ],
+            "event_frames_match": true,
+            "match": true,
+            "state": {
+              "base_fingerprint": "5665f1ce3d48092ea7db4b62b8c6d01d1628116bfe38883cd95974f8bf7f6ed7",
+              "differing_state_fields": [],
+              "extra_ids_n": 0,
+              "first_different_ids": [],
+              "max_position_difference_m": 0.0,
+              "max_speed_difference_mps": 0.0,
+              "missing_ids_n": 0,
+              "other_fingerprint": "5665f1ce3d48092ea7db4b62b8c6d01d1628116bfe38883cd95974f8bf7f6ed7",
+              "path_or_lane_differences_n": 0,
+              "vehicle_count_base": 401,
+              "vehicle_count_comparison": 401,
+              "within_tolerance": true
+            }
+          },
+          "shared_physical_completions": 1766
+        }
+      }
+    },
+    "draw2_rush": {
+      "control_background": {
+        "arrivals": 2928,
+        "arrivals_per_hour": 5856.0,
+        "background_departed_since_start": 4500,
+        "background_ever_teleported": 20,
+        "background_ever_teleported_fraction": 0.0044444444444444444,
+        "background_teleport_starts": 19,
+        "background_teleported_vehicles": 19,
+        "departures": 3004,
+        "mean_completed_physical_duration_s": 456.9708004122295,
+        "physical_duration_n": 2911
+      },
+      "cutoff_background_traversal_counts": {
+        "accepted": 55654,
+        "partial_outer_edges_excluded": 2992,
+        "teleport_affected_traversals": 5,
+        "teleported_background_vehicles": 1,
+        "unfinished_edge": 30396,
+        "unresolved_duration": 12367
+      },
+      "cutoff_completed_window_hash": "66df1bf505b80108d4f75b72665e824ae7b72f253ba1524c72f5ed9c788489a9",
+      "cutoff_completed_window_n": 24446,
+      "cutoff_vs_control": {
+        "causal_edge_hashes": [
+          "8c0028fb4f891349ffbd02ba38b4f10fee3e2c3b48c3871ae535e4b60fb89da7",
+          "8c0028fb4f891349ffbd02ba38b4f10fee3e2c3b48c3871ae535e4b60fb89da7"
+        ],
+        "event_frames_match": true,
+        "match": true,
+        "state": {
+          "base_fingerprint": "733ed3d1147f2a9c569f81ea45a25e9072fa63ef28e284efddc51f072b0d1f1d",
+          "differing_state_fields": [],
+          "extra_ids_n": 0,
+          "first_different_ids": [],
+          "max_position_difference_m": 0.0,
+          "max_speed_difference_mps": 0.0,
+          "missing_ids_n": 0,
+          "other_fingerprint": "733ed3d1147f2a9c569f81ea45a25e9072fa63ef28e284efddc51f072b0d1f1d",
+          "path_or_lane_differences_n": 0,
+          "vehicle_count_base": 731,
+          "vehicle_count_comparison": 731,
+          "within_tolerance": true
+        }
+      },
+      "probes": {
+        "draw2_rush_site1": {
+          "arrival_change": 16,
+          "background": {
+            "arrivals": 2944,
+            "arrivals_per_hour": 5888.0,
+            "background_departed_since_start": 4500,
+            "background_ever_teleported": 15,
+            "background_ever_teleported_fraction": 0.0033333333333333335,
+            "background_teleport_starts": 14,
+            "background_teleported_vehicles": 14,
+            "departures": 3004,
+            "mean_completed_physical_duration_s": 453.87137495735243,
+            "physical_duration_n": 2931
+          },
+          "departure_change": 0,
+          "max_abs_paired_duration_change_s": 550.0,
+          "mean_paired_duration_change_s": -6.472538860103627,
+          "predecision": {
+            "causal_edge_hashes": [
+              "8c0028fb4f891349ffbd02ba38b4f10fee3e2c3b48c3871ae535e4b60fb89da7",
+              "8c0028fb4f891349ffbd02ba38b4f10fee3e2c3b48c3871ae535e4b60fb89da7"
+            ],
+            "event_frames_match": true,
+            "match": true,
+            "state": {
+              "base_fingerprint": "733ed3d1147f2a9c569f81ea45a25e9072fa63ef28e284efddc51f072b0d1f1d",
+              "differing_state_fields": [],
+              "extra_ids_n": 0,
+              "first_different_ids": [],
+              "max_position_difference_m": 0.0,
+              "max_speed_difference_mps": 0.0,
+              "missing_ids_n": 0,
+              "other_fingerprint": "733ed3d1147f2a9c569f81ea45a25e9072fa63ef28e284efddc51f072b0d1f1d",
+              "path_or_lane_differences_n": 0,
+              "vehicle_count_base": 731,
+              "vehicle_count_comparison": 731,
+              "within_tolerance": true
+            }
+          },
+          "shared_physical_completions": 2895
+        },
+        "draw2_rush_site2": {
+          "arrival_change": 9,
+          "background": {
+            "arrivals": 2937,
+            "arrivals_per_hour": 5874.0,
+            "background_departed_since_start": 4501,
+            "background_ever_teleported": 21,
+            "background_ever_teleported_fraction": 0.004665629860031105,
+            "background_teleport_starts": 20,
+            "background_teleported_vehicles": 20,
+            "departures": 3005,
+            "mean_completed_physical_duration_s": 458.33995887594244,
+            "physical_duration_n": 2918
+          },
+          "departure_change": 1,
+          "max_abs_paired_duration_change_s": 359.0,
+          "mean_paired_duration_change_s": 0.2837884548911165,
+          "predecision": {
+            "causal_edge_hashes": [
+              "8c0028fb4f891349ffbd02ba38b4f10fee3e2c3b48c3871ae535e4b60fb89da7",
+              "8c0028fb4f891349ffbd02ba38b4f10fee3e2c3b48c3871ae535e4b60fb89da7"
+            ],
+            "event_frames_match": true,
+            "match": true,
+            "state": {
+              "base_fingerprint": "733ed3d1147f2a9c569f81ea45a25e9072fa63ef28e284efddc51f072b0d1f1d",
+              "differing_state_fields": [],
+              "extra_ids_n": 0,
+              "first_different_ids": [],
+              "max_position_difference_m": 0.0,
+              "max_speed_difference_mps": 0.0,
+              "missing_ids_n": 0,
+              "other_fingerprint": "733ed3d1147f2a9c569f81ea45a25e9072fa63ef28e284efddc51f072b0d1f1d",
+              "path_or_lane_differences_n": 0,
+              "vehicle_count_base": 731,
+              "vehicle_count_comparison": 731,
+              "within_tolerance": true
+            }
+          },
+          "shared_physical_completions": 2893
+        }
+      }
+    },
+    "draw2_rush_restricted": {
+      "control_background": {
+        "arrivals": 2784,
+        "arrivals_per_hour": 5568.0,
+        "background_departed_since_start": 4500,
+        "background_ever_teleported": 60,
+        "background_ever_teleported_fraction": 0.013333333333333334,
+        "background_teleport_starts": 60,
+        "background_teleported_vehicles": 59,
+        "departures": 3004,
+        "mean_completed_physical_duration_s": 458.06302367941714,
+        "physical_duration_n": 2745
+      },
+      "cutoff_background_traversal_counts": {
+        "accepted": 55603,
+        "partial_outer_edges_excluded": 2992,
+        "teleport_affected_traversals": 5,
+        "teleported_background_vehicles": 1,
+        "unfinished_edge": 30442,
+        "unresolved_duration": 12372
+      },
+      "cutoff_completed_window_hash": "0a48d4a7c97a7cf9fa8b77815a919321f5110ba3c8887fccc6f22912ca127831",
+      "cutoff_completed_window_n": 24395,
+      "cutoff_vs_control": {
+        "causal_edge_hashes": [
+          "4a93a82adea2fbb66fb7180e89eea1d34fed17486c5961481e60d1d9924e4d37",
+          "4a93a82adea2fbb66fb7180e89eea1d34fed17486c5961481e60d1d9924e4d37"
+        ],
+        "event_frames_match": true,
+        "match": true,
+        "state": {
+          "base_fingerprint": "1c79167012f6f3af2f1394e11180469abc10cd39106d403535034b73125b67fa",
+          "differing_state_fields": [],
+          "extra_ids_n": 0,
+          "first_different_ids": [],
+          "max_position_difference_m": 0.0,
+          "max_speed_difference_mps": 0.0,
+          "missing_ids_n": 0,
+          "other_fingerprint": "1c79167012f6f3af2f1394e11180469abc10cd39106d403535034b73125b67fa",
+          "path_or_lane_differences_n": 0,
+          "vehicle_count_base": 730,
+          "vehicle_count_comparison": 730,
+          "within_tolerance": true
+        }
+      },
+      "intervention": {
+        "matched_demand_and_seed": true,
+        "realized_settings": [
+          {
+            "active": true,
+            "lanes": {
+              "-1368227328_0": 13.89,
+              "-1368227328_1": 13.89
+            },
+            "t": 540
+          },
+          {
+            "active": false,
+            "lanes": {
+              "-1368227328_0": 27.78,
+              "-1368227328_1": 27.78
+            },
+            "t": 1800
+          }
+        ],
+        "recurring_edgedata_sampled_seconds": 17.058345801999998,
+        "recurring_edgedata_speed_mps": 21.953512883726603,
+        "restricted_edgedata_sampled_seconds": 29.990484109,
+        "restricted_edgedata_speed_mps": 12.625338044507613,
+        "restricted_occupied_step_n": 24,
+        "restricted_vehicle_weighted_speed_mps": 13.262761301228743
+      },
+      "probes": {
+        "draw2_rush_restricted_site1": {
+          "arrival_change": 163,
+          "background": {
+            "arrivals": 2947,
+            "arrivals_per_hour": 5894.0,
+            "background_departed_since_start": 4502,
+            "background_ever_teleported": 17,
+            "background_ever_teleported_fraction": 0.0037760995113282985,
+            "background_teleport_starts": 16,
+            "background_teleported_vehicles": 16,
+            "departures": 3006,
+            "mean_completed_physical_duration_s": 456.6984993178718,
+            "physical_duration_n": 2932
+          },
+          "departure_change": 2,
+          "max_abs_paired_duration_change_s": 791.0,
+          "mean_paired_duration_change_s": -10.291102160380813,
+          "predecision": {
+            "causal_edge_hashes": [
+              "4a93a82adea2fbb66fb7180e89eea1d34fed17486c5961481e60d1d9924e4d37",
+              "4a93a82adea2fbb66fb7180e89eea1d34fed17486c5961481e60d1d9924e4d37"
+            ],
+            "event_frames_match": true,
+            "match": true,
+            "state": {
+              "base_fingerprint": "1c79167012f6f3af2f1394e11180469abc10cd39106d403535034b73125b67fa",
+              "differing_state_fields": [],
+              "extra_ids_n": 0,
+              "first_different_ids": [],
+              "max_position_difference_m": 0.0,
+              "max_speed_difference_mps": 0.0,
+              "missing_ids_n": 0,
+              "other_fingerprint": "1c79167012f6f3af2f1394e11180469abc10cd39106d403535034b73125b67fa",
+              "path_or_lane_differences_n": 0,
+              "vehicle_count_base": 730,
+              "vehicle_count_comparison": 730,
+              "within_tolerance": true
+            }
+          },
+          "shared_physical_completions": 2731
+        },
+        "draw2_rush_restricted_site2": {
+          "arrival_change": 140,
+          "background": {
+            "arrivals": 2924,
+            "arrivals_per_hour": 5848.0,
+            "background_departed_since_start": 4500,
+            "background_ever_teleported": 18,
+            "background_ever_teleported_fraction": 0.004,
+            "background_teleport_starts": 17,
+            "background_teleported_vehicles": 17,
+            "departures": 3004,
+            "mean_completed_physical_duration_s": 451.5046375815871,
+            "physical_duration_n": 2911
+          },
+          "departure_change": 0,
+          "max_abs_paired_duration_change_s": 733.0,
+          "mean_paired_duration_change_s": -13.197426470588235,
+          "predecision": {
+            "causal_edge_hashes": [
+              "4a93a82adea2fbb66fb7180e89eea1d34fed17486c5961481e60d1d9924e4d37",
+              "4a93a82adea2fbb66fb7180e89eea1d34fed17486c5961481e60d1d9924e4d37"
+            ],
+            "event_frames_match": true,
+            "match": true,
+            "state": {
+              "base_fingerprint": "1c79167012f6f3af2f1394e11180469abc10cd39106d403535034b73125b67fa",
+              "differing_state_fields": [],
+              "extra_ids_n": 0,
+              "first_different_ids": [],
+              "max_position_difference_m": 0.0,
+              "max_speed_difference_mps": 0.0,
+              "missing_ids_n": 0,
+              "other_fingerprint": "1c79167012f6f3af2f1394e11180469abc10cd39106d403535034b73125b67fa",
+              "path_or_lane_differences_n": 0,
+              "vehicle_count_base": 730,
+              "vehicle_count_comparison": 730,
+              "within_tolerance": true
+            }
+          },
+          "shared_physical_completions": 2720
+        }
+      }
+    }
+  },
+  "checks": {
+    "all_core_executions_accounted": true,
+    "common_predecision_proven": true,
+    "distinct_demand_and_behavior": true,
+    "fixture_checks": true,
+    "no_unknown_or_malformed_core_outcome": true,
+    "nonempty_causal_traversals_at_cutoff": true,
+    "paired_perturbation_realized": true,
+    "reproducible_replays": true
+  },
+  "core_runs": [
+    "draw1_normal_site1",
+    "draw1_normal_site2",
+    "draw1_rush_restricted_site1",
+    "draw1_rush_restricted_site2",
+    "draw1_rush_site1",
+    "draw1_rush_site2",
+    "draw2_normal_site1",
+    "draw2_normal_site2",
+    "draw2_rush_restricted_site1",
+    "draw2_rush_restricted_site2",
+    "draw2_rush_site1",
+    "draw2_rush_site2"
+  ],
+  "execution_architecture": "verified_from_zero_replay",
+  "fixture": {
+    "checks": {
+      "actual_signal_queue_and_internal_edges": true,
+      "aggregate_cutoff": true,
+      "causal_background_matches_before_probe": true,
+      "changed_seed_changes_realized_trajectory": true,
+      "expected_outcomes": true,
+      "physical_clock": true,
+      "reproducible_seed": true,
+      "teleport_confirmed_by_log_and_event": true
+    },
+    "measurements": {
+      "cutoff_aggregate_equal": true,
+      "cutoff_physical_counts": {
+        "accepted": 1,
+        "partial_outer_edges_excluded": 14,
+        "unfinished_edge": 6
+      },
+      "middle_aggregate": {
+        "sampled_seconds": 24.112543568,
+        "travel_time_s": 10.120273309844633
+      },
+      "middle_lane_length_m": 92.96,
+      "middle_physical_observations": [
+        {
+          "duration_s": 11.0,
+          "edge_id": "middle",
+          "entry_s": 28.0,
+          "exit_s": 39.0,
+          "vehicle_id": "bg00"
+        }
+      ],
+      "nonempty_aggregate_future_bins": 11,
+      "probe_exit_times_s": [
+        79.0,
+        79.0,
+        100.0,
+        100.0,
+        102.0
+      ],
+      "probe_leg_durations_s": [
+        39.0,
+        0.0,
+        21.0,
+        0.0,
+        2.0
+      ],
+      "probe_route_with_internal": [
+        "in",
+        ":tls_0",
+        "middle",
+        ":b_0",
+        "out"
+      ],
+      "probe_stopped_steps_on_in": 22,
+      "red_signal_steps": 112,
+      "restore_control": {
+        "checked_event_steps": 140,
+        "dense_trace_different_steps": 0,
+        "dense_trace_steps": 140,
+        "different_event_steps": 0,
+        "edge_measure_records_equal": false,
+        "first_different_event_s": null,
+        "state_checks": {
+          "100": {
+            "base_fingerprint": "3395f81b0b866bdac7ca9d0cc2e1e3be9d06995fc300cbd724dd6a1058190735",
+            "differing_state_fields": [],
+            "extra_ids_n": 0,
+            "first_different_ids": [],
+            "max_position_difference_m": 0.0,
+            "max_speed_difference_mps": 0.0,
+            "missing_ids_n": 0,
+            "other_fingerprint": "3395f81b0b866bdac7ca9d0cc2e1e3be9d06995fc300cbd724dd6a1058190735",
+            "path_or_lane_differences_n": 0,
+            "vehicle_count_base": 10,
+            "vehicle_count_comparison": 10,
+            "within_tolerance": true
+          },
+          "150": {
+            "base_fingerprint": "323088d275d1d220f110b409dd0753ed743298a46d063e32863282f5b8693b51",
+            "differing_state_fields": [],
+            "extra_ids_n": 0,
+            "first_different_ids": [],
+            "max_position_difference_m": 0.0,
+            "max_speed_difference_mps": 0.0,
+            "missing_ids_n": 0,
+            "other_fingerprint": "323088d275d1d220f110b409dd0753ed743298a46d063e32863282f5b8693b51",
+            "path_or_lane_differences_n": 0,
+            "vehicle_count_base": 6,
+            "vehicle_count_comparison": 6,
+            "within_tolerance": true
+          },
+          "180": {
+            "base_fingerprint": "4e76bc1637cad999790a07537d2eb2df9a5e06775fefe0e5aee8cf54f024065e",
+            "differing_state_fields": [],
+            "extra_ids_n": 0,
+            "first_different_ids": [],
+            "max_position_difference_m": 0.0,
+            "max_speed_difference_mps": 0.0,
+            "missing_ids_n": 0,
+            "other_fingerprint": "4e76bc1637cad999790a07537d2eb2df9a5e06775fefe0e5aee8cf54f024065e",
+            "path_or_lane_differences_n": 0,
+            "vehicle_count_base": 4,
+            "vehicle_count_comparison": 4,
+            "within_tolerance": true
+          },
+          "40": {
+            "base_fingerprint": "32f2a3707035af4b643bb683f72988a99d665af55818f50d487d05b6fd812dbd",
+            "differing_state_fields": [],
+            "extra_ids_n": 0,
+            "first_different_ids": [],
+            "max_position_difference_m": 3.970086481785984e-10,
+            "max_speed_difference_mps": 4.932818598035738e-10,
+            "missing_ids_n": 0,
+            "other_fingerprint": "2abb020e5ffbcded4b1d2092e61e1278056f824a2a8cdb27b81e2e38e70b731c",
+            "path_or_lane_differences_n": 0,
+            "vehicle_count_base": 7,
+            "vehicle_count_comparison": 7,
+            "within_tolerance": true
+          },
+          "60": {
+            "base_fingerprint": "e4f4bc1d56953a6efd2638490336c5f86f83a54464dd73c8e9be05a643db97a9",
+            "differing_state_fields": [],
+            "extra_ids_n": 0,
+            "first_different_ids": [],
+            "max_position_difference_m": 0.0,
+            "max_speed_difference_mps": 2.6346924641984515e-11,
+            "missing_ids_n": 0,
+            "other_fingerprint": "376b24098c6844e0769b3b72854666dfceba148ef9d890a8e28086666262dc7b",
+            "path_or_lane_differences_n": 0,
+            "vehicle_count_base": 5,
+            "vehicle_count_comparison": 5,
+            "within_tolerance": true
+          }
+        },
+        "within_tolerance": false
+      },
+      "sum_leg_duration_s": 62.0,
+      "tripinfo_duration_s": 62.0
+    },
+    "predecision": {
+      "baseline": {
+        "causal_edge_hashes": [
+          "90bc437f0915b0eb9142c7b502794e98137d1b428fcdd75f6e28b15579db3730",
+          "90bc437f0915b0eb9142c7b502794e98137d1b428fcdd75f6e28b15579db3730"
+        ],
+        "event_frames_match": true,
+        "match": true,
+        "state": {
+          "base_fingerprint": "32f2a3707035af4b643bb683f72988a99d665af55818f50d487d05b6fd812dbd",
+          "differing_state_fields": [],
+          "extra_ids_n": 0,
+          "first_different_ids": [],
+          "max_position_difference_m": 0.0,
+          "max_speed_difference_mps": 0.0,
+          "missing_ids_n": 0,
+          "other_fingerprint": "32f2a3707035af4b643bb683f72988a99d665af55818f50d487d05b6fd812dbd",
+          "path_or_lane_differences_n": 0,
+          "vehicle_count_base": 7,
+          "vehicle_count_comparison": 7,
+          "within_tolerance": true
+        }
+      },
+      "cutoff": {
+        "causal_edge_hashes": [
+          "90bc437f0915b0eb9142c7b502794e98137d1b428fcdd75f6e28b15579db3730",
+          "90bc437f0915b0eb9142c7b502794e98137d1b428fcdd75f6e28b15579db3730"
+        ],
+        "event_frames_match": true,
+        "match": true,
+        "state": {
+          "base_fingerprint": "32f2a3707035af4b643bb683f72988a99d665af55818f50d487d05b6fd812dbd",
+          "differing_state_fields": [],
+          "extra_ids_n": 0,
+          "first_different_ids": [],
+          "max_position_difference_m": 0.0,
+          "max_speed_difference_mps": 0.0,
+          "missing_ids_n": 0,
+          "other_fingerprint": "32f2a3707035af4b643bb683f72988a99d665af55818f50d487d05b6fd812dbd",
+          "path_or_lane_differences_n": 0,
+          "vehicle_count_base": 7,
+          "vehicle_count_comparison": 7,
+          "within_tolerance": true
+        }
+      },
+      "different_seed": {
+        "causal_edge_hashes": [
+          "90bc437f0915b0eb9142c7b502794e98137d1b428fcdd75f6e28b15579db3730",
+          "daed0febc0ffcfc76dcf4eff409876d3007313c6b350e2fd45864d36cecaecc2"
+        ],
+        "event_frames_match": true,
+        "match": false,
+        "state": {
+          "base_fingerprint": "32f2a3707035af4b643bb683f72988a99d665af55818f50d487d05b6fd812dbd",
+          "differing_state_fields": [],
+          "extra_ids_n": 0,
+          "first_different_ids": [
+            "bg04"
+          ],
+          "max_position_difference_m": 98.3788715246009,
+          "max_speed_difference_mps": 2.36020260042765,
+          "missing_ids_n": 0,
+          "other_fingerprint": "0c1fef80a432c01f57f07f8cd99651376b15e770873721b741e732bfc3b0dd76",
+          "path_or_lane_differences_n": 1,
+          "vehicle_count_base": 7,
+          "vehicle_count_comparison": 7,
+          "within_tolerance": false
+        }
+      },
+      "repeat": {
+        "causal_edge_hashes": [
+          "90bc437f0915b0eb9142c7b502794e98137d1b428fcdd75f6e28b15579db3730",
+          "90bc437f0915b0eb9142c7b502794e98137d1b428fcdd75f6e28b15579db3730"
+        ],
+        "event_frames_match": true,
+        "match": true,
+        "state": {
+          "base_fingerprint": "32f2a3707035af4b643bb683f72988a99d665af55818f50d487d05b6fd812dbd",
+          "differing_state_fields": [],
+          "extra_ids_n": 0,
+          "first_different_ids": [],
+          "max_position_difference_m": 0.0,
+          "max_speed_difference_mps": 0.0,
+          "missing_ids_n": 0,
+          "other_fingerprint": "32f2a3707035af4b643bb683f72988a99d665af55818f50d487d05b6fd812dbd",
+          "path_or_lane_differences_n": 0,
+          "vehicle_count_base": 7,
+          "vehicle_count_comparison": 7,
+          "within_tolerance": true
+        }
+      }
+    },
+    "probe_outcomes": {
+      "fixture_censored": {
+        "execution_id": "6f1b84dbde832b36b3e7db8b03333214b6a3bdcd4a1975440c4189a7ad5ea4d6",
+        "horizon_s": 41,
+        "path_hash": "53f880f2cdd27141276725ef0aed503a5bc4b5e7a94b912571ea585657eff6a0",
+        "reason": "tracked_at_horizon",
+        "status": "censored"
+      },
+      "fixture_other_seed": {
+        "arrival_s": 101.0,
+        "depart_s": 40.0,
+        "duration_s": 61.0,
+        "execution_id": "6ad58d97ff0b881fbb8c27d2c23c4ffd93eae51b0415ba5a82ca4e0351cf9cf9",
+        "insertion_delay_s": 0.0,
+        "path_hash": "53f880f2cdd27141276725ef0aed503a5bc4b5e7a94b912571ea585657eff6a0",
+        "reason": "verified_physical_traversal",
+        "request_to_arrival_s": 61.0,
+        "route_length_m": 222.48,
+        "status": "valid",
+        "teleport_count": 0,
+        "verified_external_edges": [
+          "in",
+          "middle",
+          "out"
+        ]
+      },
+      "fixture_probe": {
+        "arrival_s": 102.0,
+        "depart_s": 40.0,
+        "duration_s": 62.0,
+        "execution_id": "ad7133a15e11680f510a5a62095ab5da64e103ff963885fe88d58fa78d334ce3",
+        "insertion_delay_s": 0.0,
+        "path_hash": "53f880f2cdd27141276725ef0aed503a5bc4b5e7a94b912571ea585657eff6a0",
+        "reason": "verified_physical_traversal",
+        "request_to_arrival_s": 62.0,
+        "route_length_m": 222.48,
+        "status": "valid",
+        "teleport_count": 0,
+        "verified_external_edges": [
+          "in",
+          "middle",
+          "out"
+        ]
+      },
+      "fixture_repeat": {
+        "arrival_s": 102.0,
+        "depart_s": 40.0,
+        "duration_s": 62.0,
+        "execution_id": "ad7133a15e11680f510a5a62095ab5da64e103ff963885fe88d58fa78d334ce3",
+        "insertion_delay_s": 0.0,
+        "path_hash": "53f880f2cdd27141276725ef0aed503a5bc4b5e7a94b912571ea585657eff6a0",
+        "reason": "verified_physical_traversal",
+        "request_to_arrival_s": 62.0,
+        "route_length_m": 222.48,
+        "status": "valid",
+        "teleport_count": 0,
+        "verified_external_edges": [
+          "in",
+          "middle",
+          "out"
+        ]
+      },
+      "fixture_teleport": {
+        "execution_id": "b8aed7b80e8ed574a2b0f12fe3945220c1bf1d1d3545a55e78185dbe28e807d6",
+        "path_hash": "53f880f2cdd27141276725ef0aed503a5bc4b5e7a94b912571ea585657eff6a0",
+        "reason": "teleported",
+        "status": "invalid"
+      }
+    },
+    "teleport_step_times": [
+      18
+    ]
+  },
+  "probe_outcomes": {
+    "draw1_normal_repeat": {
+      "arrival_s": 1167.0,
+      "depart_s": 900.0,
+      "duration_s": 267.0,
+      "execution_id": "3e8fdcdf6903a8c2f44668a1b8e248eff9982f42ffcbbc36f8a201de67f66e7b",
+      "insertion_delay_s": 0.0,
+      "path_hash": "0d3120950593ebf835e01e9acfbf1982c3b6c5083211f63154c0ba685370ef6b",
+      "reason": "verified_physical_traversal",
+      "request_to_arrival_s": 267.0,
+      "route_length_m": 4089.06,
+      "status": "valid",
+      "teleport_count": 0,
+      "verified_external_edges": [
+        "38785076",
+        "1359355507",
+        "422280753",
+        "1499540926",
+        "1499540927",
+        "1499540928",
+        "1499540929",
+        "1499540930",
+        "1499540931",
+        "1499540932",
+        "-269675764",
+        "1499533980",
+        "1499533981",
+        "1499533982",
+        "1499533983",
+        "520368331",
+        "445282400",
+        "1110911766",
+        "1499528880",
+        "1499528881",
+        "445282768",
+        "1499528878",
+        "1499528879",
+        "1499532570",
+        "1499532571",
+        "1499532572",
+        "1499532573",
+        "1499532574",
+        "1499532575",
+        "1499532602",
+        "1499532603",
+        "1499521031",
+        "1499521030",
+        "1499537350",
+        "36851930",
+        "-392582878",
+        "1499525046",
+        "1499525045",
+        "422535963"
+      ]
+    },
+    "draw1_normal_restored_probe": {
+      "arrival_s": 1167.0,
+      "depart_s": 900.0,
+      "duration_s": 267.0,
+      "execution_id": "3dde300e5e32440d0cfa0b9871ac00e937227a81d540e6e0c1711a674ac9e2cc",
+      "insertion_delay_s": 0.0,
+      "path_hash": "0d3120950593ebf835e01e9acfbf1982c3b6c5083211f63154c0ba685370ef6b",
+      "reason": "verified_physical_traversal",
+      "request_to_arrival_s": 267.0,
+      "route_length_m": 4089.06,
+      "status": "valid",
+      "teleport_count": 0,
+      "verified_external_edges": [
+        "38785076",
+        "1359355507",
+        "422280753",
+        "1499540926",
+        "1499540927",
+        "1499540928",
+        "1499540929",
+        "1499540930",
+        "1499540931",
+        "1499540932",
+        "-269675764",
+        "1499533980",
+        "1499533981",
+        "1499533982",
+        "1499533983",
+        "520368331",
+        "445282400",
+        "1110911766",
+        "1499528880",
+        "1499528881",
+        "445282768",
+        "1499528878",
+        "1499528879",
+        "1499532570",
+        "1499532571",
+        "1499532572",
+        "1499532573",
+        "1499532574",
+        "1499532575",
+        "1499532602",
+        "1499532603",
+        "1499521031",
+        "1499521030",
+        "1499537350",
+        "36851930",
+        "-392582878",
+        "1499525046",
+        "1499525045",
+        "422535963"
+      ]
+    },
+    "draw1_normal_site1": {
+      "arrival_s": 1167.0,
+      "depart_s": 900.0,
+      "duration_s": 267.0,
+      "execution_id": "3e8fdcdf6903a8c2f44668a1b8e248eff9982f42ffcbbc36f8a201de67f66e7b",
+      "insertion_delay_s": 0.0,
+      "path_hash": "0d3120950593ebf835e01e9acfbf1982c3b6c5083211f63154c0ba685370ef6b",
+      "reason": "verified_physical_traversal",
+      "request_to_arrival_s": 267.0,
+      "route_length_m": 4089.06,
+      "status": "valid",
+      "teleport_count": 0,
+      "verified_external_edges": [
+        "38785076",
+        "1359355507",
+        "422280753",
+        "1499540926",
+        "1499540927",
+        "1499540928",
+        "1499540929",
+        "1499540930",
+        "1499540931",
+        "1499540932",
+        "-269675764",
+        "1499533980",
+        "1499533981",
+        "1499533982",
+        "1499533983",
+        "520368331",
+        "445282400",
+        "1110911766",
+        "1499528880",
+        "1499528881",
+        "445282768",
+        "1499528878",
+        "1499528879",
+        "1499532570",
+        "1499532571",
+        "1499532572",
+        "1499532573",
+        "1499532574",
+        "1499532575",
+        "1499532602",
+        "1499532603",
+        "1499521031",
+        "1499521030",
+        "1499537350",
+        "36851930",
+        "-392582878",
+        "1499525046",
+        "1499525045",
+        "422535963"
+      ]
+    },
+    "draw1_normal_site2": {
+      "arrival_s": 1030.0,
+      "depart_s": 900.0,
+      "duration_s": 130.0,
+      "execution_id": "4a5a91a4c7fa74b5fab26a2ebc6d568de1a4dca61f34f3eb04ff2f4b1e8ad1a8",
+      "insertion_delay_s": 0.0,
+      "path_hash": "b47f33d76c3c25b3c717995abcb63fb00686ee16ad82636e11b3a8f44b501d75",
+      "reason": "verified_physical_traversal",
+      "request_to_arrival_s": 130.0,
+      "route_length_m": 1258.99,
+      "status": "valid",
+      "teleport_count": 0,
+      "verified_external_edges": [
+        "38785076",
+        "-1368227328",
+        "1499518007",
+        "1499518006",
+        "-1359355508",
+        "1391731898",
+        "215083600",
+        "1499532599",
+        "1421439736",
+        "422535958",
+        "422535939",
+        "-1453001940",
+        "1499517962",
+        "-1452997236",
+        "1499517989"
+      ]
+    },
+    "draw1_rush_repeat": {
+      "arrival_s": 1173.0,
+      "depart_s": 900.0,
+      "duration_s": 273.0,
+      "execution_id": "618b5845bc0d5cef6b2ebff546e628b237238f6be6f1cbfe565f3a678c37fb77",
+      "insertion_delay_s": 0.0,
+      "path_hash": "0d3120950593ebf835e01e9acfbf1982c3b6c5083211f63154c0ba685370ef6b",
+      "reason": "verified_physical_traversal",
+      "request_to_arrival_s": 273.0,
+      "route_length_m": 4089.06,
+      "status": "valid",
+      "teleport_count": 0,
+      "verified_external_edges": [
+        "38785076",
+        "1359355507",
+        "422280753",
+        "1499540926",
+        "1499540927",
+        "1499540928",
+        "1499540929",
+        "1499540930",
+        "1499540931",
+        "1499540932",
+        "-269675764",
+        "1499533980",
+        "1499533981",
+        "1499533982",
+        "1499533983",
+        "520368331",
+        "445282400",
+        "1110911766",
+        "1499528880",
+        "1499528881",
+        "445282768",
+        "1499528878",
+        "1499528879",
+        "1499532570",
+        "1499532571",
+        "1499532572",
+        "1499532573",
+        "1499532574",
+        "1499532575",
+        "1499532602",
+        "1499532603",
+        "1499521031",
+        "1499521030",
+        "1499537350",
+        "36851930",
+        "-392582878",
+        "1499525046",
+        "1499525045",
+        "422535963"
+      ]
+    },
+    "draw1_rush_restored_probe": {
+      "arrival_s": 1169.0,
+      "depart_s": 900.0,
+      "duration_s": 269.0,
+      "execution_id": "29f924f6e219b3736a5150f49496ca13ce695852cce83ffbd1413e21112fb0f3",
+      "insertion_delay_s": 0.0,
+      "path_hash": "0d3120950593ebf835e01e9acfbf1982c3b6c5083211f63154c0ba685370ef6b",
+      "reason": "verified_physical_traversal",
+      "request_to_arrival_s": 269.0,
+      "route_length_m": 4089.06,
+      "status": "valid",
+      "teleport_count": 0,
+      "verified_external_edges": [
+        "38785076",
+        "1359355507",
+        "422280753",
+        "1499540926",
+        "1499540927",
+        "1499540928",
+        "1499540929",
+        "1499540930",
+        "1499540931",
+        "1499540932",
+        "-269675764",
+        "1499533980",
+        "1499533981",
+        "1499533982",
+        "1499533983",
+        "520368331",
+        "445282400",
+        "1110911766",
+        "1499528880",
+        "1499528881",
+        "445282768",
+        "1499528878",
+        "1499528879",
+        "1499532570",
+        "1499532571",
+        "1499532572",
+        "1499532573",
+        "1499532574",
+        "1499532575",
+        "1499532602",
+        "1499532603",
+        "1499521031",
+        "1499521030",
+        "1499537350",
+        "36851930",
+        "-392582878",
+        "1499525046",
+        "1499525045",
+        "422535963"
+      ]
+    },
+    "draw1_rush_restricted_repeat": {
+      "arrival_s": 1171.0,
+      "depart_s": 900.0,
+      "duration_s": 271.0,
+      "execution_id": "99aa0b6249e0d4f3211f179641c3563e18833a94c6e4378250a847844c48aea8",
+      "insertion_delay_s": 0.0,
+      "path_hash": "0d3120950593ebf835e01e9acfbf1982c3b6c5083211f63154c0ba685370ef6b",
+      "reason": "verified_physical_traversal",
+      "request_to_arrival_s": 271.0,
+      "route_length_m": 4089.06,
+      "status": "valid",
+      "teleport_count": 0,
+      "verified_external_edges": [
+        "38785076",
+        "1359355507",
+        "422280753",
+        "1499540926",
+        "1499540927",
+        "1499540928",
+        "1499540929",
+        "1499540930",
+        "1499540931",
+        "1499540932",
+        "-269675764",
+        "1499533980",
+        "1499533981",
+        "1499533982",
+        "1499533983",
+        "520368331",
+        "445282400",
+        "1110911766",
+        "1499528880",
+        "1499528881",
+        "445282768",
+        "1499528878",
+        "1499528879",
+        "1499532570",
+        "1499532571",
+        "1499532572",
+        "1499532573",
+        "1499532574",
+        "1499532575",
+        "1499532602",
+        "1499532603",
+        "1499521031",
+        "1499521030",
+        "1499537350",
+        "36851930",
+        "-392582878",
+        "1499525046",
+        "1499525045",
+        "422535963"
+      ]
+    },
+    "draw1_rush_restricted_restored_probe": {
+      "arrival_s": 1170.0,
+      "depart_s": 900.0,
+      "duration_s": 270.0,
+      "execution_id": "97e327a2cb2c6d61b67561ae8c1667887749c2973c67ae105e55f48fa0bc668b",
+      "insertion_delay_s": 0.0,
+      "path_hash": "0d3120950593ebf835e01e9acfbf1982c3b6c5083211f63154c0ba685370ef6b",
+      "reason": "verified_physical_traversal",
+      "request_to_arrival_s": 270.0,
+      "route_length_m": 4089.06,
+      "status": "valid",
+      "teleport_count": 0,
+      "verified_external_edges": [
+        "38785076",
+        "1359355507",
+        "422280753",
+        "1499540926",
+        "1499540927",
+        "1499540928",
+        "1499540929",
+        "1499540930",
+        "1499540931",
+        "1499540932",
+        "-269675764",
+        "1499533980",
+        "1499533981",
+        "1499533982",
+        "1499533983",
+        "520368331",
+        "445282400",
+        "1110911766",
+        "1499528880",
+        "1499528881",
+        "445282768",
+        "1499528878",
+        "1499528879",
+        "1499532570",
+        "1499532571",
+        "1499532572",
+        "1499532573",
+        "1499532574",
+        "1499532575",
+        "1499532602",
+        "1499532603",
+        "1499521031",
+        "1499521030",
+        "1499537350",
+        "36851930",
+        "-392582878",
+        "1499525046",
+        "1499525045",
+        "422535963"
+      ]
+    },
+    "draw1_rush_restricted_site1": {
+      "arrival_s": 1171.0,
+      "depart_s": 900.0,
+      "duration_s": 271.0,
+      "execution_id": "99aa0b6249e0d4f3211f179641c3563e18833a94c6e4378250a847844c48aea8",
+      "insertion_delay_s": 0.0,
+      "path_hash": "0d3120950593ebf835e01e9acfbf1982c3b6c5083211f63154c0ba685370ef6b",
+      "reason": "verified_physical_traversal",
+      "request_to_arrival_s": 271.0,
+      "route_length_m": 4089.06,
+      "status": "valid",
+      "teleport_count": 0,
+      "verified_external_edges": [
+        "38785076",
+        "1359355507",
+        "422280753",
+        "1499540926",
+        "1499540927",
+        "1499540928",
+        "1499540929",
+        "1499540930",
+        "1499540931",
+        "1499540932",
+        "-269675764",
+        "1499533980",
+        "1499533981",
+        "1499533982",
+        "1499533983",
+        "520368331",
+        "445282400",
+        "1110911766",
+        "1499528880",
+        "1499528881",
+        "445282768",
+        "1499528878",
+        "1499528879",
+        "1499532570",
+        "1499532571",
+        "1499532572",
+        "1499532573",
+        "1499532574",
+        "1499532575",
+        "1499532602",
+        "1499532603",
+        "1499521031",
+        "1499521030",
+        "1499537350",
+        "36851930",
+        "-392582878",
+        "1499525046",
+        "1499525045",
+        "422535963"
+      ]
+    },
+    "draw1_rush_restricted_site2": {
+      "arrival_s": 1028.0,
+      "depart_s": 900.0,
+      "duration_s": 128.0,
+      "execution_id": "b6f0b02b6715c838d11115ec8a34f1028b8d5d7b6d62d86cc08917e0c2d1b936",
+      "insertion_delay_s": 0.0,
+      "path_hash": "b47f33d76c3c25b3c717995abcb63fb00686ee16ad82636e11b3a8f44b501d75",
+      "reason": "verified_physical_traversal",
+      "request_to_arrival_s": 128.0,
+      "route_length_m": 1258.99,
+      "status": "valid",
+      "teleport_count": 0,
+      "verified_external_edges": [
+        "38785076",
+        "-1368227328",
+        "1499518007",
+        "1499518006",
+        "-1359355508",
+        "1391731898",
+        "215083600",
+        "1499532599",
+        "1421439736",
+        "422535958",
+        "422535939",
+        "-1453001940",
+        "1499517962",
+        "-1452997236",
+        "1499517989"
+      ]
+    },
+    "draw1_rush_site1": {
+      "arrival_s": 1173.0,
+      "depart_s": 900.0,
+      "duration_s": 273.0,
+      "execution_id": "618b5845bc0d5cef6b2ebff546e628b237238f6be6f1cbfe565f3a678c37fb77",
+      "insertion_delay_s": 0.0,
+      "path_hash": "0d3120950593ebf835e01e9acfbf1982c3b6c5083211f63154c0ba685370ef6b",
+      "reason": "verified_physical_traversal",
+      "request_to_arrival_s": 273.0,
+      "route_length_m": 4089.06,
+      "status": "valid",
+      "teleport_count": 0,
+      "verified_external_edges": [
+        "38785076",
+        "1359355507",
+        "422280753",
+        "1499540926",
+        "1499540927",
+        "1499540928",
+        "1499540929",
+        "1499540930",
+        "1499540931",
+        "1499540932",
+        "-269675764",
+        "1499533980",
+        "1499533981",
+        "1499533982",
+        "1499533983",
+        "520368331",
+        "445282400",
+        "1110911766",
+        "1499528880",
+        "1499528881",
+        "445282768",
+        "1499528878",
+        "1499528879",
+        "1499532570",
+        "1499532571",
+        "1499532572",
+        "1499532573",
+        "1499532574",
+        "1499532575",
+        "1499532602",
+        "1499532603",
+        "1499521031",
+        "1499521030",
+        "1499537350",
+        "36851930",
+        "-392582878",
+        "1499525046",
+        "1499525045",
+        "422535963"
+      ]
+    },
+    "draw1_rush_site2": {
+      "arrival_s": 1029.0,
+      "depart_s": 900.0,
+      "duration_s": 129.0,
+      "execution_id": "c35e7f5748cb89593aadbdfce7cf2152600bfb6648704b4aa6fc84b30fc9c18d",
+      "insertion_delay_s": 0.0,
+      "path_hash": "b47f33d76c3c25b3c717995abcb63fb00686ee16ad82636e11b3a8f44b501d75",
+      "reason": "verified_physical_traversal",
+      "request_to_arrival_s": 129.0,
+      "route_length_m": 1258.99,
+      "status": "valid",
+      "teleport_count": 0,
+      "verified_external_edges": [
+        "38785076",
+        "-1368227328",
+        "1499518007",
+        "1499518006",
+        "-1359355508",
+        "1391731898",
+        "215083600",
+        "1499532599",
+        "1421439736",
+        "422535958",
+        "422535939",
+        "-1453001940",
+        "1499517962",
+        "-1452997236",
+        "1499517989"
+      ]
+    },
+    "draw2_normal_site1": {
+      "arrival_s": 1190.0,
+      "depart_s": 900.0,
+      "duration_s": 290.0,
+      "execution_id": "72fd55a8948a540e96bb58d2ee27767426e4265593b8afa7509f992f295032b4",
+      "insertion_delay_s": 0.0,
+      "path_hash": "0d3120950593ebf835e01e9acfbf1982c3b6c5083211f63154c0ba685370ef6b",
+      "reason": "verified_physical_traversal",
+      "request_to_arrival_s": 290.0,
+      "route_length_m": 4089.06,
+      "status": "valid",
+      "teleport_count": 0,
+      "verified_external_edges": [
+        "38785076",
+        "1359355507",
+        "422280753",
+        "1499540926",
+        "1499540927",
+        "1499540928",
+        "1499540929",
+        "1499540930",
+        "1499540931",
+        "1499540932",
+        "-269675764",
+        "1499533980",
+        "1499533981",
+        "1499533982",
+        "1499533983",
+        "520368331",
+        "445282400",
+        "1110911766",
+        "1499528880",
+        "1499528881",
+        "445282768",
+        "1499528878",
+        "1499528879",
+        "1499532570",
+        "1499532571",
+        "1499532572",
+        "1499532573",
+        "1499532574",
+        "1499532575",
+        "1499532602",
+        "1499532603",
+        "1499521031",
+        "1499521030",
+        "1499537350",
+        "36851930",
+        "-392582878",
+        "1499525046",
+        "1499525045",
+        "422535963"
+      ]
+    },
+    "draw2_normal_site2": {
+      "arrival_s": 1032.0,
+      "depart_s": 900.0,
+      "duration_s": 132.0,
+      "execution_id": "227f5689d04d3a10875b867f58276fc05f84f4d877e551edde51227a7c21d9a2",
+      "insertion_delay_s": 0.0,
+      "path_hash": "b47f33d76c3c25b3c717995abcb63fb00686ee16ad82636e11b3a8f44b501d75",
+      "reason": "verified_physical_traversal",
+      "request_to_arrival_s": 132.0,
+      "route_length_m": 1258.99,
+      "status": "valid",
+      "teleport_count": 0,
+      "verified_external_edges": [
+        "38785076",
+        "-1368227328",
+        "1499518007",
+        "1499518006",
+        "-1359355508",
+        "1391731898",
+        "215083600",
+        "1499532599",
+        "1421439736",
+        "422535958",
+        "422535939",
+        "-1453001940",
+        "1499517962",
+        "-1452997236",
+        "1499517989"
+      ]
+    },
+    "draw2_rush_restricted_site1": {
+      "arrival_s": 1190.0,
+      "depart_s": 900.0,
+      "duration_s": 290.0,
+      "execution_id": "e53aa88d197f87d7ec3b0c23a48fd73dca6f31dc900ffe062f635ef6ebb6d2b2",
+      "insertion_delay_s": 0.0,
+      "path_hash": "0d3120950593ebf835e01e9acfbf1982c3b6c5083211f63154c0ba685370ef6b",
+      "reason": "verified_physical_traversal",
+      "request_to_arrival_s": 290.0,
+      "route_length_m": 4089.06,
+      "status": "valid",
+      "teleport_count": 0,
+      "verified_external_edges": [
+        "38785076",
+        "1359355507",
+        "422280753",
+        "1499540926",
+        "1499540927",
+        "1499540928",
+        "1499540929",
+        "1499540930",
+        "1499540931",
+        "1499540932",
+        "-269675764",
+        "1499533980",
+        "1499533981",
+        "1499533982",
+        "1499533983",
+        "520368331",
+        "445282400",
+        "1110911766",
+        "1499528880",
+        "1499528881",
+        "445282768",
+        "1499528878",
+        "1499528879",
+        "1499532570",
+        "1499532571",
+        "1499532572",
+        "1499532573",
+        "1499532574",
+        "1499532575",
+        "1499532602",
+        "1499532603",
+        "1499521031",
+        "1499521030",
+        "1499537350",
+        "36851930",
+        "-392582878",
+        "1499525046",
+        "1499525045",
+        "422535963"
+      ]
+    },
+    "draw2_rush_restricted_site2": {
+      "arrival_s": 1029.0,
+      "depart_s": 900.0,
+      "duration_s": 129.0,
+      "execution_id": "c5e2c65522b5426d81ec8e61dd9b43cdad4cbaa1dd280a4670cf48f744eac7bf",
+      "insertion_delay_s": 0.0,
+      "path_hash": "b47f33d76c3c25b3c717995abcb63fb00686ee16ad82636e11b3a8f44b501d75",
+      "reason": "verified_physical_traversal",
+      "request_to_arrival_s": 129.0,
+      "route_length_m": 1258.99,
+      "status": "valid",
+      "teleport_count": 0,
+      "verified_external_edges": [
+        "38785076",
+        "-1368227328",
+        "1499518007",
+        "1499518006",
+        "-1359355508",
+        "1391731898",
+        "215083600",
+        "1499532599",
+        "1421439736",
+        "422535958",
+        "422535939",
+        "-1453001940",
+        "1499517962",
+        "-1452997236",
+        "1499517989"
+      ]
+    },
+    "draw2_rush_site1": {
+      "arrival_s": 1195.0,
+      "depart_s": 900.0,
+      "duration_s": 295.0,
+      "execution_id": "fe3e280be64cb5d6eb79b9bc16bdf4505d2434df0b382c24515417b9a8dc82d2",
+      "insertion_delay_s": 0.0,
+      "path_hash": "0d3120950593ebf835e01e9acfbf1982c3b6c5083211f63154c0ba685370ef6b",
+      "reason": "verified_physical_traversal",
+      "request_to_arrival_s": 295.0,
+      "route_length_m": 4089.06,
+      "status": "valid",
+      "teleport_count": 0,
+      "verified_external_edges": [
+        "38785076",
+        "1359355507",
+        "422280753",
+        "1499540926",
+        "1499540927",
+        "1499540928",
+        "1499540929",
+        "1499540930",
+        "1499540931",
+        "1499540932",
+        "-269675764",
+        "1499533980",
+        "1499533981",
+        "1499533982",
+        "1499533983",
+        "520368331",
+        "445282400",
+        "1110911766",
+        "1499528880",
+        "1499528881",
+        "445282768",
+        "1499528878",
+        "1499528879",
+        "1499532570",
+        "1499532571",
+        "1499532572",
+        "1499532573",
+        "1499532574",
+        "1499532575",
+        "1499532602",
+        "1499532603",
+        "1499521031",
+        "1499521030",
+        "1499537350",
+        "36851930",
+        "-392582878",
+        "1499525046",
+        "1499525045",
+        "422535963"
+      ]
+    },
+    "draw2_rush_site2": {
+      "arrival_s": 1028.0,
+      "depart_s": 900.0,
+      "duration_s": 128.0,
+      "execution_id": "ecdbb16e6e8888270b59125e6dd67f915a8e771cabbda15a3aa5fb8bbeac1e79",
+      "insertion_delay_s": 0.0,
+      "path_hash": "b47f33d76c3c25b3c717995abcb63fb00686ee16ad82636e11b3a8f44b501d75",
+      "reason": "verified_physical_traversal",
+      "request_to_arrival_s": 128.0,
+      "route_length_m": 1258.99,
+      "status": "valid",
+      "teleport_count": 0,
+      "verified_external_edges": [
+        "38785076",
+        "-1368227328",
+        "1499518007",
+        "1499518006",
+        "-1359355508",
+        "1391731898",
+        "215083600",
+        "1499532599",
+        "1421439736",
+        "422535958",
+        "422535939",
+        "-1453001940",
+        "1499517962",
+        "-1452997236",
+        "1499517989"
+      ]
+    },
+    "fixture_censored": {
+      "execution_id": "6f1b84dbde832b36b3e7db8b03333214b6a3bdcd4a1975440c4189a7ad5ea4d6",
+      "horizon_s": 41,
+      "path_hash": "53f880f2cdd27141276725ef0aed503a5bc4b5e7a94b912571ea585657eff6a0",
+      "reason": "tracked_at_horizon",
+      "status": "censored"
+    },
+    "fixture_other_seed": {
+      "arrival_s": 101.0,
+      "depart_s": 40.0,
+      "duration_s": 61.0,
+      "execution_id": "6ad58d97ff0b881fbb8c27d2c23c4ffd93eae51b0415ba5a82ca4e0351cf9cf9",
+      "insertion_delay_s": 0.0,
+      "path_hash": "53f880f2cdd27141276725ef0aed503a5bc4b5e7a94b912571ea585657eff6a0",
+      "reason": "verified_physical_traversal",
+      "request_to_arrival_s": 61.0,
+      "route_length_m": 222.48,
+      "status": "valid",
+      "teleport_count": 0,
+      "verified_external_edges": [
+        "in",
+        "middle",
+        "out"
+      ]
+    },
+    "fixture_probe": {
+      "arrival_s": 102.0,
+      "depart_s": 40.0,
+      "duration_s": 62.0,
+      "execution_id": "ad7133a15e11680f510a5a62095ab5da64e103ff963885fe88d58fa78d334ce3",
+      "insertion_delay_s": 0.0,
+      "path_hash": "53f880f2cdd27141276725ef0aed503a5bc4b5e7a94b912571ea585657eff6a0",
+      "reason": "verified_physical_traversal",
+      "request_to_arrival_s": 62.0,
+      "route_length_m": 222.48,
+      "status": "valid",
+      "teleport_count": 0,
+      "verified_external_edges": [
+        "in",
+        "middle",
+        "out"
+      ]
+    },
+    "fixture_repeat": {
+      "arrival_s": 102.0,
+      "depart_s": 40.0,
+      "duration_s": 62.0,
+      "execution_id": "ad7133a15e11680f510a5a62095ab5da64e103ff963885fe88d58fa78d334ce3",
+      "insertion_delay_s": 0.0,
+      "path_hash": "53f880f2cdd27141276725ef0aed503a5bc4b5e7a94b912571ea585657eff6a0",
+      "reason": "verified_physical_traversal",
+      "request_to_arrival_s": 62.0,
+      "route_length_m": 222.48,
+      "status": "valid",
+      "teleport_count": 0,
+      "verified_external_edges": [
+        "in",
+        "middle",
+        "out"
+      ]
+    },
+    "fixture_teleport": {
+      "execution_id": "b8aed7b80e8ed574a2b0f12fe3945220c1bf1d1d3545a55e78185dbe28e807d6",
+      "path_hash": "53f880f2cdd27141276725ef0aed503a5bc4b5e7a94b912571ea585657eff6a0",
+      "reason": "teleported",
+      "status": "invalid"
+    }
+  },
+  "restore_accepted": false,
+  "role_count": 24,
+  "roles": [
+    {
+      "case_id": "draw1_normal",
+      "execution_id": "3e8fdcdf6903a8c2f44668a1b8e248eff9982f42ffcbbc36f8a201de67f66e7b",
+      "k": 2,
+      "path_hash": "0d3120950593ebf835e01e9acfbf1982c3b6c5083211f63154c0ba685370ef6b",
+      "policy": "control_policy",
+      "role": "primary",
+      "run": "draw1_normal_site1",
+      "site_id": "curated/fastvolt_marina_shopping"
+    },
+    {
+      "case_id": "draw1_normal",
+      "execution_id": "3e8fdcdf6903a8c2f44668a1b8e248eff9982f42ffcbbc36f8a201de67f66e7b",
+      "k": 2,
+      "path_hash": "0d3120950593ebf835e01e9acfbf1982c3b6c5083211f63154c0ba685370ef6b",
+      "policy": "shared_route_policy",
+      "role": "primary",
+      "run": "draw1_normal_site1",
+      "site_id": "curated/fastvolt_marina_shopping"
+    },
+    {
+      "case_id": "draw1_normal",
+      "execution_id": "4a5a91a4c7fa74b5fab26a2ebc6d568de1a4dca61f34f3eb04ff2f4b1e8ad1a8",
+      "k": 2,
+      "path_hash": "b47f33d76c3c25b3c717995abcb63fb00686ee16ad82636e11b3a8f44b501d75",
+      "policy": "control_policy",
+      "role": "secondary",
+      "run": "draw1_normal_site2",
+      "site_id": "curated/plugshare_massira_corner"
+    },
+    {
+      "case_id": "draw1_normal",
+      "execution_id": "4a5a91a4c7fa74b5fab26a2ebc6d568de1a4dca61f34f3eb04ff2f4b1e8ad1a8",
+      "k": 2,
+      "path_hash": "b47f33d76c3c25b3c717995abcb63fb00686ee16ad82636e11b3a8f44b501d75",
+      "policy": "shared_route_policy",
+      "role": "secondary",
+      "run": "draw1_normal_site2",
+      "site_id": "curated/plugshare_massira_corner"
+    },
+    {
+      "case_id": "draw1_rush",
+      "execution_id": "618b5845bc0d5cef6b2ebff546e628b237238f6be6f1cbfe565f3a678c37fb77",
+      "k": 2,
+      "path_hash": "0d3120950593ebf835e01e9acfbf1982c3b6c5083211f63154c0ba685370ef6b",
+      "policy": "control_policy",
+      "role": "primary",
+      "run": "draw1_rush_site1",
+      "site_id": "curated/fastvolt_marina_shopping"
+    },
+    {
+      "case_id": "draw1_rush",
+      "execution_id": "618b5845bc0d5cef6b2ebff546e628b237238f6be6f1cbfe565f3a678c37fb77",
+      "k": 2,
+      "path_hash": "0d3120950593ebf835e01e9acfbf1982c3b6c5083211f63154c0ba685370ef6b",
+      "policy": "shared_route_policy",
+      "role": "primary",
+      "run": "draw1_rush_site1",
+      "site_id": "curated/fastvolt_marina_shopping"
+    },
+    {
+      "case_id": "draw1_rush",
+      "execution_id": "c35e7f5748cb89593aadbdfce7cf2152600bfb6648704b4aa6fc84b30fc9c18d",
+      "k": 2,
+      "path_hash": "b47f33d76c3c25b3c717995abcb63fb00686ee16ad82636e11b3a8f44b501d75",
+      "policy": "control_policy",
+      "role": "secondary",
+      "run": "draw1_rush_site2",
+      "site_id": "curated/plugshare_massira_corner"
+    },
+    {
+      "case_id": "draw1_rush",
+      "execution_id": "c35e7f5748cb89593aadbdfce7cf2152600bfb6648704b4aa6fc84b30fc9c18d",
+      "k": 2,
+      "path_hash": "b47f33d76c3c25b3c717995abcb63fb00686ee16ad82636e11b3a8f44b501d75",
+      "policy": "shared_route_policy",
+      "role": "secondary",
+      "run": "draw1_rush_site2",
+      "site_id": "curated/plugshare_massira_corner"
+    },
+    {
+      "case_id": "draw1_rush_restricted",
+      "execution_id": "99aa0b6249e0d4f3211f179641c3563e18833a94c6e4378250a847844c48aea8",
+      "k": 2,
+      "path_hash": "0d3120950593ebf835e01e9acfbf1982c3b6c5083211f63154c0ba685370ef6b",
+      "policy": "control_policy",
+      "role": "primary",
+      "run": "draw1_rush_restricted_site1",
+      "site_id": "curated/fastvolt_marina_shopping"
+    },
+    {
+      "case_id": "draw1_rush_restricted",
+      "execution_id": "99aa0b6249e0d4f3211f179641c3563e18833a94c6e4378250a847844c48aea8",
+      "k": 2,
+      "path_hash": "0d3120950593ebf835e01e9acfbf1982c3b6c5083211f63154c0ba685370ef6b",
+      "policy": "shared_route_policy",
+      "role": "primary",
+      "run": "draw1_rush_restricted_site1",
+      "site_id": "curated/fastvolt_marina_shopping"
+    },
+    {
+      "case_id": "draw1_rush_restricted",
+      "execution_id": "b6f0b02b6715c838d11115ec8a34f1028b8d5d7b6d62d86cc08917e0c2d1b936",
+      "k": 2,
+      "path_hash": "b47f33d76c3c25b3c717995abcb63fb00686ee16ad82636e11b3a8f44b501d75",
+      "policy": "control_policy",
+      "role": "secondary",
+      "run": "draw1_rush_restricted_site2",
+      "site_id": "curated/plugshare_massira_corner"
+    },
+    {
+      "case_id": "draw1_rush_restricted",
+      "execution_id": "b6f0b02b6715c838d11115ec8a34f1028b8d5d7b6d62d86cc08917e0c2d1b936",
+      "k": 2,
+      "path_hash": "b47f33d76c3c25b3c717995abcb63fb00686ee16ad82636e11b3a8f44b501d75",
+      "policy": "shared_route_policy",
+      "role": "secondary",
+      "run": "draw1_rush_restricted_site2",
+      "site_id": "curated/plugshare_massira_corner"
+    },
+    {
+      "case_id": "draw2_normal",
+      "execution_id": "72fd55a8948a540e96bb58d2ee27767426e4265593b8afa7509f992f295032b4",
+      "k": 2,
+      "path_hash": "0d3120950593ebf835e01e9acfbf1982c3b6c5083211f63154c0ba685370ef6b",
+      "policy": "control_policy",
+      "role": "primary",
+      "run": "draw2_normal_site1",
+      "site_id": "curated/fastvolt_marina_shopping"
+    },
+    {
+      "case_id": "draw2_normal",
+      "execution_id": "72fd55a8948a540e96bb58d2ee27767426e4265593b8afa7509f992f295032b4",
+      "k": 2,
+      "path_hash": "0d3120950593ebf835e01e9acfbf1982c3b6c5083211f63154c0ba685370ef6b",
+      "policy": "shared_route_policy",
+      "role": "primary",
+      "run": "draw2_normal_site1",
+      "site_id": "curated/fastvolt_marina_shopping"
+    },
+    {
+      "case_id": "draw2_normal",
+      "execution_id": "227f5689d04d3a10875b867f58276fc05f84f4d877e551edde51227a7c21d9a2",
+      "k": 2,
+      "path_hash": "b47f33d76c3c25b3c717995abcb63fb00686ee16ad82636e11b3a8f44b501d75",
+      "policy": "control_policy",
+      "role": "secondary",
+      "run": "draw2_normal_site2",
+      "site_id": "curated/plugshare_massira_corner"
+    },
+    {
+      "case_id": "draw2_normal",
+      "execution_id": "227f5689d04d3a10875b867f58276fc05f84f4d877e551edde51227a7c21d9a2",
+      "k": 2,
+      "path_hash": "b47f33d76c3c25b3c717995abcb63fb00686ee16ad82636e11b3a8f44b501d75",
+      "policy": "shared_route_policy",
+      "role": "secondary",
+      "run": "draw2_normal_site2",
+      "site_id": "curated/plugshare_massira_corner"
+    },
+    {
+      "case_id": "draw2_rush",
+      "execution_id": "fe3e280be64cb5d6eb79b9bc16bdf4505d2434df0b382c24515417b9a8dc82d2",
+      "k": 2,
+      "path_hash": "0d3120950593ebf835e01e9acfbf1982c3b6c5083211f63154c0ba685370ef6b",
+      "policy": "control_policy",
+      "role": "primary",
+      "run": "draw2_rush_site1",
+      "site_id": "curated/fastvolt_marina_shopping"
+    },
+    {
+      "case_id": "draw2_rush",
+      "execution_id": "fe3e280be64cb5d6eb79b9bc16bdf4505d2434df0b382c24515417b9a8dc82d2",
+      "k": 2,
+      "path_hash": "0d3120950593ebf835e01e9acfbf1982c3b6c5083211f63154c0ba685370ef6b",
+      "policy": "shared_route_policy",
+      "role": "primary",
+      "run": "draw2_rush_site1",
+      "site_id": "curated/fastvolt_marina_shopping"
+    },
+    {
+      "case_id": "draw2_rush",
+      "execution_id": "ecdbb16e6e8888270b59125e6dd67f915a8e771cabbda15a3aa5fb8bbeac1e79",
+      "k": 2,
+      "path_hash": "b47f33d76c3c25b3c717995abcb63fb00686ee16ad82636e11b3a8f44b501d75",
+      "policy": "control_policy",
+      "role": "secondary",
+      "run": "draw2_rush_site2",
+      "site_id": "curated/plugshare_massira_corner"
+    },
+    {
+      "case_id": "draw2_rush",
+      "execution_id": "ecdbb16e6e8888270b59125e6dd67f915a8e771cabbda15a3aa5fb8bbeac1e79",
+      "k": 2,
+      "path_hash": "b47f33d76c3c25b3c717995abcb63fb00686ee16ad82636e11b3a8f44b501d75",
+      "policy": "shared_route_policy",
+      "role": "secondary",
+      "run": "draw2_rush_site2",
+      "site_id": "curated/plugshare_massira_corner"
+    },
+    {
+      "case_id": "draw2_rush_restricted",
+      "execution_id": "e53aa88d197f87d7ec3b0c23a48fd73dca6f31dc900ffe062f635ef6ebb6d2b2",
+      "k": 2,
+      "path_hash": "0d3120950593ebf835e01e9acfbf1982c3b6c5083211f63154c0ba685370ef6b",
+      "policy": "control_policy",
+      "role": "primary",
+      "run": "draw2_rush_restricted_site1",
+      "site_id": "curated/fastvolt_marina_shopping"
+    },
+    {
+      "case_id": "draw2_rush_restricted",
+      "execution_id": "e53aa88d197f87d7ec3b0c23a48fd73dca6f31dc900ffe062f635ef6ebb6d2b2",
+      "k": 2,
+      "path_hash": "0d3120950593ebf835e01e9acfbf1982c3b6c5083211f63154c0ba685370ef6b",
+      "policy": "shared_route_policy",
+      "role": "primary",
+      "run": "draw2_rush_restricted_site1",
+      "site_id": "curated/fastvolt_marina_shopping"
+    },
+    {
+      "case_id": "draw2_rush_restricted",
+      "execution_id": "c5e2c65522b5426d81ec8e61dd9b43cdad4cbaa1dd280a4670cf48f744eac7bf",
+      "k": 2,
+      "path_hash": "b47f33d76c3c25b3c717995abcb63fb00686ee16ad82636e11b3a8f44b501d75",
+      "policy": "control_policy",
+      "role": "secondary",
+      "run": "draw2_rush_restricted_site2",
+      "site_id": "curated/plugshare_massira_corner"
+    },
+    {
+      "case_id": "draw2_rush_restricted",
+      "execution_id": "c5e2c65522b5426d81ec8e61dd9b43cdad4cbaa1dd280a4670cf48f744eac7bf",
+      "k": 2,
+      "path_hash": "b47f33d76c3c25b3c717995abcb63fb00686ee16ad82636e11b3a8f44b501d75",
+      "policy": "shared_route_policy",
+      "role": "secondary",
+      "run": "draw2_rush_restricted_site2",
+      "site_id": "curated/plugshare_massira_corner"
+    }
+  ],
+  "run_manifest_sha256": {
+    "draw1_normal_control": "d6d997c4bf513d8079bfb4d91483c4f50504d76322f55b840bdc4fe3cf385078",
+    "draw1_normal_cutoff": "2c7bc414936e8a5e0abaafb4ceeb4b6b3ddd8c15ff0ccea5498b125a0d2f0424",
+    "draw1_normal_repeat": "25a91f56b316341bb05912cdab10579779644bda6904e40bdc46cfce15a8b0fa",
+    "draw1_normal_restored_control": "6a8d8668338d74d6793c09ea652a5035f87aff79d441f7457b213d5e8a2bc809",
+    "draw1_normal_restored_probe": "f904c8a4b3ba7fc23e9633d66fb85cac4ae90b944d3be35395eb21bef1328432",
+    "draw1_normal_site1": "4647058796b3d2ca93681a96bd9a67547d213ef2922075005ac3460b023e309a",
+    "draw1_normal_site2": "4567ce475db619706979a11c65849d3884a3a44e73baadd4b3867b5615abf5e6",
+    "draw1_rush_control": "ea938b04d63d0079baaea13212594c2ea95726908eb0761114071f46bcc02999",
+    "draw1_rush_cutoff": "049afa48ae14adac1d6d8ce556e83bb715e3c4d41a2a6f2d01f73b76c9fde945",
+    "draw1_rush_repeat": "688a5126aa0acb035e270f15e33776238999c82bbf370bca5c9cf3a8345a1178",
+    "draw1_rush_restored_control": "e8028f4465d416614d45a4ebc56a99f6be70051e8f611212695bd55fa94224db",
+    "draw1_rush_restored_probe": "c871acebbcd4d3582ed762dd7b870ae65d37361c58ac122e1532ec249ecdff0b",
+    "draw1_rush_restricted_control": "87fa2d86c58794b368ae6e308f41d012cb1e8993e53c39821e500b861c31c625",
+    "draw1_rush_restricted_cutoff": "dffc1253e3efdd37e7df0a62a94487ac811ef76722734908884b69e9556fc784",
+    "draw1_rush_restricted_repeat": "53bd4f47da0590a21a169f028a3bccca58ff8f1640d411bf32569f971da8c12f",
+    "draw1_rush_restricted_restored_control": "011f9336e28cfeb41d3aeab7f42ef5aee6b3b2e06048d29d9c2d93257feff607",
+    "draw1_rush_restricted_restored_probe": "a31f322d84d1067c53e101a3b8e9275551275cf770feee0f28ba11b5a9d8ef8a",
+    "draw1_rush_restricted_site1": "67044b36a8f8605b2ce6b59f457043ef924a75ee7a137539631e4d9d24e7168a",
+    "draw1_rush_restricted_site2": "ea0d3172e889da39e1cfe97af25042cf038d5f040eea70d655eb27e041ddece0",
+    "draw1_rush_site1": "a40902a866146ca0bcd7ff9b3e0e7a75d743d37ebe043ebffe1d40c9354c95d3",
+    "draw1_rush_site2": "ded27b4b3bb38a2047c1926402cd4c81eac874713599deff78d93ac9ea1ee93d",
+    "draw2_normal_control": "f9136da761db36406bc39f1a666ff9834e49a3fffe271e47183534382ea2c929",
+    "draw2_normal_cutoff": "afb6e936c0ae7f60d8d2415e2f90f046103ec5b252e57da8cd28ab6852bae24a",
+    "draw2_normal_site1": "719ab60125ee99e6b635096916b79ea03f1384edf19d0fd0319bd96fd1d86b0b",
+    "draw2_normal_site2": "25fff6211ff6b6867a1311fbb72a9ae6dc6897aa33b25f719f9305e6eb600cf2",
+    "draw2_rush_control": "04fd379a3628e813cff29c38dd86272a3c5d7bbeb1c335bbd61ebfdd0fe527ea",
+    "draw2_rush_cutoff": "8828684cb20dfd9bd1bda3311a47b16043973948f629ba7860e43f43a4330930",
+    "draw2_rush_restricted_control": "3bdd3103b25e3bca056651e5eb9de43ea72b69f6677356eb8dcc5b35ac42311a",
+    "draw2_rush_restricted_cutoff": "3bfa2bbb4dbbeb81b9ab45635238255fc211399e1acc44f976e6558c183167b7",
+    "draw2_rush_restricted_site1": "b50bf767b9c201f8e2494446cdfdba0d494961ec5c30653aeff572d629328aa1",
+    "draw2_rush_restricted_site2": "a9f1cc86a30d043e9f87f4eefc2d6967fcf2a805288719cdcc9dc215d6339ec4",
+    "draw2_rush_site1": "67973d5babf01e158f1cf9fb20d2638074d6687e14d299fc55c5b9b709101a76",
+    "draw2_rush_site2": "0ff329026cf161e235d8718d6397b14b8dbc5f5c87e15e82e6935f101e5c3528",
+    "fixture_censored": "958b2dfdbb0db1526294e2c51e6b04b847a864cf7894dab3f5871c95e9462b77",
+    "fixture_control": "e22db781f1172b0d06e88d73b4c87d3187f8d8fd2cb4f937930f431887a02f22",
+    "fixture_cutoff": "8d54f95d21798d608474289cae7a118180d71157de2e9169b243c00f177f41b3",
+    "fixture_other_seed": "fc467ebfb9998831b3ec6434f774b2e679ae04bd6fbe37694d94eaf0a16b81f1",
+    "fixture_probe": "e33f0df523b4a0ce11ab5ad6baffc4b96deac9b0256a4e0cb42bd51781c28e95",
+    "fixture_repeat": "4eb2e54a40fce043a5ebbcdd72335ba771c5df02bf3634600995616f7e75370e",
+    "fixture_restore": "d69ba5511032ac04c24ee6d6738af7b938efa252b882ce89d467aa9ff3663ac1",
+    "fixture_teleport": "df61fbf38dabc888c2658cbd978a90bfc4068949bcb65bc6520e399441eb69de",
+    "full_control": "9900853e52afe8c60ab04bc2f14814218bcfeee7bf8467c9ef048c4bf4b1a558",
+    "full_restore": "41d329b94088a0b68cbea551bd126d5ad09eb6a7a60ef7216a822a8492b2095b"
+  },
+  "run_wall_s": {
+    "draw1_normal_control": 42.39100000006147,
+    "draw1_normal_cutoff": 19.655999999959022,
+    "draw1_normal_repeat": 41.437000000150874,
+    "draw1_normal_restored_control": 15.343000000109896,
+    "draw1_normal_restored_probe": 32.875,
+    "draw1_normal_site1": 41.26600000006147,
+    "draw1_normal_site2": 39.67200000002049,
+    "draw1_rush_control": 56.34400000004098,
+    "draw1_rush_cutoff": 23.375,
+    "draw1_rush_repeat": 57.20299999997951,
+    "draw1_rush_restored_control": 19.984000000171363,
+    "draw1_rush_restored_probe": 50.40599999995902,
+    "draw1_rush_restricted_control": 59.40599999995902,
+    "draw1_rush_restricted_cutoff": 21.67200000002049,
+    "draw1_rush_restricted_repeat": 60.438000000081956,
+    "draw1_rush_restricted_restored_control": 19.016000000061467,
+    "draw1_rush_restricted_restored_probe": 41.76600000006147,
+    "draw1_rush_restricted_site1": 58.20299999997951,
+    "draw1_rush_restricted_site2": 60.781999999890104,
+    "draw1_rush_site1": 55.188000000081956,
+    "draw1_rush_site2": 58.26599999982864,
+    "draw2_normal_control": 38.67100000008941,
+    "draw2_normal_cutoff": 16.875,
+    "draw2_normal_site1": 40.109999999869615,
+    "draw2_normal_site2": 39.82799999997951,
+    "draw2_rush_control": 64.2960000000894,
+    "draw2_rush_cutoff": 22.265000000130385,
+    "draw2_rush_restricted_control": 66.0460000000894,
+    "draw2_rush_restricted_cutoff": 21.686999999918044,
+    "draw2_rush_restricted_site1": 56.312999999849126,
+    "draw2_rush_restricted_site2": 52.15600000019185,
+    "draw2_rush_site1": 61.75,
+    "draw2_rush_site2": 62.76599999982864,
+    "fixture_censored": 0.6400000001303852,
+    "fixture_control": 1.4370000001508743,
+    "fixture_cutoff": 0.7190000000409782,
+    "fixture_other_seed": 1.25,
+    "fixture_probe": 1.577999999979511,
+    "fixture_repeat": 1.547000000020489,
+    "fixture_restore": 0.8909999998286366,
+    "fixture_teleport": 0.6720000000204891,
+    "full_control": 48.51600000006147,
+    "full_restore": 46.73399999993853
+  },
+  "same_seed_repeats": {
+    "draw1_normal": {
+      "predecision": {
+        "causal_edge_hashes": [
+          "18da9a6b3e99746b1613aba7ebddacddb7ecbafa366663ece31b9f99df2ed963",
+          "18da9a6b3e99746b1613aba7ebddacddb7ecbafa366663ece31b9f99df2ed963"
+        ],
+        "event_frames_match": true,
+        "match": true,
+        "state": {
+          "base_fingerprint": "9e45932ca60cd1a299205a34f90cad3301561217a263f26bf93e8fca3d2bc3b0",
+          "differing_state_fields": [],
+          "extra_ids_n": 0,
+          "first_different_ids": [],
+          "max_position_difference_m": 0.0,
+          "max_speed_difference_mps": 0.0,
+          "missing_ids_n": 0,
+          "other_fingerprint": "9e45932ca60cd1a299205a34f90cad3301561217a263f26bf93e8fca3d2bc3b0",
+          "path_or_lane_differences_n": 0,
+          "vehicle_count_base": 407,
+          "vehicle_count_comparison": 407,
+          "within_tolerance": true
+        }
+      },
+      "same_outcome": true
+    },
+    "draw1_rush": {
+      "predecision": {
+        "causal_edge_hashes": [
+          "46cbe561d2207a7d68f4dd6f1facfeb689ba2293a66f0feea104851769f24b36",
+          "46cbe561d2207a7d68f4dd6f1facfeb689ba2293a66f0feea104851769f24b36"
+        ],
+        "event_frames_match": true,
+        "match": true,
+        "state": {
+          "base_fingerprint": "4fca8fb049baa6d8eeeb3ab057a5029ebd66786b957793640d7e3e5b8c9bd871",
+          "differing_state_fields": [],
+          "extra_ids_n": 0,
+          "first_different_ids": [],
+          "max_position_difference_m": 0.0,
+          "max_speed_difference_mps": 0.0,
+          "missing_ids_n": 0,
+          "other_fingerprint": "4fca8fb049baa6d8eeeb3ab057a5029ebd66786b957793640d7e3e5b8c9bd871",
+          "path_or_lane_differences_n": 0,
+          "vehicle_count_base": 718,
+          "vehicle_count_comparison": 718,
+          "within_tolerance": true
+        }
+      },
+      "same_outcome": true
+    },
+    "draw1_rush_restricted": {
+      "predecision": {
+        "causal_edge_hashes": [
+          "c2bc6fe06906987d8aa2d7e84832f2bf98e1a7a7f2bae3ffebc891b7e098ad12",
+          "c2bc6fe06906987d8aa2d7e84832f2bf98e1a7a7f2bae3ffebc891b7e098ad12"
+        ],
+        "event_frames_match": true,
+        "match": true,
+        "state": {
+          "base_fingerprint": "87bd5ed6a8693ca52329cebfed18b41fa2d91ae0f19b2c3be9ef93c656876303",
+          "differing_state_fields": [],
+          "extra_ids_n": 0,
+          "first_different_ids": [],
+          "max_position_difference_m": 0.0,
+          "max_speed_difference_mps": 0.0,
+          "missing_ids_n": 0,
+          "other_fingerprint": "87bd5ed6a8693ca52329cebfed18b41fa2d91ae0f19b2c3be9ef93c656876303",
+          "path_or_lane_differences_n": 0,
+          "vehicle_count_base": 718,
+          "vehicle_count_comparison": 718,
+          "within_tolerance": true
+        }
+      },
+      "same_outcome": true
+    }
+  },
+  "save_load_comparisons": {
+    "draw1_normal": {
+      "matched_probe_within_clock_tolerance": true,
+      "no_probe": {
+        "checked_event_steps": 300,
+        "dense_trace_different_steps": 0,
+        "dense_trace_steps": 0,
+        "different_event_steps": 0,
+        "edge_measure_records_equal": false,
+        "first_different_event_s": null,
+        "state_checks": {
+          "1020": {
+            "base_fingerprint": "93f094e9b08dea6c354f0f55d0b02690856c5881b66df965906a373d455d2354",
+            "differing_state_fields": [],
+            "extra_ids_n": 0,
+            "first_different_ids": [],
+            "max_position_difference_m": 1.420630724169314e-09,
+            "max_speed_difference_mps": 1.8268053736392176e-11,
+            "missing_ids_n": 0,
+            "other_fingerprint": "9a42a351bc4825f376a4c2819173461659f62e7fecb46884f2095a7ce425418c",
+            "path_or_lane_differences_n": 0,
+            "vehicle_count_base": 419,
+            "vehicle_count_comparison": 419,
+            "within_tolerance": true
+          },
+          "1200": {
+            "base_fingerprint": "daf83cd28ae6285e1ae54a81272ef362f39916905e88db54efeed70dbdaa77ba",
+            "differing_state_fields": [],
+            "extra_ids_n": 0,
+            "first_different_ids": [],
+            "max_position_difference_m": 0.0,
+            "max_speed_difference_mps": 0.0,
+            "missing_ids_n": 0,
+            "other_fingerprint": "daf83cd28ae6285e1ae54a81272ef362f39916905e88db54efeed70dbdaa77ba",
+            "path_or_lane_differences_n": 0,
+            "vehicle_count_base": 425,
+            "vehicle_count_comparison": 425,
+            "within_tolerance": true
+          },
+          "900": {
+            "base_fingerprint": "9e45932ca60cd1a299205a34f90cad3301561217a263f26bf93e8fca3d2bc3b0",
+            "differing_state_fields": [],
+            "extra_ids_n": 0,
+            "first_different_ids": [],
+            "max_position_difference_m": 4.985842849691835e-10,
+            "max_speed_difference_mps": 4.899138872360709e-10,
+            "missing_ids_n": 0,
+            "other_fingerprint": "b443e03ad8c27c74f0f7bbf9ebccce50ef53feb65d36c6d04f2925decbe59502",
+            "path_or_lane_differences_n": 0,
+            "vehicle_count_base": 407,
+            "vehicle_count_comparison": 407,
+            "within_tolerance": true
+          },
+          "960": {
+            "base_fingerprint": "b463a5ccacb6c71b54af9c64b21cc4ed7daaa4e43cc07eac77641ecb322f0ed3",
+            "differing_state_fields": [],
+            "extra_ids_n": 0,
+            "first_different_ids": [],
+            "max_position_difference_m": 2.8854856282123365e-09,
+            "max_speed_difference_mps": 4.0736836126598064e-10,
+            "missing_ids_n": 0,
+            "other_fingerprint": "66b57b15cdf54ac7a3a2263062d0be789b25f011cf447d0373fbf1ef9b3b48eb",
+            "path_or_lane_differences_n": 0,
+            "vehicle_count_base": 408,
+            "vehicle_count_comparison": 408,
+            "within_tolerance": true
+          }
+        },
+        "within_tolerance": false
+      },
+      "probe_replay_timing_s": [
+        267.0,
+        267.0
+      ],
+      "request_to_arrival_replay_s": [
+        267.0,
+        267.0
+      ],
+      "restored_probe_status": "valid"
+    },
+    "draw1_rush": {
+      "matched_probe_within_clock_tolerance": false,
+      "no_probe": {
+        "checked_event_steps": 300,
+        "dense_trace_different_steps": 0,
+        "dense_trace_steps": 0,
+        "different_event_steps": 249,
+        "edge_measure_records_equal": false,
+        "first_different_event_s": 912,
+        "state_checks": {
+          "1020": {
+            "base_fingerprint": "d4ff301fd6649fe4551cf5849ca3d577cecad39200ad39345c82c727877bf822",
+            "differing_state_fields": [],
+            "extra_ids_n": 2,
+            "first_different_ids": [
+              "1000",
+              "1002",
+              "1004",
+              "1020",
+              "1021"
+            ],
+            "max_position_difference_m": 1259.8704753336715,
+            "max_speed_difference_mps": 28.49466125745747,
+            "missing_ids_n": 1,
+            "other_fingerprint": "a4f70205d0a00042829d954ae86b69473c8c7bc42e6ddeb1daa1c70337917e5a",
+            "path_or_lane_differences_n": 224,
+            "vehicle_count_base": 741,
+            "vehicle_count_comparison": 742,
+            "within_tolerance": false
+          },
+          "1200": {
+            "base_fingerprint": "3c44386a0c314904069b0c02cd6d8445f4f6b666a377909d10820436ff4b9d89",
+            "differing_state_fields": [],
+            "extra_ids_n": 4,
+            "first_different_ids": [
+              "1000",
+              "1002",
+              "1009",
+              "1016",
+              "1017"
+            ],
+            "max_position_difference_m": 3017.1189779967995,
+            "max_speed_difference_mps": 29.067330305621752,
+            "missing_ids_n": 4,
+            "other_fingerprint": "4c99c705c35991c14d2fbfa7396e6ab4fe2c2ec03232bd1755e332b8f3fca1f1",
+            "path_or_lane_differences_n": 276,
+            "vehicle_count_base": 758,
+            "vehicle_count_comparison": 758,
+            "within_tolerance": false
+          },
+          "900": {
+            "base_fingerprint": "4fca8fb049baa6d8eeeb3ab057a5029ebd66786b957793640d7e3e5b8c9bd871",
+            "differing_state_fields": [],
+            "extra_ids_n": 0,
+            "first_different_ids": [],
+            "max_position_difference_m": 4.997389169147937e-10,
+            "max_speed_difference_mps": 4.996137947799184e-10,
+            "missing_ids_n": 0,
+            "other_fingerprint": "19f94274e264511b529fee525fbadb83628793a1b8fcc0ec2c315ce95f2d5882",
+            "path_or_lane_differences_n": 0,
+            "vehicle_count_base": 718,
+            "vehicle_count_comparison": 718,
+            "within_tolerance": true
+          },
+          "960": {
+            "base_fingerprint": "fa6a614ea61dfdcf1f8da1553b7cb75ec4833b09d31328f498cd41e9081203ee",
+            "differing_state_fields": [],
+            "extra_ids_n": 0,
+            "first_different_ids": [
+              "1002",
+              "1007",
+              "1009",
+              "1010",
+              "1017"
+            ],
+            "max_position_difference_m": 1127.893145959063,
+            "max_speed_difference_mps": 28.519980568470608,
+            "missing_ids_n": 1,
+            "other_fingerprint": "6abd83c0c883edd70ccaa0ef9b9d928e52c79674fd7aa8798bda46fbce328250",
+            "path_or_lane_differences_n": 166,
+            "vehicle_count_base": 727,
+            "vehicle_count_comparison": 726,
+            "within_tolerance": false
+          }
+        },
+        "within_tolerance": false
+      },
+      "probe_replay_timing_s": [
+        273.0,
+        269.0
+      ],
+      "request_to_arrival_replay_s": [
+        273.0,
+        269.0
+      ],
+      "restored_probe_status": "valid"
+    },
+    "draw1_rush_restricted": {
+      "matched_probe_within_clock_tolerance": true,
+      "no_probe": {
+        "checked_event_steps": 300,
+        "dense_trace_different_steps": 0,
+        "dense_trace_steps": 0,
+        "different_event_steps": 245,
+        "edge_measure_records_equal": false,
+        "first_different_event_s": 912,
+        "state_checks": {
+          "1020": {
+            "base_fingerprint": "fe4be7daa2cc039a896a5a0eb7b77969ee1805f355b9800f8533166c66fc3b83",
+            "differing_state_fields": [],
+            "extra_ids_n": 1,
+            "first_different_ids": [
+              "1000",
+              "1002",
+              "1004",
+              "1009",
+              "1010"
+            ],
+            "max_position_difference_m": 1082.2787764558543,
+            "max_speed_difference_mps": 28.155210097537445,
+            "missing_ids_n": 5,
+            "other_fingerprint": "1eb75143da429eb893eb6fbfd53d33ab2528d9ce1349f28f4a343b95d71b4b61",
+            "path_or_lane_differences_n": 203,
+            "vehicle_count_base": 732,
+            "vehicle_count_comparison": 728,
+            "within_tolerance": false
+          },
+          "1200": {
+            "base_fingerprint": "ae21f24e6eefd3b50e75febc33aa018b61c73a5213b0242a8c4d642593ec3f72",
+            "differing_state_fields": [],
+            "extra_ids_n": 5,
+            "first_different_ids": [
+              "1000",
+              "1008",
+              "1009",
+              "1016",
+              "1022"
+            ],
+            "max_position_difference_m": 1320.7618324422874,
+            "max_speed_difference_mps": 29.791297770330296,
+            "missing_ids_n": 6,
+            "other_fingerprint": "6a373d0994bd684647c5350c7c98c64bce27b2e76b6c162b534cec9623ab4a11",
+            "path_or_lane_differences_n": 278,
+            "vehicle_count_base": 749,
+            "vehicle_count_comparison": 748,
+            "within_tolerance": false
+          },
+          "900": {
+            "base_fingerprint": "87bd5ed6a8693ca52329cebfed18b41fa2d91ae0f19b2c3be9ef93c656876303",
+            "differing_state_fields": [],
+            "extra_ids_n": 0,
+            "first_different_ids": [],
+            "max_position_difference_m": 5.629772203974426e-10,
+            "max_speed_difference_mps": 4.981757228961214e-10,
+            "missing_ids_n": 0,
+            "other_fingerprint": "5fc1847252c3601a2342d3db699b9c72be3811b79d21900fb3c5d31247bbef26",
+            "path_or_lane_differences_n": 0,
+            "vehicle_count_base": 718,
+            "vehicle_count_comparison": 718,
+            "within_tolerance": true
+          },
+          "960": {
+            "base_fingerprint": "bb3d268651a7677166a2cafa3832c32169c078c0bb5193a6d362bea8ad6f6286",
+            "differing_state_fields": [],
+            "extra_ids_n": 1,
+            "first_different_ids": [
+              "1000",
+              "1002",
+              "1003",
+              "1010",
+              "1020"
+            ],
+            "max_position_difference_m": 372.6014986130722,
+            "max_speed_difference_mps": 26.579449971401868,
+            "missing_ids_n": 0,
+            "other_fingerprint": "c5873711383c21a8f3482ad2e92f00e5d20e4abca521ca57059e27989f77cf7c",
+            "path_or_lane_differences_n": 133,
+            "vehicle_count_base": 722,
+            "vehicle_count_comparison": 723,
+            "within_tolerance": false
+          }
+        },
+        "within_tolerance": false
+      },
+      "probe_replay_timing_s": [
+        271.0,
+        270.0
+      ],
+      "request_to_arrival_replay_s": [
+        271.0,
+        270.0
+      ],
+      "restored_probe_status": "valid"
+    },
+    "fixture": {
+      "checked_event_steps": 140,
+      "dense_trace_different_steps": 0,
+      "dense_trace_steps": 140,
+      "different_event_steps": 0,
+      "edge_measure_records_equal": false,
+      "first_different_event_s": null,
+      "state_checks": {
+        "100": {
+          "base_fingerprint": "3395f81b0b866bdac7ca9d0cc2e1e3be9d06995fc300cbd724dd6a1058190735",
+          "differing_state_fields": [],
+          "extra_ids_n": 0,
+          "first_different_ids": [],
+          "max_position_difference_m": 0.0,
+          "max_speed_difference_mps": 0.0,
+          "missing_ids_n": 0,
+          "other_fingerprint": "3395f81b0b866bdac7ca9d0cc2e1e3be9d06995fc300cbd724dd6a1058190735",
+          "path_or_lane_differences_n": 0,
+          "vehicle_count_base": 10,
+          "vehicle_count_comparison": 10,
+          "within_tolerance": true
+        },
+        "150": {
+          "base_fingerprint": "323088d275d1d220f110b409dd0753ed743298a46d063e32863282f5b8693b51",
+          "differing_state_fields": [],
+          "extra_ids_n": 0,
+          "first_different_ids": [],
+          "max_position_difference_m": 0.0,
+          "max_speed_difference_mps": 0.0,
+          "missing_ids_n": 0,
+          "other_fingerprint": "323088d275d1d220f110b409dd0753ed743298a46d063e32863282f5b8693b51",
+          "path_or_lane_differences_n": 0,
+          "vehicle_count_base": 6,
+          "vehicle_count_comparison": 6,
+          "within_tolerance": true
+        },
+        "180": {
+          "base_fingerprint": "4e76bc1637cad999790a07537d2eb2df9a5e06775fefe0e5aee8cf54f024065e",
+          "differing_state_fields": [],
+          "extra_ids_n": 0,
+          "first_different_ids": [],
+          "max_position_difference_m": 0.0,
+          "max_speed_difference_mps": 0.0,
+          "missing_ids_n": 0,
+          "other_fingerprint": "4e76bc1637cad999790a07537d2eb2df9a5e06775fefe0e5aee8cf54f024065e",
+          "path_or_lane_differences_n": 0,
+          "vehicle_count_base": 4,
+          "vehicle_count_comparison": 4,
+          "within_tolerance": true
+        },
+        "40": {
+          "base_fingerprint": "32f2a3707035af4b643bb683f72988a99d665af55818f50d487d05b6fd812dbd",
+          "differing_state_fields": [],
+          "extra_ids_n": 0,
+          "first_different_ids": [],
+          "max_position_difference_m": 3.970086481785984e-10,
+          "max_speed_difference_mps": 4.932818598035738e-10,
+          "missing_ids_n": 0,
+          "other_fingerprint": "2abb020e5ffbcded4b1d2092e61e1278056f824a2a8cdb27b81e2e38e70b731c",
+          "path_or_lane_differences_n": 0,
+          "vehicle_count_base": 7,
+          "vehicle_count_comparison": 7,
+          "within_tolerance": true
+        },
+        "60": {
+          "base_fingerprint": "e4f4bc1d56953a6efd2638490336c5f86f83a54464dd73c8e9be05a643db97a9",
+          "differing_state_fields": [],
+          "extra_ids_n": 0,
+          "first_different_ids": [],
+          "max_position_difference_m": 0.0,
+          "max_speed_difference_mps": 2.6346924641984515e-11,
+          "missing_ids_n": 0,
+          "other_fingerprint": "376b24098c6844e0769b3b72854666dfceba148ef9d890a8e28086666262dc7b",
+          "path_or_lane_differences_n": 0,
+          "vehicle_count_base": 5,
+          "vehicle_count_comparison": 5,
+          "within_tolerance": true
+        }
+      },
+      "within_tolerance": false
+    },
+    "full_normal": {
+      "checked_event_steps": 6300,
+      "dense_trace_different_steps": 0,
+      "dense_trace_steps": 0,
+      "different_event_steps": 0,
+      "edge_measure_records_equal": false,
+      "first_different_event_s": null,
+      "state_checks": {
+        "1020": {
+          "base_fingerprint": "93f094e9b08dea6c354f0f55d0b02690856c5881b66df965906a373d455d2354",
+          "differing_state_fields": [],
+          "extra_ids_n": 0,
+          "first_different_ids": [],
+          "max_position_difference_m": 1.420630724169314e-09,
+          "max_speed_difference_mps": 1.8268053736392176e-11,
+          "missing_ids_n": 0,
+          "other_fingerprint": "9a42a351bc4825f376a4c2819173461659f62e7fecb46884f2095a7ce425418c",
+          "path_or_lane_differences_n": 0,
+          "vehicle_count_base": 419,
+          "vehicle_count_comparison": 419,
+          "within_tolerance": true
+        },
+        "1200": {
+          "base_fingerprint": "daf83cd28ae6285e1ae54a81272ef362f39916905e88db54efeed70dbdaa77ba",
+          "differing_state_fields": [],
+          "extra_ids_n": 0,
+          "first_different_ids": [],
+          "max_position_difference_m": 0.0,
+          "max_speed_difference_mps": 0.0,
+          "missing_ids_n": 0,
+          "other_fingerprint": "daf83cd28ae6285e1ae54a81272ef362f39916905e88db54efeed70dbdaa77ba",
+          "path_or_lane_differences_n": 0,
+          "vehicle_count_base": 425,
+          "vehicle_count_comparison": 425,
+          "within_tolerance": true
+        },
+        "7200": {
+          "base_fingerprint": "6d09d93f5c55285b239ed465b21ecc663858049fcf60d58365f5d00f58bee940",
+          "differing_state_fields": [],
+          "extra_ids_n": 0,
+          "first_different_ids": [],
+          "max_position_difference_m": 0,
+          "max_speed_difference_mps": 0,
+          "missing_ids_n": 0,
+          "other_fingerprint": "6d09d93f5c55285b239ed465b21ecc663858049fcf60d58365f5d00f58bee940",
+          "path_or_lane_differences_n": 0,
+          "vehicle_count_base": 0,
+          "vehicle_count_comparison": 0,
+          "within_tolerance": true
+        },
+        "900": {
+          "base_fingerprint": "9e45932ca60cd1a299205a34f90cad3301561217a263f26bf93e8fca3d2bc3b0",
+          "differing_state_fields": [],
+          "extra_ids_n": 0,
+          "first_different_ids": [],
+          "max_position_difference_m": 4.985842849691835e-10,
+          "max_speed_difference_mps": 4.899138872360709e-10,
+          "missing_ids_n": 0,
+          "other_fingerprint": "b443e03ad8c27c74f0f7bbf9ebccce50ef53feb65d36c6d04f2925decbe59502",
+          "path_or_lane_differences_n": 0,
+          "vehicle_count_base": 407,
+          "vehicle_count_comparison": 407,
+          "within_tolerance": true
+        },
+        "960": {
+          "base_fingerprint": "b463a5ccacb6c71b54af9c64b21cc4ed7daaa4e43cc07eac77641ecb322f0ed3",
+          "differing_state_fields": [],
+          "extra_ids_n": 0,
+          "first_different_ids": [],
+          "max_position_difference_m": 2.8854856282123365e-09,
+          "max_speed_difference_mps": 4.0736836126598064e-10,
+          "missing_ids_n": 0,
+          "other_fingerprint": "66b57b15cdf54ac7a3a2263062d0be789b25f011cf447d0373fbf1ef9b3b48eb",
+          "path_or_lane_differences_n": 0,
+          "vehicle_count_base": 408,
+          "vehicle_count_comparison": 408,
+          "within_tolerance": true
+        }
+      },
+      "within_tolerance": false
+    }
+  },
+  "site_energy": {
+    "curated/fastvolt_marina_shopping": {
+      "classification": "nonbinding",
+      "modeled_energy_kwh": 0.4127575171500001,
+      "planned_external_distance_m": 3520.3500000000004,
+      "soc_fast": 0.06540139989365672,
+      "soc_min": 0.06540139989365672
+    },
+    "curated/plugshare_massira_corner": {
+      "classification": "nonbinding",
+      "modeled_energy_kwh": 0.12241264595999998,
+      "planned_external_distance_m": 1044.04,
+      "soc_fast": 0.05456763604328359,
+      "soc_min": 0.05456763604328359
+    }
+  }
+}
