@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "generated_utc": "2026-11-27T23:55:48.272201+00:00",
+  "runtime_s": 445.05,
+  "seed": 20261201,
+  "departure_s": 1500,
+  "n_destinations": 12,
+  "n_scenarios": 3,
+  "estimators": [
+    "F1",
+    "F5",
+    "F6"
+  ],
+  "n_cases": 756,
+  "n_baseline_rows": 108,
+  "n_alternative_rows": 648,
+  "site_snap_candidates": "results\\stage5\\site_snap_candidates.csv",
+  "microscopic_replay": "not_run",
+  "microscopic_note": "Paired microscopic replay on 6 geographic cases optional per Prompt 05; not executed in this run.",
+  "median_abs_delta_T1_s_by_estimator": {
+    "F1": 0.0,
+    "F5": 0.0,
+    "F6": 0.0
+  },
+  "median_abs_delta_T2_s_by_estimator": {
+    "F1": 0.0,
+    "F5": 0.0,
+    "F6": 0.0
+  },
+  "max_abs_delta_T2_s": 107.12637302361557,
+  "outputs": {
+    "cases_csv": "results\\stage5\\snap_sensitivity_cases.csv",
+    "summary_json": "results\\stage5\\snap_sensitivity_summary.json"
+  }
+}

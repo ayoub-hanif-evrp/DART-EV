@@ -48,7 +48,7 @@ def parse_tripinfo_rows(path: Path) -> list[dict[str, Any]]:
             "depart": float(attrs.get("depart", "nan")),
             "devices": attrs.get("devices"),
         }
-        for k in ("teleported", "teleport", "rerouteNo"):
+        for k in ("teleported", "teleport", "rerouteNo", "vaporized"):
             if k in attrs:
                 row[k] = attrs[k]
         e = probe_energy_from_tripinfo(attrs)

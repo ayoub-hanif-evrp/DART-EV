@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "calibrated": true,
+  "lambda_veh_s": 200.0,
+  "theta_s": 60.0,
+  "default_lambda_veh_s": 50.0,
+  "default_theta_s": 180.0,
+  "calibration_complete_fraction": 1.0,
+  "min_complete_fraction_required": 0.8,
+  "grid_objectives": [
+    {
+      "lambda_veh_s": 25.0,
+      "theta_s": 60.0,
+      "dest_balanced_mae_s": 84.058062978023,
+      "n_rows": 293
+    },
+    {
+      "lambda_veh_s": 25.0,
+      "theta_s": 180.0,
+      "dest_balanced_mae_s": 86.11241434077874,
+      "n_rows": 293
+    },
+    {
+      "lambda_veh_s": 25.0,
+      "theta_s": 300.0,
+      "dest_balanced_mae_s": 87.65054829067599,
+      "n_rows": 293
+    },
+    {
+      "lambda_veh_s": 50.0,
+      "theta_s": 60.0,
+      "dest_balanced_mae_s": 82.01603608165239,
+      "n_rows": 293
+    },
+    {
+      "lambda_veh_s": 50.0,
+      "theta_s": 180.0,
+      "dest_balanced_mae_s": 83.23411444501006,
+      "n_rows": 293
+    },
+    {
+      "lambda_veh_s": 50.0,
+      "theta_s": 300.0,
+      "dest_balanced_mae_s": 84.26448556845526,
+      "n_rows": 293
+    },
+    {
+      "lambda_veh_s": 100.0,
+      "theta_s": 60.0,
+      "dest_balanced_mae_s": 80.53380403165471,
+      "n_rows": 293
+    },
+    {
+      "lambda_veh_s": 100.0,
+      "theta_s": 180.0,
+      "dest_balanced_mae_s": 81.10189479728704,
+      "n_rows": 293
+    },
+    {
+      "lambda_veh_s": 100.0,
+      "theta_s": 300.0,
+      "dest_balanced_mae_s": 81.73824871805905,
+      "n_rows": 293
+    },
+    {
+      "lambda_veh_s": 200.0,
+      "theta_s": 60.0,
+      "dest_balanced_mae_s": 79.8947042466284,
+      "n_rows": 293
+    },
+    {
+      "lambda_veh_s": 200.0,
+      "theta_s": 180.0,
+      "dest_balanced_mae_s": 79.96987534830949,
+      "n_rows": 293
+    },
+    {
+      "lambda_veh_s": 200.0,
+      "theta_s": 300.0,
+      "dest_balanced_mae_s": 80.30803814810469,
+      "n_rows": 293
+    }
+  ],
+  "n_calibration_labels": 293,
+  "n_finite_pairs": 293,
+  "config_hash": "62ecd2a7f199fb9e4ea61103f622fbb2a58609baeb321d4557b7d8bb0c4a5613",
+  "generated_utc": "2026-11-28T00:11:09.953715+00:00",
+  "note": "Frozen only via run_calibrate_f6; never fit on test outcomes."
+}

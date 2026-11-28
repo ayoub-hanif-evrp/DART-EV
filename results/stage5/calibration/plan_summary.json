@@ -1,0 +1,12 @@
+{
+  "status": "ok",
+  "phase": "calibration",
+  "n_cases": 54,
+  "n_path_roles": 432,
+  "n_unique_executions": 302,
+  "predictions_sha256": "9b74e8b9e332fb455e07297b5deb88dbc341647578126ed4abfbece988d42c59",
+  "elapsed_s": 188.05509185791016,
+  "include_br": false,
+  "skipped_background_chunks": [],
+  "smoke": false
+}

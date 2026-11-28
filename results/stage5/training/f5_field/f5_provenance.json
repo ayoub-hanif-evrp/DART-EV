@@ -1,0 +1,11 @@
+{
+  "status": "ok",
+  "f5_json": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\results\\stage5\\training\\f5_field\\f5_field.json",
+  "f5_json_sha256": "1421c40d057de80ecf70d38b936c84c04ab611df816a1087577c14a7df6d8c43",
+  "f5_parquet": null,
+  "parquet_status": "parquet_unavailable:ImportError; wrote_csv",
+  "n_bin_cells": 103595,
+  "n_pooled_edges": 36179,
+  "bin_seconds": 300,
+  "min_obs": 3
+}

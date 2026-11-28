@@ -1,0 +1,7 @@
+{
+  "phase": "calibration",
+  "n_prediction_rows": 3020,
+  "sha256": "9b74e8b9e332fb455e07297b5deb88dbc341647578126ed4abfbece988d42c59",
+  "frozen_before_probes": true,
+  "elapsed_s": 187.94881939888
+}

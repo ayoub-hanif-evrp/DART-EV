@@ -16,7 +16,6 @@ import yaml
 from dart_ev.network.graph import build_passenger_graph, load_net_path
 from dart_ev.paths import project_root
 from dart_ev.stage5.estimators import EstimatorId, F5Field, estimate_path
-from dart_ev.stage5.horizon import parse_edgedata_with_horizon
 from dart_ev.stage5.f5_train import run_train_f5
 from dart_ev.util.atomic_io import atomic_write_json
 from dart_ev.util.hashing import stable_json_hash
@@ -72,13 +71,15 @@ def _load_calibration_labels(cal_dir: Path) -> tuple[pd.DataFrame | None, str | 
 
 
 def _load_calibration_cost(scenario: str, seed: int, cfg: dict[str, Any]) -> EdgeCostModel | None:
-    cal_dir = project_root() / "results" / "stage5" / "calibration" / str(seed) / scenario
-    ed = cal_dir / f"background_{scenario}_edgedata.xml"
-    if not ed.is_file():
+    from dart_ev.stage5.backgrounds import phase_out_dir
+    from dart_ev.stage5.cost_bins import load_stage5_cost_model
+
+    phase = "calibration"
+    edgedata = phase_out_dir(phase, seed, scenario) / f"{scenario}_edgedata.xml"
+    if not edgedata.is_file():
         return None
     graph = build_passenger_graph(load_net_path())
-    table, _hz = parse_edgedata_with_horizon(ed, cfg=cfg)
-    return EdgeCostModel(graph, interval_table=table, bin_seconds=int(cfg["simulation"]["bin_seconds"]))
+    return load_stage5_cost_model(graph, phase, seed, scenario, cfg=cfg)
 
 
 def run_calibrate_f6(*, write_locked: bool = True, force: bool = False) -> dict[str, Any]:
@@ -135,41 +136,57 @@ def run_calibrate_f6(*, write_locked: bool = True, force: bool = False) -> dict[
 
     eval_rows: list[dict[str, Any]] = []
     grid_objectives: list[dict[str, Any]] = []
+    cost_cache: dict[str, EdgeCostModel | None] = {}
+    for scenario in sorted(set(str(x) for x in labels.get("scenario", []).tolist())):
+        cost_cache[scenario] = _load_calibration_cost(scenario, cal_seed, cfg)
+
+    label_rows: list[dict[str, Any]] = []
+    for _, row in labels.iterrows():
+        scenario = str(row.get("scenario", "normal"))
+        cost = cost_cache.get(scenario)
+        if cost is None:
+            continue
+        edges = str(row.get("edges", row.get("route_edges", ""))).split()
+        if not edges:
+            continue
+        actual = float(row.get("duration_s", row.get("actual_in_motion_s", float("nan"))))
+        if not math.isfinite(actual):
+            continue
+        label_rows.append(
+            {
+                "scenario": scenario,
+                "cost": cost,
+                "edges": edges,
+                "t0": float(row.get("departure_s", row.get("t0", 0))),
+                "dest_edge": str(row.get("dest_edge", row.get("case_dest", ""))),
+                "actual": actual,
+                "origin": str(row.get("origin_edge")) if pd.notna(row.get("origin_edge")) else None,
+            }
+        )
 
     for lam in lam_grid:
         for th in th_grid:
             err_rows: list[dict[str, Any]] = []
-            for _, row in labels.iterrows():
-                scenario = str(row.get("scenario", "normal"))
-                cost = _load_calibration_cost(scenario, cal_seed, cfg)
-                if cost is None:
-                    continue
-                edges = str(row.get("edges", row.get("route_edges", ""))).split()
-                if not edges:
-                    continue
-                t0 = float(row.get("departure_s", row.get("t0", 0)))
-                dest = str(row.get("dest_edge", row.get("case_dest", "")))
-                actual = float(row.get("duration_s", row.get("actual_in_motion_s", float("nan"))))
-                origin = str(row.get("origin_edge")) if pd.notna(row.get("origin_edge")) else None
+            for item in label_rows:
                 pred = estimate_path(
                     EstimatorId.F6,
                     graph=graph,
-                    cost=cost,
-                    edges=edges,
-                    t0=t0,
-                    regime=scenario,
-                    origin_edge=origin,
+                    cost=item["cost"],
+                    edges=item["edges"],
+                    t0=item["t0"],
+                    regime=item["scenario"],
+                    origin_edge=item["origin"],
                     f5_field=f5,
                     cfg=cfg,
                     f6_lambda=lam,
                     f6_theta=th,
                 )
-                if pred.status != "ok" or not math.isfinite(pred.total_time_s) or not math.isfinite(actual):
+                if pred.status != "ok" or not math.isfinite(pred.total_time_s):
                     continue
                 err_rows.append(
                     {
-                        "dest_edge": dest,
-                        "abs_error_s": abs(pred.total_time_s - actual),
+                        "dest_edge": item["dest_edge"],
+                        "abs_error_s": abs(pred.total_time_s - item["actual"]),
                         "lambda": lam,
                         "theta": th,
                     }

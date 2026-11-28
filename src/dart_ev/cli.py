@@ -91,6 +91,11 @@ def build_parser() -> argparse.ArgumentParser:
     s4p.add_argument("--force", action="store_true")
     s4p.add_argument("--panel", default="development")
     s4u = s4_sub.add_parser("unseal-holdouts", help="Unseal holdouts after development decision")
+    s4u.add_argument(
+        "--force",
+        action="store_true",
+        help="Override Gate C guard (documented emergency only)",
+    )
     s4g = s4_sub.add_parser("gates", help="Recompute gates from development artifacts")
     s4g.add_argument("--force", action="store_true")
     s4x = s4_sub.add_parser("figures", help="Generate Stage 4 figures")
@@ -102,6 +107,47 @@ def build_parser() -> argparse.ArgumentParser:
     s4e.add_argument("--force", action="store_true")
     s4e.add_argument("--n", type=int, default=6)
     s4c = s4_sub.add_parser("clean-check", help="Isolated import/CLI smoke for clean clone")
+
+    s5 = sub.add_parser("stage5", help="Stage 5 measurement-validation campaign")
+    s5_sub = s5.add_subparsers(dest="stage5_cmd", required=True)
+    s5f = s5_sub.add_parser("freeze", help="Freeze protocol and planned cases")
+    s5f.add_argument("--force", action="store_true")
+    s5t = s5_sub.add_parser("train-f5", help="Build F5 historical travel-time field")
+    s5t.add_argument("--force", action="store_true")
+    s5b = s5_sub.add_parser("backgrounds", help="Run seeded background SUMO simulations")
+    s5b.add_argument("--phase", required=True, choices=["training", "calibration", "primary_test", "spatial_test", "diagnostic"])
+    s5b.add_argument("--seeds", nargs="+", type=int, required=True)
+    s5b.add_argument("--scenario", default=None)
+    s5b.add_argument("--force", action="store_true")
+    s5c = s5_sub.add_parser("calibrate-f6", help="Grid-search F6 on calibration labels")
+    s5c.add_argument("--force", action="store_true")
+    s5p = s5_sub.add_parser("plan-routes", help="Policy routing and pre-probe predictions")
+    s5p.add_argument("--phase", required=True, choices=["calibration", "primary_test", "spatial_test"])
+    s5p.add_argument("--force", action="store_true")
+    s5p.add_argument("--smoke", type=int, default=None)
+    s5pr = s5_sub.add_parser("probes", help="SUMO microscopic probes for a phase")
+    s5pr.add_argument("--phase", required=True, choices=["calibration", "primary_test", "spatial_test"])
+    s5pr.add_argument("--force", action="store_true")
+    s5pr.add_argument("--smoke", action="store_true")
+    s5rc = s5_sub.add_parser("run-campaign", help="Plan routes + probes (checkpointed)")
+    s5rc.add_argument("--phase", required=True, choices=["calibration", "primary_test", "spatial_test"])
+    s5rc.add_argument("--force", action="store_true")
+    s5rc.add_argument("--plan-only", action="store_true")
+    s5rc.add_argument("--probes-only", action="store_true")
+    s5rc.add_argument("--smoke", type=int, default=None)
+    s5rc.add_argument("--br", action="store_true", help="Include BR on frozen primary subset when F6 locked")
+    s5g = s5_sub.add_parser("gates", help="Stage 5 validation gates (config-driven)")
+    s5g.add_argument("--force", action="store_true")
+    s5x = s5_sub.add_parser("figures", help="Stage 5 figure manifest")
+    s5x.add_argument("--force", action="store_true")
+    s5h = s5_sub.add_parser("historical-audit", help="Reproduce corrected Stage 4 historical audit")
+    s5h.add_argument("--force", action="store_true")
+    s5soc = s5_sub.add_parser("critical-soc", help="Critical SOC thresholds (§4.4)")
+    s5soc.add_argument("--force", action="store_true")
+    s5soc.add_argument("--seed", type=int, default=20261201)
+    s5snap = s5_sub.add_parser("snap-sensitivity", help="Site snap audit and T1/T2 sensitivity (§4.5)")
+    s5snap.add_argument("--force", action="store_true")
+    s5snap.add_argument("--seed", type=int, default=20261201)
     return p
 
 
@@ -261,10 +307,13 @@ def main(argv: list[str] | None = None) -> int:
             run_matched_policy_probes(force=args.force, panel=args.panel)
             return 0
         if args.stage4_cmd == "unseal-holdouts":
+            import json
+
             from dart_ev.stage4.freeze import unseal_holdouts
 
-            unseal_holdouts()
-            return 0
+            result = unseal_holdouts(override=getattr(args, "force", False))
+            print(json.dumps(result, indent=2))
+            return 1 if result.get("blocked") else 0
         if args.stage4_cmd == "gates":
             import json
             from pathlib import Path
@@ -338,6 +387,99 @@ def main(argv: list[str] | None = None) -> int:
             from dart_ev.stage4.clean_check import run_clean_check
 
             run_clean_check()
+            return 0
+
+    if args.command == "stage5":
+        if args.stage5_cmd == "freeze":
+            from dart_ev.stage5.freeze import freeze_stage5
+
+            freeze_stage5(force=args.force)
+            return 0
+        if args.stage5_cmd == "train-f5":
+            from dart_ev.stage5.f5_train import run_train_f5
+
+            run_train_f5(force=args.force)
+            return 0
+        if args.stage5_cmd == "backgrounds":
+            from dart_ev.stage5.backgrounds import run_background, run_phase_backgrounds
+
+            if args.scenario:
+                for s in args.seeds:
+                    run_background(args.phase, s, args.scenario, force=args.force)
+            else:
+                run_phase_backgrounds(args.phase, args.seeds, force=args.force)
+            return 0
+        if args.stage5_cmd == "calibrate-f6":
+            from dart_ev.stage5.f6_calibrate import run_calibrate_f6
+
+            run_calibrate_f6(force=args.force)
+            return 0
+        if args.stage5_cmd == "plan-routes":
+            import json
+
+            from dart_ev.stage5.campaign import plan_routes
+
+            smoke = args.smoke is not None
+            print(json.dumps(plan_routes(args.phase, force=args.force, smoke_n=args.smoke, smoke=smoke), indent=2))
+            return 0
+        if args.stage5_cmd == "probes":
+            import json
+
+            from dart_ev.stage5.campaign import run_probes
+
+            print(json.dumps(run_probes(args.phase, force=args.force, smoke=args.smoke), indent=2))
+            return 0
+        if args.stage5_cmd == "run-campaign":
+            import json
+
+            from dart_ev.stage5.campaign import run_campaign
+
+            print(
+                json.dumps(
+                    run_campaign(
+                        args.phase,
+                        plan_only=args.plan_only,
+                        probes_only=args.probes_only,
+                        force=args.force,
+                        smoke_n=args.smoke,
+                        include_br=getattr(args, "br", False),
+                    ),
+                    indent=2,
+                )
+            )
+            return 0
+        if args.stage5_cmd == "gates":
+            import json
+
+            from dart_ev.stage5.gates_v5 import compute_gates_v5
+
+            print(json.dumps(compute_gates_v5(force=args.force), indent=2))
+            return 0
+        if args.stage5_cmd == "figures":
+            import json
+
+            from dart_ev.stage5.figures import generate_stage5_figures
+
+            print(json.dumps(generate_stage5_figures(force=args.force), indent=2))
+            return 0
+        if args.stage5_cmd == "historical-audit":
+            from dart_ev.stage5.historical_audit import run_historical_audit
+
+            run_historical_audit(force=args.force)
+            return 0
+        if args.stage5_cmd == "critical-soc":
+            import json
+
+            from dart_ev.stage5.critical_soc import run_critical_soc
+
+            print(json.dumps(run_critical_soc(force=args.force, seed=args.seed), indent=2))
+            return 0
+        if args.stage5_cmd == "snap-sensitivity":
+            import json
+
+            from dart_ev.stage5.snap_sensitivity import run_snap_sensitivity
+
+            print(json.dumps(run_snap_sensitivity(force=args.force, seed=args.seed), indent=2))
             return 0
 
     return 1

@@ -1,0 +1,1 @@
+﻿{"local_f5_field_json_sha256":"1421c40d057de80ecf70d38b936c84c04ab611df816a1087577c14a7df6d8c43","note":"full f5_field.json retained locally; regenerate via python -m dart_ev.stage5.f5_train"}
