@@ -1,0 +1,9 @@
+{
+  "status": "ok",
+  "n_pairs": 9,
+  "median_abs_duration_diff_s": 524.0,
+  "mean_abs_duration_diff_s": 542.3333333333334,
+  "material_interference_gt_30s_median": true,
+  "protocol": "material interference detected; confirmatory probes use isolated one-trip SUMO runs (parallel_probes)",
+  "batched_primary_abandoned": true
+}

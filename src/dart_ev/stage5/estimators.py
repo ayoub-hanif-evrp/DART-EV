@@ -409,6 +409,42 @@ def estimate_f5(
     )
 
 
+def f6_edge_travel_time(
+    cost: EdgeCostModel,
+    graph: NetworkGraph,
+    field: F5Field,
+    edge_id: str,
+    t0: float,
+    *,
+    regime: str,
+    lambda_veh_s: float = 50.0,
+    theta_s: float = 180.0,
+    max_age_s: float = 300.0,
+    variant: EstimatorId = EstimatorId.F6,
+) -> float:
+    """Single-edge F6 cost for routing (fast path for RCSP)."""
+    ff = _free_flow_tt(graph, edge_id)
+    h, _, _, _ = field.lookup(regime, edge_id, t0, ff)
+    o, q, age, rec = _f6_observation_at_t0(cost, edge_id, t0, max_age_s)
+    w = 0.0
+    if variant == EstimatorId.F5_ONLY:
+        w = 0.0
+    elif variant == EstimatorId.F6_AGE_ONLY:
+        if o is not None and q > 0 and rec is not None and rec.valid:
+            w = math.exp(-(age or 0.0) / theta_s) if theta_s > 0 else 0.0
+    elif variant == EstimatorId.F6_SUPPORT_ONLY:
+        if o is not None and q > 0:
+            w = q / (q + lambda_veh_s) if lambda_veh_s >= 0 else 0.0
+    else:
+        if o is not None and q > 0 and rec is not None and rec.valid:
+            support_w = q / (q + lambda_veh_s) if lambda_veh_s >= 0 else 0.0
+            age_w = math.exp(-(age or 0.0) / theta_s) if theta_s > 0 else 0.0
+            w = support_w * age_w
+    if w <= 0.0 or o is None or not math.isfinite(o) or o <= 0:
+        return float(h)
+    return float(w * o + (1.0 - w) * h)
+
+
 def estimate_f6(
     cost: EdgeCostModel,
     graph: NetworkGraph,

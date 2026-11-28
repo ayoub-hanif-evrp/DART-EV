@@ -11,79 +11,82 @@
     {
       "lambda_veh_s": 25.0,
       "theta_s": 60.0,
-      "dest_balanced_mae_s": 84.058062978023,
-      "n_rows": 293
+      "dest_balanced_mae_s": 376.7489674595816,
+      "n_rows": 302
     },
     {
       "lambda_veh_s": 25.0,
       "theta_s": 180.0,
-      "dest_balanced_mae_s": 86.11241434077874,
-      "n_rows": 293
+      "dest_balanced_mae_s": 379.0327131808828,
+      "n_rows": 302
     },
     {
       "lambda_veh_s": 25.0,
       "theta_s": 300.0,
-      "dest_balanced_mae_s": 87.65054829067599,
-      "n_rows": 293
+      "dest_balanced_mae_s": 380.4490366902028,
+      "n_rows": 302
     },
     {
       "lambda_veh_s": 50.0,
       "theta_s": 60.0,
-      "dest_balanced_mae_s": 82.01603608165239,
-      "n_rows": 293
+      "dest_balanced_mae_s": 377.5513653669084,
+      "n_rows": 302
     },
     {
       "lambda_veh_s": 50.0,
       "theta_s": 180.0,
-      "dest_balanced_mae_s": 83.23411444501006,
-      "n_rows": 293
+      "dest_balanced_mae_s": 379.33372403116346,
+      "n_rows": 302
     },
     {
       "lambda_veh_s": 50.0,
       "theta_s": 300.0,
-      "dest_balanced_mae_s": 84.26448556845526,
-      "n_rows": 293
+      "dest_balanced_mae_s": 380.4011300944474,
+      "n_rows": 302
     },
     {
       "lambda_veh_s": 100.0,
       "theta_s": 60.0,
-      "dest_balanced_mae_s": 80.53380403165471,
-      "n_rows": 293
+      "dest_balanced_mae_s": 377.31209835133865,
+      "n_rows": 302
     },
     {
       "lambda_veh_s": 100.0,
       "theta_s": 180.0,
-      "dest_balanced_mae_s": 81.10189479728704,
-      "n_rows": 293
+      "dest_balanced_mae_s": 378.50710804657956,
+      "n_rows": 302
     },
     {
       "lambda_veh_s": 100.0,
       "theta_s": 300.0,
-      "dest_balanced_mae_s": 81.73824871805905,
-      "n_rows": 293
+      "dest_balanced_mae_s": 379.2055414270895,
+      "n_rows": 302
     },
     {
       "lambda_veh_s": 200.0,
       "theta_s": 60.0,
-      "dest_balanced_mae_s": 79.8947042466284,
-      "n_rows": 293
+      "dest_balanced_mae_s": 376.624769061647,
+      "n_rows": 302
     },
     {
       "lambda_veh_s": 200.0,
       "theta_s": 180.0,
-      "dest_balanced_mae_s": 79.96987534830949,
-      "n_rows": 293
+      "dest_balanced_mae_s": 377.3385863905734,
+      "n_rows": 302
     },
     {
       "lambda_veh_s": 200.0,
       "theta_s": 300.0,
-      "dest_balanced_mae_s": 80.30803814810469,
-      "n_rows": 293
+      "dest_balanced_mae_s": 377.74902683581513,
+      "n_rows": 302
     }
   ],
-  "n_calibration_labels": 293,
-  "n_finite_pairs": 293,
+  "n_calibration_labels": 302,
+  "n_finite_pairs": 302,
   "config_hash": "62ecd2a7f199fb9e4ea61103f622fbb2a58609baeb321d4557b7d8bb0c4a5613",
-  "generated_utc": "2026-11-28T00:11:09.953715+00:00",
-  "note": "Frozen only via run_calibrate_f6; never fit on test outcomes."
+  "generated_utc": "2026-11-28T02:24:09.059338+00:00",
+  "note": "Frozen only via run_calibrate_f6; never fit on test outcomes.",
+  "probe_mode": "isolated_parallel",
+  "supersedes": "batched_calibration_invalidated_by_interference_median_abs_diff_524s",
+  "interference_summary": "results/stage5/diagnostic/interference/interference_summary.json"
 }

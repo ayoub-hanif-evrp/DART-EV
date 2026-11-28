@@ -28,7 +28,7 @@ from dart_ev.stage5.assignment_map import (
 )
 from dart_ev.stage5.cost_bins import background_paths, load_stage5_cost_model
 from dart_ev.stage5.endpoints import sumo_route_edges
-from dart_ev.stage5.estimators import EstimatorId, F5Field, estimate_path
+from dart_ev.stage5.estimators import EstimatorId, F5Field, estimate_path, f6_edge_travel_time
 from dart_ev.stage5.horizon import load_stage5_config
 from dart_ev.stage5.teleport_audit import audit_tripinfo_row
 from dart_ev.stage5.vehroute_parse import BackgroundTraversalIndex
@@ -313,22 +313,18 @@ def plan_routes(
                 lam = float(f6_params.get("lambda_veh_s", 50))
                 th = float(f6_params.get("theta_s", 180))
 
-                def time_f6(eid, _reg=scenario, _t=dep, _lam=lam, _th=th, _cost=cost, _bg=trav_idx):
-                    pe = estimate_path(
-                        EstimatorId.F6,
-                        graph=graph,
-                        cost=_cost,
-                        edges=[eid],
-                        t0=_t,
+                def time_f6(eid, _reg=scenario, _t=dep, _lam=lam, _th=th, _cost=cost):
+                    return f6_edge_travel_time(
+                        _cost,
+                        graph,
+                        f5,
+                        eid,
+                        _t,
                         regime=_reg,
-                        origin_edge=None,
-                        background=_bg,
-                        f5_field=f5,
-                        cfg=cfg,
-                        f6_lambda=_lam,
-                        f6_theta=_th,
+                        lambda_veh_s=_lam,
+                        theta_s=_th,
+                        max_age_s=age,
                     )
-                    return pe.total_time_s if math.isfinite(pe.total_time_s) else time_f5(eid)
 
                 e_f6 = _energy_of_factory(graph, alpha, p_aux, time_f6)
                 br_choice, _ = _policy_bh(
@@ -496,7 +492,10 @@ def _score_estimators(
     return rows
 
 
-def run_probes(phase: str, *, force: bool = False, chunk_size: int = 6, smoke: bool = False) -> dict[str, Any]:
+def run_probes(phase: str, *, force: bool = False, chunk_size: int | None = None, smoke: bool = False) -> dict[str, Any]:
+    # Isolated default after material interference (batched median |Δ|≈524 s >> 30 s).
+    if chunk_size is None:
+        chunk_size = 1
     if phase in ("primary_test", "spatial_test") and not _f6_calibrated():
         return {
             "status": "blocked",
