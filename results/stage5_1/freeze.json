@@ -1,0 +1,9 @@
+{
+  "scope": "P0 and P1 integration only",
+  "text_hash_convention": "UTF-8 with universal newlines",
+  "files": {
+    "prompts/PROMPT_05_1_DART_EV_FINAL_SCIENTIFIC_CAMPAIGN.md": "edc246fd7106e8e88de2718cdf5ff50d78c4c3eb61de1684124593e97f222946",
+    "configs/stage5_1.yaml": "10685b1e82f268c7ae35df8c7fd9ffac4abf99de36e903fb8cdccdfe2a6a3f2c",
+    "reports/stage5_1/PROTOCOL.md": "8f44b4e2ca2a7d5685a879e1ebdc8cb1afdf9a4b2fe3a8d043dd8c0125fff125"
+  }
+}

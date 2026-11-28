@@ -1,0 +1,53 @@
+version: stage5.1-p0-p1-v1
+baseline_commit: 34c67b97f97da358e3647eb1d1b785a2c9a837a7
+research_protocol: prompts/PROMPT_05_1_DART_EV_FINAL_SCIENTIFIC_CAMPAIGN.md
+vehicle:
+  profile: dacia_spring_representative
+  usable_capacity_kwh: 26.8
+  departure_soc: 0.30
+  reserve_soc: 0.05
+  alpha_kwh_per_km: 0.117249
+  auxiliary_kw: 0.0
+  soc_tolerance: 1.0e-9
+integration:
+  sumo_version: 1.28.0
+  step_s: 1
+  threads: 1
+  state_precision: 9
+  state_position_speed_tolerance: 0.001
+  endpoint_tolerance_m: 0.001
+  clock_tolerance_s: 1
+  bin_s: 60
+  observation_window_s: 300
+  normal_teleport_s: 300
+  decision_s: 900
+  probe_horizon_s: 2700
+  full_control_horizon_s: 7200
+  checkpoints_after_decision_s: [60, 120, 300]
+  origin_edge: '38785076'
+  site_edges:
+    curated/fastvolt_marina_shopping: '422535963'
+    curated/plugshare_massira_corner: '1499517989'
+  draws:
+    - demand_seed: 5101101
+      behavior_seed: 5101201
+    - demand_seed: 5101102
+      behavior_seed: 5101202
+  departure_jitter_s: 10
+  perturbation:
+    edge_rule: first non-origin, non-terminal edge of the Massira route
+    speed_multiplier: 0.50
+    start_s: 540
+    end_s: 1800
+  environments: [normal, rush, rush_restricted]
+  max_workers: 4
+  process_timeout_s: 900
+  fixture_behavior_seeds: [5101301, 5101302]
+  fixture_demand_seed: 5101401
+  fixture_decision_s: 40
+  fixture_horizon_s: 180
+  fixture_short_horizon_s: 41
+  fixture_probe_edges: [in, middle, out]
+  fixture_probe_depart_pos_m: 7
+  fixture_probe_arrival_pos_m: 31
+  fixture_teleport_s: 5

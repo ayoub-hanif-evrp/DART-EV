@@ -1,0 +1,7 @@
+# DTA 2027 check at campaign start
+
+On 28 November 2026 the official website listed a 31 January 2027 short-paper submission deadline, 1 March 2027 notification and the 9–11 June 2027 meeting at Université Gustave Eiffel in Champs-sur-Marne. The submissions page still listed length, template and review details as forthcoming. The internal manuscript-ready target in Prompt 05.1 is 15 January 2027. [Submissions](https://dta2027.org/submissions/) · [Key dates](https://dta2027.org/key-dates/)
+
+The venue lists dynamic network modeling, simulation, route and departure choice and real-time management. The proposed experiment addresses how traffic information affects individual route choice on a time-dependent network. These two checkpoints concern whether simulation and measurements support that comparison. Literature-gap assessment and inference planning belong to P2. [Scientific scope](https://dta2027.org/about/)
+
+SUMO documentation identifies limitations in save and load fidelity and explains the output semantics behind the planned checks. [Save and load](https://sumo.dlr.de/docs/Simulation/SaveAndLoad.html) · [TraCI simulation retrieval](https://sumo.dlr.de/docs/TraCI/Simulation_Value_Retrieval.html) · [Vehicle routes](https://sumo.dlr.de/docs/Simulation/Output/VehRoutes.html) · [Teleport mechanisms](https://sumo.dlr.de/docs/Simulation/Why_Vehicles_are_teleporting.html) · [Edge measures](https://sumo.dlr.de/docs/Simulation/Output/Lane-_or_Edge-based_Traffic_Measures.html)
