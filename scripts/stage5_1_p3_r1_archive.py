@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Build an indexed P3-R1 raw archive and portable probe witness archive."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import tarfile
+import xml.etree.ElementTree as ET
+from io import BytesIO
+from pathlib import Path
+
+from stage5_1_p3_review import require, save, sha_file
+
+PROBE = "stage5_1_probe"
+
+
+def indexed_tar(dest, payload, *, mode="w:xz", preset=3):
+    index = {}
+    kwargs = {"preset": preset} if mode == "w:xz" else {"compresslevel": 3}
+    with tarfile.open(dest, mode, **kwargs) as bundle:
+        for key in sorted(payload, key=lambda name: (Path(name).name, name)):
+            value = payload[key]
+            if isinstance(value, Path):
+                stat = value.stat()
+                digest = sha_file(value)
+                size = stat.st_size
+                stream = value.open("rb")
+            else:
+                digest = hashlib.sha256(value).hexdigest()
+                size = len(value)
+                stream = BytesIO(value)
+            member = tarfile.TarInfo(key)
+            member.size = size
+            with stream:
+                bundle.addfile(member, stream)
+            index[key] = {"sha256": digest, "bytes": size}
+        content = json.dumps(index, sort_keys=True, indent=2).encode()
+        member = tarfile.TarInfo("index.json")
+        member.size = len(content)
+        bundle.addfile(member, BytesIO(content))
+    verify_tar(dest, index)
+    return {"archive_name": dest.name, "archive_bytes": dest.stat().st_size, "archive_sha256": sha_file(dest), "members": index}
+
+
+def verify_tar(path, expected=None):
+    checksums, embedded = {}, None
+    with tarfile.open(path, "r|*") as bundle:
+        for member in bundle:
+            require(member.isfile() and member.name not in checksums, f"invalid member {member.name}")
+            with bundle.extractfile(member) as stream:
+                if member.name == "index.json":
+                    require(embedded is None, "duplicate embedded index")
+                    embedded = json.load(stream)
+                else:
+                    checksums[member.name] = {"sha256": hashlib.file_digest(stream, "sha256").hexdigest(),
+                                              "bytes": member.size}
+    require(embedded == checksums and (expected is None or expected == checksums), "archive payload checksums differ")
+    return len(checksums)
+
+
+def probe_witness(directory, key):
+    samples = json.loads((directory / "samples.json").read_bytes())
+    probe = {}
+    for name, tag in (("tripinfo.xml", "tripinfo"), ("vehroute.xml", "vehicle")):
+        element = ET.parse(directory / name).find(f"{tag}[@id='{PROBE}']")
+        probe[name] = ET.tostring(element, encoding="unicode").strip() if element is not None else None
+    with (directory / "events.jsonl").open(encoding="utf-8") as stream:
+        probe_events = []
+        for line in stream:
+            record = json.loads(line)
+            fields = sorted(field for field in record if field != "t" and PROBE in record[field])
+            if fields:
+                probe_events.append([record["t"], fields])
+    horizon = samples["states"][str(samples["end_s"])]
+    payload = {"witness_run": key, "probe_record_xml": probe, "probe_event_steps": probe_events,
+               "horizon_pending": PROBE in horizon["pending"], "horizon_present": PROBE in horizon["vehicles"],
+               "endpoint_lanes": samples["endpoint_lanes"], "probe_trace": samples["probe_trace"],
+               "probe_exposure_steps": samples.get("probe_exposure_steps", [])}
+    return json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
+
+
+def build(raw, compact, output, *, full):
+    plan = json.loads((raw / "plan.json").read_bytes())
+    declared = plan["planned_runs"] + plan["planned_core"] + plan["planned_diagnostics"]
+    payload = {"plan.json": raw / "plan.json", "ATTRIBUTION.txt": raw / "ATTRIBUTION.txt"}
+    payload.update({f"compact/{path.name}": path for path in compact.glob("*.json") if not path.name.endswith("_index.json")})
+    payload.update({path.name: path for path in raw.glob("*.json")})
+    for input_file in (raw / "inputs").glob("*.rou.xml"):
+        payload[f"inputs/{input_file.name}"] = input_file
+    for item in declared:
+        key = item["run"]
+        directory = raw / "runs" / key
+        if not directory.is_dir():
+            continue
+        for path in sorted(directory.iterdir()):
+            if path.is_file() and (full or path.name in ("manifest.json", "run.sumocfg", "additional.xml", "stderr.log")):
+                payload[f"runs/{key}/{path.name}"] = path
+        if not full and item.get("route") and (directory / "samples.json").exists():
+            payload[f"runs/{key}/probe_witness.json"] = probe_witness(directory, key)
+    if not full:
+        payload["PORTABLE_SCOPE.txt"] = (
+            "Each physical probe witness carries the exact trip and vehroute XML element attributes, event IDs/clocks, "
+            "and lane and exposure samples. Primary run process manifests bind every original simulator output. "
+            "Full background traces for all runs reside in the separate complete raw archive. "
+            "The fresh gate archive contains exact no-probe raw SUMO records.\n"
+        ).encode()
+        for name, value in payload.items():
+            data = value.read_bytes() if isinstance(value, Path) else value
+            require(re.search(rb"(?i)([a-z]:[\\/]+users[\\/]|onedrive - emsi)", data) is None,
+                    f"private workstation path in {name}")
+    index = indexed_tar(output, payload, mode="w:gz" if full else "w:xz")
+    save(compact / ("full_raw_evidence_index.json" if full else "portable_witness_index.json"), index)
+    print(output.name, index["archive_bytes"], "bytes", len(index["members"]), "individually verified members", flush=True)
+
+
+def split(path, directory):
+    directory.mkdir(parents=True, exist_ok=False)
+    index = []
+    with path.open("rb") as stream:
+        for position, content in enumerate(iter(lambda: stream.read(800_000), b""), 1):
+            name = f"part-{position:02d}"
+            (directory / name).write_bytes(content)
+            index.append({"name": name, "bytes": len(content), "sha256": hashlib.sha256(content).hexdigest()})
+    save(directory / "parts.json", {"archive_name": path.name, "archive_bytes": path.stat().st_size,
+                                     "archive_sha256": sha_file(path), "parts": index})
+    print(len(index), "transport parts")
+
+
+def assemble(directory, output):
+    transport = json.loads((directory / "parts.json").read_bytes())
+    digest = hashlib.sha256()
+    with output.open("xb") as stream:
+        for number, part in enumerate(transport["parts"], 1):
+            expected = f"part-{number:02d}"
+            require(part["name"] == expected, "unexpected archive piece order")
+            content = (directory / expected).read_bytes()
+            require(len(content) == part["bytes"] and hashlib.sha256(content).hexdigest() == part["sha256"], expected)
+            digest.update(content)
+            stream.write(content)
+    require(digest.hexdigest() == transport["archive_sha256"] and output.stat().st_size == transport["archive_bytes"],
+            "reconstructed archive differs from the published digest")
+    print(verify_tar(output), "archive members verified")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("operation", choices=["full", "portable", "split", "assemble", "verify"])
+    parser.add_argument("archive", type=Path)
+    parser.add_argument("--parts", type=Path)
+    parser.add_argument("--raw", type=Path, default=Path("results/stage5_1/raw/p3-r1-v1"))
+    parser.add_argument("--compact", type=Path, default=Path("results/stage5_1/p3_r1"))
+    args = parser.parse_args()
+    if args.operation == "split" and args.parts:
+        split(args.archive, args.parts)
+    elif args.operation == "assemble" and args.parts:
+        assemble(args.parts, args.archive)
+    elif args.operation == "verify":
+        print(verify_tar(args.archive), "archive members verified")
+    elif args.operation in ("full", "portable"):
+        build(args.raw, args.compact, args.archive, full=args.operation == "full")
+    else:
+        parser.error("the selected operation requires --parts")

@@ -1,0 +1,571 @@
+{
+  "archive_bytes": 25355036,
+  "archive_name": "p3_r1_gate_evidence.tar.xz",
+  "archive_sha256": "76f18645df772a2433ecaf0503454284ef3c1f9e3ecfda036cb0c6a6083e7a84",
+  "members": {
+    "ATTRIBUTION.txt": {
+      "bytes": 679,
+      "sha256": "a3e07cbe024e8812898fdf8fe34ca89e0e7d9ca615f0d14bd452f67d50828ff3"
+    },
+    "compact/manipulation_check.json": {
+      "bytes": 85111,
+      "sha256": "6b9832951f606329efb5aa20a6df036a8adf9e711902b9007cc591081204f05b"
+    },
+    "compact/manipulation_windows.csv": {
+      "bytes": 211,
+      "sha256": "ff1656bb0156165ddce631f10f8de32e81b1b0e96c249b647d8ad1cd2e844c30"
+    },
+    "control_execution_status.json": {
+      "bytes": 2805,
+      "sha256": "a3f306204894192362b8956178f77116a19081ba17a59feb454bbbbc1f5c714b"
+    },
+    "control_resource_use.json": {
+      "bytes": 109,
+      "sha256": "6b36538b415beaa85db96c9fea48fbcbc64ac7c474fdc81aa2bbf5fb0d591a3d"
+    },
+    "inputs/r1pilot01.rou.xml": {
+      "bytes": 4931146,
+      "sha256": "9ebe5bceb6da787f1db75f463d09c2ecc59696c9e848f953ad706cf8537bb991"
+    },
+    "inputs/r1pilot02.rou.xml": {
+      "bytes": 4931141,
+      "sha256": "eafb73f5c94e3f97c6cf5a9b8d4d7173f607e6c83a852c8000f144df5e09b917"
+    },
+    "inputs/r1pilot03.rou.xml": {
+      "bytes": 4931140,
+      "sha256": "dfbe26ea8c4f9eb5da77c91f827970f449047fa7d181adb860321e53b2809d50"
+    },
+    "plan.json": {
+      "bytes": 310031,
+      "sha256": "d8f7c7dc5a3eeaeb4bd2c5b796a961317dca2489132f2d5e81b08b0f8d2cfd1f"
+    },
+    "runs/r1pilot01_R_1440/additional.xml": {
+      "bytes": 16443,
+      "sha256": "548f285c480743a2d1007453ee813bc1366153c20fbb9aa7e5128949559ef9ea"
+    },
+    "runs/r1pilot01_R_1440/edge_data.xml": {
+      "bytes": 6750728,
+      "sha256": "7294a08b48c157d2ac381ba29e471e4869af3a1fe41c58d13cbad2ac1fb68d0c"
+    },
+    "runs/r1pilot01_R_1440/events.jsonl": {
+      "bytes": 132508,
+      "sha256": "b7e3b8173de830091f195873958c5631c18811b4e8964749df065e4fe40ac95f"
+    },
+    "runs/r1pilot01_R_1440/lane_data.xml": {
+      "bytes": 461511,
+      "sha256": "c6f7ceeaa369ae90174fd58647fa9b859050aed90a15313ce2c7fdb3c0b8f0b7"
+    },
+    "runs/r1pilot01_R_1440/manifest.json": {
+      "bytes": 4168,
+      "sha256": "d1dbbc129d5b40013a4134305f110e5bc6e8f668ca934c44c01c812b34cb470e"
+    },
+    "runs/r1pilot01_R_1440/run.sumocfg": {
+      "bytes": 1200,
+      "sha256": "c98e595cd10b3bc929233f08dd0474a8927712e13ae1780d3e1cd3136a3b4dfa"
+    },
+    "runs/r1pilot01_R_1440/samples.json": {
+      "bytes": 4555155,
+      "sha256": "efce68259af134fef44450545ce78037f6b0da4cce22456acfee3e414a9c7e25"
+    },
+    "runs/r1pilot01_R_1440/stderr.log": {
+      "bytes": 1586,
+      "sha256": "1dd59282cf66843042a24d40961339a24e898b2c4bc0a0b9094e504683b60133"
+    },
+    "runs/r1pilot01_R_1440/stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/r1pilot01_R_1440/tripinfo.xml": {
+      "bytes": 1137916,
+      "sha256": "9a1db487eac0fb56c08aa183f4c3154c5ff96cf55959381329e47a6add9f9be6"
+    },
+    "runs/r1pilot01_R_1440/vehroute.xml": {
+      "bytes": 6765783,
+      "sha256": "93ffaca7c92390d51f84529965edb93644ee44ecf82aecce988d05b96891a86c"
+    },
+    "runs/r1pilot01_R_3960/additional.xml": {
+      "bytes": 16443,
+      "sha256": "548f285c480743a2d1007453ee813bc1366153c20fbb9aa7e5128949559ef9ea"
+    },
+    "runs/r1pilot01_R_3960/edge_data.xml": {
+      "bytes": 19780502,
+      "sha256": "bbc55c8aaf5ffb2ec64371e6caa83b315c98368a4f4b19f4f20a6f128f08bc89"
+    },
+    "runs/r1pilot01_R_3960/events.jsonl": {
+      "bytes": 374037,
+      "sha256": "6ef7a9753df00ca8acdd6e83b45b09c220b0f3bed04e1bda322ad0944bcd43b1"
+    },
+    "runs/r1pilot01_R_3960/lane_data.xml": {
+      "bytes": 1306577,
+      "sha256": "ef94577963a12ac39215c7b69c495dffa1db3df6e3e59c59f4a04853868d3463"
+    },
+    "runs/r1pilot01_R_3960/manifest.json": {
+      "bytes": 4179,
+      "sha256": "29957ba922385faf438a152ad3f8bcfaf9a13132ac9a7ae90e32e65e2c6d305e"
+    },
+    "runs/r1pilot01_R_3960/run.sumocfg": {
+      "bytes": 1200,
+      "sha256": "51c50d602d0ae360d4024b37f14216874296c2c0b9e2333aae2b01d5161693a5"
+    },
+    "runs/r1pilot01_R_3960/samples.json": {
+      "bytes": 9766751,
+      "sha256": "f9e585aadd62b6b095198f3ccf039aa58a9fc054fc037fa4dc12efb0c54a0aad"
+    },
+    "runs/r1pilot01_R_3960/stderr.log": {
+      "bytes": 7606,
+      "sha256": "7e72a788bd463fe9ee3eee7f3fdf66a4b04ac4a09a34a9219a9e5586a3ecb7fa"
+    },
+    "runs/r1pilot01_R_3960/stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/r1pilot01_R_3960/tripinfo.xml": {
+      "bytes": 2862993,
+      "sha256": "186191ca8612c56b2ea4637ce267ca8278cd04b3a51ae39ede9f706d9081624d"
+    },
+    "runs/r1pilot01_R_3960/vehroute.xml": {
+      "bytes": 18201445,
+      "sha256": "9c380e7557b62fc273410a6931f4496821c59300622ba64eaee8f9a7096034ee"
+    },
+    "runs/r1pilot01_U_1440/additional.xml": {
+      "bytes": 16443,
+      "sha256": "548f285c480743a2d1007453ee813bc1366153c20fbb9aa7e5128949559ef9ea"
+    },
+    "runs/r1pilot01_U_1440/edge_data.xml": {
+      "bytes": 6736164,
+      "sha256": "bd432b13152526118e8ee645bfa6b624999b2d697d30fbaa21a1534fb997ad3e"
+    },
+    "runs/r1pilot01_U_1440/events.jsonl": {
+      "bytes": 132430,
+      "sha256": "957d8ed24e89871d92bbee7d0e419768a0146b1fcb903fd8e44d58bdfe45e237"
+    },
+    "runs/r1pilot01_U_1440/lane_data.xml": {
+      "bytes": 477865,
+      "sha256": "6dfd7195713e9cc044707ecddf1456ff7183e5e2d3acd400dc5ccd7864225c20"
+    },
+    "runs/r1pilot01_U_1440/manifest.json": {
+      "bytes": 4907,
+      "sha256": "5aa7544d4b7485ff2ef4d770b999a17cad5e53a5d15372330d4ad1bc8ab9e766"
+    },
+    "runs/r1pilot01_U_1440/run.sumocfg": {
+      "bytes": 1200,
+      "sha256": "c98e595cd10b3bc929233f08dd0474a8927712e13ae1780d3e1cd3136a3b4dfa"
+    },
+    "runs/r1pilot01_U_1440/samples.json": {
+      "bytes": 4716929,
+      "sha256": "ba4a306c69acc1cc033328bf8fed6cce4a6e7fdf994d0865c50ed4d492edeb4e"
+    },
+    "runs/r1pilot01_U_1440/stderr.log": {
+      "bytes": 1586,
+      "sha256": "191cb5d10c0dfac4012f46f67e1c4eed482ab93440fffdfdabb5131754ce8c7b"
+    },
+    "runs/r1pilot01_U_1440/stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/r1pilot01_U_1440/tripinfo.xml": {
+      "bytes": 1137778,
+      "sha256": "775145d0f4c50e728a2e9b89c8d269a4ba1eaa210da4f6396e4c7736300c9831"
+    },
+    "runs/r1pilot01_U_1440/vehroute.xml": {
+      "bytes": 6761254,
+      "sha256": "049e27a897cfd12891d294d5a3aefedb6dd873021b07ef57a2d071b9ff60b0a7"
+    },
+    "runs/r1pilot01_U_3960/additional.xml": {
+      "bytes": 16443,
+      "sha256": "548f285c480743a2d1007453ee813bc1366153c20fbb9aa7e5128949559ef9ea"
+    },
+    "runs/r1pilot01_U_3960/edge_data.xml": {
+      "bytes": 19816901,
+      "sha256": "1a7171e76c85162b247b8bb571ccd041b318ecc0d84f134acd64cc929601531c"
+    },
+    "runs/r1pilot01_U_3960/events.jsonl": {
+      "bytes": 373939,
+      "sha256": "090d81da8c42527549e9c399567b00ce6e595dc776611b839ecd49d1ef06c92e"
+    },
+    "runs/r1pilot01_U_3960/lane_data.xml": {
+      "bytes": 1426460,
+      "sha256": "839754371a7bb491c71d6e3c68b222e6ea2ddbb8c9b469531bb8f34048555ec5"
+    },
+    "runs/r1pilot01_U_3960/manifest.json": {
+      "bytes": 4930,
+      "sha256": "b535aed779f75a4c21f78c60bf35691dccd81c1da83886f7ba0f63629990c9f9"
+    },
+    "runs/r1pilot01_U_3960/run.sumocfg": {
+      "bytes": 1200,
+      "sha256": "51c50d602d0ae360d4024b37f14216874296c2c0b9e2333aae2b01d5161693a5"
+    },
+    "runs/r1pilot01_U_3960/samples.json": {
+      "bytes": 10778330,
+      "sha256": "9aca91f22337695b1f20189725ad91ac1b113792338227f4c945695193bb7a94"
+    },
+    "runs/r1pilot01_U_3960/stderr.log": {
+      "bytes": 6472,
+      "sha256": "e4a88217615b3619f3dacae56dd85640f7826f3eae57497f34ed993af5490443"
+    },
+    "runs/r1pilot01_U_3960/stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/r1pilot01_U_3960/tripinfo.xml": {
+      "bytes": 2862803,
+      "sha256": "369b176d50b615be80990ca71a8d581e23edbb68e49a14b2d92ff8a868b14628"
+    },
+    "runs/r1pilot01_U_3960/vehroute.xml": {
+      "bytes": 18199076,
+      "sha256": "0906ccba3fbce76865aea61a5031d26b78fabdb8d25c0735452ef88a94ca2f6e"
+    },
+    "runs/r1pilot02_R_1440/additional.xml": {
+      "bytes": 16443,
+      "sha256": "548f285c480743a2d1007453ee813bc1366153c20fbb9aa7e5128949559ef9ea"
+    },
+    "runs/r1pilot02_R_1440/edge_data.xml": {
+      "bytes": 6705334,
+      "sha256": "08ca174e3bcfc3043fa75acba306c1af904574187706797e94b920546c5f0cb1"
+    },
+    "runs/r1pilot02_R_1440/events.jsonl": {
+      "bytes": 131941,
+      "sha256": "d482142ca68685d9c1910f239e44a657c8d42b4f2cf9ea6f527bf77221204396"
+    },
+    "runs/r1pilot02_R_1440/lane_data.xml": {
+      "bytes": 454290,
+      "sha256": "029cf65792e6d5593d509a40a425ac7a2cbf6c5c70ea3dbf06ba201262af69ff"
+    },
+    "runs/r1pilot02_R_1440/manifest.json": {
+      "bytes": 4168,
+      "sha256": "5732ea5d031ef72dd8b8ff530ed44ab0b136b7048000baf69b03d80ee8e5f757"
+    },
+    "runs/r1pilot02_R_1440/run.sumocfg": {
+      "bytes": 1200,
+      "sha256": "59468fa9390fce3f9437882564244d7f9108ca1f83c8753faaf903eff1175404"
+    },
+    "runs/r1pilot02_R_1440/samples.json": {
+      "bytes": 4715977,
+      "sha256": "cce07436c2348482e16e7d32b4d456c88a6e90f1a13776ea29090fb1f1f0979e"
+    },
+    "runs/r1pilot02_R_1440/stderr.log": {
+      "bytes": 3156,
+      "sha256": "cd30ba344b81f3ade8279725259d3a1fa526321c6c4cc292c7829e1ddf1a65b5"
+    },
+    "runs/r1pilot02_R_1440/stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/r1pilot02_R_1440/tripinfo.xml": {
+      "bytes": 1128833,
+      "sha256": "01d13bd4fa4122eed98187abcc5019396140e9d2e6467e144538c561237e181e"
+    },
+    "runs/r1pilot02_R_1440/vehroute.xml": {
+      "bytes": 6691848,
+      "sha256": "c795b74ac5461c3c2f3ee1c5890a24136b0ac001cb7d69d8bfb8140d82de1829"
+    },
+    "runs/r1pilot02_R_3960/additional.xml": {
+      "bytes": 16443,
+      "sha256": "548f285c480743a2d1007453ee813bc1366153c20fbb9aa7e5128949559ef9ea"
+    },
+    "runs/r1pilot02_R_3960/edge_data.xml": {
+      "bytes": 19942871,
+      "sha256": "898dbc16d8ba0f5eed802212dfe00672d159813a67448a8ee437f1700f0ed559"
+    },
+    "runs/r1pilot02_R_3960/events.jsonl": {
+      "bytes": 373993,
+      "sha256": "990afa97edd63034459667c99b01b52c08ccb8f601d4c7a5bbcb20e5cca53cce"
+    },
+    "runs/r1pilot02_R_3960/lane_data.xml": {
+      "bytes": 1316006,
+      "sha256": "4ced16ab53ff80487645441017b7a4582d0800fdb2e7581070cd7ad22abda6cf"
+    },
+    "runs/r1pilot02_R_3960/manifest.json": {
+      "bytes": 4191,
+      "sha256": "e4ba5827b9dd9e325a7e2afe47841a0f1d72848aa15bc613a48fc204bf9d9ac8"
+    },
+    "runs/r1pilot02_R_3960/run.sumocfg": {
+      "bytes": 1200,
+      "sha256": "152c620a6b618fc280f49d7ea5e85c4425fa017885581303e99f9da3f26d9223"
+    },
+    "runs/r1pilot02_R_3960/samples.json": {
+      "bytes": 10148836,
+      "sha256": "7bdd0c13b58eeee2f22a997975609ebfe403ec4990d7cfb5dce1f9e2831abb4d"
+    },
+    "runs/r1pilot02_R_3960/stderr.log": {
+      "bytes": 7595,
+      "sha256": "aa87171fd08c650c402caaccd0b1553a1e71042007a3292bbaeab5cd83d3385a"
+    },
+    "runs/r1pilot02_R_3960/stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/r1pilot02_R_3960/tripinfo.xml": {
+      "bytes": 2863146,
+      "sha256": "3f062bf5d9be7e826d83486b133014cb49f230c02e1ff417b88d2960d5410e54"
+    },
+    "runs/r1pilot02_R_3960/vehroute.xml": {
+      "bytes": 18204344,
+      "sha256": "c6b71e6260f3ffa3d929e5a27b5dbcb32db80c13b5e5490117e2fffe8caadd71"
+    },
+    "runs/r1pilot02_U_1440/additional.xml": {
+      "bytes": 16443,
+      "sha256": "548f285c480743a2d1007453ee813bc1366153c20fbb9aa7e5128949559ef9ea"
+    },
+    "runs/r1pilot02_U_1440/edge_data.xml": {
+      "bytes": 6689761,
+      "sha256": "79855e6c6d897bcc7c713b41559563c855276c6db372a4ff8a1594ddc44f523b"
+    },
+    "runs/r1pilot02_U_1440/events.jsonl": {
+      "bytes": 131916,
+      "sha256": "226040132f7be069f9de3db22bb1b0f2c37b42004a2055872ee9669d09107a87"
+    },
+    "runs/r1pilot02_U_1440/lane_data.xml": {
+      "bytes": 465325,
+      "sha256": "e6e1738c7f8a1802b6357680288544e90acbbfe5d08724945c6feffc885a2d8b"
+    },
+    "runs/r1pilot02_U_1440/manifest.json": {
+      "bytes": 4907,
+      "sha256": "58916fdc4f7dd6ddec0521c6783b81b1255cb8348295149008f200960e5cf6f4"
+    },
+    "runs/r1pilot02_U_1440/run.sumocfg": {
+      "bytes": 1200,
+      "sha256": "59468fa9390fce3f9437882564244d7f9108ca1f83c8753faaf903eff1175404"
+    },
+    "runs/r1pilot02_U_1440/samples.json": {
+      "bytes": 4859110,
+      "sha256": "e7f530f8e01b9aa0f18e4075cb826b3886132fb56a47a3c6135db7765a882207"
+    },
+    "runs/r1pilot02_U_1440/stderr.log": {
+      "bytes": 3332,
+      "sha256": "b694040faf6d846ceee032b961ab4f288361bffcab974b42a27e6618982f8050"
+    },
+    "runs/r1pilot02_U_1440/stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/r1pilot02_U_1440/tripinfo.xml": {
+      "bytes": 1128809,
+      "sha256": "b732ef0e6e2ad03fd3f25d04f2496ae6d007b082d74e03f1d68c8e7c5aad2c7c"
+    },
+    "runs/r1pilot02_U_1440/vehroute.xml": {
+      "bytes": 6688935,
+      "sha256": "1976a8a4cd1337c5d64adae78f06920ae5f09b24c1c07cab3ae9cd5bb6ae1819"
+    },
+    "runs/r1pilot02_U_3960/additional.xml": {
+      "bytes": 16443,
+      "sha256": "548f285c480743a2d1007453ee813bc1366153c20fbb9aa7e5128949559ef9ea"
+    },
+    "runs/r1pilot02_U_3960/edge_data.xml": {
+      "bytes": 19898958,
+      "sha256": "285365943c2d385aceee539bb1bd8d98c2c172eb13b8913a542252d3149738b0"
+    },
+    "runs/r1pilot02_U_3960/events.jsonl": {
+      "bytes": 374075,
+      "sha256": "2735d764b04bb4034a1e66dda266c2e4bfc941a78ad3152062b526d9ada92d56"
+    },
+    "runs/r1pilot02_U_3960/lane_data.xml": {
+      "bytes": 1433099,
+      "sha256": "859a3a5dfd87c41cf98d42a69931987ab50fe693f34e11339f370eb3b57027f7"
+    },
+    "runs/r1pilot02_U_3960/manifest.json": {
+      "bytes": 4930,
+      "sha256": "6f637ac654c00c4a7613f26790d3a3c94f3a1e6c8211ac37834f1c2a27430bd6"
+    },
+    "runs/r1pilot02_U_3960/run.sumocfg": {
+      "bytes": 1200,
+      "sha256": "152c620a6b618fc280f49d7ea5e85c4425fa017885581303e99f9da3f26d9223"
+    },
+    "runs/r1pilot02_U_3960/samples.json": {
+      "bytes": 11197393,
+      "sha256": "2e3a5a3df5828aea659e44d8049097f792ab1e2481adabc5559518b6e6a5763b"
+    },
+    "runs/r1pilot02_U_3960/stderr.log": {
+      "bytes": 11840,
+      "sha256": "e4d5a2df86cdb949a27a7f8448ab0e3897b33a555845dc0e1087c7c471f2be89"
+    },
+    "runs/r1pilot02_U_3960/stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/r1pilot02_U_3960/tripinfo.xml": {
+      "bytes": 2863046,
+      "sha256": "03d515d48ce8008952f77eefd6cdc2d19f8350767de354fd424a7c77a6227bcc"
+    },
+    "runs/r1pilot02_U_3960/vehroute.xml": {
+      "bytes": 18182040,
+      "sha256": "39f2120c9cc930bd8d6e007a165b08ce189f1d7e1fbba1758e47a7e078456074"
+    },
+    "runs/r1pilot03_R_1440/additional.xml": {
+      "bytes": 16443,
+      "sha256": "548f285c480743a2d1007453ee813bc1366153c20fbb9aa7e5128949559ef9ea"
+    },
+    "runs/r1pilot03_R_1440/edge_data.xml": {
+      "bytes": 6687049,
+      "sha256": "30c56f90d4a7b4bfd0d83bbebd70989f5e9035e575f50cdc2e67cd9223a554d1"
+    },
+    "runs/r1pilot03_R_1440/events.jsonl": {
+      "bytes": 132523,
+      "sha256": "8caefda26e3f5daf9ac2b395b2428bef5381e2a16ac9a643b53766b2b6642901"
+    },
+    "runs/r1pilot03_R_1440/lane_data.xml": {
+      "bytes": 452583,
+      "sha256": "19c82bf774f12511b44547e1ce598c1136ea5434c7e0bdc8c51b695b0fc779ea"
+    },
+    "runs/r1pilot03_R_1440/manifest.json": {
+      "bytes": 4167,
+      "sha256": "cba3559c6afec671ee351736b286c1b66ef6c666c4307e318daa3997a196691a"
+    },
+    "runs/r1pilot03_R_1440/run.sumocfg": {
+      "bytes": 1200,
+      "sha256": "065e4c7598d0f76bd1be49229c8007d805f3afde23810141cdb3fd36e61c6c10"
+    },
+    "runs/r1pilot03_R_1440/samples.json": {
+      "bytes": 4489233,
+      "sha256": "810f9abb68cbf82e61d75e2336620cd31729749d219ac78f376a8e6abf05fe80"
+    },
+    "runs/r1pilot03_R_1440/stderr.log": {
+      "bytes": 179,
+      "sha256": "e94dafb791499961a8d1378b908288a829662d7a8cf572287cbefaf71cace271"
+    },
+    "runs/r1pilot03_R_1440/stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/r1pilot03_R_1440/tripinfo.xml": {
+      "bytes": 1133931,
+      "sha256": "e802121b342008fe0ce723145f515c51e965bb14a025faed60f84109b999980c"
+    },
+    "runs/r1pilot03_R_1440/vehroute.xml": {
+      "bytes": 6763905,
+      "sha256": "16dde631efd19b79422e989729fcf0aac3037e4fa05e11171a40a00c96815fb1"
+    },
+    "runs/r1pilot03_R_3960/additional.xml": {
+      "bytes": 16443,
+      "sha256": "548f285c480743a2d1007453ee813bc1366153c20fbb9aa7e5128949559ef9ea"
+    },
+    "runs/r1pilot03_R_3960/edge_data.xml": {
+      "bytes": 19856925,
+      "sha256": "9544930a009884e7e055aad4977a97a29367947a9f61e62c83f7c48e49a65beb"
+    },
+    "runs/r1pilot03_R_3960/events.jsonl": {
+      "bytes": 373655,
+      "sha256": "e989e6e8df1821de91ba2d88bfec4606ccffa2d68e3bef9389a5aa4374d77345"
+    },
+    "runs/r1pilot03_R_3960/lane_data.xml": {
+      "bytes": 1290492,
+      "sha256": "1501590d76cc0ea2d72d26dbb45d9447b0ca7218e73dc6cc8ea982f0fa2e1fbe"
+    },
+    "runs/r1pilot03_R_3960/manifest.json": {
+      "bytes": 4192,
+      "sha256": "f0e24c47123a51615dab913fad07a652438fd75610da74ec453374b5e88a6ff5"
+    },
+    "runs/r1pilot03_R_3960/run.sumocfg": {
+      "bytes": 1200,
+      "sha256": "422ef6f97f7e9e46295ccf71996b451198e8e77bd43968078455808e398978c6"
+    },
+    "runs/r1pilot03_R_3960/samples.json": {
+      "bytes": 9760087,
+      "sha256": "240017f7f712389c290023e2626201d8fae15687429628796bf2c75608fbfae5"
+    },
+    "runs/r1pilot03_R_3960/stderr.log": {
+      "bytes": 3733,
+      "sha256": "2ade3fdddc186efaae717899add6c1e1398491a6b2afa56c1e5eaa7a5dc98742"
+    },
+    "runs/r1pilot03_R_3960/stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/r1pilot03_R_3960/tripinfo.xml": {
+      "bytes": 2862455,
+      "sha256": "538236f5bc1dcefc422e6bfbc26fa8b5bd6364a8bdc2a35dcde56440b9d35ee9"
+    },
+    "runs/r1pilot03_R_3960/vehroute.xml": {
+      "bytes": 18187490,
+      "sha256": "a3f846b9925cf5d07aa2a4126fc0fca53e419f4ec5e27e360d0a13ce7c11573a"
+    },
+    "runs/r1pilot03_U_1440/additional.xml": {
+      "bytes": 16443,
+      "sha256": "548f285c480743a2d1007453ee813bc1366153c20fbb9aa7e5128949559ef9ea"
+    },
+    "runs/r1pilot03_U_1440/edge_data.xml": {
+      "bytes": 6673768,
+      "sha256": "9bcdeca859196e543e489a8d52b76192ef6956f8b1706dba6f0e15393c7380d1"
+    },
+    "runs/r1pilot03_U_1440/events.jsonl": {
+      "bytes": 132508,
+      "sha256": "086e17786df9d5a7ca7001e2234b41c43bae11de88ecad35ab84e754079b9f9d"
+    },
+    "runs/r1pilot03_U_1440/lane_data.xml": {
+      "bytes": 465163,
+      "sha256": "dc574ce57692725909eb031aa8fc0b9d3a197c54f7f4c34a723a7defeef7e862"
+    },
+    "runs/r1pilot03_U_1440/manifest.json": {
+      "bytes": 4907,
+      "sha256": "6a0e97ca36e03d412240d7e06b184710f5701033cb3dcb82587d262372b34f75"
+    },
+    "runs/r1pilot03_U_1440/run.sumocfg": {
+      "bytes": 1200,
+      "sha256": "065e4c7598d0f76bd1be49229c8007d805f3afde23810141cdb3fd36e61c6c10"
+    },
+    "runs/r1pilot03_U_1440/samples.json": {
+      "bytes": 4631405,
+      "sha256": "5866f8d92afa8a3ea1ab3718216210b03565a0caafa4880d7a25bff95703d973"
+    },
+    "runs/r1pilot03_U_1440/stderr.log": {
+      "bytes": 179,
+      "sha256": "e94dafb791499961a8d1378b908288a829662d7a8cf572287cbefaf71cace271"
+    },
+    "runs/r1pilot03_U_1440/stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/r1pilot03_U_1440/tripinfo.xml": {
+      "bytes": 1133887,
+      "sha256": "70069627e570c8f16c6788987db429b554667b8e51dc260314db151150756cef"
+    },
+    "runs/r1pilot03_U_1440/vehroute.xml": {
+      "bytes": 6761167,
+      "sha256": "b6a705c22fabeeb25e45836449adecdd86770fddeb4fd109cf42c4173176a9ba"
+    },
+    "runs/r1pilot03_U_3960/additional.xml": {
+      "bytes": 16443,
+      "sha256": "548f285c480743a2d1007453ee813bc1366153c20fbb9aa7e5128949559ef9ea"
+    },
+    "runs/r1pilot03_U_3960/edge_data.xml": {
+      "bytes": 19853787,
+      "sha256": "6d3a335c9d0d3a38d73e85c797843dc5ce5f0182e6478e1ea009135b2123b30c"
+    },
+    "runs/r1pilot03_U_3960/events.jsonl": {
+      "bytes": 373751,
+      "sha256": "b751c2658ded3fe227eb21911cc1a4f2717c9288e0105f123ee444a1a8fada19"
+    },
+    "runs/r1pilot03_U_3960/lane_data.xml": {
+      "bytes": 1422198,
+      "sha256": "aabd6c782f92668bfc5631f4bdd0aa35e1722610fb69626b96a06c977758919c"
+    },
+    "runs/r1pilot03_U_3960/manifest.json": {
+      "bytes": 4930,
+      "sha256": "67df4679c3373b6eb8a58c8a86b5ac7979f6fec1e58b16b046242d7bf2e82e01"
+    },
+    "runs/r1pilot03_U_3960/run.sumocfg": {
+      "bytes": 1200,
+      "sha256": "422ef6f97f7e9e46295ccf71996b451198e8e77bd43968078455808e398978c6"
+    },
+    "runs/r1pilot03_U_3960/samples.json": {
+      "bytes": 10477138,
+      "sha256": "a5c28ff8d526d1c18a736a888d830712c4603f0422c26fd8204c587fd44e2b8c"
+    },
+    "runs/r1pilot03_U_3960/stderr.log": {
+      "bytes": 1346,
+      "sha256": "0b5c523d79fd61a8dc8da13e193358ed73c7333f1e7034edb633dd9c86ce7feb"
+    },
+    "runs/r1pilot03_U_3960/stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/r1pilot03_U_3960/tripinfo.xml": {
+      "bytes": 2862796,
+      "sha256": "51b307d12ac8172e23db23a5441b58172b7452c4f8aa84a8dd84b16a69be65c0"
+    },
+    "runs/r1pilot03_U_3960/vehroute.xml": {
+      "bytes": 18204476,
+      "sha256": "b442f6731cd13022e7ec5f3cc9540cdb3a5896c1b25ce06541b4377c6112c520"
+    }
+  }
+}

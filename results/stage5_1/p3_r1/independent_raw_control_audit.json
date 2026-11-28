@@ -1,0 +1,37 @@
+{
+  "archive_bytes": 25355036,
+  "controls_verified": 12,
+  "gate_passed": true,
+  "qualifying_by_cutoff": {
+    "1440": 3
+  },
+  "status": "VERIFIED_RAW_CONTROL_EVIDENCE",
+  "teleport_review_flagged_draws": 0,
+  "verified_archive_members": 141,
+  "window_rows": [
+    {
+      "cutoff_s": 1440,
+      "draw": "r1pilot01",
+      "median_duration_increase_s": 34.0,
+      "pairs": 13,
+      "qualifies": true,
+      "speed_ratio_U_to_R": 0.6604781016082828
+    },
+    {
+      "cutoff_s": 1440,
+      "draw": "r1pilot02",
+      "median_duration_increase_s": 37.0,
+      "pairs": 13,
+      "qualifies": true,
+      "speed_ratio_U_to_R": 0.6462844945845855
+    },
+    {
+      "cutoff_s": 1440,
+      "draw": "r1pilot03",
+      "median_duration_increase_s": 28.0,
+      "pairs": 11,
+      "qualifies": true,
+      "speed_ratio_U_to_R": 0.657867913340815
+    }
+  ]
+}

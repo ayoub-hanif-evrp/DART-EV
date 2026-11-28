@@ -1,0 +1,784 @@
+{
+  "cells": [
+    {
+      "arm": "R",
+      "counts": {
+        "complete_by_cutoff": 10,
+        "complete_later": 5,
+        "entry_outside_window": 171,
+        "intended_users": 186
+      },
+      "draw": "r1pilot01",
+      "entry_count": 15,
+      "median_completed_duration_s": 107.0,
+      "passages": [
+        {
+          "duration_s": 85.0,
+          "entry_s": 1165.0,
+          "exit_s": 1250.0,
+          "followup_opportunity_s": 2795.0,
+          "id": "1472",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 108.0,
+          "entry_s": 1227.0,
+          "exit_s": 1335.0,
+          "followup_opportunity_s": 2733.0,
+          "id": "1526",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 85.0,
+          "entry_s": 1167.0,
+          "exit_s": 1252.0,
+          "followup_opportunity_s": 2793.0,
+          "id": "1614",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 97.0,
+          "entry_s": 1151.0,
+          "exit_s": 1248.0,
+          "followup_opportunity_s": 2809.0,
+          "id": "1618",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 113.0,
+          "entry_s": 1316.0,
+          "exit_s": 1429.0,
+          "followup_opportunity_s": 2644.0,
+          "id": "1658",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 108.0,
+          "entry_s": 1242.0,
+          "exit_s": 1350.0,
+          "followup_opportunity_s": 2718.0,
+          "id": "1771",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 134.0,
+          "entry_s": 1317.0,
+          "exit_s": 1451.0,
+          "followup_opportunity_s": 2643.0,
+          "id": "1704",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 115.0,
+          "entry_s": 1319.0,
+          "exit_s": 1434.0,
+          "followup_opportunity_s": 2641.0,
+          "id": "1837",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 130.0,
+          "entry_s": 1318.0,
+          "exit_s": 1448.0,
+          "followup_opportunity_s": 2642.0,
+          "id": "1872",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 107.0,
+          "entry_s": 1435.0,
+          "exit_s": 1542.0,
+          "followup_opportunity_s": 2525.0,
+          "id": "1925",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 114.0,
+          "entry_s": 1238.0,
+          "exit_s": 1352.0,
+          "followup_opportunity_s": 2722.0,
+          "id": "1892",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 96.0,
+          "entry_s": 1250.0,
+          "exit_s": 1346.0,
+          "followup_opportunity_s": 2710.0,
+          "id": "1940",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 96.0,
+          "entry_s": 1330.0,
+          "exit_s": 1426.0,
+          "followup_opportunity_s": 2630.0,
+          "id": "2037",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 84.0,
+          "entry_s": 1439.0,
+          "exit_s": 1523.0,
+          "followup_opportunity_s": 2521.0,
+          "id": "2120",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 96.0,
+          "entry_s": 1420.0,
+          "exit_s": 1516.0,
+          "followup_opportunity_s": 2540.0,
+          "id": "2166",
+          "status": "complete_later"
+        }
+      ]
+    },
+    {
+      "arm": "U",
+      "counts": {
+        "complete_by_cutoff": 7,
+        "complete_later": 8,
+        "entry_outside_window": 171,
+        "intended_users": 186
+      },
+      "draw": "r1pilot01",
+      "entry_count": 15,
+      "median_completed_duration_s": 135.0,
+      "passages": [
+        {
+          "duration_s": 108.0,
+          "entry_s": 1170.0,
+          "exit_s": 1278.0,
+          "followup_opportunity_s": 2790.0,
+          "id": "1472",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 135.0,
+          "entry_s": 1228.0,
+          "exit_s": 1363.0,
+          "followup_opportunity_s": 2732.0,
+          "id": "1526",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 136.0,
+          "entry_s": 1168.0,
+          "exit_s": 1304.0,
+          "followup_opportunity_s": 2792.0,
+          "id": "1614",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 151.0,
+          "entry_s": 1150.0,
+          "exit_s": 1301.0,
+          "followup_opportunity_s": 2810.0,
+          "id": "1618",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 211.0,
+          "entry_s": 1263.0,
+          "exit_s": 1474.0,
+          "followup_opportunity_s": 2697.0,
+          "id": "1658",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 143.0,
+          "entry_s": 1242.0,
+          "exit_s": 1385.0,
+          "followup_opportunity_s": 2718.0,
+          "id": "1771",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 203.0,
+          "entry_s": 1261.0,
+          "exit_s": 1464.0,
+          "followup_opportunity_s": 2699.0,
+          "id": "1704",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 143.0,
+          "entry_s": 1318.0,
+          "exit_s": 1461.0,
+          "followup_opportunity_s": 2642.0,
+          "id": "1837",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 161.0,
+          "entry_s": 1326.0,
+          "exit_s": 1487.0,
+          "followup_opportunity_s": 2634.0,
+          "id": "1872",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 110.0,
+          "entry_s": 1437.0,
+          "exit_s": 1547.0,
+          "followup_opportunity_s": 2523.0,
+          "id": "1925",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 130.0,
+          "entry_s": 1240.0,
+          "exit_s": 1370.0,
+          "followup_opportunity_s": 2720.0,
+          "id": "1892",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 135.0,
+          "entry_s": 1254.0,
+          "exit_s": 1389.0,
+          "followup_opportunity_s": 2706.0,
+          "id": "1940",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 135.0,
+          "entry_s": 1331.0,
+          "exit_s": 1466.0,
+          "followup_opportunity_s": 2629.0,
+          "id": "2037",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 114.0,
+          "entry_s": 1439.0,
+          "exit_s": 1553.0,
+          "followup_opportunity_s": 2521.0,
+          "id": "2120",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 124.0,
+          "entry_s": 1419.0,
+          "exit_s": 1543.0,
+          "followup_opportunity_s": 2541.0,
+          "id": "2166",
+          "status": "complete_later"
+        }
+      ]
+    },
+    {
+      "arm": "R",
+      "counts": {
+        "complete_by_cutoff": 10,
+        "complete_later": 3,
+        "entry_outside_window": 172,
+        "intended_users": 186,
+        "unwitnessed_entry": 1
+      },
+      "draw": "r1pilot02",
+      "entry_count": 13,
+      "median_completed_duration_s": 114.0,
+      "passages": [
+        {
+          "duration_s": 114.0,
+          "entry_s": 1142.0,
+          "exit_s": 1256.0,
+          "followup_opportunity_s": 2818.0,
+          "id": "1418",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 118.0,
+          "entry_s": 1227.0,
+          "exit_s": 1345.0,
+          "followup_opportunity_s": 2733.0,
+          "id": "1526",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 95.0,
+          "entry_s": 1259.0,
+          "exit_s": 1354.0,
+          "followup_opportunity_s": 2701.0,
+          "id": "1658",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 167.0,
+          "entry_s": 1229.0,
+          "exit_s": 1396.0,
+          "followup_opportunity_s": 2731.0,
+          "id": "1614",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 118.0,
+          "entry_s": 1228.0,
+          "exit_s": 1346.0,
+          "followup_opportunity_s": 2732.0,
+          "id": "1771",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 112.0,
+          "entry_s": 1255.0,
+          "exit_s": 1367.0,
+          "followup_opportunity_s": 2705.0,
+          "id": "1704",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 83.0,
+          "entry_s": 1347.0,
+          "exit_s": 1430.0,
+          "followup_opportunity_s": 2613.0,
+          "id": "1837",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 144.0,
+          "entry_s": 1407.0,
+          "exit_s": 1551.0,
+          "followup_opportunity_s": 2553.0,
+          "id": "1872",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 102.0,
+          "entry_s": 1160.0,
+          "exit_s": 1262.0,
+          "followup_opportunity_s": 2800.0,
+          "id": "1940",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 94.0,
+          "entry_s": 1439.0,
+          "exit_s": 1533.0,
+          "followup_opportunity_s": 2521.0,
+          "id": "1925",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 117.0,
+          "entry_s": 1239.0,
+          "exit_s": 1356.0,
+          "followup_opportunity_s": 2721.0,
+          "id": "1892",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 115.0,
+          "entry_s": 1407.0,
+          "exit_s": 1522.0,
+          "followup_opportunity_s": 2553.0,
+          "id": "1904",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 109.0,
+          "entry_s": 1316.0,
+          "exit_s": 1425.0,
+          "followup_opportunity_s": 2644.0,
+          "id": "2037",
+          "status": "complete_by_cutoff"
+        }
+      ]
+    },
+    {
+      "arm": "U",
+      "counts": {
+        "complete_by_cutoff": 6,
+        "complete_later": 6,
+        "entry_outside_window": 174,
+        "intended_users": 186
+      },
+      "draw": "r1pilot02",
+      "entry_count": 12,
+      "median_completed_duration_s": 155.5,
+      "passages": [
+        {
+          "duration_s": 160.0,
+          "entry_s": 1142.0,
+          "exit_s": 1302.0,
+          "followup_opportunity_s": 2818.0,
+          "id": "1418",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 172.0,
+          "entry_s": 1231.0,
+          "exit_s": 1403.0,
+          "followup_opportunity_s": 2729.0,
+          "id": "1526",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 189.0,
+          "entry_s": 1262.0,
+          "exit_s": 1451.0,
+          "followup_opportunity_s": 2698.0,
+          "id": "1658",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 163.0,
+          "entry_s": 1228.0,
+          "exit_s": 1391.0,
+          "followup_opportunity_s": 2732.0,
+          "id": "1614",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 151.0,
+          "entry_s": 1236.0,
+          "exit_s": 1387.0,
+          "followup_opportunity_s": 2724.0,
+          "id": "1771",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 204.0,
+          "entry_s": 1258.0,
+          "exit_s": 1462.0,
+          "followup_opportunity_s": 2702.0,
+          "id": "1704",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 142.0,
+          "entry_s": 1407.0,
+          "exit_s": 1549.0,
+          "followup_opportunity_s": 2553.0,
+          "id": "1837",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 113.0,
+          "entry_s": 1349.0,
+          "exit_s": 1462.0,
+          "followup_opportunity_s": 2611.0,
+          "id": "1872",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 200.0,
+          "entry_s": 1181.0,
+          "exit_s": 1381.0,
+          "followup_opportunity_s": 2779.0,
+          "id": "1940",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 141.0,
+          "entry_s": 1240.0,
+          "exit_s": 1381.0,
+          "followup_opportunity_s": 2720.0,
+          "id": "1892",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 137.0,
+          "entry_s": 1410.0,
+          "exit_s": 1547.0,
+          "followup_opportunity_s": 2550.0,
+          "id": "1904",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 146.0,
+          "entry_s": 1318.0,
+          "exit_s": 1464.0,
+          "followup_opportunity_s": 2642.0,
+          "id": "2037",
+          "status": "complete_later"
+        }
+      ]
+    },
+    {
+      "arm": "R",
+      "counts": {
+        "complete_by_cutoff": 8,
+        "complete_later": 6,
+        "entry_outside_window": 172,
+        "intended_users": 186
+      },
+      "draw": "r1pilot03",
+      "entry_count": 14,
+      "median_completed_duration_s": 115.0,
+      "passages": [
+        {
+          "duration_s": 130.0,
+          "entry_s": 1227.0,
+          "exit_s": 1357.0,
+          "followup_opportunity_s": 2733.0,
+          "id": "1526",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 85.0,
+          "entry_s": 1165.0,
+          "exit_s": 1250.0,
+          "followup_opportunity_s": 2795.0,
+          "id": "1472",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 114.0,
+          "entry_s": 1144.0,
+          "exit_s": 1258.0,
+          "followup_opportunity_s": 2816.0,
+          "id": "1618",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 125.0,
+          "entry_s": 1317.0,
+          "exit_s": 1442.0,
+          "followup_opportunity_s": 2643.0,
+          "id": "1614",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 105.0,
+          "entry_s": 1351.0,
+          "exit_s": 1456.0,
+          "followup_opportunity_s": 2609.0,
+          "id": "1658",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 104.0,
+          "entry_s": 1257.0,
+          "exit_s": 1361.0,
+          "followup_opportunity_s": 2703.0,
+          "id": "1704",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 116.0,
+          "entry_s": 1235.0,
+          "exit_s": 1351.0,
+          "followup_opportunity_s": 2725.0,
+          "id": "1771",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 142.0,
+          "entry_s": 1317.0,
+          "exit_s": 1459.0,
+          "followup_opportunity_s": 2643.0,
+          "id": "1837",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 112.0,
+          "entry_s": 1406.0,
+          "exit_s": 1518.0,
+          "followup_opportunity_s": 2554.0,
+          "id": "1872",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 143.0,
+          "entry_s": 1410.0,
+          "exit_s": 1553.0,
+          "followup_opportunity_s": 2550.0,
+          "id": "1904",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 116.0,
+          "entry_s": 1239.0,
+          "exit_s": 1355.0,
+          "followup_opportunity_s": 2721.0,
+          "id": "1892",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 102.0,
+          "entry_s": 1232.0,
+          "exit_s": 1334.0,
+          "followup_opportunity_s": 2728.0,
+          "id": "1940",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 102.0,
+          "entry_s": 1324.0,
+          "exit_s": 1426.0,
+          "followup_opportunity_s": 2636.0,
+          "id": "2037",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 121.0,
+          "entry_s": 1418.0,
+          "exit_s": 1539.0,
+          "followup_opportunity_s": 2542.0,
+          "id": "2166",
+          "status": "complete_later"
+        }
+      ]
+    },
+    {
+      "arm": "U",
+      "counts": {
+        "complete_by_cutoff": 6,
+        "complete_later": 8,
+        "entry_outside_window": 172,
+        "intended_users": 186
+      },
+      "draw": "r1pilot03",
+      "entry_count": 14,
+      "median_completed_duration_s": 148.0,
+      "passages": [
+        {
+          "duration_s": 123.0,
+          "entry_s": 1170.0,
+          "exit_s": 1293.0,
+          "followup_opportunity_s": 2790.0,
+          "id": "1526",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 135.0,
+          "entry_s": 1229.0,
+          "exit_s": 1364.0,
+          "followup_opportunity_s": 2731.0,
+          "id": "1472",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 153.0,
+          "entry_s": 1146.0,
+          "exit_s": 1299.0,
+          "followup_opportunity_s": 2814.0,
+          "id": "1618",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 156.0,
+          "entry_s": 1318.0,
+          "exit_s": 1474.0,
+          "followup_opportunity_s": 2642.0,
+          "id": "1614",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 129.0,
+          "entry_s": 1351.0,
+          "exit_s": 1480.0,
+          "followup_opportunity_s": 2609.0,
+          "id": "1658",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 203.0,
+          "entry_s": 1258.0,
+          "exit_s": 1461.0,
+          "followup_opportunity_s": 2702.0,
+          "id": "1704",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 151.0,
+          "entry_s": 1238.0,
+          "exit_s": 1389.0,
+          "followup_opportunity_s": 2722.0,
+          "id": "1771",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 159.0,
+          "entry_s": 1318.0,
+          "exit_s": 1477.0,
+          "followup_opportunity_s": 2642.0,
+          "id": "1837",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 145.0,
+          "entry_s": 1411.0,
+          "exit_s": 1556.0,
+          "followup_opportunity_s": 2549.0,
+          "id": "1872",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 148.0,
+          "entry_s": 1411.0,
+          "exit_s": 1559.0,
+          "followup_opportunity_s": 2549.0,
+          "id": "1904",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 174.0,
+          "entry_s": 1241.0,
+          "exit_s": 1415.0,
+          "followup_opportunity_s": 2719.0,
+          "id": "1892",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 144.0,
+          "entry_s": 1221.0,
+          "exit_s": 1365.0,
+          "followup_opportunity_s": 2739.0,
+          "id": "1940",
+          "status": "complete_by_cutoff"
+        },
+        {
+          "duration_s": 127.0,
+          "entry_s": 1330.0,
+          "exit_s": 1457.0,
+          "followup_opportunity_s": 2630.0,
+          "id": "2037",
+          "status": "complete_later"
+        },
+        {
+          "duration_s": 148.0,
+          "entry_s": 1420.0,
+          "exit_s": 1568.0,
+          "followup_opportunity_s": 2540.0,
+          "id": "2166",
+          "status": "complete_later"
+        }
+      ]
+    }
+  ],
+  "cohort_window_s": [
+    1140,
+    1440
+  ],
+  "followup_end_s": 3960,
+  "paired": [
+    {
+      "completed_in_both": 15,
+      "draw": "r1pilot01",
+      "entered_in_R_only": 0,
+      "entered_in_U_only": 0,
+      "entered_in_both": 15,
+      "median_completed_paired_increase_s": 31.0
+    },
+    {
+      "completed_in_both": 12,
+      "draw": "r1pilot02",
+      "entered_in_R_only": 1,
+      "entered_in_U_only": 0,
+      "entered_in_both": 12,
+      "median_completed_paired_increase_s": 41.5
+    },
+    {
+      "completed_in_both": 14,
+      "draw": "r1pilot03",
+      "entered_in_R_only": 0,
+      "entered_in_U_only": 0,
+      "entered_in_both": 14,
+      "median_completed_paired_increase_s": 32.0
+    }
+  ]
+}
