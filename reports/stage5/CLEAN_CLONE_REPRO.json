@@ -1,0 +1,58 @@
+{
+  "generated_utc": "2026-11-28T10:54:25.239096+00:00",
+  "source_repo": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV",
+  "worktree": "C:\\Users\\AYOUB\\AppData\\Local\\Temp\\dart_ev_stage5_repro_zutpo7hb",
+  "steps": [
+    {
+      "name": "worktree_add",
+      "cmd": "git worktree add --detach C:\\Users\\AYOUB\\AppData\\Local\\Temp\\dart_ev_stage5_repro_zutpo7hb d95e6725eceee2fcf5ba402cc3a388676c15390d",
+      "returncode": 0,
+      "runtime_s": 0.52,
+      "stdout_tail": "HEAD is now at d95e672 Close remaining Prompt 05 gaps: accounting, figures, snap micro, repro.\n",
+      "stderr_tail": "Preparing worktree (detached HEAD d95e672)\n"
+    },
+    {
+      "name": "pytest_stage5",
+      "cmd": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\.venv\\Scripts\\python.exe -m pytest tests/test_stage5_corrections.py tests/test_stage5_estimators.py -q",
+      "returncode": 0,
+      "runtime_s": 1.14,
+      "stdout_tail": ".......................                                                  [100%]\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "regenerate_figures",
+      "cmd": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\.venv\\Scripts\\python.exe scripts/stage5_make_figures.py --force",
+      "returncode": 0,
+      "runtime_s": 5.59,
+      "stdout_tail": "  \"results\\\\stage5\\\\figures\\\\estimator_median_ae_calibration.png\",\n    \"results\\\\stage5\\\\figures\\\\estimator_median_ae_calibration.pdf\",\n    \"paper\\\\figures\\\\estimator_median_ae_calibration.png\",\n    \"paper\\\\figures\\\\estimator_median_ae_calibration.pdf\",\n    \"results\\\\stage5\\\\figures\\\\pred_vs_actual_calibration.png\",\n    \"results\\\\stage5\\\\figures\\\\pred_vs_actual_calibration.pdf\",\n    \"paper\\\\figures\\\\pred_vs_actual_calibration.png\",\n    \"paper\\\\figures\\\\pred_vs_actual_calibration.pdf\",\n    \"results\\\\stage5\\\\figures\\\\estimator_median_ae_primary_test.png\",\n    \"results\\\\stage5\\\\figures\\\\estimator_median_ae_primary_test.pdf\",\n    \"paper\\\\figures\\\\estimator_median_ae_primary_test.png\",\n    \"paper\\\\figures\\\\estimator_median_ae_primary_test.pdf\",\n    \"results\\\\stage5\\\\figures\\\\pred_vs_actual_primary_test.png\",\n    \"results\\\\stage5\\\\figures\\\\pred_vs_actual_primary_test.pdf\",\n    \"paper\\\\figures\\\\pred_vs_actual_primary_test.png\",\n    \"paper\\\\figures\\\\pred_vs_actual_primary_test.pdf\",\n    \"results\\\\stage5\\\\figures\\\\fig03_mechanism_primary_test.png\",\n    \"results\\\\stage5\\\\figures\\\\fig03_mechanism_primary_test.pdf\",\n    \"paper\\\\figures\\\\fig03_mechanism_primary_test.png\",\n    \"paper\\\\figures\\\\fig03_mechanism_primary_test.pdf\",\n    \"results\\\\stage5\\\\figures\\\\fig04_deadline_accessibility.png\",\n    \"results\\\\stage5\\\\figures\\\\fig04_deadline_accessibility.pdf\",\n    \"paper\\\\figures\\\\fig04_deadline_accessibility.png\",\n    \"paper\\\\figures\\\\fig04_deadline_accessibility.pdf\",\n    \"results\\\\stage5\\\\figures\\\\critical_soc_fast_threshold.png\",\n    \"results\\\\stage5\\\\figures\\\\critical_soc_fast_threshold.pdf\",\n    \"paper\\\\figures\\\\critical_soc_fast_threshold.png\",\n    \"paper\\\\figures\\\\critical_soc_fast_threshold.pdf\",\n    \"results\\\\stage5\\\\figures\\\\snap_sensitivity_delta_T2.png\",\n    \"results\\\\stage5\\\\figures\\\\snap_sensitivity_delta_T2.pdf\",\n    \"paper\\\\figures\\\\snap_sensitivity_delta_T2.png\",\n    \"paper\\\\figures\\\\snap_sensitivity_delta_T2.pdf\",\n    \"results\\\\stage5\\\\figures\\\\fig01_study_map.png\",\n    \"results\\\\stage5\\\\figures\\\\fig01_study_map.pdf\",\n    \"paper\\\\figures\\\\fig01_study_map.png\",\n    \"paper\\\\figures\\\\fig01_study_map.pdf\"\n  ],\n  \"output_dirs\": [\n    \"results\\\\stage5\\\\figures\",\n    \"paper\\\\figures\"\n  ],\n  \"main_figures\": [\n    \"fig01_study_map\",\n    \"pred_vs_actual_primary_test\",\n    \"fig03_mechanism_primary_test\",\n    \"fig04_deadline_accessibility\"\n  ],\n  \"supplementary\": [\n    \"critical_soc_fast_threshold\",\n    \"snap_sensitivity_delta_T2\",\n    \"estimator_median_ae_*\"\n  ]\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "recompute_gates",
+      "cmd": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\.venv\\Scripts\\python.exe -c from dart_ev.stage5.gates_v5 import compute_gates_v5; g=compute_gates_v5(force=True); import json; print(json.dumps({'verdict': g.get('measurement_verdict'), 'accounting_complete': g['integrity_gate']['cardinality'].get('accounting_complete'), 'outcome_rows_joined': g['integrity_gate']['cardinality'].get('outcome_rows_joined')}))",
+      "returncode": 0,
+      "runtime_s": 13.69,
+      "stdout_tail": "{\"verdict\": \"DESCRIPTIVE-ONLY\", \"accounting_complete\": true, \"outcome_rows_joined\": 1800}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "smoke_precheck",
+      "cmd": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\.venv\\Scripts\\python.exe -c from pathlib import Path; import json, os; from dart_ev.paths import sumo_binary, project_root; from dart_ev.stage5.parallel_probes import _one_probe; from dart_ev.stage5.endpoints import sumo_route_edges; from dart_ev.network.graph import load_net_path; from dart_ev.traffic.simulate import _scenario_dir; import pandas as pd; root=project_root(); ok_sumo=sumo_binary('sumo') is not None; paths=root/'results'/'stage5'/'primary_test'/'paths.csv'; bg=root/'datasets'; out={'sumo': ok_sumo, 'paths': paths.is_file()}; print(json.dumps(out))",
+      "returncode": 0,
+      "runtime_s": 0.62,
+      "stdout_tail": "{\"sumo\": true, \"paths\": true}\n",
+      "stderr_tail": ""
+    }
+  ],
+  "source_head": "d95e6725eceee2fcf5ba402cc3a388676c15390d",
+  "figure_manifest_present": true,
+  "figure_n_files": 36,
+  "main_figures": [
+    "fig01_study_map",
+    "pred_vs_actual_primary_test",
+    "fig03_mechanism_primary_test",
+    "fig04_deadline_accessibility"
+  ],
+  "status": "pass",
+  "worktree_removed": true
+}
