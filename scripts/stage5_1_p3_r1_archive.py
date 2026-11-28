@@ -82,7 +82,30 @@ def probe_witness(directory, key):
     return json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
 
 
-def build(raw, compact, output, *, full):
+def historical_inputs(training, plan):
+    payload = {}
+    for row in plan["training"]:
+        run = row["run"]
+        folder = training / run
+        demand_name = run.split("_")[0] + ".rou.xml"
+        payload[f"historical/inputs/{demand_name}"] = training / "inputs" / demand_name
+        manifest = json.loads((folder / "manifest.json").read_bytes())
+        require(sha_file(folder / "manifest.json") == row["manifest_sha256"], f"historical manifest mismatch for {run}")
+        payload[f"historical/{run}/manifest.json"] = folder / "manifest.json"
+        for name in ("edge_data.xml", "events.jsonl", "samples.json", "vehroute.xml", "run.sumocfg"):
+            payload[f"historical/{run}/{name}"] = folder / name
+            require(sha_file(folder / name) == manifest["outputs"][name], f"historical checksum mismatch for {run}/{name}")
+    return payload
+
+
+def publishable(payload):
+    for name, value in payload.items():
+        data = value.read_bytes() if isinstance(value, Path) else value
+        require(re.search(rb"(?i)([a-z]:[\\/]+users[\\/]|onedrive - emsi)", data) is None,
+                f"private workstation path in {name}")
+
+
+def build(raw, compact, output, training, *, full):
     plan = json.loads((raw / "plan.json").read_bytes())
     declared = plan["planned_runs"] + plan["planned_core"] + plan["planned_diagnostics"]
     payload = {"plan.json": raw / "plan.json", "ATTRIBUTION.txt": raw / "ATTRIBUTION.txt"}
@@ -90,6 +113,8 @@ def build(raw, compact, output, *, full):
     payload.update({path.name: path for path in raw.glob("*.json")})
     for input_file in (raw / "inputs").glob("*.rou.xml"):
         payload[f"inputs/{input_file.name}"] = input_file
+    if full:
+        payload.update(historical_inputs(training, plan))
     for item in declared:
         key = item["run"]
         directory = raw / "runs" / key
@@ -105,12 +130,10 @@ def build(raw, compact, output, *, full):
             "Each physical probe witness carries the exact trip and vehroute XML element attributes, event IDs/clocks, "
             "and lane and exposure samples. Primary run process manifests bind every original simulator output. "
             "Full background traces for all runs reside in the separate complete raw archive. "
-            "The fresh gate archive contains exact no-probe raw SUMO records.\n"
+            "The fresh gate archive contains exact no-probe raw SUMO records. The historical archive carries the four "
+            "frozen 1440 s observation sources for independent forecast reconstruction.\n"
         ).encode()
-        for name, value in payload.items():
-            data = value.read_bytes() if isinstance(value, Path) else value
-            require(re.search(rb"(?i)([a-z]:[\\/]+users[\\/]|onedrive - emsi)", data) is None,
-                    f"private workstation path in {name}")
+        publishable(payload)
     index = indexed_tar(output, payload, mode="w:gz" if full else "w:xz")
     save(compact / ("full_raw_evidence_index.json" if full else "portable_witness_index.json"), index)
     print(output.name, index["archive_bytes"], "bytes", len(index["members"]), "individually verified members", flush=True)
@@ -147,11 +170,12 @@ def assemble(directory, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=["full", "portable", "split", "assemble", "verify"])
+    parser.add_argument("operation", choices=["full", "portable", "historical", "split", "assemble", "verify"])
     parser.add_argument("archive", type=Path)
     parser.add_argument("--parts", type=Path)
     parser.add_argument("--raw", type=Path, default=Path("results/stage5_1/raw/p3-r1-v1"))
     parser.add_argument("--compact", type=Path, default=Path("results/stage5_1/p3_r1"))
+    parser.add_argument("--training", type=Path, default=Path("results/stage5_1/raw/p2-design-v1/training"))
     args = parser.parse_args()
     if args.operation == "split" and args.parts:
         split(args.archive, args.parts)
@@ -159,7 +183,15 @@ if __name__ == "__main__":
         assemble(args.parts, args.archive)
     elif args.operation == "verify":
         print(verify_tar(args.archive), "archive members verified")
+    elif args.operation == "historical":
+        plan_path = args.raw / "plan.json"
+        payload = {**historical_inputs(args.training, json.loads(plan_path.read_bytes())),
+                   "plan.json": plan_path, "ATTRIBUTION.txt": args.raw / "ATTRIBUTION.txt"}
+        publishable(payload)
+        index = indexed_tar(args.archive, payload, preset=7)
+        save(args.compact / "historical_inputs_index.json", index)
+        print(args.archive.name, index["archive_bytes"], "bytes", len(index["members"]), "verified members")
     elif args.operation in ("full", "portable"):
-        build(args.raw, args.compact, args.archive, full=args.operation == "full")
+        build(args.raw, args.compact, args.archive, args.training, full=args.operation == "full")
     else:
         parser.error("the selected operation requires --parts")

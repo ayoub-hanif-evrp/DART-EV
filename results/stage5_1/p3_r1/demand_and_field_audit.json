@@ -1,0 +1,63 @@
+{
+  "checked_source_draws": [
+    {
+      "behavior_seed": 525201,
+      "demand_seed": 525101,
+      "id": "r1pilot01",
+      "sha256": "9ebe5bceb6da787f1db75f463d09c2ecc59696c9e848f953ad706cf8537bb991",
+      "shifted_departures": 5930,
+      "verified_vehicles": 6000
+    },
+    {
+      "behavior_seed": 525202,
+      "demand_seed": 525102,
+      "id": "r1pilot02",
+      "sha256": "eafb73f5c94e3f97c6cf5a9b8d4d7173f607e6c83a852c8000f144df5e09b917",
+      "shifted_departures": 5936,
+      "verified_vehicles": 6000
+    },
+    {
+      "behavior_seed": 525203,
+      "demand_seed": 525103,
+      "id": "r1pilot03",
+      "sha256": "dfbe26ea8c4f9eb5da77c91f827970f449047fa7d181adb860321e53b2809d50",
+      "shifted_departures": 5933,
+      "verified_vehicles": 6000
+    }
+  ],
+  "fallback_and_floor": {
+    "R-C-A": {
+      "external_length_fallback_share": 0.457717151596664,
+      "speed_floor_route_edge_instances": 45
+    },
+    "R-C-T": {
+      "external_length_fallback_share": 0.41430768220780656,
+      "speed_floor_route_edge_instances": 0
+    },
+    "R-H-A": {
+      "external_length_fallback_share": 0.3803125441576676,
+      "speed_floor_route_edge_instances": 75
+    },
+    "R-H-T": {
+      "external_length_fallback_share": 0.3564298322917717,
+      "speed_floor_route_edge_instances": 0
+    },
+    "U-C-A": {
+      "external_length_fallback_share": 0.4594852235886,
+      "speed_floor_route_edge_instances": 48
+    },
+    "U-C-T": {
+      "external_length_fallback_share": 0.4106514659755842,
+      "speed_floor_route_edge_instances": 0
+    },
+    "U-H-A": {
+      "external_length_fallback_share": 0.3803125441576676,
+      "speed_floor_route_edge_instances": 75
+    },
+    "U-H-T": {
+      "external_length_fallback_share": 0.3564298322917717,
+      "speed_floor_route_edge_instances": 0
+    }
+  },
+  "fixed_historical_and_free_flow_prediction_by_route": true
+}
