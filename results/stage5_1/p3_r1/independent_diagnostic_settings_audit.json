@@ -1,0 +1,14 @@
+{
+  "probe_raw_checks": {
+    "planned": 12,
+    "status": "VERIFIED_PHYSICAL_OUTPUTS",
+    "statuses": {
+      "valid": 12
+    }
+  },
+  "settings_counts": {
+    "no_teleport": 8,
+    "reduced": 8,
+    "standard": 8
+  }
+}

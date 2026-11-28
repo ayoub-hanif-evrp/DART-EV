@@ -1,0 +1,103 @@
+{
+  "cases": [
+    {
+      "draw": "r1pilot01",
+      "origin": "1499543106",
+      "regret_interaction_s": 0.0,
+      "selected_loss_interaction_s": 0.0
+    },
+    {
+      "draw": "r1pilot01",
+      "origin": "730160329",
+      "regret_interaction_s": 50.5,
+      "selected_loss_interaction_s": 50.5
+    },
+    {
+      "draw": "r1pilot01",
+      "origin": "-588459076",
+      "regret_interaction_s": 12.5,
+      "selected_loss_interaction_s": 12.5
+    },
+    {
+      "draw": "r1pilot01",
+      "origin": "1499539057",
+      "regret_interaction_s": 34.0,
+      "selected_loss_interaction_s": 34.0
+    },
+    {
+      "draw": "r1pilot01",
+      "origin": "1499521291",
+      "regret_interaction_s": 0.0,
+      "selected_loss_interaction_s": 0.0
+    },
+    {
+      "draw": "r1pilot02",
+      "origin": "1499543106",
+      "regret_interaction_s": 0.0,
+      "selected_loss_interaction_s": 0.0
+    },
+    {
+      "draw": "r1pilot02",
+      "origin": "730160329",
+      "regret_interaction_s": -13.5,
+      "selected_loss_interaction_s": -13.5
+    },
+    {
+      "draw": "r1pilot02",
+      "origin": "-588459076",
+      "regret_interaction_s": -3.5,
+      "selected_loss_interaction_s": -3.5
+    },
+    {
+      "draw": "r1pilot02",
+      "origin": "1499539057",
+      "regret_interaction_s": -33.5,
+      "selected_loss_interaction_s": -33.5
+    },
+    {
+      "draw": "r1pilot02",
+      "origin": "1499521291",
+      "regret_interaction_s": 0.0,
+      "selected_loss_interaction_s": 0.0
+    },
+    {
+      "draw": "r1pilot03",
+      "origin": "1499543106",
+      "regret_interaction_s": 0.0,
+      "selected_loss_interaction_s": 0.0
+    },
+    {
+      "draw": "r1pilot03",
+      "origin": "730160329",
+      "regret_interaction_s": 18.5,
+      "selected_loss_interaction_s": 18.5
+    },
+    {
+      "draw": "r1pilot03",
+      "origin": "-588459076",
+      "regret_interaction_s": 0.0,
+      "selected_loss_interaction_s": 0.0
+    },
+    {
+      "draw": "r1pilot03",
+      "origin": "1499539057",
+      "regret_interaction_s": -47.5,
+      "selected_loss_interaction_s": -47.5
+    },
+    {
+      "draw": "r1pilot03",
+      "origin": "1499521291",
+      "regret_interaction_s": 0.0,
+      "selected_loss_interaction_s": 0.0
+    }
+  ],
+  "choices_verified": 150,
+  "complete_cases": 15,
+  "draw_interactions_s": {
+    "r1pilot01": 19.4,
+    "r1pilot02": -10.1,
+    "r1pilot03": -5.8
+  },
+  "maximum_case_regret_vs_selected_discrepancy_s": 0.0,
+  "oracle_algorithm": "second-smallest of independently computed best restricted loss at each feasible site"
+}

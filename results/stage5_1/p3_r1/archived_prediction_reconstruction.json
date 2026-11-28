@@ -1,0 +1,10 @@
+{
+  "complete_bin_width_s": 60,
+  "current_sources": 6,
+  "cutoff_s": 1440,
+  "maximum_absolute_difference_s": 2.2737367544323206e-13,
+  "methods_per_route": 5,
+  "routes_verified": 168,
+  "status": "VERIFIED_CAUSAL_PREDICTIONS",
+  "trained_sources": 4
+}

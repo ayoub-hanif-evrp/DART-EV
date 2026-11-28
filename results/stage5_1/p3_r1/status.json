@@ -1,0 +1,70 @@
+{
+  "all_predecision_pairs_match": true,
+  "archives": {
+    "complete_workspace_archive": "results/stage5_1/raw/p3-r1-v1/p3_r1_full_raw_evidence.tar.gz",
+    "complete_workspace_archive_hash_index": "full_raw_evidence_index.json",
+    "github_gate_parts": "gate_archive_parts/parts.json",
+    "github_history_parts": "historical_archive_parts/parts.json",
+    "github_witness_parts": "probe_archive_parts/parts.json"
+  },
+  "censored": 0,
+  "confirmatory": {
+    "demand_generated": 0,
+    "outcomes_examined": 0,
+    "predictions_generated": 0,
+    "status": "UNAUTHORIZED_NOT_RUN"
+  },
+  "freeze_id": "a0e11b98f400637eb8538f438ded1a9be499fe9cbeb00d024e66161c3c864988",
+  "fresh_gate": {
+    "draws": 3,
+    "qualifying_draws": 3,
+    "status": "PASS_MANIPULATION"
+  },
+  "fresh_gate_commit": "1c8647d4031710b2d5b0efa4ce1672178c117ead",
+  "invalid": 0,
+  "missing": 0,
+  "next_decision": "Independent P3-R1 review. P4 requires explicit authorization after review.",
+  "original_two_window_attempt": "STOP_MANIPULATION_FAILED",
+  "phase": "P3_R1_COMPLETE_AWAITING_INDEPENDENT_REVIEW",
+  "planned_executed_verified": {
+    "controls": [
+      12,
+      12,
+      12
+    ],
+    "core_probes": [
+      168,
+      168,
+      168
+    ],
+    "diagnostic_processes": [
+      24,
+      24,
+      24
+    ]
+  },
+  "pre_outcome_freeze_commit": "b7c005687cf88db04251d56cf97569af3fb65121",
+  "primary": {
+    "complete_oracle_cases": 15,
+    "known_selected_cases": 15,
+    "pilot_mean_s": 1.1666666666666663,
+    "planned_cases": 15,
+    "t_interval_s": [
+      -38.421115988764946,
+      40.754449322098274
+    ]
+  },
+  "resource_use": {
+    "eighteen_gb_cap": true,
+    "elapsed_s": 3528.774459,
+    "raw_bytes": 9348998520,
+    "three_hour_cap": true
+  },
+  "reviewed_p3_commit": "93e5e119fd8b0c1d9e55ce91deea436f5ea71ea7",
+  "separate_prior_attempt_resource_use": {
+    "eighteen_gb_cap": true,
+    "elapsed_s": 176.588338,
+    "raw_bytes": 451837802,
+    "three_hour_cap": true
+  }
+}

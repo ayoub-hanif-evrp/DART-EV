@@ -9,6 +9,8 @@ import json
 import re
 import tarfile
 import xml.etree.ElementTree as ET
+from collections import Counter
+from decimal import Decimal
 from io import BytesIO
 from pathlib import Path
 
@@ -80,6 +82,59 @@ def probe_witness(directory, key):
                "endpoint_lanes": samples["endpoint_lanes"], "probe_trace": samples["probe_trace"],
                "probe_exposure_steps": samples.get("probe_exposure_steps", [])}
     return json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
+
+
+def check_probe_witnesses(path):
+    count = Counter()
+    with tarfile.open(path, "r|xz") as bundle:
+        records = {member.name: json.load(bundle.extractfile(member)) for member in bundle
+                   if member.name in ("plan.json", "compact/execution_outcomes.json")
+                   or member.name.endswith(("/manifest.json", "/probe_witness.json"))}
+        load = records.__getitem__
+        plan = load("plan.json")
+        rows = load("compact/execution_outcomes.json")["entries"]
+        routes = {row["key"]: row for row in plan["routes"]}
+        planned = {item["run"] for item in plan["planned_core"]}
+        require(len(rows) == len(planned) and planned == {row["key"] for row in rows}, "portable panel differs from plan")
+        for row in rows:
+            key, outcome = row["key"], row["outcome"]
+            if outcome is None:
+                count["missing"] += 1
+                continue
+            witness = load(f"runs/{key}/probe_witness.json")
+            trip = ET.fromstring(witness["probe_record_xml"]["tripinfo.xml"])
+            manifest = load(f"runs/{key}/manifest.json")
+            require(trip.get("id") == PROBE and witness["witness_run"] == key and manifest["execution_id"] == row["execution_id"],
+                    f"wrong raw probe identity {key}")
+            count[row["outcome_status"]] += 1
+            if row["outcome_status"] == "invalid":
+                continue
+            departed, arrived = [[second for second, fields in witness["probe_event_steps"] if event in fields]
+                                 for event in ("departed", "arrived")]
+            require(not any(field.startswith("teleport") for _, fields in witness["probe_event_steps"] for field in fields),
+                    "teleported witness presented as physical outcome")
+            if row["outcome_status"] == "censored":
+                require(Decimal(trip.get("arrival")) == -1, "wrong censor clock")
+                require(not arrived and (witness["horizon_present"] or witness["horizon_pending"]), "censoring has no witness")
+                continue
+            observed = ET.fromstring(witness["probe_record_xml"]["vehroute.xml"])
+            route = observed.find("route")
+            ids = route.get("edges").split()
+            values = list(map(Decimal, route.get("exitTimes").split()))
+            require(observed.get("id") == PROBE and [edge for edge in ids if not edge.startswith(":")] == routes[row["route"]]["edges"]
+                    and len(ids) == len(values) and sorted(values) == values, f"wrong portable route clock for {key}")
+            depart, arrival, duration = [Decimal(trip.get(name)) for name in ("depart", "arrival", "duration")]
+            times = [sample["t"] for sample in witness["probe_trace"]]
+            require(len(departed) == len(arrived) == 1 and times and times[0] == departed[0] and 0 <= arrived[0] - times[-1] <= 1
+                    and all(b - a == 1 for a, b in zip(times, times[1:])), "missing portable per-step probe evidence")
+            require(1500 <= depart <= arrival <= 3300 and abs(arrival - depart - duration) <= 1 and abs(values[-1] - arrival) <= 1,
+                    "portable in-motion and link exit clocks differ")
+            require(float(duration) == outcome["duration_s"] and float(arrival - 1500) == outcome["request_to_arrival_s"],
+                    "portable experienced loss differs")
+            require(abs(Decimal(trip.get("departPos"))) <= Decimal("0.001")
+                    and abs(Decimal(trip.get("arrivalPos")) - Decimal(str(witness["endpoint_lanes"][trip.get("arrivalLane")])))
+                    <= Decimal("0.001"), "portable endpoint positions differ")
+    return dict(count)
 
 
 def historical_inputs(training, plan):
@@ -170,7 +225,7 @@ def assemble(directory, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=["full", "portable", "historical", "split", "assemble", "verify"])
+    parser.add_argument("operation", choices=["full", "portable", "historical", "split", "assemble", "verify", "witnesses"])
     parser.add_argument("archive", type=Path)
     parser.add_argument("--parts", type=Path)
     parser.add_argument("--raw", type=Path, default=Path("results/stage5_1/raw/p3-r1-v1"))
@@ -183,6 +238,8 @@ if __name__ == "__main__":
         assemble(args.parts, args.archive)
     elif args.operation == "verify":
         print(verify_tar(args.archive), "archive members verified")
+    elif args.operation == "witnesses":
+        print(verify_tar(args.archive), "archive members verified", check_probe_witnesses(args.archive))
     elif args.operation == "historical":
         plan_path = args.raw / "plan.json"
         payload = {**historical_inputs(args.training, json.loads(plan_path.read_bytes())),

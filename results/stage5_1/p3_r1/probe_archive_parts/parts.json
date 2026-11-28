@@ -1,0 +1,32 @@
+{
+  "archive_bytes": 3374588,
+  "archive_name": "p3_r1_probe_witnesses.tar.xz",
+  "archive_sha256": "29d057f1780593658ca0fbbba067b81e4a5809e583448fce53079c22422a69fe",
+  "parts": [
+    {
+      "bytes": 800000,
+      "name": "part-01",
+      "sha256": "093a8101a439772cd718cbbb01586f79e64a667b54cc31ebd05ee5464ffe628a"
+    },
+    {
+      "bytes": 800000,
+      "name": "part-02",
+      "sha256": "5700dca88d1042b067cec0b76451821d3c7c69c7386ca1def9880a008fd04af0"
+    },
+    {
+      "bytes": 800000,
+      "name": "part-03",
+      "sha256": "504fabf2abdd9b02e91b0641dd9cefce171594969b229b94ee8463a63f6b48ab"
+    },
+    {
+      "bytes": 800000,
+      "name": "part-04",
+      "sha256": "6b5d34ae690f8c09a55ec68c0d2d4b14a64946ed4713299a2bcb1e87692be8a9"
+    },
+    {
+      "bytes": 174588,
+      "name": "part-05",
+      "sha256": "2389d855c88704ee59685c135baaa3f1e72bd03cb8c2e1f8dfbad1dca5293232"
+    }
+  ]
+}
