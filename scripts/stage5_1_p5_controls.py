@@ -8,7 +8,6 @@ from stage5_1_p3_review import independent
 from stage5_1_p5_archive import require, save
 from stage5_1_p5_raw import bind_file, keyed, load
 
-
 if __name__ == "__main__":
     base = Path("results/stage5_1")
     raw, compact = base/"raw/p4-confirmatory-v1", base/"p4"

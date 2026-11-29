@@ -18,7 +18,14 @@ from pathlib import Path
 from statistics import mean
 
 from stage5_1_p5_archive import require, save, sha_file
-from stage5_1_verify_raw import FIELDS, PROBE, canonical_hash, clocks, probe_record, xml_ids
+from stage5_1_verify_raw import (
+    FIELDS,
+    PROBE,
+    canonical_hash,
+    clocks,
+    probe_record,
+    xml_ids,
+)
 
 REVIEWED = "6de4976bb97e1a54d14430219bc7c203a6005db5"
 LOCK_COMMIT = "e32a76c3ea06d92eaa6e1594abbe2d06ea8e8885"
