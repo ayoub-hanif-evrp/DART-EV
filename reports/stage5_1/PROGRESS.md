@@ -8,8 +8,8 @@
 | P2 design freeze | FROZEN_REVIEW_ACCEPTED | `P2_PILOT_PROTOCOL.md`, `P2_DESIGN_EVIDENCE.md`, `results/stage5_1/p2/freeze.json`. Independent acceptance at `3ef5f13`. |
 | P3 pilot | STOP_MANIPULATION_FAILED | `P3_MANIPULATION_CHECK.md`, `results/stage5_1/p3/status.json`. Controls completed. Intervention revision requires renewed researcher authorization. |
 | P3-R1 early-window pilot | COMPLETE_AWAITING_INDEPENDENT_REVIEW | `P3_R1_PILOT_RESULTS.md`, `P3_R1_REPRODUCIBILITY.md`, `results/stage5_1/p3_r1/status.json`. All 204 planned simulation processes were accounted for. |
-| P4 confirmatory | COMPLETE_AWAITING_INDEPENDENT_P5_REVIEW | `P4_RESULTS.md`, `P4_REPRODUCIBILITY.md`, `results/stage5_1/p4/status.json`. All 80 matched controls and 1,120 probes completed. |
-| P5 audit | RAW_EVIDENCE_VERIFIED | Go for P5 after review of `6de4976`. Entire archive, every physical record, and all issued forecasts independently checked. |
+| P4 confirmatory | COMPLETE_PROVISIONALLY_ACCEPTED | `P4_RESULTS.md`, `P4_REPRODUCIBILITY.md`, `results/stage5_1/p4/status.json`. All 80 matched controls and 1,120 probes completed. Reviewer authorized P5 at `6de4976`. |
+| P5 audit | COMPLETE_AWAITING_INDEPENDENT_ACCEPTANCE | `INDEPENDENT_AUDIT.md`, `CLAIM_EVIDENCE_MATRIX.md`, `P5_REPRODUCIBILITY.md` and `results/stage5_1/p5/results_manifest.json`. Validated for the frozen conditional simulation. |
 | P6 manuscript | NOT_AUTHORIZED | Requires independent acceptance of P5 and separate researcher authorization. |
 
 The reviewed baseline is commit `34c67b97f97da358e3647eb1d1b785a2c9a837a7`. P0 and P1 were developed on `stage5-1-integrity-final` and consolidated into `main` at the researcher's request. Use `main` for the P2 checkpoint to preserve the one-branch GitHub setup. Historical raw results and untracked helper scripts stay outside the P2 commits.
@@ -17,6 +17,8 @@ The reviewed baseline is commit `34c67b97f97da358e3647eb1d1b785a2c9a837a7`. P0 a
 ## Execution log
 
 - P5 was authorized after provisional acceptance of P4 at `6de4976`. The independent archive pass rehashed all 12,151 payloads. The physical audit reconstructed all 80 controls and 1,120 valid probes, checked 10,880 run output files against archive and process hashes, and verified the 43 locked file digests. The independent forecast parser reproduced all 5,600 original costs and two registered forecast sensitivities. P4 data and analysis files were preserved.
+- `0eb4d64` records the archive, raw and forecast checks. `1dc3545` records the 12-setting decision reconstruction, all 10,600 selections, 53,000 deadline records, 20-draw inference and four figures. The primary interaction remains +11.15 s with 95% t interval [7.75, 14.55] s. The audit found zero material discrepancies.
+- `beacc93` records the independent report and claim scope. A fresh clone of that checkpoint passed all eight checks across eight synthetic SUMO processes. It regenerated five compact tables and eight figure files matching the Git versions, with the two pinned map sources also checked. P5 ran zero confirmatory simulations. The final manifest is ready for independent review. Stop here pending independent acceptance and separate P6 authorization.
 
 - `c6990f6` froze the baseline and validation plan. `157b21a` committed P0 audit evidence and corrections.
 - `fixture-dev-01` identified SUMO's `vaporized="end"` at the observation horizon. A censored status now requires the matching no-arrival event stream and vehicle occupancy or pending-state evidence.

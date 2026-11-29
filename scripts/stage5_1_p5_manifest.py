@@ -12,7 +12,9 @@ from stage5_1_p5_raw import LOCK_COMMIT, REVIEWED, load
 from stage5_1_verify_raw import canonical_hash
 
 FOLDER = Path("results/stage5_1/p5")
-REPORTS = ("INDEPENDENT_AUDIT.md", "CLAIM_EVIDENCE_MATRIX.md", "P5_REPRODUCIBILITY.md", "P5_NARRATIVE_AND_DTA.md")
+REPORTS = (
+    "INDEPENDENT_AUDIT.md", "CLAIM_EVIDENCE_MATRIX.md", "P5_REPRODUCIBILITY.md", "P5_NARRATIVE_AND_DTA.md", "PROGRESS.md",
+)
 INDEPENDENT_HELPERS = ("stage5_1_verify_raw.py", "stage5_1_p3_review.py", "stage5_1_p3_r1_review.py")
 
 
