@@ -1,0 +1,161 @@
+{
+  "archive_sha256": "1e8c93f13ba1b5f04f7ce375a43dd25ceb2a7b7c600c4340c26d8a804ba1de66",
+  "binary_sha256": "35d45c1166ceb5b72cce37676216f79124fcfe05920a496b14daee19acdaf9f3",
+  "demands": {
+    "test01": {
+      "behavior_seed": 523201,
+      "demand_seed": 523101,
+      "sha256": "321f91e004dfed331f69d9edbae7552315885649aef2e0df1a9bdec7f14abb79",
+      "shifted_departures": 5928,
+      "vehicles": 6000
+    },
+    "test02": {
+      "behavior_seed": 523202,
+      "demand_seed": 523102,
+      "sha256": "d8e40da7350072391db7dd3246d560c2c9649749fae44064ed57c57a2c2530e3",
+      "shifted_departures": 5936,
+      "vehicles": 6000
+    },
+    "test03": {
+      "behavior_seed": 523203,
+      "demand_seed": 523103,
+      "sha256": "9c93ae98a75883679e7aad8e9e2ebd5a746eaecf2a3ac4ced600e41e4da91d89",
+      "shifted_departures": 5943,
+      "vehicles": 6000
+    },
+    "test04": {
+      "behavior_seed": 523204,
+      "demand_seed": 523104,
+      "sha256": "90ba121f24461636ac4bb2b03537a03b4f372b57ba9916179a44cbc5f66cf66f",
+      "shifted_departures": 5939,
+      "vehicles": 6000
+    },
+    "test05": {
+      "behavior_seed": 523205,
+      "demand_seed": 523105,
+      "sha256": "a55583f0f00785b980f8b5b33587177f2ca22e8a38b8381a1e0db6acc2f7d06e",
+      "shifted_departures": 5934,
+      "vehicles": 6000
+    },
+    "test06": {
+      "behavior_seed": 523206,
+      "demand_seed": 523106,
+      "sha256": "7331b879a7984ebafb11609b171856f5289d06bc25a44986885f41120838900e",
+      "shifted_departures": 5950,
+      "vehicles": 6000
+    },
+    "test07": {
+      "behavior_seed": 523207,
+      "demand_seed": 523107,
+      "sha256": "90846b480f32b834c1571d4ec7dd6dd64e81fc1b747b2a6c0df3f46d00c25ae0",
+      "shifted_departures": 5926,
+      "vehicles": 6000
+    },
+    "test08": {
+      "behavior_seed": 523208,
+      "demand_seed": 523108,
+      "sha256": "dd4e7f9186c3460846cfa8844f193ec37bf388533940dfb421aa6b2216c1c1af",
+      "shifted_departures": 5927,
+      "vehicles": 6000
+    },
+    "test09": {
+      "behavior_seed": 523209,
+      "demand_seed": 523109,
+      "sha256": "8bb4d48f60199de5353d05931bc6934985174db6c86e764f8b7644f736a16e08",
+      "shifted_departures": 5913,
+      "vehicles": 6000
+    },
+    "test10": {
+      "behavior_seed": 523210,
+      "demand_seed": 523110,
+      "sha256": "ee248d197bf1616970b2a90ebd4aa6d67184eec4b01a72dd6394a96dee478ef8",
+      "shifted_departures": 5935,
+      "vehicles": 6000
+    },
+    "test11": {
+      "behavior_seed": 523211,
+      "demand_seed": 523111,
+      "sha256": "5fb0d48467a5e4cd7eccbf44329bf49d88ef9634ed7f8fe9961009cc729d5126",
+      "shifted_departures": 5936,
+      "vehicles": 6000
+    },
+    "test12": {
+      "behavior_seed": 523212,
+      "demand_seed": 523112,
+      "sha256": "19fd1ca3e5f3cf90012f4079b4848f809db9c231f7f3a1a75ea34512102f91b5",
+      "shifted_departures": 5941,
+      "vehicles": 6000
+    },
+    "test13": {
+      "behavior_seed": 523213,
+      "demand_seed": 523113,
+      "sha256": "20dded4732859b4c5e381302fe24c1681584531ec9634d6da2b6e69f33ff7aeb",
+      "shifted_departures": 5928,
+      "vehicles": 6000
+    },
+    "test14": {
+      "behavior_seed": 523214,
+      "demand_seed": 523114,
+      "sha256": "5a73337a860830c9a7d08b9e5a70e2b8815bffc7e64f04f8d7309c9b104b3cda",
+      "shifted_departures": 5935,
+      "vehicles": 6000
+    },
+    "test15": {
+      "behavior_seed": 523215,
+      "demand_seed": 523115,
+      "sha256": "d42914b4b5c3289869e2601a588977876fdc9cbc03f4d1ea5870e412d301f88f",
+      "shifted_departures": 5942,
+      "vehicles": 6000
+    },
+    "test16": {
+      "behavior_seed": 523216,
+      "demand_seed": 523116,
+      "sha256": "16c32e1ed3c2ab5df5c8cb874f491438f260c55e7e4707f279c31bdbd6ae7c6c",
+      "shifted_departures": 5933,
+      "vehicles": 6000
+    },
+    "test17": {
+      "behavior_seed": 523217,
+      "demand_seed": 523117,
+      "sha256": "693ca7b026572ed375cd6a085094802a5dae471f5c668d384a0ee68739699578",
+      "shifted_departures": 5926,
+      "vehicles": 6000
+    },
+    "test18": {
+      "behavior_seed": 523218,
+      "demand_seed": 523118,
+      "sha256": "6210268ca2e57d371f069e6e35a3df4dda474c775ea0fa09f797b01454137cb3",
+      "shifted_departures": 5949,
+      "vehicles": 6000
+    },
+    "test19": {
+      "behavior_seed": 523219,
+      "demand_seed": 523119,
+      "sha256": "3445726ee3e789d37b81a66fac72ca65eff19d1e852d4fd0afa6b50c2b523b18",
+      "shifted_departures": 5921,
+      "vehicles": 6000
+    },
+    "test20": {
+      "behavior_seed": 523220,
+      "demand_seed": 523120,
+      "sha256": "80f04b6606630d18570fbcbf4f0d8a3916fcbbbf10b589e6541d6654b8994ca8",
+      "shifted_departures": 5943,
+      "vehicles": 6000
+    }
+  },
+  "discrepancies": 0,
+  "forecast_issuance": {
+    "issued_utc": "2026-11-28T23:45:35.295463+00:00",
+    "lock_id": "65c67d597f1339f04b15b2052e8730e636b6e8d506e2ea45e5f50e24f325eb3c",
+    "sha256": "6d7ca36a27cb60cf04c97c02738a5bb91e9aaf50cc2526cd2e2cd222c0410a47"
+  },
+  "frozen_file_hashes": 43,
+  "lock_id": "65c67d597f1339f04b15b2052e8730e636b6e8d506e2ea45e5f50e24f325eb3c",
+  "planned": 1200,
+  "status": "PASS",
+  "statuses": {
+    "control": 80,
+    "valid": 1120
+  },
+  "verified_run_output_files": 10880
+}

@@ -1,0 +1,9 @@
+{
+  "archive_bytes": 11868976904,
+  "archive_sha256": "1e8c93f13ba1b5f04f7ce375a43dd25ceb2a7b7c600c4340c26d8a804ba1de66",
+  "external_index_sha256": "7f829b4b151fa98ef4490b1b2ca481306dbf7b254535cfefac2eb624729efaf2",
+  "index_check_includes_every_member": true,
+  "member_count": 12151,
+  "status": "VERIFIED_FULL_P4_ARCHIVE",
+  "uncompressed_indexed_bytes": 54829077772
+}

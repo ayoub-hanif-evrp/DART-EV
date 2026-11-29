@@ -9,11 +9,14 @@
 | P3 pilot | STOP_MANIPULATION_FAILED | `P3_MANIPULATION_CHECK.md`, `results/stage5_1/p3/status.json`. Controls completed. Intervention revision requires renewed researcher authorization. |
 | P3-R1 early-window pilot | COMPLETE_AWAITING_INDEPENDENT_REVIEW | `P3_R1_PILOT_RESULTS.md`, `P3_R1_REPRODUCIBILITY.md`, `results/stage5_1/p3_r1/status.json`. All 204 planned simulation processes were accounted for. |
 | P4 confirmatory | COMPLETE_AWAITING_INDEPENDENT_P5_REVIEW | `P4_RESULTS.md`, `P4_REPRODUCIBILITY.md`, `results/stage5_1/p4/status.json`. All 80 matched controls and 1,120 probes completed. |
-| P5 audit and P6 manuscript | NOT_AUTHORIZED | Stop after P4 for independent scientific review. |
+| P5 audit | RAW_EVIDENCE_VERIFIED | Go for P5 after review of `6de4976`. Entire archive, every physical record, and all issued forecasts independently checked. |
+| P6 manuscript | NOT_AUTHORIZED | Requires independent acceptance of P5 and separate researcher authorization. |
 
 The reviewed baseline is commit `34c67b97f97da358e3647eb1d1b785a2c9a837a7`. P0 and P1 were developed on `stage5-1-integrity-final` and consolidated into `main` at the researcher's request. Use `main` for the P2 checkpoint to preserve the one-branch GitHub setup. Historical raw results and untracked helper scripts stay outside the P2 commits.
 
 ## Execution log
+
+- P5 was authorized after provisional acceptance of P4 at `6de4976`. The independent archive pass rehashed all 12,151 payloads. The physical audit reconstructed all 80 controls and 1,120 valid probes, checked 10,880 run output files against archive and process hashes, and verified the 43 locked file digests. The independent forecast parser reproduced all 5,600 original costs and two registered forecast sensitivities. P4 data and analysis files were preserved.
 
 - `c6990f6` froze the baseline and validation plan. `157b21a` committed P0 audit evidence and corrections.
 - `fixture-dev-01` identified SUMO's `vaporized="end"` at the observation horizon. A censored status now requires the matching no-arrival event stream and vehicle occupancy or pending-state evidence.

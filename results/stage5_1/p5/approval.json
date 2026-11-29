@@ -1,0 +1,8 @@
+{
+  "decision": "GO_FOR_P5",
+  "new_confirmatory_simulation_authorized": false,
+  "p6_authorized": false,
+  "researcher_attachment_sha256": "cfbd723fd41107a9ad7c5da22fb1f7b2bf98cef6d8172d2e8636b6fdea740d4d",
+  "reviewed_p4_commit": "6de4976bb97e1a54d14430219bc7c203a6005db5",
+  "scope": "P5 audit, verified tables and figures for independent review"
+}
