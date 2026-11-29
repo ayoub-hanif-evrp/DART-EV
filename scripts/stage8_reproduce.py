@@ -92,6 +92,7 @@ def main():
         "retro_decisions.json",
         "critical_soc.json",
         "stage7_recomputed.json",
+        "audit_statistics.json",
     ]
     files = [result / name for name in names]
     files.extend(
@@ -105,6 +106,7 @@ def main():
         ("stage8_run.py", "retrospect"),
         ("stage8_run.py", "analyze"),
         ("stage8_audit.py", "--compact-only"),
+        ("stage8_check_statistics.py",),
         ("stage8_tables.py",),
         ("stage8_figures.py",),
     )

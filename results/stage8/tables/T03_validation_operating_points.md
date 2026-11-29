@@ -1,5 +1,6 @@
 # Validation Operating Points
 
+
 R/U1 development only, with 192 primary requests per operating point. Reference D is selected from all four fixed distance estimators. The detailed CSV includes all draws, arms, origins, charge levels and operating points.
 
 | Method | Family | Margin (Wh) | Role | Requests | Safe | Breaches | Abstentions | Safe lower (%) | Breach upper (%) | Acceptance (%) | ΔS lower (pp) | ΔV lower (pp) | Admissible |

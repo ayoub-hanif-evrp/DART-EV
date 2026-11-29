@@ -6,4 +6,8 @@ The source checks bind the historical cutoffs to raw no-probe observations on th
 
 All test evidence is distinguishable from Stage 7 retrospective material. Model choices use training and validation only. Primary safe arrival and reserve violation rates use all assigned requests, including abstentions. Conditional breach rates separately use selected routes and show their known-status coverage and missing bounds. Confidence intervals use draws, with routes and SOC observations dependent within draws.
 
+The interval bands on the continuous threshold curves are pointwise. Identification bounds from unknown route outcomes are reported separately from draw-level uncertainty. The supplemental `stage8_check_statistics.py` reader independently recomputes the capped-loss contrasts, chosen-route bootstrap denominators and joint verdict. The expanded seed check covers 343 tracked or prior engineering records and scans 191 distinct prior seed values. None coincide with the sealed Stage 8 namespace.
+
 [Independent numeric audit](../../results/stage8/audit.json) · [Before-outcome forecast check](../../results/stage8/issue_precheck.json) · [Clean compact reproduction](../../results/stage8/reproduction.json)
+
+The fresh audit passed for all 10,080 decisions and 60 raw probe witnesses. The fresh ledger contains 284 valid outcomes, three verified censors and one invalid teleport. All were retained. The independent supplemental arithmetic matched the verdict and 18 paired fresh comparisons, including capped loss and chosen-route breach uncertainty. [Supplemental check](../../results/stage8/audit_statistics.json)

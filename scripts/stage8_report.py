@@ -154,6 +154,39 @@ def generate():
             ),
             "",
         ]
+        if (
+            criteria["safe_noninferiority"]["5"]
+            and not criteria["safe_noninferiority"]["2.5"]
+        ):
+            lines += [
+                (
+                    "Safe-access support was specific to the registered 5 pp tolerance. The 2.5 pp and "
+                    "zero-loss sensitivity margins did not pass."
+                ),
+                "",
+            ]
+        ranking = fresh["comparisons"].get("selected-ranking-ablation")
+        if ranking and ranking["change_share"] == 0:
+            lines += [
+                (
+                    "Using H-TD to rank routes with the selected policy's same energy predictions and feasibility rule "
+                    "gave identical first choices and abstentions. The result supplies no evidence of an entry-time "
+                    "ranking advantage on these menus."
+                ),
+                "",
+            ]
+        if (
+            analysis["verdict"] == "SUPPORTED_SELECTIVE_POLICY"
+            and method["adjustment"] == "raw"
+        ):
+            lines += [
+                (
+                    "The supported operating point is the original zero-margin point policy. The paired historical "
+                    "energy and corrected distance benchmarks above delimit the claim. The result establishes the "
+                    "registered safety/access trade-off against distance-only routing at D's operating point."
+                ),
+                "",
+            ]
     facts = read(OUT / "stage7_recomputed.json")
     a, b = analysis["area"]
     lines += [

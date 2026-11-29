@@ -429,6 +429,13 @@ def reproducibility(lock):
     clean = (
         read(OUT / "reproduction.json") if (OUT / "reproduction.json").exists() else {}
     )
+    suite = read(OUT / "unit_suite.json")["counts"]
+    seed_check = read(OUT / "prior_seed_audit.json")
+    extra = (
+        read(OUT / "audit_statistics.json")
+        if (OUT / "audit_statistics.json").exists()
+        else {}
+    )
     rows = [
         {
             "Check": "Stage 7 inherited file verification",
@@ -446,6 +453,16 @@ def reproducibility(lock):
         },
         {"Check": "Clean reproduction status", "Result": clean.get("status")},
         {"Check": "Clean byte-level comparisons", "Result": clean.get("files")},
+        {
+            "Check": "Independent loss and conditional-breach verdict",
+            "Result": extra.get("status"),
+        },
+        {
+            "Check": "Prior seed registries and engineering records",
+            "Result": seed_check["files_scanned"],
+        },
+        {"Check": "Regression suite passed", "Result": suite["passed"]},
+        {"Check": "Legacy opt-in suite skips", "Result": suite["skipped"]},
         {
             "Check": "Figure/table inventory",
             "Result": "Six 320 DPI PNG/PDF pairs, six Markdown/CSV/JSON triples",

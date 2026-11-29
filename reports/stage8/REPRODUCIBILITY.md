@@ -19,6 +19,7 @@ $python = '.venv/Scripts/python.exe'
 & $python scripts/stage8_run.py retrospect
 & $python scripts/stage8_run.py analyze
 & $python scripts/stage8_audit.py
+& $python scripts/stage8_check_statistics.py
 & $python scripts/stage8_package.py archive
 ```
 
@@ -30,6 +31,7 @@ The fresh controls execute with 1 s simulation steps and retain the stopped and 
 & $python scripts/stage8_run.py retrospect
 & $python scripts/stage8_run.py analyze
 & $python scripts/stage8_audit.py --compact-only
+& $python scripts/stage8_check_statistics.py
 & $python scripts/stage8_tables.py
 & $python scripts/stage8_figures.py
 & $python scripts/stage8_package.py verify
