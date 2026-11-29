@@ -13,8 +13,8 @@ Inputs and technical fixes are indexed. Raw files are retained locally. The conv
 | Raw archive SHA-256 | 4eb30e678065efc8a1417b5948d3e00574d92234cc8b9fdbd4406360ee8d5a40 |
 | Independent audit status | PASS |
 | Independent audit decision rows | 65184 |
-| Clean reproduction status | — |
-| Clean byte-level comparisons | — |
+| Clean reproduction status | PASS |
+| Clean byte-level comparisons | 44 |
 | Independent loss and conditional-breach verdict | PASS |
 | Prior seed registries and engineering records | 343 |
 | Regression suite passed | 130 |

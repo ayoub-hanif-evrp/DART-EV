@@ -2,6 +2,10 @@
 
 Dynamic Energy-Feasible Electric Vehicle Routing under Urban Congestion and Limited Charging Infrastructure: A Casablanca Case Study.
 
+## Stage 8 final technical validation
+
+The [Stage 8 evidence package](reports/stage8/RESULTS_INDEX.md) includes the locked fresh SUMO experiment, six figures, six generated numerical tables and independent reproduction records. The verdict was **SUPPORTED_SELECTIVE_POLICY** for the zero-margin entry-point fallback versus CT-distance at the registered 5-percentage-point safe-access tolerance. The calibrated margin variants failed the development gate. See the [scientific decision and scope](reports/stage8/FINAL_DECISION.md).
+
 Stages 1–3 of 5 for a DTA 2027 short-paper opportunity assessment. Stage 1–2 found insufficient energy-routing headroom (REVISE). Stage 3 implements an **exact frozen-snapshot energy-constrained charging accessibility** engine and measures the value of dynamic traffic information (verdict **GO-ANALYSIS**). It does **not** implement a full dynamic traffic assignment solver.
 
 ## Requirements
