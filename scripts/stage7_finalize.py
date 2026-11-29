@@ -104,7 +104,7 @@ def main():
         ("[Results index](RESULTS_INDEX.md) · [Figures and sources](FIGURE_INDEX.md) · [Ablations](../../results/stage7/tables/T06_ablations.md) "
         "· [Robustness](../../results/stage7/tables/T07_robustness.md)"),
     ])
-    (ROOT/"reports/stage7/FINAL_DECISION.md").write_text("\n".join(result)+"\n",encoding="utf-8")
+    (ROOT/"reports/stage7/FINAL_DECISION.md").write_text("\n".join(result)+"\n",encoding="utf-8",newline="\n")
     print(chosen,flush=True)
 
 

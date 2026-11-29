@@ -11,6 +11,7 @@ $python = '.venv/Scripts/python.exe'
 & $python scripts/stage7_verify.py --physics
 & $python scripts/stage7_run.py develop
 & $python scripts/stage7_run.py fit
+& $python scripts/stage7_verify.py --development
 ```
 
 Geometry screening uses `stage7_run.py design`, `pilot`, `engineering` and `stage7_manipulation.py`. In a new extension, inspect preflight, physical and development outputs before running `stage7_run.py lock`. Commit the lock and split before running `forecast`. The `resume` entry point requires the committed lock, verifies a saved forecast seal, and resumes any incomplete evaluation from output hashes. Never regenerate a frozen registry after outcome access.
@@ -22,8 +23,10 @@ Geometry screening uses `stage7_run.py design`, `pilot`, `engineering` and `stag
 & $python scripts/stage7_tables.py
 & $python scripts/stage7_figures.py
 & $python scripts/stage7_evidence.py archive
-& $python scripts/stage7_evidence.py verify
 & $python scripts/stage7_reproduce.py
+& $python scripts/stage7_finalize.py
+& $python scripts/stage7_evidence.py index
+& $python scripts/stage7_evidence.py verify
 ```
 
 On a compact checkout, run `stage7_verify.py --compact-only` to reconstruct decisions and statistics. To check the frozen compact archive index, run `stage7_evidence.py verify` before regenerating artifacts in a scratch checkout. Clean reconstruction verifies the data-bearing tables, figure source and figure hashes and executes the six-process deterministic SUMO fixture. T09 includes run-specific reproduction details.

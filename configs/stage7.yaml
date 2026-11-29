@@ -40,7 +40,7 @@ experiment:
   training_draws: 12
   test_draws: 20
   bootstrap_seed: 739001
-  workers: 8
+  workers: 6
   max_run_seconds: 420
   min_free_fraction: 0.15
   seed_bases:

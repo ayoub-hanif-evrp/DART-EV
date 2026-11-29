@@ -297,7 +297,7 @@ def build():
         for path in (*data_files,OUT/f"{stem}.png",OUT/f"{stem}.pdf"):
             files[path.relative_to(ROOT).as_posix()]=sha(path)
         built+=1
-    (ROOT/"reports/stage7/FIGURE_INDEX.md").write_text("\n".join(index)+"\n",encoding="utf-8")
+    (ROOT/"reports/stage7/FIGURE_INDEX.md").write_text("\n".join(index)+"\n",encoding="utf-8",newline="\n")
     from dart_ev.stage7.common import save
     save(OUT/"figure_hashes.json",files)
     print(f"Rendered {built} figures with source CSV, PNG and PDF.",flush=True)

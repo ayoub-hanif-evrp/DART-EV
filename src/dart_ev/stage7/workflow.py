@@ -335,7 +335,9 @@ def fit(geometry, config):
     baseline = min(CREDIBLE,key=lambda name:(scores[name],name))
     test_n = config["experiment"]["test_draws"]
     precision = contrast(cases,baseline,"proposed",band,"U1",config["experiment"]["bootstrap_seed"],bootstrap=False)
-    sd = precision["exact"].get("sd")
+    precision_basis = "exact matched losses" if precision["exact"] else "common complete-oracle sensitivity"
+    planning = precision["exact"] or precision["complete_oracle_sensitivity"]
+    sd = planning.get("sd")
     width = float(t.ppf(.975,test_n-1))*sd/sqrt(test_n) if sd is not None else None
     resources = training["labels"]+validation["labels"]
     duration = sorted(r["wall_s"] for r in resources if r["wall_s"] is not None)
@@ -344,7 +346,8 @@ def fit(geometry, config):
     projected = {"probe_executions":npr,"controls":test_n*len(EVAL_ARMS)*2,"reserve_fraction":config["experiment"]["min_free_fraction"],
                  "probe_p50_s":duration[len(duration)//2],"probe_p90_s":duration[int(len(duration)*.9)],
                  "probe_p90_bytes":raw_bytes[int(len(raw_bytes)*.9)],"ci_half_width_target_s":20,
-                 "ci_half_width_proxy_s":width}
+                 "ci_half_width_proxy_s":width,"ci_half_width_proxy_basis":precision_basis,
+                 "ci_half_width_proxy_validation_draws":planning.get("n",0)}
     projected["probe_projected_bytes"] = npr*projected["probe_p90_bytes"]
     projected["probe_projected_wall_h"] = npr*projected["probe_p90_s"]/config["experiment"]["workers"]/3600
     projected["loss_interpretation_s"] = 30
@@ -392,7 +395,12 @@ def lock(geometry,config):
     gates()
     require(not (OUTPUT/"lock.json").exists() and not (RAW/"evaluation-started.json").exists(),
             "evaluation lock already exists; resume the committed experiment")
+    require(not any((OUTPUT/name).exists() for name in ("predictions.json","outcomes.json","issued_forecasts.json")),
+            "unexpected evaluation evidence before the lock")
     fitted = read(OUTPUT/"fitted.json")
+    qualification=read(OUTPUT/"development_audit.json")
+    require(qualification["result"]=="PASS" and qualification["primary_soc"]==fitted["band"]
+            and qualification["selected_baseline"]==fitted["baseline"],"independent development qualification differs")
     files = code_paths()
     for file in files:
         relative=file.relative_to(ROOT).as_posix()
@@ -411,7 +419,7 @@ def lock(geometry,config):
                "geometry_sha256":sha(OUTPUT/"geometry-panel-v1.json"),"fit_sha256":sha(OUTPUT/"fitted.json"),
                "development_hashes":{name:sha(OUTPUT/name) for name in (
                    "training.json","validation.json","validation_forecasts.json","validation_decisions.json","history_bank.json",
-                   "soc_screen.json","development_diagnostics.json")},
+                   "soc_screen.json","development_diagnostics.json","development_audit.json")},
                "input_hashes":{"sumo":inherited["sumo"]["sha256"],"casablanca":geometry["network_sha256"],
                                "source_demands":geometry["demand_sha256"],"preflight":sha(OUTPUT/"preflight.json")},
                "allocations":fitted["allocation"],"seeds":all_draws,"test":test,"arms":list(EVAL_ARMS),

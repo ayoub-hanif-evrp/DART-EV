@@ -50563,5 +50563,47 @@
       "time_s": 2081.0,
       "x_m": 10.6664
     }
+  ],
+  "verified_parameter_witnesses": [
+    {
+      "arm": "R",
+      "change_peak_wh": -57.4444440000002,
+      "scenario": "auxiliary-400-w"
+    },
+    {
+      "arm": "R",
+      "change_peak_wh": 57.4444440000002,
+      "scenario": "auxiliary-1200-w"
+    },
+    {
+      "arm": "R",
+      "change_peak_wh": 255.67631800000026,
+      "scenario": "recuperation-45pct"
+    },
+    {
+      "arm": "R",
+      "change_peak_wh": -191.75723700000026,
+      "scenario": "recuperation-80pct"
+    },
+    {
+      "arm": "U2",
+      "change_peak_wh": -61.66666800000007,
+      "scenario": "auxiliary-400-w"
+    },
+    {
+      "arm": "U2",
+      "change_peak_wh": 61.66666600000008,
+      "scenario": "auxiliary-1200-w"
+    },
+    {
+      "arm": "U2",
+      "change_peak_wh": 209.83611100000007,
+      "scenario": "recuperation-45pct"
+    },
+    {
+      "arm": "U2",
+      "change_peak_wh": -157.37708399999997,
+      "scenario": "recuperation-80pct"
+    }
   ]
 }

@@ -42,7 +42,7 @@ def export(folder, stem, rows):
     folder.mkdir(parents=True, exist_ok=True)
     names = list(dict.fromkeys(k for row in rows for k in row))
     with (folder/f"{stem}.csv").open("w",encoding="utf-8",newline="") as stream:
-        writer=csv.DictWriter(stream,fieldnames=names)
+        writer=csv.DictWriter(stream,fieldnames=names,lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -62,7 +62,7 @@ def table(stem,title,note,rows):
     content=[f"# {title}","",note,"",
              "| "+" | ".join(names)+" |","|"+"|".join(["---"]*len(names))+"|"]
     content.extend("| "+" | ".join(display(row.get(k)) for k in names)+" |" for row in rows)
-    (TABLES/f"{stem}.md").write_text("\n".join(content)+"\n",encoding="utf-8")
+    (TABLES/f"{stem}.md").write_text("\n".join(content)+"\n",encoding="utf-8",newline="\n")
 
 
 def map_data(geometry):
@@ -352,9 +352,11 @@ def evidence_status():
     p=load_if("preflight.json")
     row=[{"Item":"Existing tests","Status":str(p["tests"])},{"Item":"P5 digest","Status":p["p5_check"]},
          {"Item":"P6 regeneration","Status":p["p6_check"]}]
-    for file in ("physical_audit.json","independent_audit.json","raw_archive.json","clean-reproduction.json"):
+    for file in ("unit_suite.json","physical_audit.json","development_audit.json","independent_audit.json",
+                 "clean-engineering.json","raw_archive.json","clean-reproduction.json"):
         item=load_if(file)
-        cells={k:v for k,v in item.items() if k not in ("trace_source","files","reconstructed","commands","stdout")} if item else {}
+        cells={k:v for k,v in item.items() if k not in (
+            "trace_source","files","reconstructed","commands","stdout","verified_parameter_witnesses")} if item else {}
         row.append({"Item":file,"Status":", ".join(f"{k} = {v}" for k,v in cells.items()) or "Not yet available"})
     table("T09_reproducibility","Evidence and reproducibility accounting",
           "Compact scripts read stage-specific result files. Archive locations identify local evidence, not a public full archive. An absent audit remains unverified.",row)

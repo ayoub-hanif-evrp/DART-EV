@@ -43,7 +43,8 @@ def read(path):
 def emit(name, result):
     p = RESULTS / name
     temporary = p.with_suffix(".tmp")
-    temporary.write_text(json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
+    temporary.write_text(json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + "\n",
+                         encoding="utf-8",newline="\n")
     temporary.replace(p)
 
 
@@ -175,7 +176,20 @@ def physics():
                           "peak_wh":b["physical"]["peak_wh"],"net_wh":b["physical"]["net_wh"],
                           "arrival_s":b["physical"]["arrival_s"],"crossing_s":until,"battery_rows":len(y)})
             vectors.extend({"case":item["arm"]+"-"+item["label"],**row} for row in y)
-    emit("physical_audit.json",{"status":"PASS","reconstructed":notes,"trace_source":vectors})
+    variants=[]
+    sensitivity=RESULTS/"parameter_sensitivity.json"
+    if sensitivity.is_file():
+        refs={row["arm"]:row for row in read(real)["witnesses"]}
+        for row in read(sensitivity)["rows"]:
+            manifest,_=battery(Path(row["directory"]))
+            physical=manifest["physical"]
+            ref=refs[row["arm"]]["reference"]["physical"]
+            ensure(manifest["identity"]==row["manifest_identity"] and ref["state_hashes"]==physical["state_hashes"] and
+                   abs(physical["peak_wh"]-ref["peak_wh"]-row["change_peak_wh"])<1e-6 and
+                   physical["motion_s"]-ref["motion_s"]==row["change_motion_s"],"energy-parameter witness differs")
+            variants.append({"arm":row["arm"],"scenario":row["scenario"],"change_peak_wh":row["change_peak_wh"]})
+    emit("physical_audit.json",{"status":"PASS","reconstructed":notes,"trace_source":vectors,
+                               "verified_parameter_witnesses":variants})
 
 
 def average(x):
@@ -353,6 +367,69 @@ def causal_forecasts(lock, fitted, predictions):
     return {"views":len(selected)*len(lock["arms"]),"historical_donors":len(bank),"route_forecasts":count}
 
 
+def verify_development():
+    fit,screen,training,validation=(read(RESULTS/name) for name in
+        ("fitted.json","soc_screen.json","training.json","validation.json"))
+    geometry=read(RESULTS/"geometry-panel-v1.json")
+    orig={r["route"]:r["origin"] for r in geometry["routes"] if not r["heldout_origin"]}
+    tr={r["draw"] for r in training["draws"]}
+    val={r["draw"] for r in validation["draws"]}
+    ensure(len(tr)==12 and len(val)==8 and tr.isdisjoint(val) and
+           tr==set(fit["fit_draws"]) and val==set(fit["selection_draws"]),"development draws differ")
+    for cohort,draws in ((training,tr),(validation,val)):
+        membership={(r["draw"],r["arm"],r["route"]) for r in cohort["labels"]}
+        expected={(draw,arm,route) for draw in draws for arm in ("R","U1") for route in orig}
+        ensure(membership==expected and len(membership)==len(cohort["labels"]),"development route membership differs")
+    source_soc=screen["grid"]
+    eligible=sorted(x for x in source_soc if x<.20)
+    cases=defaultdict(list)
+    for row in training["labels"]:
+        collection=cases[row["draw"],row["arm"],orig[row["route"]]]
+        if row["status"]=="valid":
+            collection.append(row["physical"]["peak_wh"])
+    candidates=[]
+    for band in (eligible[i:i+3] for i in range(len(eligible)-2)):
+        possible=0
+        mixed=[]
+        for (_,_,origin),peaks in cases.items():
+            for charge in band:
+                flags=[value<=26800*(charge-.05) for value in peaks]
+                possible+=any(flags)
+                if any(flags) and not all(flags):
+                    mixed.append(origin)
+        n=len(cases)*len(band)
+        if len(mixed)/n>=.30 and possible/n>=.50:
+            candidates.append((-len(mixed),-len(set(mixed)),band))
+    ensure(bool(candidates) and min(candidates)[2]==fit["band"]==screen["selected"]["band"],
+           "independent energy headroom qualification or ranking differs")
+    ar=read(RESULTS/"validation_decisions.json")
+    groups=defaultdict(list)
+    for row in ar:
+        if row["soc"] in fit["band"]:
+            groups[row["policy"],row["draw"]].append(row["bounds"][1])
+    means=defaultdict(list)
+    for (policy,_),values in groups.items():
+        means[policy].append(average(values))
+    scores={policy:average(v) for policy,v in means.items()}
+    ensure(scores.keys()==fit["validation_mean_loss"].keys() and all(
+        abs(value-fit["validation_mean_loss"][p])<1e-9 for p,value in scores.items()),"validation policy loss differs")
+    choices=("HT-distance","CT-distance","historical-risk","fixed-risk","history-empirical")
+    ensure(min(choices,key=lambda p:(fit["validation_mean_loss"][p],p))==fit["baseline"],
+           "validation-selected credible baseline differs")
+    for field,method in (("fixed","H+C-fixed"),("entry","H+C-entry")):
+        block=fit["hyper"]["validation_candidates"]
+        relevant=block[:5] if field=="fixed" else block[5:]
+        best=min(relevant,key=lambda option:(option["validation_draw_MAE"][method],option[field]))
+        ensure(best[field]==fit["hyper"][field],"chosen traffic shrinkage differs")
+    ensure(all(set(groups)==tr for groups in fit["residual_draw_ids"].values()),
+           "cross-fitted residual donors differ from the training split")
+    out={"result":"PASS","training_draws":len(tr),"validation_draws":len(val),"primary_soc":fit["band"],
+         "selected_baseline":fit["baseline"],"validation_policies":len(scores),"seed_split_disjoint":True,
+         "development_rows":len(training["labels"])+len(validation["labels"])}
+    emit("development_audit.json",out)
+    print(out,flush=True)
+
+
 def compare_results(lock, fitted, predictions, labels, published):
     import numpy as np
 
@@ -369,10 +446,14 @@ def compare_results(lock, fitted, predictions, labels, published):
         groups[key[0],key[1],route_info[key[2]]["origin"]].append(p)
     lookup = {(r["draw"],r["arm"],r["origin"],r["soc"],r["policy"]):r for r in published}
     ensure(len(lookup)==len(published),"duplicated decision rows")
+    calibration_rows=read(RESULTS/"calibration.json")
+    calibration={(r["draw"],r["arm"],r["origin"],r["soc"],r["policy"],r["route"]):r for r in calibration_rows}
+    ensure(len(calibration)==len(calibration_rows),"duplicated calibration rows")
     horizon = lock["config"]["experiment"]["loss_horizon_s"]
     ev = lock["config"]["vehicle"]
     guard = lock["config"]["experiment"]["risk_primary"]
     count = 0
+    risk_count = 0
     rebuilt = defaultdict(dict)
 
     def bounds(arrival, limit):
@@ -430,6 +511,12 @@ def compare_results(lock, fitted, predictions, labels, published):
                         predicted_loss=average([horizon if max(0,e)>limit else min(horizon,max(0,s)) for s,e in scenarios])
                     if take:
                         qualifying.append((round(predicted_loss,10),route,route_info[route]["site"],risk))
+                    if policy in ("proposed","historical-risk","fixed-risk"):
+                        outcome=calibration[draw,arm,origin,soc,policy,route]
+                        ensure(abs(outcome["risk"]-risk)<1e-12 and outcome["eligible"]==take and
+                               outcome["unsafe"]==status(candidates[route],limit)[2] and
+                               outcome["support"]==p["anomaly_share"],"candidate calibration differs")
+                        risk_count+=1
                 qualifying.sort()
                 chosen=qualifying[0][1] if qualifying else None
                 second=next((row[1] for row in qualifying[1:] if row[2]!=qualifying[0][2]),None) if qualifying else None
@@ -437,6 +524,9 @@ def compare_results(lock, fitted, predictions, labels, published):
                 comparator=lookup[draw,arm,origin,soc,policy]
                 ensure((chosen,second,value,oracle)==(comparator["route"],comparator["second"],comparator["bounds"],comparator["oracle"]),
                        f"decision disagreement {draw}/{arm}/{origin}/{soc}/{policy}")
+                ensure((not qualifying and comparator["risk"] is None) or
+                       (bool(qualifying) and abs(qualifying[0][3]-comparator["risk"])<1e-12),
+                       "selected-route risk differs")
                 regret=[max(0.,value[0]-oracle[1]),max(0.,value[1]-oracle[0])]
                 ensure(regret==comparator["regret_bounds"],"selected regret differs")
                 ensure(status(candidates.get(chosen),limit)==tuple(comparator[k] for k in
@@ -463,13 +553,12 @@ def compare_results(lock, fitted, predictions, labels, published):
            for key,val in by_draw.items()),"draw estimates differ")
     ensure(all(abs(bound-average([p[i] for p in by_draw.values()]))<1e-9 for i,bound in enumerate(primary["bounds"])),
            "identified primary bounds differ")
-    if all(a==b for a,b in by_draw.values()):
-        samples=[val[0] for val in by_draw.values()]
+    def check_interval(samples, result):
         mu=average(samples)
         variance=math.fsum((v-mu)**2 for v in samples)/(len(samples)-1)
         half=float(t.isf(.025,len(samples)-1))*math.sqrt(variance/len(samples))
-        ensure(abs(mu-primary["exact"]["mean"])<1e-9 and max(abs(x-y) for x,y in zip(
-            [mu-half,mu+half],primary["exact"]["t95"],strict=True))<1e-9,"primary CI mismatch")
+        ensure(abs(mu-result["mean"])<1e-9 and max(abs(x-y) for x,y in zip(
+            [mu-half,mu+half],result["t95"],strict=True))<1e-9,"primary CI mismatch")
         rng=random.Random(lock["config"]["experiment"]["bootstrap_seed"])
         boot=[]
         for _ in range(10000):
@@ -478,9 +567,17 @@ def compare_results(lock, fitted, predictions, labels, published):
                 counter[rng.randrange(len(samples))]+=1
             boot.append(math.fsum(samples[k]*v for k,v in counter.items())/len(samples))
         boot.sort()
-        ensure(max(abs(x-y) for x,y in zip([boot[249],boot[9749]],primary["exact"]["bootstrap95"],strict=True))<1e-9,
+        ensure(max(abs(x-y) for x,y in zip([boot[249],boot[9749]],result["bootstrap95"],strict=True))<1e-9,
                "paired bootstrap multiplicities differ")
-    return {"decisions_verified":count,"draws":len(by_draw),"matrix_outputs":len(arrivals),"result":"PASS"}
+    if all(a==b for a,b in by_draw.values()):
+        check_interval([val[0] for val in by_draw.values()],primary["exact"])
+    else:
+        uncertain=primary["uncertain_effect_intervals"]
+        for i, name in enumerate(("lower_endpoint","upper_endpoint")):
+            check_interval([val[i] for val in by_draw.values()],uncertain[name])
+    ensure(count==len(lookup) and risk_count==len(calibration),"compact verification has extra rows")
+    return {"decisions_verified":count,"calibration_rows_verified":risk_count,
+            "draws":len(by_draw),"matrix_outputs":len(arrivals),"result":"PASS"}
 
 
 def audit(compact_only=False):
@@ -574,9 +671,12 @@ def audit(compact_only=False):
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--physics",action="store_true")
+    parser.add_argument("--development",action="store_true")
     parser.add_argument("--compact-only",action="store_true")
     args=parser.parse_args()
     if args.physics:
         physics()
+    elif args.development:
+        verify_development()
     else:
         audit(args.compact_only)
