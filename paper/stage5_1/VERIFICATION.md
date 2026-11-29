@@ -2,6 +2,19 @@
 
 The review target is a provisional DTA 2027 short paper about the experienced decision value of traffic information. The scientific evidence remains pinned to accepted P5 commit 184dd1e350c696ae04fd0a9ab5c9481f436a7af4 and results ID 0aa0318a6a6a6ff60c1215e92cbe015a8ef313946c6ced2b43bbde3f4278a9d2.
 
+## Compilation and evidence verification
+
+| Check | Result |
+|---|---|
+| Manuscript build | Tectonic 0.16.9 with BibTeX 0.99d generated six A4 pages. Thirteen bibliography items, three main vector figures, one main table and the numbered equations resolved. The temporal figure is supplied as a fourth vector PDF in the supplement. |
+| Logs and layout | The final LaTeX and BibTeX logs contain no unresolved citations or references, missing figures, or overfull or underfull box diagnostics. Every page was rasterized and inspected for figure and caption legibility, clipping, equation layout and page breaks. Tectonic emitted a Windows Fontconfig notice and completed using bundled fonts with the selected OT1 encoding. |
+| Clean checkout | A fresh sparse clone of 0149872fb2db61cd3efcf332d16c3e6ff8e94b5c regenerated the three table files, verified all four vector inputs and rebuilt an identical PDF. The canonical LF checkout stayed clean before and after the rebuild. An earlier CRLF checkout also rebuilt an identical PDF and showed newline-only status changes after table regeneration. |
+| PDF digest | SHA-256 27aafe183fefc8b6548a283981b0aa8d9fcc5d699e1ba41145b7518684c055f7. The clean build used SOURCE_DATE_EPOCH 1795910000 and Tectonic deterministic mode with the cached bundle. |
+| Numerical checks | The checker subtracted recurring from disrupted benefit for each of the 20 draws and reproduced the +11.15 s interaction, [7.75, 14.55] interval and 20 positive draw values. It cross-checked arm decomposition, exploratory contrasts, method ordering, corridor means and SD ratio, and the two low-SOC denominators from the frozen CSVs. Headline values and the one-site interval were checked in the PDF text layer. |
+| Evidence preservation | The full 45-file P5 manifest passed in both the workspace and clean clone. All 43 frozen P4 Git blobs match across the lock, P4, P5 and P6. The paper copies match four P5 vector hashes. P6 generated zero confirmatory simulation runs. |
+
+The initial draft used seven pages. Adjusting float placement and retaining the timing figure in the supplement produced the six-page version. Author details were omitted for the independent review copy and require researcher input before any submission.
+
 ## Bibliography and literature check
 
 Checked on 29 November 2026. The 13 cited works have DOI records. The checks used publisher-deposited Crossref or DataCite metadata and the primary publisher records for the Dagstuhl proceedings, Zenodo dataset and SUMO citation. Issue year is used for the journal bibliography. Dastpak et al. is the 2024 volume record despite the DOI string containing 2023. The SUMO entry follows the simulator team's published reference and author order.

@@ -58,6 +58,10 @@ From the repository root with Python 3.11 or 3.12, verify the P5 suite and gener
     cd paper/stage5_1
     tectonic --keep-logs --keep-intermediates main.tex
 
+For the recorded deterministic build with Tectonic 0.16.9, set SOURCE_DATE_EPOCH to 1795910000 and add the options below. A first build may need access to the normal Tectonic package bundle. The clean-checkout test used canonical LF endings for generated TeX fragments.
+
+    tectonic -C -Z deterministic-mode --keep-logs --keep-intermediates main.tex
+
 The Python requirements for the full evidence environment are pinned in the repository. The P5 renderer regenerates the underlying figures from its compact data and may be run in a separate copy. The article takes the four original P5 vector files byte for byte. The accepted P5 results ID is 0aa0318a6a6a6ff60c1215e92cbe015a8ef313946c6ced2b43bbde3f4278a9d2. [P5 manifest](../../results/stage5_1/p5/results_manifest.json) · [Figure sources and renderer](../../results/stage5_1/p5/figures/README.md) · [Python requirements](../../pyproject.toml)
 
 ## Independent raw evidence access
