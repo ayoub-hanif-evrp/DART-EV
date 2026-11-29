@@ -19,11 +19,12 @@ def main():
     parser.add_argument("--scratch", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
-    args.scratch.mkdir(parents=True, exist_ok=False)
+    scratch = args.scratch.resolve()
+    scratch.mkdir(parents=True, exist_ok=False)
     config = Path("configs/stage5_1.yaml")
     selected = yaml.safe_load(config.read_text(encoding="utf-8"))
     options, vehicle = selected["integration"], selected["vehicle"]
-    specs, metadata = fixture_specs(args.scratch, options, vehicle["profile"])
+    specs, metadata = fixture_specs(scratch, options, vehicle["profile"])
     outcomes = {name: run(spec, options, vehicle, version=selected["version"], protocol_hash=sha_file(config))
                 for name,spec in specs.items()}
     result = _fixture_gate(specs, outcomes, options)
