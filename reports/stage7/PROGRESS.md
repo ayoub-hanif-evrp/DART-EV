@@ -6,7 +6,7 @@
 | G1 physical truth | Passed in the deterministic toy and six direct Casablanca low-SOC witnesses. Independent raw reconstruction passed. |
 | G2 design | Passed. Fresh U1 and U2 manipulation passed in 2/2 engineering draws each. The 24-route menu and two held-out origins are recorded. Training finished with 381 valid and three invalid replays. The initial grid qualified the 8%, 10%, 12% band. |
 | G3 qualification | Passed. Eight independent validation draws yielded 251 valid replays, three verified censors and two invalid teleports. Independent reconstruction confirmed the 8%, 10%, 12% band, CT-distance baseline, selected hyperparameters and disjoint seeds. 124 unit tests passed with one legacy opt-in skip. |
-| G4 sealed execution | The lock object has 960 planned R/U2 replays. Test control and probe execution await the committed registry and forecast issuance. |
+| G4 sealed execution | Lock commit 745b9219a2d9039d643c5a3ad27fd3738bd13202. Eighty no-probe controls completed. All 960 forecasts were hashed and independently sampled before outcome probes. The sealed R/U2 replay batch is starting. |
 | G5–G6 | Outcome audit, independent reproduction, final figures and evidence package follow sealed execution. |
 
 The new specification is PROMPT_07_DART_EV_SCIENTIFIC_EXTENSION.md. Prior locks, archived evidence and the manuscript are read-only inputs. Early tests hit a missing pytest scratch parent in the Windows workspace. The retry creates that parent before invoking the unmodified suite. Development used eight finite SUMO workers, R/U1 only. The pre-lock independent check found no seed overlap with the prior P4 registry. No test demand or evaluation event outcomes had been read at development qualification.
