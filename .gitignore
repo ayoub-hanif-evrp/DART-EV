@@ -140,3 +140,6 @@ results/stage5_1/raw/
 
 # Stage 7 retains simulator evidence locally.
 results/stage7/raw/
+
+# Stage 8 attempt ledgers and raw archives remain local.
+results/stage8/raw/
