@@ -125,8 +125,17 @@ def battery(directory):
            "terminal cumulative-balance discrepancy")
     ensure([float(trip.get("depart")),float(trip.get("arrival")),float(trip.get("routeLength"))]==
            [expected["depart_s"],expected["arrival_s"],expected["route_length_m"]],"route clocks or length mismatch")
-    ensure(sum(vid==ID for _,vid in events["arrive"])==1 and sum(vid==ID for _,vid in events["depart"])==1,
-           "probe event presence differs")
+    arrivals=[clock for clock,vid in events["arrive"] if vid==ID]
+    departures=[clock for clock,vid in events["depart"] if vid==ID]
+    ensure(len(arrivals)==len(departures)==1 and abs(arrivals[0]-expected["arrival_s"])<=1 and
+           abs(departures[0]-expected["depart_s"])<=1,
+           "probe event presence or clock differs")
+    spec=manifest["spec"]
+    ensure(expected["probe_effective"]["route"]==spec["edges"] and
+           trip.get("departLane").rsplit("_",1)[0]==spec["edges"][0] and
+           trip.get("arrivalLane").rsplit("_",1)[0]==spec["edges"][-1] and
+           ("expected_arrival_m" not in spec or abs(float(trip.get("arrivalPos"))-spec["expected_arrival_m"])<=.02),
+           "independent route and endpoint differs")
     return manifest,rows
 
 
@@ -375,6 +384,18 @@ def compare_results(lock, fitted, predictions, labels, published):
         elapsed = min(horizon,obs["request_to_arrival_s"]) if obs["peak_wh"]<=limit else horizon
         return [elapsed,elapsed]
 
+    def status(arrival, limit):
+        if arrival is None:
+            return ("abstained",False,False)
+        label=arrival["status"]
+        if label=="censored":
+            return (label,False,None)
+        if label!="valid":
+            return (label,None,None)
+        obs=arrival["physical"]
+        breach=obs["peak_wh"]>limit
+        return (label,obs["request_to_arrival_s"]<=horizon and not breach,breach)
+
     residuals = fitted["residuals"]
     shuffled = {name:np.random.default_rng(739105).permutation([p[1] for p in group]).tolist()
                 for name,group in residuals.items()}
@@ -383,6 +404,10 @@ def compare_results(lock, fitted, predictions, labels, published):
             limit = ev["capacity_wh"]*(soc-ev["reserve_soc"])
             actual = {p["route"]:bounds(arrivals[draw,arm,p["route"]],limit) for p in menu}
             oracle = [min(v[i] for v in actual.values()) for i in (0,1)]
+            candidates={p["route"]:arrivals[draw,arm,p["route"]] for p in menu}
+            feasible={route for route,outcome in candidates.items() if status(outcome,limit)[1] is True}
+            pairs=[(a,b) for a in actual for b in actual if route_info[a]["site"]!=route_info[b]["site"]]
+            pair_oracle=[min([max(actual[a][i],actual[b][i]) for a,b in pairs]+[horizon]) for i in range(2)]
             for policy,(traffic,energy,mode) in ref_policies.items():
                 qualifying=[]
                 cutoff=float(policy.rsplit("-",1)[1]) if policy.startswith("proposed-risk-") else guard
@@ -414,6 +439,17 @@ def compare_results(lock, fitted, predictions, labels, published):
                        f"decision disagreement {draw}/{arm}/{origin}/{soc}/{policy}")
                 regret=[max(0.,value[0]-oracle[1]),max(0.,value[1]-oracle[0])]
                 ensure(regret==comparator["regret_bounds"],"selected regret differs")
+                ensure(status(candidates.get(chosen),limit)==tuple(comparator[k] for k in
+                       ("status","safe_arrival","reserve_violation")),"selected physical status differs")
+                second_value=actual.get(second,[horizon,horizon])
+                pair_value=[max(a,b) for a,b in zip(value,second_value,strict=True)]
+                ensure(comparator["two_site_bounds"]==pair_value and comparator["two_site_oracle"]==pair_oracle and
+                       comparator["two_site_regret_bounds"]==[max(0.,pair_value[i]-pair_oracle[1-i]) for i in range(2)] and
+                       status(candidates.get(second),limit)[1:]==(comparator["second_safe"],comparator["second_violation"]),
+                       "two-site loss or status differs")
+                ensure(comparator["known_safe_routes"]==len(feasible) and
+                       comparator["known_safe_sites"]==len({route_info[route]["site"] for route in feasible}) and
+                       comparator["oracle_complete"]==all(lo==hi for lo,hi in actual.values()),"oracle coverage differs")
                 count+=1
                 if arm=="U2" and soc in fitted["band"] and policy in (fitted["baseline"],"proposed"):
                     rebuilt[draw,origin,soc][policy]=(chosen,value)
@@ -425,6 +461,8 @@ def compare_results(lock, fitted, predictions, labels, published):
     official = {row["draw"]:[row["lo"],row["hi"]] for row in primary["rows"]}
     ensure(by_draw.keys()==official.keys() and all(max(abs(a-b) for a,b in zip(val,official[key],strict=True))<1e-9
            for key,val in by_draw.items()),"draw estimates differ")
+    ensure(all(abs(bound-average([p[i] for p in by_draw.values()]))<1e-9 for i,bound in enumerate(primary["bounds"])),
+           "identified primary bounds differ")
     if all(a==b for a,b in by_draw.values()):
         samples=[val[0] for val in by_draw.values()]
         mu=average(samples)
@@ -451,6 +489,13 @@ def audit(compact_only=False):
     lock_payload={key:value for key,value in lock.items() if key!="lock_id"}
     lock_bytes=json.dumps(lock_payload,sort_keys=True,allow_nan=False,separators=(",",":")).encode("utf-8")
     ensure(hashlib.sha256(lock_bytes).hexdigest()==lock["lock_id"],"lock fingerprint differs")
+    for name,value in lock["source_hashes"].items():
+        normalized=Path(name).read_text(encoding="utf-8")
+        raw=json.dumps(normalized,sort_keys=True,allow_nan=False,separators=(",",":")).encode("utf-8")
+        ensure(hashlib.sha256(raw).hexdigest()==value,f"locked method source differs: {name}")
+    ensure(sha(RESULTS/"fitted.json")==lock["fit_sha256"] and
+           sha(RESULTS/"geometry-panel-v1.json")==lock["geometry_sha256"] and
+           sha(RESULTS/"preflight.json")==lock["input_hashes"]["preflight"],"pinned model, geometry or input differs")
     ensure(issued["lock_id"]==lock["lock_id"] and issued["results_sha256"]==sha(RESULTS/"predictions.json")
            and issued["controls_sha256"]==sha(RESULTS/"evaluation_controls.json"),
            "issued forecast seal differs")

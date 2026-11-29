@@ -146,7 +146,9 @@ def summary(rows):
     return {"requests":n,"known_loss":sum(r["bounds"][0]==r["bounds"][1] for r in rows),
             "loss_lower_s":average(r["bounds"][0] for r in rows),"loss_upper_s":average(r["bounds"][1] for r in rows),
             "safe_pct":percent(sum(r["safe_arrival"] is True for r in rows)/n),
+            "safe_upper_pct":percent(sum(r["safe_arrival"] is not False for r in rows)/n),
             "violation_all_pct":percent(sum(r["reserve_violation"] is True for r in rows)/n),
+            "violation_all_upper_pct":percent(sum(r["reserve_violation"] is not False for r in rows)/n),
             "violation_chosen_known_pct":percent(average(r["reserve_violation"] for r in rows if r["route"])),
             "chosen_reserve_known":sum(r["route"] is not None and r["reserve_violation"] is not None for r in rows),
             "abstain_pct":percent(average(r["status"]=="abstained" for r in rows)),
@@ -337,7 +339,10 @@ def pairs(geometry,cases,band):
                      "Share of pairs both corridor exposed":average(c for _,_,c in overlaps),
                      "Mean count of known feasible sites":average(r["known_safe_sites"] for r in sub),
                      "Two-site lower loss (s)":average(r["two_site_bounds"][0] for r in sub),
-                     "Two-site upper loss (s)":average(r["two_site_bounds"][1] for r in sub)})
+                     "Two-site upper loss (s)":average(r["two_site_bounds"][1] for r in sub),
+                     "Two-site oracle lower (s)":average(r["two_site_oracle"][0] for r in sub),
+                     "Two-site regret lower (s)":average(r["two_site_regret_bounds"][0] for r in sub),
+                     "Two-site regret upper (s)":average(r["two_site_regret_bounds"][1] for r in sub)})
     table("T08_two_site","Secondary two-site access and route overlap",
           "Separate fixed-route counterfactuals share draw demand and background observation. Co-failure uses chosen pairs with two observed safe/failure indicators. Route overlap uses directed external lengths. These quantities describe paired outcomes within this simulator panel.",rows)
     export(PLOT,"fig09_two_site_access",rows)

@@ -28,6 +28,8 @@ Geometry screening uses `stage7_run.py design`, `pilot`, `engineering` and `stag
 
 On a compact checkout, run `stage7_verify.py --compact-only` to reconstruct decisions and statistics. To check the frozen compact archive index, run `stage7_evidence.py verify` before regenerating artifacts in a scratch checkout. Clean reconstruction verifies the data-bearing tables, figure source and figure hashes and executes the six-process deterministic SUMO fixture. T09 includes run-specific reproduction details.
 
+The first clean reproduction produced identical physical and event metrics. Saved fixture state digests differed because the accepted original toy ran before the canonical state normalization was finalized. The independent normalized XML read found the same pre-decision structure. The numerical portability check compares measured fields and independently checks complete normalized state trees where the original raw fixture is available. The original and first clean attempts remain preserved.
+
 ## Raw files
 
 The compact bundle contains an archive manifest and an index of all published Stage 7 artifacts. The full raw simulator inputs, hashes, commands, events, traces, saved state observations and attempt records are local. On authorized access, verify the archive SHA-256 and member-index SHA-256 before extracting into an empty scratch directory. Each member path is relative to `results/stage7/raw/`. Use the member index to verify paths, sizes and individual SHA-256 digests. The independent verifier expects the raw paths beneath that directory. Keep the archive and prior raw evidence accessible until a verified independent copy exists. Full archive distribution requires authorization.

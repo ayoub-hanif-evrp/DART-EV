@@ -114,6 +114,11 @@ def joined_cases(predictions, labels, geometry, model, config, grid):
             winners = [key[2] for key,_,_ in menu if metrics_from_choice(
                 key, truth[key], budget, horizon)["safe_arrival"] is True]
             winning_sites = {index[key]["site"] for key in winners}
+            site_losses = defaultdict(list)
+            for route,bounds in observed.items():
+                site_losses[index[route]["site"]].append(bounds)
+            two_site_oracle = [sorted([min(row[n] for row in values) for values in site_losses.values()]
+                                      + [horizon,horizon])[1] for n in range(2)]
             for label, policy, threshold in registers:
                 ranked = []
                 forecast_risks = {}
@@ -134,13 +139,16 @@ def joined_cases(predictions, labels, geometry, model, config, grid):
                 case = metrics_from_choice(chosen, truth.get(chosen), budget, horizon)
                 other = metrics_from_choice(second, truth.get(second), budget, horizon)
                 first_range, second_range = case["bounds"],other["bounds"]
+                combined=[max(first_range[i],second_range[i]) for i in range(2)]
                 case |= {"draw":draw,"arm":arm,"origin":origin,"soc":soc,"policy":label,
                          "route":chosen[2] if chosen else None,"second":second[2] if second else None,
                          "risk":forecast_risks[chosen[2]] if chosen else None,"oracle":oracle, "oracle_complete":known,
                          "oracle_reachable":bool(winners),"known_safe_routes":len(winners),
                          "known_safe_sites":len(winning_sites), "menu_size":len(menu),
                          "regret_bounds":[max(0.,first_range[0]-oracle[1]),max(0.,first_range[1]-oracle[0])],
-                         "two_site_bounds":[max(first_range[i],second_range[i]) for i in range(2)],
+                         "two_site_bounds":combined, "two_site_oracle":two_site_oracle,
+                         "two_site_regret_bounds":[max(0.,combined[0]-two_site_oracle[1]),
+                                                   max(0.,combined[1]-two_site_oracle[0])],
                          "second_safe":other["safe_arrival"],"second_violation":other["reserve_violation"]}
                 decisions.append(case)
     return decisions,candidate_evidence

@@ -10,7 +10,7 @@ from dart_ev.stage7.decision import (
 )
 from dart_ev.stage7.energy import Tick, account, first_crossing, read_trace, reconcile
 from dart_ev.stage7.models import causal_view, profile_cost, route_times
-from dart_ev.stage7.runner import state_structure
+from dart_ev.stage7.runner import adjudicate, state_structure
 
 
 def tick(t, gross, regen, cap, signed):
@@ -69,6 +69,14 @@ def test_end_of_horizon_and_missing_distinguished():
     trip={"status":"valid","physical":{"peak_wh":10,"request_to_arrival_s":111}}
     assert access_bounds(trip,10,1800) == (111,111)
     assert access_bounds(trip,9,1800) == (1800,1800)
+
+
+def test_pending_censor_and_probe_teleport_have_distinct_statuses(tmp_path):
+    events={key:[] for key in ("depart","arrive","teleport_start","teleport_end")}
+    pending={"on_network":False,"pending":True}
+    assert adjudicate(tmp_path,{}, {},{},.6,None,None,events,pending)["status"]=="censored"
+    events["teleport_start"].append((5,"s7-probe"))
+    assert adjudicate(tmp_path,{}, {},{},.6,2,None,events,pending)["status"]=="invalid"
 
 
 def test_holdout_view_rejects_future_columns_and_future_horizon():

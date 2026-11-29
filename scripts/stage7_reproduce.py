@@ -9,7 +9,15 @@ import sys
 from datetime import UTC, datetime
 from uuid import uuid4
 
+from stage7_verify import member, physical_snapshot, tree
+
 from dart_ev.stage7.common import OUTPUT, ROOT, read, require, save, sha
+
+
+def portable_physics(value):
+    if isinstance(value,dict):
+        return {key:portable_physics(item) for key,item in value.items() if key!="state_hashes"}
+    return value
 
 
 def main():
@@ -41,11 +49,22 @@ def main():
     run([sys.executable,"scripts/stage7_run.py","toy"],root,environment)
     observed=read(output/"toy_physics.json")
     numeric_fields=("reference","low_soc","critical_soc","short","censored","stopped_wh","steady_wh")
-    require(all(observed[field]==expected[field] for field in numeric_fields),
+    require(all(portable_physics(observed[field])==portable_physics(expected[field]) for field in numeric_fields),
             "clean SUMO fixture metrics differ from frozen raw measurements")
+    raw_checks=None
+    original_raw=OUTPUT/"raw"/expected["raw_relative"]
+    new_raw=output/"raw"/observed["raw_relative"]
+    if original_raw.is_dir():
+        names=("control","reference","safe","unsafe","censored","short")
+        for name in names:
+            a,b=(parent/name for parent in (original_raw,new_raw))
+            normalized=[physical_snapshot(tree(member(p,read(p/"manifest.json"),"state-10.xml.gz"))) for p in (a,b)]
+            require(normalized[0]==normalized[1],f"clean raw pre-decision state differs: {name}")
+        raw_checks=len(names)
     result={"status":"PASS","commit":revision,"checkout":str(root),"utc":datetime.now(UTC).isoformat(),
             "fresh_sumo_runs":observed["sumo_processes"],"toy_peak_wh":observed["reference"]["peak_wh"],
-            "toy_unsafe_crossing_s":observed["low_soc"]["unsafe"]["crossing_s"],"commands":commands}
+            "toy_unsafe_crossing_s":observed["low_soc"]["unsafe"]["crossing_s"],
+            "normalized_raw_states_compared":raw_checks,"commands":commands}
     if not args.engineering_only:
         original_fig=read(output/"figures/figure_hashes.json")
         original={p.relative_to(root).as_posix():sha(p) for sub in ("tables","figure_data")

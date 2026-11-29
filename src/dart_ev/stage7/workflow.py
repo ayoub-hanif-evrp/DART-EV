@@ -19,6 +19,7 @@ from dart_ev.stage7.common import (
     RAW,
     ROOT,
     digest,
+    load_sumo,
     read,
     require,
     save,
@@ -377,8 +378,10 @@ def git(*args):
 
 def code_paths():
     stage = ("src/dart_ev/stage7","scripts","tests")
-    return [CONFIG,*sorted(p for group in stage for p in (ROOT/group).glob("*.py")
-                           if group==stage[0] or "stage7" in p.name)]
+    protocol=[ROOT/"prompts/PROMPT_07_DART_EV_SCIENTIFIC_EXTENSION.md",
+              ROOT/"reports/stage7/PROTOCOL.md",ROOT/"reports/stage7/EXECUTION_AND_STATISTICS.md"]
+    return [CONFIG,*protocol,*sorted(p for group in stage for p in (ROOT/group).glob("*.py")
+                                    if group==stage[0] or "stage7" in p.name)]
 
 
 def code_hash(path):
@@ -393,19 +396,24 @@ def lock(geometry,config):
     files = code_paths()
     for file in files:
         relative=file.relative_to(ROOT).as_posix()
-        require(file.read_text(encoding="utf-8") == git("show",f"HEAD:{relative}")+"\n",
+        committed=subprocess.check_output(["git","show",f"HEAD:{relative}"],cwd=ROOT).decode("utf-8")
+        require(file.read_text(encoding="utf-8") == committed.replace("\r\n","\n"),
                 f"lock requires committed source bytes: {relative}")
     all_draws = draw_plan(config["experiment"])
     test = [prepare_demand(geometry,row,config["experiment"]["jitter_s"]) for row in all_draws if row["split"]=="test"]
     require(len(test)==config["experiment"]["test_draws"] and all(row["draw"] not in fitted["fit_draws"] for row in test),
             "evaluation split membership differs")
     plan = [(row["draw"],arm,route["route"]) for row in test for arm in EVAL_ARMS for route in geometry["routes"]]
+    inherited=read(OUTPUT/"preflight.json")
+    require(sha(load_sumo())==inherited["sumo"]["sha256"],"SUMO executable differs from inherited preflight")
     payload = {"utc":datetime.now(UTC).isoformat(),"code_commit":git("rev-parse","HEAD"),
                "source_hashes":{p.relative_to(ROOT).as_posix():code_hash(p) for p in files},
                "geometry_sha256":sha(OUTPUT/"geometry-panel-v1.json"),"fit_sha256":sha(OUTPUT/"fitted.json"),
                "development_hashes":{name:sha(OUTPUT/name) for name in (
                    "training.json","validation.json","validation_forecasts.json","validation_decisions.json","history_bank.json",
                    "soc_screen.json","development_diagnostics.json")},
+               "input_hashes":{"sumo":inherited["sumo"]["sha256"],"casablanca":geometry["network_sha256"],
+                               "source_demands":geometry["demand_sha256"],"preflight":sha(OUTPUT/"preflight.json")},
                "allocations":fitted["allocation"],"seeds":all_draws,"test":test,"arms":list(EVAL_ARMS),
                "plan":plan,"band":fitted["band"],"baseline":fitted["baseline"],"config":config,
                "features":{"traffic":"stopped control rows and distinct historical fitted draws",
@@ -426,6 +434,8 @@ def require_lock(config):
     require(registered["config"]==config,"configuration differs from the lock")
     require(registered["geometry_sha256"]==sha(OUTPUT/"geometry-panel-v1.json")
             and registered["fit_sha256"]==sha(OUTPUT/"fitted.json"),"geometry or fitted artifact changed")
+    require(sha(load_sumo())==registered["input_hashes"]["sumo"] and
+            sha(OUTPUT/"preflight.json")==registered["input_hashes"]["preflight"],"pinned execution inputs changed")
     for name,value in registered["development_hashes"].items():
         require(sha(OUTPUT/name)==value,f"development evidence differs from evaluation lock: {name}")
     for name,value in registered["source_hashes"].items():
