@@ -1,0 +1,5675 @@
+{
+  "common_H_T_fallback": {
+    "all_feasible_bounds_s": [
+      10.105,
+      10.105
+    ],
+    "arm_counts": {
+      "R_complete": 100,
+      "R_feasible": 100,
+      "U_complete": 100,
+      "U_feasible": 100
+    },
+    "arm_coverage": {
+      "R": 1.0,
+      "U": 1.0
+    },
+    "by_draw": {
+      "test01": {
+        "bounds_s": [
+          20.7,
+          20.7
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 20.7,
+        "selected_s": 20.7
+      },
+      "test02": {
+        "bounds_s": [
+          17.3,
+          17.3
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 17.3,
+        "selected_s": 17.3
+      },
+      "test03": {
+        "bounds_s": [
+          2.3,
+          2.3
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 2.3,
+        "selected_s": 2.3
+      },
+      "test04": {
+        "bounds_s": [
+          11.3,
+          11.3
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 11.3,
+        "selected_s": 11.3
+      },
+      "test05": {
+        "bounds_s": [
+          7.7,
+          7.7
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 7.7,
+        "selected_s": 7.7
+      },
+      "test06": {
+        "bounds_s": [
+          11.4,
+          11.4
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 11.4,
+        "selected_s": 11.4
+      },
+      "test07": {
+        "bounds_s": [
+          10.6,
+          10.6
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 10.6,
+        "selected_s": 10.6
+      },
+      "test08": {
+        "bounds_s": [
+          2.1,
+          2.1
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 2.1,
+        "selected_s": 2.1
+      },
+      "test09": {
+        "bounds_s": [
+          10.1,
+          10.1
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 10.1,
+        "selected_s": 10.1
+      },
+      "test10": {
+        "bounds_s": [
+          6.3,
+          6.3
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 6.3,
+        "selected_s": 6.3
+      },
+      "test11": {
+        "bounds_s": [
+          10.6,
+          10.6
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 10.6,
+        "selected_s": 10.6
+      },
+      "test12": {
+        "bounds_s": [
+          12.8,
+          12.8
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 12.8,
+        "selected_s": 12.8
+      },
+      "test13": {
+        "bounds_s": [
+          17.1,
+          17.1
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 17.1,
+        "selected_s": 17.1
+      },
+      "test14": {
+        "bounds_s": [
+          10.5,
+          10.5
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 10.5,
+        "selected_s": 10.5
+      },
+      "test15": {
+        "bounds_s": [
+          2.5,
+          2.5
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 2.5,
+        "selected_s": 2.5
+      },
+      "test16": {
+        "bounds_s": [
+          4.2,
+          4.2
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 4.2,
+        "selected_s": 4.2
+      },
+      "test17": {
+        "bounds_s": [
+          17.0,
+          17.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 17.0,
+        "selected_s": 17.0
+      },
+      "test18": {
+        "bounds_s": [
+          11.8,
+          11.8
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 11.8,
+        "selected_s": 11.8
+      },
+      "test19": {
+        "bounds_s": [
+          10.4,
+          10.4
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 10.4,
+        "selected_s": 10.4
+      },
+      "test20": {
+        "bounds_s": [
+          5.4,
+          5.4
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 5.4,
+        "selected_s": 5.4
+      }
+    },
+    "complete_oracle_cases": 100,
+    "feasible_paired_cases": 100,
+    "full_grid_draws": [
+      "test01",
+      "test02",
+      "test03",
+      "test04",
+      "test05",
+      "test06",
+      "test07",
+      "test08",
+      "test09",
+      "test10",
+      "test11",
+      "test12",
+      "test13",
+      "test14",
+      "test15",
+      "test16",
+      "test17",
+      "test18",
+      "test19",
+      "test20"
+    ],
+    "known_selected_cases": 100,
+    "minimum_coverage_passed": true,
+    "planned_cases": 100,
+    "primary_interval": {
+      "all_draws_present": true,
+      "available_draws_only_t95_s": null,
+      "bootstrap95_s": [
+        7.86,
+        12.415000000000001
+      ],
+      "bootstrap_draws_per_resample": 20,
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 524001,
+      "degrees_of_freedom": 19,
+      "draw_values_s": {
+        "test01": 20.7,
+        "test02": 17.3,
+        "test03": 2.3,
+        "test04": 11.3,
+        "test05": 7.7,
+        "test06": 11.4,
+        "test07": 10.6,
+        "test08": 2.1,
+        "test09": 10.1,
+        "test10": 6.3,
+        "test11": 10.6,
+        "test12": 12.8,
+        "test13": 17.1,
+        "test14": 10.5,
+        "test15": 2.5,
+        "test16": 4.2,
+        "test17": 17.0,
+        "test18": 11.8,
+        "test19": 10.4,
+        "test20": 5.4
+      },
+      "mean_s": 10.105,
+      "planned_draws": 20,
+      "point_draws": 20,
+      "sd_s": 5.304265909822514,
+      "t95_s": [
+        7.622527138721056,
+        12.587472861278945
+      ]
+    },
+    "primitive_interactions": {
+      "A": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          14.51,
+          23.85
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": 41.4,
+          "test02": 34.6,
+          "test03": 4.6,
+          "test04": 22.6,
+          "test05": 15.4,
+          "test06": 22.8,
+          "test07": 17.0,
+          "test08": 4.2,
+          "test09": 20.2,
+          "test10": 12.6,
+          "test11": 21.2,
+          "test12": 19.4,
+          "test13": 34.2,
+          "test14": 21.0,
+          "test15": 5.0,
+          "test16": 8.4,
+          "test17": 34.0,
+          "test18": 23.6,
+          "test19": 13.6,
+          "test20": 5.4
+        },
+        "mean_s": 19.06,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 10.922906881267556,
+        "t95_s": [
+          13.947922219583619,
+          24.17207778041638
+        ]
+      },
+      "T": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          0.21000000000000002,
+          2.29
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": 0.0,
+          "test02": 0.0,
+          "test03": 0.0,
+          "test04": 0.0,
+          "test05": 0.0,
+          "test06": 0.0,
+          "test07": 4.2,
+          "test08": 0.0,
+          "test09": 0.0,
+          "test10": 0.0,
+          "test11": 0.0,
+          "test12": 6.2,
+          "test13": 0.0,
+          "test14": 0.0,
+          "test15": 0.0,
+          "test16": 0.0,
+          "test17": 0.0,
+          "test18": 0.0,
+          "test19": 7.2,
+          "test20": 5.4
+        },
+        "mean_s": 1.1500000000000001,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 2.4130129670077136,
+        "t95_s": [
+          0.02067516856234075,
+          2.2793248314376595
+        ]
+      },
+      "T_minus_A": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          -22.98,
+          -13.01
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": -41.4,
+          "test02": -34.6,
+          "test03": -4.6,
+          "test04": -22.6,
+          "test05": -15.4,
+          "test06": -22.8,
+          "test07": -12.8,
+          "test08": -4.2,
+          "test09": -20.2,
+          "test10": -12.6,
+          "test11": -21.2,
+          "test12": -13.2,
+          "test13": -34.2,
+          "test14": -21.0,
+          "test15": -5.0,
+          "test16": -8.4,
+          "test17": -34.0,
+          "test18": -23.6,
+          "test19": -6.4,
+          "test20": 0.0
+        },
+        "mean_s": -17.91,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 11.735591389578879,
+        "t95_s": [
+          -23.40242583818036,
+          -12.41757416181964
+        ]
+      }
+    },
+    "selected_only_interval": {
+      "all_draws_present": true,
+      "available_draws_only_t95_s": null,
+      "bootstrap95_s": [
+        7.86,
+        12.415000000000001
+      ],
+      "bootstrap_draws_per_resample": 20,
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 524001,
+      "degrees_of_freedom": 19,
+      "draw_values_s": {
+        "test01": 20.7,
+        "test02": 17.3,
+        "test03": 2.3,
+        "test04": 11.3,
+        "test05": 7.7,
+        "test06": 11.4,
+        "test07": 10.6,
+        "test08": 2.1,
+        "test09": 10.1,
+        "test10": 6.3,
+        "test11": 10.6,
+        "test12": 12.8,
+        "test13": 17.1,
+        "test14": 10.5,
+        "test15": 2.5,
+        "test16": 4.2,
+        "test17": 17.0,
+        "test18": 11.8,
+        "test19": 10.4,
+        "test20": 5.4
+      },
+      "mean_s": 10.105,
+      "planned_draws": 20,
+      "point_draws": 20,
+      "sd_s": 5.304265909822514,
+      "t95_s": [
+        7.622527138721056,
+        12.587472861278945
+      ]
+    },
+    "status": "COMPLETE_POINT_INFERENCE"
+  },
+  "external_soc10": {
+    "all_feasible_bounds_s": [
+      11.15,
+      11.15
+    ],
+    "arm_counts": {
+      "R_complete": 100,
+      "R_feasible": 100,
+      "U_complete": 100,
+      "U_feasible": 100
+    },
+    "arm_coverage": {
+      "R": 1.0,
+      "U": 1.0
+    },
+    "by_draw": {
+      "test01": {
+        "bounds_s": [
+          25.0,
+          25.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 25.0,
+        "selected_s": 25.0
+      },
+      "test02": {
+        "bounds_s": [
+          20.5,
+          20.5
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 20.5,
+        "selected_s": 20.5
+      },
+      "test03": {
+        "bounds_s": [
+          2.3,
+          2.3
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 2.3,
+        "selected_s": 2.3
+      },
+      "test04": {
+        "bounds_s": [
+          6.6,
+          6.6
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 6.6,
+        "selected_s": 6.6
+      },
+      "test05": {
+        "bounds_s": [
+          1.7,
+          1.7
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 1.7,
+        "selected_s": 1.7
+      },
+      "test06": {
+        "bounds_s": [
+          11.4,
+          11.4
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 11.4,
+        "selected_s": 11.4
+      },
+      "test07": {
+        "bounds_s": [
+          10.6,
+          10.6
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 10.6,
+        "selected_s": 10.6
+      },
+      "test08": {
+        "bounds_s": [
+          11.9,
+          11.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 11.9,
+        "selected_s": 11.9
+      },
+      "test09": {
+        "bounds_s": [
+          4.9,
+          4.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 4.9,
+        "selected_s": 4.9
+      },
+      "test10": {
+        "bounds_s": [
+          7.2,
+          7.2
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 7.2,
+        "selected_s": 7.2
+      },
+      "test11": {
+        "bounds_s": [
+          10.6,
+          10.6
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 10.6,
+        "selected_s": 10.6
+      },
+      "test12": {
+        "bounds_s": [
+          12.8,
+          12.8
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 12.8,
+        "selected_s": 12.8
+      },
+      "test13": {
+        "bounds_s": [
+          25.9,
+          25.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 25.9,
+        "selected_s": 25.9
+      },
+      "test14": {
+        "bounds_s": [
+          10.5,
+          10.5
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 10.5,
+        "selected_s": 10.5
+      },
+      "test15": {
+        "bounds_s": [
+          2.5,
+          2.5
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 2.5,
+        "selected_s": 2.5
+      },
+      "test16": {
+        "bounds_s": [
+          4.2,
+          4.2
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 4.2,
+        "selected_s": 4.2
+      },
+      "test17": {
+        "bounds_s": [
+          17.0,
+          17.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 17.0,
+        "selected_s": 17.0
+      },
+      "test18": {
+        "bounds_s": [
+          12.9,
+          12.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 12.9,
+        "selected_s": 12.9
+      },
+      "test19": {
+        "bounds_s": [
+          19.1,
+          19.1
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 19.1,
+        "selected_s": 19.1
+      },
+      "test20": {
+        "bounds_s": [
+          5.4,
+          5.4
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 5.4,
+        "selected_s": 5.4
+      }
+    },
+    "complete_oracle_cases": 100,
+    "feasible_paired_cases": 100,
+    "full_grid_draws": [
+      "test01",
+      "test02",
+      "test03",
+      "test04",
+      "test05",
+      "test06",
+      "test07",
+      "test08",
+      "test09",
+      "test10",
+      "test11",
+      "test12",
+      "test13",
+      "test14",
+      "test15",
+      "test16",
+      "test17",
+      "test18",
+      "test19",
+      "test20"
+    ],
+    "known_selected_cases": 100,
+    "minimum_coverage_passed": true,
+    "planned_cases": 100,
+    "primary_interval": {
+      "all_draws_present": true,
+      "available_draws_only_t95_s": null,
+      "bootstrap95_s": [
+        8.14,
+        14.34
+      ],
+      "bootstrap_draws_per_resample": 20,
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 524001,
+      "degrees_of_freedom": 19,
+      "draw_values_s": {
+        "test01": 25.0,
+        "test02": 20.5,
+        "test03": 2.3,
+        "test04": 6.6,
+        "test05": 1.7,
+        "test06": 11.4,
+        "test07": 10.6,
+        "test08": 11.9,
+        "test09": 4.9,
+        "test10": 7.2,
+        "test11": 10.6,
+        "test12": 12.8,
+        "test13": 25.9,
+        "test14": 10.5,
+        "test15": 2.5,
+        "test16": 4.2,
+        "test17": 17.0,
+        "test18": 12.9,
+        "test19": 19.1,
+        "test20": 5.4
+      },
+      "mean_s": 11.15,
+      "planned_draws": 20,
+      "point_draws": 20,
+      "sd_s": 7.257845120245656,
+      "t95_s": [
+        7.753223924160594,
+        14.546776075839407
+      ]
+    },
+    "primitive_interactions": {
+      "A": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          12.88,
+          22.45
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": 41.4,
+          "test02": 34.6,
+          "test03": 4.6,
+          "test04": 13.2,
+          "test05": 3.4,
+          "test06": 22.8,
+          "test07": 17.0,
+          "test08": 15.2,
+          "test09": 9.8,
+          "test10": 12.6,
+          "test11": 21.2,
+          "test12": 19.4,
+          "test13": 34.2,
+          "test14": 21.0,
+          "test15": 5.0,
+          "test16": 8.4,
+          "test17": 34.0,
+          "test18": 13.0,
+          "test19": 13.6,
+          "test20": 5.4
+        },
+        "mean_s": 17.49,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 11.158848271073593,
+        "t95_s": [
+          12.267498250083658,
+          22.71250174991634
+        ]
+      },
+      "T": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          2.1,
+          7.95
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": 8.6,
+          "test02": 6.4,
+          "test03": 0.0,
+          "test04": 0.0,
+          "test05": 0.0,
+          "test06": 0.0,
+          "test07": 4.2,
+          "test08": 8.6,
+          "test09": 0.0,
+          "test10": 1.8,
+          "test11": 0.0,
+          "test12": 6.2,
+          "test13": 17.6,
+          "test14": 0.0,
+          "test15": 0.0,
+          "test16": 0.0,
+          "test17": 0.0,
+          "test18": 12.8,
+          "test19": 24.6,
+          "test20": 5.4
+        },
+        "mean_s": 4.8100000000000005,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 6.857182174072748,
+        "t95_s": [
+          1.6007399550881591,
+          8.019260044911842
+        ]
+      },
+      "T_minus_A": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          -17.63,
+          -7.68
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": -32.8,
+          "test02": -28.2,
+          "test03": -4.6,
+          "test04": -13.2,
+          "test05": -3.4,
+          "test06": -22.8,
+          "test07": -12.8,
+          "test08": -6.6,
+          "test09": -9.8,
+          "test10": -10.8,
+          "test11": -21.2,
+          "test12": -13.2,
+          "test13": -16.6,
+          "test14": -21.0,
+          "test15": -5.0,
+          "test16": -8.4,
+          "test17": -34.0,
+          "test18": -0.2,
+          "test19": 11.0,
+          "test20": 0.0
+        },
+        "mean_s": -12.68,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 11.50549525455691,
+        "t95_s": [
+          -18.064737532128536,
+          -7.295262467871463
+        ]
+      }
+    },
+    "selected_only_interval": {
+      "all_draws_present": true,
+      "available_draws_only_t95_s": null,
+      "bootstrap95_s": [
+        8.14,
+        14.34
+      ],
+      "bootstrap_draws_per_resample": 20,
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 524001,
+      "degrees_of_freedom": 19,
+      "draw_values_s": {
+        "test01": 25.0,
+        "test02": 20.5,
+        "test03": 2.3,
+        "test04": 6.6,
+        "test05": 1.7,
+        "test06": 11.4,
+        "test07": 10.6,
+        "test08": 11.9,
+        "test09": 4.9,
+        "test10": 7.2,
+        "test11": 10.6,
+        "test12": 12.8,
+        "test13": 25.9,
+        "test14": 10.5,
+        "test15": 2.5,
+        "test16": 4.2,
+        "test17": 17.0,
+        "test18": 12.9,
+        "test19": 19.1,
+        "test20": 5.4
+      },
+      "mean_s": 11.15,
+      "planned_draws": 20,
+      "point_draws": 20,
+      "sd_s": 7.257845120245656,
+      "t95_s": [
+        7.753223924160594,
+        14.546776075839407
+      ]
+    },
+    "status": "COMPLETE_POINT_INFERENCE"
+  },
+  "external_soc15": {
+    "all_feasible_bounds_s": [
+      11.15,
+      11.15
+    ],
+    "arm_counts": {
+      "R_complete": 100,
+      "R_feasible": 100,
+      "U_complete": 100,
+      "U_feasible": 100
+    },
+    "arm_coverage": {
+      "R": 1.0,
+      "U": 1.0
+    },
+    "by_draw": {
+      "test01": {
+        "bounds_s": [
+          25.0,
+          25.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 25.0,
+        "selected_s": 25.0
+      },
+      "test02": {
+        "bounds_s": [
+          20.5,
+          20.5
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 20.5,
+        "selected_s": 20.5
+      },
+      "test03": {
+        "bounds_s": [
+          2.3,
+          2.3
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 2.3,
+        "selected_s": 2.3
+      },
+      "test04": {
+        "bounds_s": [
+          6.6,
+          6.6
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 6.6,
+        "selected_s": 6.6
+      },
+      "test05": {
+        "bounds_s": [
+          1.7,
+          1.7
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 1.7,
+        "selected_s": 1.7
+      },
+      "test06": {
+        "bounds_s": [
+          11.4,
+          11.4
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 11.4,
+        "selected_s": 11.4
+      },
+      "test07": {
+        "bounds_s": [
+          10.6,
+          10.6
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 10.6,
+        "selected_s": 10.6
+      },
+      "test08": {
+        "bounds_s": [
+          11.9,
+          11.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 11.9,
+        "selected_s": 11.9
+      },
+      "test09": {
+        "bounds_s": [
+          4.9,
+          4.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 4.9,
+        "selected_s": 4.9
+      },
+      "test10": {
+        "bounds_s": [
+          7.2,
+          7.2
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 7.2,
+        "selected_s": 7.2
+      },
+      "test11": {
+        "bounds_s": [
+          10.6,
+          10.6
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 10.6,
+        "selected_s": 10.6
+      },
+      "test12": {
+        "bounds_s": [
+          12.8,
+          12.8
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 12.8,
+        "selected_s": 12.8
+      },
+      "test13": {
+        "bounds_s": [
+          25.9,
+          25.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 25.9,
+        "selected_s": 25.9
+      },
+      "test14": {
+        "bounds_s": [
+          10.5,
+          10.5
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 10.5,
+        "selected_s": 10.5
+      },
+      "test15": {
+        "bounds_s": [
+          2.5,
+          2.5
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 2.5,
+        "selected_s": 2.5
+      },
+      "test16": {
+        "bounds_s": [
+          4.2,
+          4.2
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 4.2,
+        "selected_s": 4.2
+      },
+      "test17": {
+        "bounds_s": [
+          17.0,
+          17.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 17.0,
+        "selected_s": 17.0
+      },
+      "test18": {
+        "bounds_s": [
+          12.9,
+          12.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 12.9,
+        "selected_s": 12.9
+      },
+      "test19": {
+        "bounds_s": [
+          19.1,
+          19.1
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 19.1,
+        "selected_s": 19.1
+      },
+      "test20": {
+        "bounds_s": [
+          5.4,
+          5.4
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 5.4,
+        "selected_s": 5.4
+      }
+    },
+    "complete_oracle_cases": 100,
+    "feasible_paired_cases": 100,
+    "full_grid_draws": [
+      "test01",
+      "test02",
+      "test03",
+      "test04",
+      "test05",
+      "test06",
+      "test07",
+      "test08",
+      "test09",
+      "test10",
+      "test11",
+      "test12",
+      "test13",
+      "test14",
+      "test15",
+      "test16",
+      "test17",
+      "test18",
+      "test19",
+      "test20"
+    ],
+    "known_selected_cases": 100,
+    "minimum_coverage_passed": true,
+    "planned_cases": 100,
+    "primary_interval": {
+      "all_draws_present": true,
+      "available_draws_only_t95_s": null,
+      "bootstrap95_s": [
+        8.14,
+        14.34
+      ],
+      "bootstrap_draws_per_resample": 20,
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 524001,
+      "degrees_of_freedom": 19,
+      "draw_values_s": {
+        "test01": 25.0,
+        "test02": 20.5,
+        "test03": 2.3,
+        "test04": 6.6,
+        "test05": 1.7,
+        "test06": 11.4,
+        "test07": 10.6,
+        "test08": 11.9,
+        "test09": 4.9,
+        "test10": 7.2,
+        "test11": 10.6,
+        "test12": 12.8,
+        "test13": 25.9,
+        "test14": 10.5,
+        "test15": 2.5,
+        "test16": 4.2,
+        "test17": 17.0,
+        "test18": 12.9,
+        "test19": 19.1,
+        "test20": 5.4
+      },
+      "mean_s": 11.15,
+      "planned_draws": 20,
+      "point_draws": 20,
+      "sd_s": 7.257845120245656,
+      "t95_s": [
+        7.753223924160594,
+        14.546776075839407
+      ]
+    },
+    "primitive_interactions": {
+      "A": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          12.88,
+          22.45
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": 41.4,
+          "test02": 34.6,
+          "test03": 4.6,
+          "test04": 13.2,
+          "test05": 3.4,
+          "test06": 22.8,
+          "test07": 17.0,
+          "test08": 15.2,
+          "test09": 9.8,
+          "test10": 12.6,
+          "test11": 21.2,
+          "test12": 19.4,
+          "test13": 34.2,
+          "test14": 21.0,
+          "test15": 5.0,
+          "test16": 8.4,
+          "test17": 34.0,
+          "test18": 13.0,
+          "test19": 13.6,
+          "test20": 5.4
+        },
+        "mean_s": 17.49,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 11.158848271073593,
+        "t95_s": [
+          12.267498250083658,
+          22.71250174991634
+        ]
+      },
+      "T": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          2.1,
+          7.95
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": 8.6,
+          "test02": 6.4,
+          "test03": 0.0,
+          "test04": 0.0,
+          "test05": 0.0,
+          "test06": 0.0,
+          "test07": 4.2,
+          "test08": 8.6,
+          "test09": 0.0,
+          "test10": 1.8,
+          "test11": 0.0,
+          "test12": 6.2,
+          "test13": 17.6,
+          "test14": 0.0,
+          "test15": 0.0,
+          "test16": 0.0,
+          "test17": 0.0,
+          "test18": 12.8,
+          "test19": 24.6,
+          "test20": 5.4
+        },
+        "mean_s": 4.8100000000000005,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 6.857182174072748,
+        "t95_s": [
+          1.6007399550881591,
+          8.019260044911842
+        ]
+      },
+      "T_minus_A": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          -17.63,
+          -7.68
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": -32.8,
+          "test02": -28.2,
+          "test03": -4.6,
+          "test04": -13.2,
+          "test05": -3.4,
+          "test06": -22.8,
+          "test07": -12.8,
+          "test08": -6.6,
+          "test09": -9.8,
+          "test10": -10.8,
+          "test11": -21.2,
+          "test12": -13.2,
+          "test13": -16.6,
+          "test14": -21.0,
+          "test15": -5.0,
+          "test16": -8.4,
+          "test17": -34.0,
+          "test18": -0.2,
+          "test19": 11.0,
+          "test20": 0.0
+        },
+        "mean_s": -12.68,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 11.50549525455691,
+        "t95_s": [
+          -18.064737532128536,
+          -7.295262467871463
+        ]
+      }
+    },
+    "selected_only_interval": {
+      "all_draws_present": true,
+      "available_draws_only_t95_s": null,
+      "bootstrap95_s": [
+        8.14,
+        14.34
+      ],
+      "bootstrap_draws_per_resample": 20,
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 524001,
+      "degrees_of_freedom": 19,
+      "draw_values_s": {
+        "test01": 25.0,
+        "test02": 20.5,
+        "test03": 2.3,
+        "test04": 6.6,
+        "test05": 1.7,
+        "test06": 11.4,
+        "test07": 10.6,
+        "test08": 11.9,
+        "test09": 4.9,
+        "test10": 7.2,
+        "test11": 10.6,
+        "test12": 12.8,
+        "test13": 25.9,
+        "test14": 10.5,
+        "test15": 2.5,
+        "test16": 4.2,
+        "test17": 17.0,
+        "test18": 12.9,
+        "test19": 19.1,
+        "test20": 5.4
+      },
+      "mean_s": 11.15,
+      "planned_draws": 20,
+      "point_draws": 20,
+      "sd_s": 7.257845120245656,
+      "t95_s": [
+        7.753223924160594,
+        14.546776075839407
+      ]
+    },
+    "status": "COMPLETE_POINT_INFERENCE"
+  },
+  "external_soc30": {
+    "all_feasible_bounds_s": [
+      11.15,
+      11.15
+    ],
+    "arm_counts": {
+      "R_complete": 100,
+      "R_feasible": 100,
+      "U_complete": 100,
+      "U_feasible": 100
+    },
+    "arm_coverage": {
+      "R": 1.0,
+      "U": 1.0
+    },
+    "by_draw": {
+      "test01": {
+        "bounds_s": [
+          25.0,
+          25.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 25.0,
+        "selected_s": 25.0
+      },
+      "test02": {
+        "bounds_s": [
+          20.5,
+          20.5
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 20.5,
+        "selected_s": 20.5
+      },
+      "test03": {
+        "bounds_s": [
+          2.3,
+          2.3
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 2.3,
+        "selected_s": 2.3
+      },
+      "test04": {
+        "bounds_s": [
+          6.6,
+          6.6
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 6.6,
+        "selected_s": 6.6
+      },
+      "test05": {
+        "bounds_s": [
+          1.7,
+          1.7
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 1.7,
+        "selected_s": 1.7
+      },
+      "test06": {
+        "bounds_s": [
+          11.4,
+          11.4
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 11.4,
+        "selected_s": 11.4
+      },
+      "test07": {
+        "bounds_s": [
+          10.6,
+          10.6
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 10.6,
+        "selected_s": 10.6
+      },
+      "test08": {
+        "bounds_s": [
+          11.9,
+          11.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 11.9,
+        "selected_s": 11.9
+      },
+      "test09": {
+        "bounds_s": [
+          4.9,
+          4.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 4.9,
+        "selected_s": 4.9
+      },
+      "test10": {
+        "bounds_s": [
+          7.2,
+          7.2
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 7.2,
+        "selected_s": 7.2
+      },
+      "test11": {
+        "bounds_s": [
+          10.6,
+          10.6
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 10.6,
+        "selected_s": 10.6
+      },
+      "test12": {
+        "bounds_s": [
+          12.8,
+          12.8
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 12.8,
+        "selected_s": 12.8
+      },
+      "test13": {
+        "bounds_s": [
+          25.9,
+          25.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 25.9,
+        "selected_s": 25.9
+      },
+      "test14": {
+        "bounds_s": [
+          10.5,
+          10.5
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 10.5,
+        "selected_s": 10.5
+      },
+      "test15": {
+        "bounds_s": [
+          2.5,
+          2.5
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 2.5,
+        "selected_s": 2.5
+      },
+      "test16": {
+        "bounds_s": [
+          4.2,
+          4.2
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 4.2,
+        "selected_s": 4.2
+      },
+      "test17": {
+        "bounds_s": [
+          17.0,
+          17.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 17.0,
+        "selected_s": 17.0
+      },
+      "test18": {
+        "bounds_s": [
+          12.9,
+          12.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 12.9,
+        "selected_s": 12.9
+      },
+      "test19": {
+        "bounds_s": [
+          19.1,
+          19.1
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 19.1,
+        "selected_s": 19.1
+      },
+      "test20": {
+        "bounds_s": [
+          5.4,
+          5.4
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 5.4,
+        "selected_s": 5.4
+      }
+    },
+    "complete_oracle_cases": 100,
+    "feasible_paired_cases": 100,
+    "full_grid_draws": [
+      "test01",
+      "test02",
+      "test03",
+      "test04",
+      "test05",
+      "test06",
+      "test07",
+      "test08",
+      "test09",
+      "test10",
+      "test11",
+      "test12",
+      "test13",
+      "test14",
+      "test15",
+      "test16",
+      "test17",
+      "test18",
+      "test19",
+      "test20"
+    ],
+    "known_selected_cases": 100,
+    "minimum_coverage_passed": true,
+    "planned_cases": 100,
+    "primary_interval": {
+      "all_draws_present": true,
+      "available_draws_only_t95_s": null,
+      "bootstrap95_s": [
+        8.14,
+        14.34
+      ],
+      "bootstrap_draws_per_resample": 20,
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 524001,
+      "degrees_of_freedom": 19,
+      "draw_values_s": {
+        "test01": 25.0,
+        "test02": 20.5,
+        "test03": 2.3,
+        "test04": 6.6,
+        "test05": 1.7,
+        "test06": 11.4,
+        "test07": 10.6,
+        "test08": 11.9,
+        "test09": 4.9,
+        "test10": 7.2,
+        "test11": 10.6,
+        "test12": 12.8,
+        "test13": 25.9,
+        "test14": 10.5,
+        "test15": 2.5,
+        "test16": 4.2,
+        "test17": 17.0,
+        "test18": 12.9,
+        "test19": 19.1,
+        "test20": 5.4
+      },
+      "mean_s": 11.15,
+      "planned_draws": 20,
+      "point_draws": 20,
+      "sd_s": 7.257845120245656,
+      "t95_s": [
+        7.753223924160594,
+        14.546776075839407
+      ]
+    },
+    "primitive_interactions": {
+      "A": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          12.88,
+          22.45
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": 41.4,
+          "test02": 34.6,
+          "test03": 4.6,
+          "test04": 13.2,
+          "test05": 3.4,
+          "test06": 22.8,
+          "test07": 17.0,
+          "test08": 15.2,
+          "test09": 9.8,
+          "test10": 12.6,
+          "test11": 21.2,
+          "test12": 19.4,
+          "test13": 34.2,
+          "test14": 21.0,
+          "test15": 5.0,
+          "test16": 8.4,
+          "test17": 34.0,
+          "test18": 13.0,
+          "test19": 13.6,
+          "test20": 5.4
+        },
+        "mean_s": 17.49,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 11.158848271073593,
+        "t95_s": [
+          12.267498250083658,
+          22.71250174991634
+        ]
+      },
+      "T": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          2.1,
+          7.95
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": 8.6,
+          "test02": 6.4,
+          "test03": 0.0,
+          "test04": 0.0,
+          "test05": 0.0,
+          "test06": 0.0,
+          "test07": 4.2,
+          "test08": 8.6,
+          "test09": 0.0,
+          "test10": 1.8,
+          "test11": 0.0,
+          "test12": 6.2,
+          "test13": 17.6,
+          "test14": 0.0,
+          "test15": 0.0,
+          "test16": 0.0,
+          "test17": 0.0,
+          "test18": 12.8,
+          "test19": 24.6,
+          "test20": 5.4
+        },
+        "mean_s": 4.8100000000000005,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 6.857182174072748,
+        "t95_s": [
+          1.6007399550881591,
+          8.019260044911842
+        ]
+      },
+      "T_minus_A": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          -17.63,
+          -7.68
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": -32.8,
+          "test02": -28.2,
+          "test03": -4.6,
+          "test04": -13.2,
+          "test05": -3.4,
+          "test06": -22.8,
+          "test07": -12.8,
+          "test08": -6.6,
+          "test09": -9.8,
+          "test10": -10.8,
+          "test11": -21.2,
+          "test12": -13.2,
+          "test13": -16.6,
+          "test14": -21.0,
+          "test15": -5.0,
+          "test16": -8.4,
+          "test17": -34.0,
+          "test18": -0.2,
+          "test19": 11.0,
+          "test20": 0.0
+        },
+        "mean_s": -12.68,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 11.50549525455691,
+        "t95_s": [
+          -18.064737532128536,
+          -7.295262467871463
+        ]
+      }
+    },
+    "selected_only_interval": {
+      "all_draws_present": true,
+      "available_draws_only_t95_s": null,
+      "bootstrap95_s": [
+        8.14,
+        14.34
+      ],
+      "bootstrap_draws_per_resample": 20,
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 524001,
+      "degrees_of_freedom": 19,
+      "draw_values_s": {
+        "test01": 25.0,
+        "test02": 20.5,
+        "test03": 2.3,
+        "test04": 6.6,
+        "test05": 1.7,
+        "test06": 11.4,
+        "test07": 10.6,
+        "test08": 11.9,
+        "test09": 4.9,
+        "test10": 7.2,
+        "test11": 10.6,
+        "test12": 12.8,
+        "test13": 25.9,
+        "test14": 10.5,
+        "test15": 2.5,
+        "test16": 4.2,
+        "test17": 17.0,
+        "test18": 12.9,
+        "test19": 19.1,
+        "test20": 5.4
+      },
+      "mean_s": 11.15,
+      "planned_draws": 20,
+      "point_draws": 20,
+      "sd_s": 7.257845120245656,
+      "t95_s": [
+        7.753223924160594,
+        14.546776075839407
+      ]
+    },
+    "status": "COMPLETE_POINT_INFERENCE"
+  },
+  "external_soc8": {
+    "all_feasible_bounds_s": [
+      11.783333333333333,
+      11.783333333333333
+    ],
+    "arm_counts": {
+      "R_complete": 60,
+      "R_feasible": 60,
+      "U_complete": 60,
+      "U_feasible": 60
+    },
+    "arm_coverage": {
+      "R": 1.0,
+      "U": 1.0
+    },
+    "by_draw": {
+      "test01": {
+        "bounds_s": [
+          14.333333333333334,
+          14.333333333333334
+        ],
+        "complete_oracle": 3,
+        "known_selected": 3,
+        "planned_feasible": 3,
+        "regret_s": 14.333333333333334,
+        "selected_s": 14.333333333333334
+      },
+      "test02": {
+        "bounds_s": [
+          10.666666666666666,
+          10.666666666666666
+        ],
+        "complete_oracle": 3,
+        "known_selected": 3,
+        "planned_feasible": 3,
+        "regret_s": 10.666666666666666,
+        "selected_s": 10.666666666666666
+      },
+      "test03": {
+        "bounds_s": [
+          4.166666666666667,
+          4.166666666666667
+        ],
+        "complete_oracle": 3,
+        "known_selected": 3,
+        "planned_feasible": 3,
+        "regret_s": 4.166666666666667,
+        "selected_s": 4.166666666666667
+      },
+      "test04": {
+        "bounds_s": [
+          3.5,
+          3.5
+        ],
+        "complete_oracle": 3,
+        "known_selected": 3,
+        "planned_feasible": 3,
+        "regret_s": 3.5,
+        "selected_s": 3.5
+      },
+      "test05": {
+        "bounds_s": [
+          14.0,
+          14.0
+        ],
+        "complete_oracle": 3,
+        "known_selected": 3,
+        "planned_feasible": 3,
+        "regret_s": 14.0,
+        "selected_s": 14.0
+      },
+      "test06": {
+        "bounds_s": [
+          17.333333333333332,
+          17.333333333333332
+        ],
+        "complete_oracle": 3,
+        "known_selected": 3,
+        "planned_feasible": 3,
+        "regret_s": 17.333333333333332,
+        "selected_s": 17.333333333333332
+      },
+      "test07": {
+        "bounds_s": [
+          7.0,
+          7.0
+        ],
+        "complete_oracle": 3,
+        "known_selected": 3,
+        "planned_feasible": 3,
+        "regret_s": 7.0,
+        "selected_s": 7.0
+      },
+      "test08": {
+        "bounds_s": [
+          10.833333333333334,
+          10.833333333333334
+        ],
+        "complete_oracle": 3,
+        "known_selected": 3,
+        "planned_feasible": 3,
+        "regret_s": 10.833333333333334,
+        "selected_s": 10.833333333333334
+      },
+      "test09": {
+        "bounds_s": [
+          7.166666666666667,
+          7.166666666666667
+        ],
+        "complete_oracle": 3,
+        "known_selected": 3,
+        "planned_feasible": 3,
+        "regret_s": 7.166666666666667,
+        "selected_s": 7.166666666666667
+      },
+      "test10": {
+        "bounds_s": [
+          11.0,
+          11.0
+        ],
+        "complete_oracle": 3,
+        "known_selected": 3,
+        "planned_feasible": 3,
+        "regret_s": 11.0,
+        "selected_s": 11.0
+      },
+      "test11": {
+        "bounds_s": [
+          2.8333333333333335,
+          2.8333333333333335
+        ],
+        "complete_oracle": 3,
+        "known_selected": 3,
+        "planned_feasible": 3,
+        "regret_s": 2.8333333333333335,
+        "selected_s": 2.8333333333333335
+      },
+      "test12": {
+        "bounds_s": [
+          10.333333333333334,
+          10.333333333333334
+        ],
+        "complete_oracle": 3,
+        "known_selected": 3,
+        "planned_feasible": 3,
+        "regret_s": 10.333333333333334,
+        "selected_s": 10.333333333333334
+      },
+      "test13": {
+        "bounds_s": [
+          29.333333333333332,
+          29.333333333333332
+        ],
+        "complete_oracle": 3,
+        "known_selected": 3,
+        "planned_feasible": 3,
+        "regret_s": 29.333333333333332,
+        "selected_s": 29.333333333333332
+      },
+      "test14": {
+        "bounds_s": [
+          14.5,
+          14.5
+        ],
+        "complete_oracle": 3,
+        "known_selected": 3,
+        "planned_feasible": 3,
+        "regret_s": 14.5,
+        "selected_s": 14.5
+      },
+      "test15": {
+        "bounds_s": [
+          4.166666666666667,
+          4.166666666666667
+        ],
+        "complete_oracle": 3,
+        "known_selected": 3,
+        "planned_feasible": 3,
+        "regret_s": 4.166666666666667,
+        "selected_s": 4.166666666666667
+      },
+      "test16": {
+        "bounds_s": [
+          7.0,
+          7.0
+        ],
+        "complete_oracle": 3,
+        "known_selected": 3,
+        "planned_feasible": 3,
+        "regret_s": 7.0,
+        "selected_s": 7.0
+      },
+      "test17": {
+        "bounds_s": [
+          25.166666666666668,
+          25.166666666666668
+        ],
+        "complete_oracle": 3,
+        "known_selected": 3,
+        "planned_feasible": 3,
+        "regret_s": 25.166666666666668,
+        "selected_s": 25.166666666666668
+      },
+      "test18": {
+        "bounds_s": [
+          21.333333333333332,
+          21.333333333333332
+        ],
+        "complete_oracle": 3,
+        "known_selected": 3,
+        "planned_feasible": 3,
+        "regret_s": 21.333333333333332,
+        "selected_s": 21.333333333333332
+      },
+      "test19": {
+        "bounds_s": [
+          12.0,
+          12.0
+        ],
+        "complete_oracle": 3,
+        "known_selected": 3,
+        "planned_feasible": 3,
+        "regret_s": 12.0,
+        "selected_s": 12.0
+      },
+      "test20": {
+        "bounds_s": [
+          9.0,
+          9.0
+        ],
+        "complete_oracle": 3,
+        "known_selected": 3,
+        "planned_feasible": 3,
+        "regret_s": 9.0,
+        "selected_s": 9.0
+      }
+    },
+    "complete_oracle_cases": 60,
+    "feasible_paired_cases": 60,
+    "full_grid_draws": [],
+    "known_selected_cases": 60,
+    "minimum_coverage_passed": true,
+    "planned_cases": 100,
+    "primary_interval": {
+      "all_draws_present": true,
+      "available_draws_only_t95_s": null,
+      "bootstrap95_s": [
+        8.883333333333333,
+        14.941666666666666
+      ],
+      "bootstrap_draws_per_resample": 20,
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 524001,
+      "degrees_of_freedom": 19,
+      "draw_values_s": {
+        "test01": 14.333333333333334,
+        "test02": 10.666666666666666,
+        "test03": 4.166666666666667,
+        "test04": 3.5,
+        "test05": 14.0,
+        "test06": 17.333333333333332,
+        "test07": 7.0,
+        "test08": 10.833333333333334,
+        "test09": 7.166666666666667,
+        "test10": 11.0,
+        "test11": 2.8333333333333335,
+        "test12": 10.333333333333334,
+        "test13": 29.333333333333332,
+        "test14": 14.5,
+        "test15": 4.166666666666667,
+        "test16": 7.0,
+        "test17": 25.166666666666668,
+        "test18": 21.333333333333332,
+        "test19": 12.0,
+        "test20": 9.0
+      },
+      "mean_s": 11.783333333333333,
+      "planned_draws": 20,
+      "point_draws": 20,
+      "sd_s": 7.153925843252797,
+      "t95_s": [
+        8.435192976231326,
+        15.13147369043534
+      ]
+    },
+    "primitive_interactions": {
+      "A": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          12.3,
+          22.383333333333333
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": 14.333333333333334,
+          "test02": 10.666666666666666,
+          "test03": 8.333333333333334,
+          "test04": 7.0,
+          "test05": 28.0,
+          "test06": 34.666666666666664,
+          "test07": 7.0,
+          "test08": 7.333333333333333,
+          "test09": 14.333333333333334,
+          "test10": 19.0,
+          "test11": 5.666666666666667,
+          "test12": 10.333333333333334,
+          "test13": 29.333333333333332,
+          "test14": 29.0,
+          "test15": 8.333333333333334,
+          "test16": 14.0,
+          "test17": 50.333333333333336,
+          "test18": 21.333333333333332,
+          "test19": 12.0,
+          "test20": 9.0
+        },
+        "mean_s": 17.0,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 11.769720293595498,
+        "t95_s": [
+          11.491601343064541,
+          22.50839865693546
+        ]
+      },
+      "T": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          3.1,
+          10.433333333333334
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": 14.333333333333334,
+          "test02": 10.666666666666666,
+          "test03": 0.0,
+          "test04": 0.0,
+          "test05": 0.0,
+          "test06": 0.0,
+          "test07": 7.0,
+          "test08": 14.333333333333334,
+          "test09": 0.0,
+          "test10": 3.0,
+          "test11": 0.0,
+          "test12": 10.333333333333334,
+          "test13": 29.333333333333332,
+          "test14": 0.0,
+          "test15": 0.0,
+          "test16": 0.0,
+          "test17": 0.0,
+          "test18": 21.333333333333332,
+          "test19": 12.0,
+          "test20": 9.0
+        },
+        "mean_s": 6.566666666666666,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 8.483971816182429,
+        "t95_s": [
+          2.596045633032806,
+          10.537287700300528
+        ]
+      },
+      "T_minus_A": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          -17.116666666666667,
+          -4.583333333333333
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": 0.0,
+          "test02": 0.0,
+          "test03": -8.333333333333334,
+          "test04": -7.0,
+          "test05": -28.0,
+          "test06": -34.666666666666664,
+          "test07": 0.0,
+          "test08": 7.0,
+          "test09": -14.333333333333334,
+          "test10": -16.0,
+          "test11": -5.666666666666667,
+          "test12": 0.0,
+          "test13": 0.0,
+          "test14": -29.0,
+          "test15": -8.333333333333334,
+          "test16": -14.0,
+          "test17": -50.333333333333336,
+          "test18": 0.0,
+          "test19": 0.0,
+          "test20": 0.0
+        },
+        "mean_s": -10.433333333333334,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 14.706922426240713,
+        "t95_s": [
+          -17.316384902914034,
+          -3.5502817637526327
+        ]
+      }
+    },
+    "selected_only_interval": {
+      "all_draws_present": true,
+      "available_draws_only_t95_s": null,
+      "bootstrap95_s": [
+        8.883333333333333,
+        14.941666666666666
+      ],
+      "bootstrap_draws_per_resample": 20,
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 524001,
+      "degrees_of_freedom": 19,
+      "draw_values_s": {
+        "test01": 14.333333333333334,
+        "test02": 10.666666666666666,
+        "test03": 4.166666666666667,
+        "test04": 3.5,
+        "test05": 14.0,
+        "test06": 17.333333333333332,
+        "test07": 7.0,
+        "test08": 10.833333333333334,
+        "test09": 7.166666666666667,
+        "test10": 11.0,
+        "test11": 2.8333333333333335,
+        "test12": 10.333333333333334,
+        "test13": 29.333333333333332,
+        "test14": 14.5,
+        "test15": 4.166666666666667,
+        "test16": 7.0,
+        "test17": 25.166666666666668,
+        "test18": 21.333333333333332,
+        "test19": 12.0,
+        "test20": 9.0
+      },
+      "mean_s": 11.783333333333333,
+      "planned_draws": 20,
+      "point_draws": 20,
+      "sd_s": 7.153925843252797,
+      "t95_s": [
+        8.435192976231326,
+        15.13147369043534
+      ]
+    },
+    "status": "COMPLETE_POINT_INFERENCE"
+  },
+  "historical_one_draw": {
+    "all_feasible_bounds_s": [
+      11.15,
+      11.15
+    ],
+    "arm_counts": {
+      "R_complete": 100,
+      "R_feasible": 100,
+      "U_complete": 100,
+      "U_feasible": 100
+    },
+    "arm_coverage": {
+      "R": 1.0,
+      "U": 1.0
+    },
+    "by_draw": {
+      "test01": {
+        "bounds_s": [
+          25.0,
+          25.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 25.0,
+        "selected_s": 25.0
+      },
+      "test02": {
+        "bounds_s": [
+          20.5,
+          20.5
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 20.5,
+        "selected_s": 20.5
+      },
+      "test03": {
+        "bounds_s": [
+          2.3,
+          2.3
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 2.3,
+        "selected_s": 2.3
+      },
+      "test04": {
+        "bounds_s": [
+          6.6,
+          6.6
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 6.6,
+        "selected_s": 6.6
+      },
+      "test05": {
+        "bounds_s": [
+          1.7,
+          1.7
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 1.7,
+        "selected_s": 1.7
+      },
+      "test06": {
+        "bounds_s": [
+          11.4,
+          11.4
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 11.4,
+        "selected_s": 11.4
+      },
+      "test07": {
+        "bounds_s": [
+          10.6,
+          10.6
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 10.6,
+        "selected_s": 10.6
+      },
+      "test08": {
+        "bounds_s": [
+          11.9,
+          11.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 11.9,
+        "selected_s": 11.9
+      },
+      "test09": {
+        "bounds_s": [
+          4.9,
+          4.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 4.9,
+        "selected_s": 4.9
+      },
+      "test10": {
+        "bounds_s": [
+          7.2,
+          7.2
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 7.2,
+        "selected_s": 7.2
+      },
+      "test11": {
+        "bounds_s": [
+          10.6,
+          10.6
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 10.6,
+        "selected_s": 10.6
+      },
+      "test12": {
+        "bounds_s": [
+          12.8,
+          12.8
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 12.8,
+        "selected_s": 12.8
+      },
+      "test13": {
+        "bounds_s": [
+          25.9,
+          25.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 25.9,
+        "selected_s": 25.9
+      },
+      "test14": {
+        "bounds_s": [
+          10.5,
+          10.5
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 10.5,
+        "selected_s": 10.5
+      },
+      "test15": {
+        "bounds_s": [
+          2.5,
+          2.5
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 2.5,
+        "selected_s": 2.5
+      },
+      "test16": {
+        "bounds_s": [
+          4.2,
+          4.2
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 4.2,
+        "selected_s": 4.2
+      },
+      "test17": {
+        "bounds_s": [
+          17.0,
+          17.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 17.0,
+        "selected_s": 17.0
+      },
+      "test18": {
+        "bounds_s": [
+          12.9,
+          12.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 12.9,
+        "selected_s": 12.9
+      },
+      "test19": {
+        "bounds_s": [
+          19.1,
+          19.1
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 19.1,
+        "selected_s": 19.1
+      },
+      "test20": {
+        "bounds_s": [
+          5.4,
+          5.4
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 5.4,
+        "selected_s": 5.4
+      }
+    },
+    "complete_oracle_cases": 100,
+    "feasible_paired_cases": 100,
+    "full_grid_draws": [
+      "test01",
+      "test02",
+      "test03",
+      "test04",
+      "test05",
+      "test06",
+      "test07",
+      "test08",
+      "test09",
+      "test10",
+      "test11",
+      "test12",
+      "test13",
+      "test14",
+      "test15",
+      "test16",
+      "test17",
+      "test18",
+      "test19",
+      "test20"
+    ],
+    "known_selected_cases": 100,
+    "minimum_coverage_passed": true,
+    "planned_cases": 100,
+    "primary_interval": {
+      "all_draws_present": true,
+      "available_draws_only_t95_s": null,
+      "bootstrap95_s": [
+        8.14,
+        14.34
+      ],
+      "bootstrap_draws_per_resample": 20,
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 524001,
+      "degrees_of_freedom": 19,
+      "draw_values_s": {
+        "test01": 25.0,
+        "test02": 20.5,
+        "test03": 2.3,
+        "test04": 6.6,
+        "test05": 1.7,
+        "test06": 11.4,
+        "test07": 10.6,
+        "test08": 11.9,
+        "test09": 4.9,
+        "test10": 7.2,
+        "test11": 10.6,
+        "test12": 12.8,
+        "test13": 25.9,
+        "test14": 10.5,
+        "test15": 2.5,
+        "test16": 4.2,
+        "test17": 17.0,
+        "test18": 12.9,
+        "test19": 19.1,
+        "test20": 5.4
+      },
+      "mean_s": 11.15,
+      "planned_draws": 20,
+      "point_draws": 20,
+      "sd_s": 7.257845120245656,
+      "t95_s": [
+        7.753223924160594,
+        14.546776075839407
+      ]
+    },
+    "primitive_interactions": {
+      "A": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          12.88,
+          22.45
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": 41.4,
+          "test02": 34.6,
+          "test03": 4.6,
+          "test04": 13.2,
+          "test05": 3.4,
+          "test06": 22.8,
+          "test07": 17.0,
+          "test08": 15.2,
+          "test09": 9.8,
+          "test10": 12.6,
+          "test11": 21.2,
+          "test12": 19.4,
+          "test13": 34.2,
+          "test14": 21.0,
+          "test15": 5.0,
+          "test16": 8.4,
+          "test17": 34.0,
+          "test18": 13.0,
+          "test19": 13.6,
+          "test20": 5.4
+        },
+        "mean_s": 17.49,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 11.158848271073593,
+        "t95_s": [
+          12.267498250083658,
+          22.71250174991634
+        ]
+      },
+      "T": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          2.1,
+          7.95
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": 8.6,
+          "test02": 6.4,
+          "test03": 0.0,
+          "test04": 0.0,
+          "test05": 0.0,
+          "test06": 0.0,
+          "test07": 4.2,
+          "test08": 8.6,
+          "test09": 0.0,
+          "test10": 1.8,
+          "test11": 0.0,
+          "test12": 6.2,
+          "test13": 17.6,
+          "test14": 0.0,
+          "test15": 0.0,
+          "test16": 0.0,
+          "test17": 0.0,
+          "test18": 12.8,
+          "test19": 24.6,
+          "test20": 5.4
+        },
+        "mean_s": 4.8100000000000005,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 6.857182174072748,
+        "t95_s": [
+          1.6007399550881591,
+          8.019260044911842
+        ]
+      },
+      "T_minus_A": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          -17.63,
+          -7.68
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": -32.8,
+          "test02": -28.2,
+          "test03": -4.6,
+          "test04": -13.2,
+          "test05": -3.4,
+          "test06": -22.8,
+          "test07": -12.8,
+          "test08": -6.6,
+          "test09": -9.8,
+          "test10": -10.8,
+          "test11": -21.2,
+          "test12": -13.2,
+          "test13": -16.6,
+          "test14": -21.0,
+          "test15": -5.0,
+          "test16": -8.4,
+          "test17": -34.0,
+          "test18": -0.2,
+          "test19": 11.0,
+          "test20": 0.0
+        },
+        "mean_s": -12.68,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 11.50549525455691,
+        "t95_s": [
+          -18.064737532128536,
+          -7.295262467871463
+        ]
+      }
+    },
+    "selected_only_interval": {
+      "all_draws_present": true,
+      "available_draws_only_t95_s": null,
+      "bootstrap95_s": [
+        8.14,
+        14.34
+      ],
+      "bootstrap_draws_per_resample": 20,
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 524001,
+      "degrees_of_freedom": 19,
+      "draw_values_s": {
+        "test01": 25.0,
+        "test02": 20.5,
+        "test03": 2.3,
+        "test04": 6.6,
+        "test05": 1.7,
+        "test06": 11.4,
+        "test07": 10.6,
+        "test08": 11.9,
+        "test09": 4.9,
+        "test10": 7.2,
+        "test11": 10.6,
+        "test12": 12.8,
+        "test13": 25.9,
+        "test14": 10.5,
+        "test15": 2.5,
+        "test16": 4.2,
+        "test17": 17.0,
+        "test18": 12.9,
+        "test19": 19.1,
+        "test20": 5.4
+      },
+      "mean_s": 11.15,
+      "planned_draws": 20,
+      "point_draws": 20,
+      "sd_s": 7.257845120245656,
+      "t95_s": [
+        7.753223924160594,
+        14.546776075839407
+      ]
+    },
+    "status": "COMPLETE_POINT_INFERENCE"
+  },
+  "lexicographic": {
+    "all_feasible_bounds_s": [
+      10.895,
+      10.895
+    ],
+    "arm_counts": {
+      "R_complete": 100,
+      "R_feasible": 100,
+      "U_complete": 100,
+      "U_feasible": 100
+    },
+    "arm_coverage": {
+      "R": 1.0,
+      "U": 1.0
+    },
+    "by_draw": {
+      "test01": {
+        "bounds_s": [
+          25.0,
+          25.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 25.0,
+        "selected_s": 25.0
+      },
+      "test02": {
+        "bounds_s": [
+          20.5,
+          20.5
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 20.5,
+        "selected_s": 20.5
+      },
+      "test03": {
+        "bounds_s": [
+          2.3,
+          2.3
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 2.3,
+        "selected_s": 2.3
+      },
+      "test04": {
+        "bounds_s": [
+          6.6,
+          6.6
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 6.6,
+        "selected_s": 6.6
+      },
+      "test05": {
+        "bounds_s": [
+          1.7,
+          1.7
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 1.7,
+        "selected_s": 1.7
+      },
+      "test06": {
+        "bounds_s": [
+          11.4,
+          11.4
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 11.4,
+        "selected_s": 11.4
+      },
+      "test07": {
+        "bounds_s": [
+          10.6,
+          10.6
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 10.6,
+        "selected_s": 10.6
+      },
+      "test08": {
+        "bounds_s": [
+          11.9,
+          11.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 11.9,
+        "selected_s": 11.9
+      },
+      "test09": {
+        "bounds_s": [
+          4.9,
+          4.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 4.9,
+        "selected_s": 4.9
+      },
+      "test10": {
+        "bounds_s": [
+          7.2,
+          7.2
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 7.2,
+        "selected_s": 7.2
+      },
+      "test11": {
+        "bounds_s": [
+          10.6,
+          10.6
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 10.6,
+        "selected_s": 10.6
+      },
+      "test12": {
+        "bounds_s": [
+          12.8,
+          12.8
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 12.8,
+        "selected_s": 12.8
+      },
+      "test13": {
+        "bounds_s": [
+          25.9,
+          25.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 25.9,
+        "selected_s": 25.9
+      },
+      "test14": {
+        "bounds_s": [
+          10.5,
+          10.5
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 10.5,
+        "selected_s": 10.5
+      },
+      "test15": {
+        "bounds_s": [
+          2.5,
+          2.5
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 2.5,
+        "selected_s": 2.5
+      },
+      "test16": {
+        "bounds_s": [
+          4.2,
+          4.2
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 4.2,
+        "selected_s": 4.2
+      },
+      "test17": {
+        "bounds_s": [
+          17.0,
+          17.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 17.0,
+        "selected_s": 17.0
+      },
+      "test18": {
+        "bounds_s": [
+          12.9,
+          12.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 12.9,
+        "selected_s": 12.9
+      },
+      "test19": {
+        "bounds_s": [
+          14.0,
+          14.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 14.0,
+        "selected_s": 14.0
+      },
+      "test20": {
+        "bounds_s": [
+          5.4,
+          5.4
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 5.4,
+        "selected_s": 5.4
+      }
+    },
+    "complete_oracle_cases": 100,
+    "feasible_paired_cases": 100,
+    "full_grid_draws": [
+      "test01",
+      "test02",
+      "test03",
+      "test04",
+      "test05",
+      "test06",
+      "test07",
+      "test08",
+      "test09",
+      "test10",
+      "test11",
+      "test12",
+      "test13",
+      "test14",
+      "test15",
+      "test16",
+      "test17",
+      "test18",
+      "test19",
+      "test20"
+    ],
+    "known_selected_cases": 100,
+    "minimum_coverage_passed": true,
+    "planned_cases": 100,
+    "primary_interval": {
+      "all_draws_present": true,
+      "available_draws_only_t95_s": null,
+      "bootstrap95_s": [
+        7.985,
+        13.985
+      ],
+      "bootstrap_draws_per_resample": 20,
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 524001,
+      "degrees_of_freedom": 19,
+      "draw_values_s": {
+        "test01": 25.0,
+        "test02": 20.5,
+        "test03": 2.3,
+        "test04": 6.6,
+        "test05": 1.7,
+        "test06": 11.4,
+        "test07": 10.6,
+        "test08": 11.9,
+        "test09": 4.9,
+        "test10": 7.2,
+        "test11": 10.6,
+        "test12": 12.8,
+        "test13": 25.9,
+        "test14": 10.5,
+        "test15": 2.5,
+        "test16": 4.2,
+        "test17": 17.0,
+        "test18": 12.9,
+        "test19": 14.0,
+        "test20": 5.4
+      },
+      "mean_s": 10.895,
+      "planned_draws": 20,
+      "point_draws": 20,
+      "sd_s": 7.050455379096557,
+      "t95_s": [
+        7.595285310762067,
+        14.194714689237932
+      ]
+    },
+    "primitive_interactions": {
+      "A": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          12.88,
+          22.45
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": 41.4,
+          "test02": 34.6,
+          "test03": 4.6,
+          "test04": 13.2,
+          "test05": 3.4,
+          "test06": 22.8,
+          "test07": 17.0,
+          "test08": 15.2,
+          "test09": 9.8,
+          "test10": 12.6,
+          "test11": 21.2,
+          "test12": 19.4,
+          "test13": 34.2,
+          "test14": 21.0,
+          "test15": 5.0,
+          "test16": 8.4,
+          "test17": 34.0,
+          "test18": 13.0,
+          "test19": 13.6,
+          "test20": 5.4
+        },
+        "mean_s": 17.49,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 11.158848271073593,
+        "t95_s": [
+          12.267498250083658,
+          22.71250174991634
+        ]
+      },
+      "T": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          2.0100000000000002,
+          6.79
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": 8.6,
+          "test02": 6.4,
+          "test03": 0.0,
+          "test04": 0.0,
+          "test05": 0.0,
+          "test06": 0.0,
+          "test07": 4.2,
+          "test08": 8.6,
+          "test09": 0.0,
+          "test10": 1.8,
+          "test11": 0.0,
+          "test12": 6.2,
+          "test13": 17.6,
+          "test14": 0.0,
+          "test15": 0.0,
+          "test16": 0.0,
+          "test17": 0.0,
+          "test18": 12.8,
+          "test19": 14.4,
+          "test20": 5.4
+        },
+        "mean_s": 4.3,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 5.565495201876044,
+        "t95_s": [
+          1.695268066661129,
+          6.904731933338871
+        ]
+      },
+      "T_minus_A": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          -17.87,
+          -8.72
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": -32.8,
+          "test02": -28.2,
+          "test03": -4.6,
+          "test04": -13.2,
+          "test05": -3.4,
+          "test06": -22.8,
+          "test07": -12.8,
+          "test08": -6.6,
+          "test09": -9.8,
+          "test10": -10.8,
+          "test11": -21.2,
+          "test12": -13.2,
+          "test13": -16.6,
+          "test14": -21.0,
+          "test15": -5.0,
+          "test16": -8.4,
+          "test17": -34.0,
+          "test18": -0.2,
+          "test19": 0.8,
+          "test20": 0.0
+        },
+        "mean_s": -13.19,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 10.590258681796607,
+        "t95_s": [
+          -18.146393630794332,
+          -8.233606369205667
+        ]
+      }
+    },
+    "selected_only_interval": {
+      "all_draws_present": true,
+      "available_draws_only_t95_s": null,
+      "bootstrap95_s": [
+        7.985,
+        13.985
+      ],
+      "bootstrap_draws_per_resample": 20,
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 524001,
+      "degrees_of_freedom": 19,
+      "draw_values_s": {
+        "test01": 25.0,
+        "test02": 20.5,
+        "test03": 2.3,
+        "test04": 6.6,
+        "test05": 1.7,
+        "test06": 11.4,
+        "test07": 10.6,
+        "test08": 11.9,
+        "test09": 4.9,
+        "test10": 7.2,
+        "test11": 10.6,
+        "test12": 12.8,
+        "test13": 25.9,
+        "test14": 10.5,
+        "test15": 2.5,
+        "test16": 4.2,
+        "test17": 17.0,
+        "test18": 12.9,
+        "test19": 14.0,
+        "test20": 5.4
+      },
+      "mean_s": 10.895,
+      "planned_draws": 20,
+      "point_draws": 20,
+      "sd_s": 7.050455379096557,
+      "t95_s": [
+        7.595285310762067,
+        14.194714689237932
+      ]
+    },
+    "status": "COMPLETE_POINT_INFERENCE"
+  },
+  "primary": {
+    "all_feasible_bounds_s": [
+      11.15,
+      11.15
+    ],
+    "arm_counts": {
+      "R_complete": 100,
+      "R_feasible": 100,
+      "U_complete": 100,
+      "U_feasible": 100
+    },
+    "arm_coverage": {
+      "R": 1.0,
+      "U": 1.0
+    },
+    "by_draw": {
+      "test01": {
+        "bounds_s": [
+          25.0,
+          25.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 25.0,
+        "selected_s": 25.0
+      },
+      "test02": {
+        "bounds_s": [
+          20.5,
+          20.5
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 20.5,
+        "selected_s": 20.5
+      },
+      "test03": {
+        "bounds_s": [
+          2.3,
+          2.3
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 2.3,
+        "selected_s": 2.3
+      },
+      "test04": {
+        "bounds_s": [
+          6.6,
+          6.6
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 6.6,
+        "selected_s": 6.6
+      },
+      "test05": {
+        "bounds_s": [
+          1.7,
+          1.7
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 1.7,
+        "selected_s": 1.7
+      },
+      "test06": {
+        "bounds_s": [
+          11.4,
+          11.4
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 11.4,
+        "selected_s": 11.4
+      },
+      "test07": {
+        "bounds_s": [
+          10.6,
+          10.6
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 10.6,
+        "selected_s": 10.6
+      },
+      "test08": {
+        "bounds_s": [
+          11.9,
+          11.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 11.9,
+        "selected_s": 11.9
+      },
+      "test09": {
+        "bounds_s": [
+          4.9,
+          4.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 4.9,
+        "selected_s": 4.9
+      },
+      "test10": {
+        "bounds_s": [
+          7.2,
+          7.2
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 7.2,
+        "selected_s": 7.2
+      },
+      "test11": {
+        "bounds_s": [
+          10.6,
+          10.6
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 10.6,
+        "selected_s": 10.6
+      },
+      "test12": {
+        "bounds_s": [
+          12.8,
+          12.8
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 12.8,
+        "selected_s": 12.8
+      },
+      "test13": {
+        "bounds_s": [
+          25.9,
+          25.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 25.9,
+        "selected_s": 25.9
+      },
+      "test14": {
+        "bounds_s": [
+          10.5,
+          10.5
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 10.5,
+        "selected_s": 10.5
+      },
+      "test15": {
+        "bounds_s": [
+          2.5,
+          2.5
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 2.5,
+        "selected_s": 2.5
+      },
+      "test16": {
+        "bounds_s": [
+          4.2,
+          4.2
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 4.2,
+        "selected_s": 4.2
+      },
+      "test17": {
+        "bounds_s": [
+          17.0,
+          17.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 17.0,
+        "selected_s": 17.0
+      },
+      "test18": {
+        "bounds_s": [
+          12.9,
+          12.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 12.9,
+        "selected_s": 12.9
+      },
+      "test19": {
+        "bounds_s": [
+          19.1,
+          19.1
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 19.1,
+        "selected_s": 19.1
+      },
+      "test20": {
+        "bounds_s": [
+          5.4,
+          5.4
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 5.4,
+        "selected_s": 5.4
+      }
+    },
+    "complete_oracle_cases": 100,
+    "feasible_paired_cases": 100,
+    "full_grid_draws": [
+      "test01",
+      "test02",
+      "test03",
+      "test04",
+      "test05",
+      "test06",
+      "test07",
+      "test08",
+      "test09",
+      "test10",
+      "test11",
+      "test12",
+      "test13",
+      "test14",
+      "test15",
+      "test16",
+      "test17",
+      "test18",
+      "test19",
+      "test20"
+    ],
+    "known_selected_cases": 100,
+    "minimum_coverage_passed": true,
+    "planned_cases": 100,
+    "primary_interval": {
+      "all_draws_present": true,
+      "available_draws_only_t95_s": null,
+      "bootstrap95_s": [
+        8.14,
+        14.34
+      ],
+      "bootstrap_draws_per_resample": 20,
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 524001,
+      "degrees_of_freedom": 19,
+      "draw_values_s": {
+        "test01": 25.0,
+        "test02": 20.5,
+        "test03": 2.3,
+        "test04": 6.6,
+        "test05": 1.7,
+        "test06": 11.4,
+        "test07": 10.6,
+        "test08": 11.9,
+        "test09": 4.9,
+        "test10": 7.2,
+        "test11": 10.6,
+        "test12": 12.8,
+        "test13": 25.9,
+        "test14": 10.5,
+        "test15": 2.5,
+        "test16": 4.2,
+        "test17": 17.0,
+        "test18": 12.9,
+        "test19": 19.1,
+        "test20": 5.4
+      },
+      "mean_s": 11.15,
+      "planned_draws": 20,
+      "point_draws": 20,
+      "sd_s": 7.257845120245656,
+      "t95_s": [
+        7.753223924160594,
+        14.546776075839407
+      ]
+    },
+    "primitive_interactions": {
+      "A": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          12.88,
+          22.45
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": 41.4,
+          "test02": 34.6,
+          "test03": 4.6,
+          "test04": 13.2,
+          "test05": 3.4,
+          "test06": 22.8,
+          "test07": 17.0,
+          "test08": 15.2,
+          "test09": 9.8,
+          "test10": 12.6,
+          "test11": 21.2,
+          "test12": 19.4,
+          "test13": 34.2,
+          "test14": 21.0,
+          "test15": 5.0,
+          "test16": 8.4,
+          "test17": 34.0,
+          "test18": 13.0,
+          "test19": 13.6,
+          "test20": 5.4
+        },
+        "mean_s": 17.49,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 11.158848271073593,
+        "t95_s": [
+          12.267498250083658,
+          22.71250174991634
+        ]
+      },
+      "T": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          2.1,
+          7.95
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": 8.6,
+          "test02": 6.4,
+          "test03": 0.0,
+          "test04": 0.0,
+          "test05": 0.0,
+          "test06": 0.0,
+          "test07": 4.2,
+          "test08": 8.6,
+          "test09": 0.0,
+          "test10": 1.8,
+          "test11": 0.0,
+          "test12": 6.2,
+          "test13": 17.6,
+          "test14": 0.0,
+          "test15": 0.0,
+          "test16": 0.0,
+          "test17": 0.0,
+          "test18": 12.8,
+          "test19": 24.6,
+          "test20": 5.4
+        },
+        "mean_s": 4.8100000000000005,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 6.857182174072748,
+        "t95_s": [
+          1.6007399550881591,
+          8.019260044911842
+        ]
+      },
+      "T_minus_A": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          -17.63,
+          -7.68
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": -32.8,
+          "test02": -28.2,
+          "test03": -4.6,
+          "test04": -13.2,
+          "test05": -3.4,
+          "test06": -22.8,
+          "test07": -12.8,
+          "test08": -6.6,
+          "test09": -9.8,
+          "test10": -10.8,
+          "test11": -21.2,
+          "test12": -13.2,
+          "test13": -16.6,
+          "test14": -21.0,
+          "test15": -5.0,
+          "test16": -8.4,
+          "test17": -34.0,
+          "test18": -0.2,
+          "test19": 11.0,
+          "test20": 0.0
+        },
+        "mean_s": -12.68,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 11.50549525455691,
+        "t95_s": [
+          -18.064737532128536,
+          -7.295262467871463
+        ]
+      }
+    },
+    "selected_only_interval": {
+      "all_draws_present": true,
+      "available_draws_only_t95_s": null,
+      "bootstrap95_s": [
+        8.14,
+        14.34
+      ],
+      "bootstrap_draws_per_resample": 20,
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 524001,
+      "degrees_of_freedom": 19,
+      "draw_values_s": {
+        "test01": 25.0,
+        "test02": 20.5,
+        "test03": 2.3,
+        "test04": 6.6,
+        "test05": 1.7,
+        "test06": 11.4,
+        "test07": 10.6,
+        "test08": 11.9,
+        "test09": 4.9,
+        "test10": 7.2,
+        "test11": 10.6,
+        "test12": 12.8,
+        "test13": 25.9,
+        "test14": 10.5,
+        "test15": 2.5,
+        "test16": 4.2,
+        "test17": 17.0,
+        "test18": 12.9,
+        "test19": 19.1,
+        "test20": 5.4
+      },
+      "mean_s": 11.15,
+      "planned_draws": 20,
+      "point_draws": 20,
+      "sd_s": 7.257845120245656,
+      "t95_s": [
+        7.753223924160594,
+        14.546776075839407
+      ]
+    },
+    "status": "COMPLETE_POINT_INFERENCE"
+  },
+  "single_site": {
+    "all_feasible_bounds_s": [
+      -0.17999999999999994,
+      -0.17999999999999994
+    ],
+    "arm_counts": {
+      "R_complete": 100,
+      "R_feasible": 100,
+      "U_complete": 100,
+      "U_feasible": 100
+    },
+    "arm_coverage": {
+      "R": 1.0,
+      "U": 1.0
+    },
+    "by_draw": {
+      "test01": {
+        "bounds_s": [
+          -5.6,
+          -5.6
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": -5.6,
+        "selected_s": -5.6
+      },
+      "test02": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test03": {
+        "bounds_s": [
+          -0.2,
+          -0.2
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": -0.2,
+        "selected_s": -0.2
+      },
+      "test04": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test05": {
+        "bounds_s": [
+          -12.0,
+          -12.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": -12.0,
+        "selected_s": -12.0
+      },
+      "test06": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test07": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test08": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test09": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test10": {
+        "bounds_s": [
+          26.6,
+          26.6
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 26.6,
+        "selected_s": 26.6
+      },
+      "test11": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test12": {
+        "bounds_s": [
+          3.3,
+          3.3
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 3.3,
+        "selected_s": 3.3
+      },
+      "test13": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test14": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test15": {
+        "bounds_s": [
+          -6.8,
+          -6.8
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": -6.8,
+        "selected_s": -6.8
+      },
+      "test16": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test17": {
+        "bounds_s": [
+          -12.9,
+          -12.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": -12.9,
+        "selected_s": -12.9
+      },
+      "test18": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test19": {
+        "bounds_s": [
+          0.1,
+          0.1
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 0.1,
+        "selected_s": 0.1
+      },
+      "test20": {
+        "bounds_s": [
+          3.9,
+          3.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 3.9,
+        "selected_s": 3.9
+      }
+    },
+    "complete_oracle_cases": 100,
+    "feasible_paired_cases": 100,
+    "full_grid_draws": [
+      "test01",
+      "test02",
+      "test03",
+      "test04",
+      "test05",
+      "test06",
+      "test07",
+      "test08",
+      "test09",
+      "test10",
+      "test11",
+      "test12",
+      "test13",
+      "test14",
+      "test15",
+      "test16",
+      "test17",
+      "test18",
+      "test19",
+      "test20"
+    ],
+    "known_selected_cases": 100,
+    "minimum_coverage_passed": true,
+    "planned_cases": 100,
+    "primary_interval": {
+      "all_draws_present": true,
+      "available_draws_only_t95_s": null,
+      "bootstrap95_s": [
+        -3.14,
+        3.43
+      ],
+      "bootstrap_draws_per_resample": 20,
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 524001,
+      "degrees_of_freedom": 19,
+      "draw_values_s": {
+        "test01": -5.6,
+        "test02": 0.0,
+        "test03": -0.2,
+        "test04": 0.0,
+        "test05": -12.0,
+        "test06": 0.0,
+        "test07": 0.0,
+        "test08": 0.0,
+        "test09": 0.0,
+        "test10": 26.6,
+        "test11": 0.0,
+        "test12": 3.3,
+        "test13": 0.0,
+        "test14": 0.0,
+        "test15": -6.8,
+        "test16": 0.0,
+        "test17": -12.9,
+        "test18": 0.0,
+        "test19": 0.1,
+        "test20": 3.9
+      },
+      "mean_s": -0.17999999999999994,
+      "planned_draws": 20,
+      "point_draws": 20,
+      "sd_s": 7.681392417633942,
+      "t95_s": [
+        -3.7750023128173424,
+        3.415002312817343
+      ]
+    },
+    "primitive_interactions": {
+      "A": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          -6.6899999999999995,
+          6.720000000000001
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": 1.0,
+          "test02": 0.0,
+          "test03": -0.4,
+          "test04": 0.0,
+          "test05": -12.0,
+          "test06": 0.0,
+          "test07": 0.0,
+          "test08": 0.0,
+          "test09": 0.0,
+          "test10": 52.6,
+          "test11": 0.0,
+          "test12": 0.0,
+          "test13": 0.0,
+          "test14": 0.0,
+          "test15": -36.0,
+          "test16": 0.0,
+          "test17": -16.4,
+          "test18": 0.0,
+          "test19": 0.0,
+          "test20": 0.0
+        },
+        "mean_s": -0.5599999999999998,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 15.339333684835754,
+        "t95_s": [
+          -7.739029149385327,
+          6.6190291493853275
+        ]
+      },
+      "T": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          -2.68,
+          3.48
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": -12.2,
+          "test02": 0.0,
+          "test03": 0.0,
+          "test04": 0.0,
+          "test05": -12.0,
+          "test06": 0.0,
+          "test07": 0.0,
+          "test08": 0.0,
+          "test09": 0.0,
+          "test10": 0.6,
+          "test11": 0.0,
+          "test12": 6.6,
+          "test13": 0.0,
+          "test14": 0.0,
+          "test15": 22.4,
+          "test16": 0.0,
+          "test17": -9.4,
+          "test18": 0.0,
+          "test19": 0.2,
+          "test20": 7.8
+        },
+        "mean_s": 0.19999999999999993,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 7.207306234502231,
+        "t95_s": [
+          -3.1731231492270746,
+          3.573123149227074
+        ]
+      },
+      "T_minus_A": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          -7.13,
+          9.15
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": -13.2,
+          "test02": 0.0,
+          "test03": 0.4,
+          "test04": 0.0,
+          "test05": 0.0,
+          "test06": 0.0,
+          "test07": 0.0,
+          "test08": 0.0,
+          "test09": 0.0,
+          "test10": -52.0,
+          "test11": 0.0,
+          "test12": 6.6,
+          "test13": 0.0,
+          "test14": 0.0,
+          "test15": 58.4,
+          "test16": 0.0,
+          "test17": 7.0,
+          "test18": 0.0,
+          "test19": 0.2,
+          "test20": 7.8
+        },
+        "mean_s": 0.7599999999999999,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 18.397436892418636,
+        "t95_s": [
+          -7.8502655068530505,
+          9.37026550685305
+        ]
+      }
+    },
+    "selected_only_interval": {
+      "all_draws_present": true,
+      "available_draws_only_t95_s": null,
+      "bootstrap95_s": [
+        -3.14,
+        3.43
+      ],
+      "bootstrap_draws_per_resample": 20,
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 524001,
+      "degrees_of_freedom": 19,
+      "draw_values_s": {
+        "test01": -5.6,
+        "test02": 0.0,
+        "test03": -0.2,
+        "test04": 0.0,
+        "test05": -12.0,
+        "test06": 0.0,
+        "test07": 0.0,
+        "test08": 0.0,
+        "test09": 0.0,
+        "test10": 26.6,
+        "test11": 0.0,
+        "test12": 3.3,
+        "test13": 0.0,
+        "test14": 0.0,
+        "test15": -6.8,
+        "test16": 0.0,
+        "test17": -12.9,
+        "test18": 0.0,
+        "test19": 0.1,
+        "test20": 3.9
+      },
+      "mean_s": -0.17999999999999994,
+      "planned_draws": 20,
+      "point_draws": 20,
+      "sd_s": 7.681392417633942,
+      "t95_s": [
+        -3.7750023128173424,
+        3.415002312817343
+      ]
+    },
+    "status": "COMPLETE_POINT_INFERENCE"
+  },
+  "soc10": {
+    "all_feasible_bounds_s": [
+      12.25,
+      12.25
+    ],
+    "arm_counts": {
+      "R_complete": 80,
+      "R_feasible": 80,
+      "U_complete": 80,
+      "U_feasible": 80
+    },
+    "arm_coverage": {
+      "R": 1.0,
+      "U": 1.0
+    },
+    "by_draw": {
+      "test01": {
+        "bounds_s": [
+          15.125,
+          15.125
+        ],
+        "complete_oracle": 4,
+        "known_selected": 4,
+        "planned_feasible": 4,
+        "regret_s": 15.125,
+        "selected_s": 15.125
+      },
+      "test02": {
+        "bounds_s": [
+          8.0,
+          8.0
+        ],
+        "complete_oracle": 4,
+        "known_selected": 4,
+        "planned_feasible": 4,
+        "regret_s": 8.0,
+        "selected_s": 8.0
+      },
+      "test03": {
+        "bounds_s": [
+          2.875,
+          2.875
+        ],
+        "complete_oracle": 4,
+        "known_selected": 4,
+        "planned_feasible": 4,
+        "regret_s": 2.875,
+        "selected_s": 2.875
+      },
+      "test04": {
+        "bounds_s": [
+          8.25,
+          8.25
+        ],
+        "complete_oracle": 4,
+        "known_selected": 4,
+        "planned_feasible": 4,
+        "regret_s": 8.25,
+        "selected_s": 8.25
+      },
+      "test05": {
+        "bounds_s": [
+          2.125,
+          2.125
+        ],
+        "complete_oracle": 4,
+        "known_selected": 4,
+        "planned_feasible": 4,
+        "regret_s": 2.125,
+        "selected_s": 2.125
+      },
+      "test06": {
+        "bounds_s": [
+          14.25,
+          14.25
+        ],
+        "complete_oracle": 4,
+        "known_selected": 4,
+        "planned_feasible": 4,
+        "regret_s": 14.25,
+        "selected_s": 14.25
+      },
+      "test07": {
+        "bounds_s": [
+          13.25,
+          13.25
+        ],
+        "complete_oracle": 4,
+        "known_selected": 4,
+        "planned_feasible": 4,
+        "regret_s": 13.25,
+        "selected_s": 13.25
+      },
+      "test08": {
+        "bounds_s": [
+          14.875,
+          14.875
+        ],
+        "complete_oracle": 4,
+        "known_selected": 4,
+        "planned_feasible": 4,
+        "regret_s": 14.875,
+        "selected_s": 14.875
+      },
+      "test09": {
+        "bounds_s": [
+          6.125,
+          6.125
+        ],
+        "complete_oracle": 4,
+        "known_selected": 4,
+        "planned_feasible": 4,
+        "regret_s": 6.125,
+        "selected_s": 6.125
+      },
+      "test10": {
+        "bounds_s": [
+          9.0,
+          9.0
+        ],
+        "complete_oracle": 4,
+        "known_selected": 4,
+        "planned_feasible": 4,
+        "regret_s": 9.0,
+        "selected_s": 9.0
+      },
+      "test11": {
+        "bounds_s": [
+          13.25,
+          13.25
+        ],
+        "complete_oracle": 4,
+        "known_selected": 4,
+        "planned_feasible": 4,
+        "regret_s": 13.25,
+        "selected_s": 13.25
+      },
+      "test12": {
+        "bounds_s": [
+          16.0,
+          16.0
+        ],
+        "complete_oracle": 4,
+        "known_selected": 4,
+        "planned_feasible": 4,
+        "regret_s": 16.0,
+        "selected_s": 16.0
+      },
+      "test13": {
+        "bounds_s": [
+          32.375,
+          32.375
+        ],
+        "complete_oracle": 4,
+        "known_selected": 4,
+        "planned_feasible": 4,
+        "regret_s": 32.375,
+        "selected_s": 32.375
+      },
+      "test14": {
+        "bounds_s": [
+          13.125,
+          13.125
+        ],
+        "complete_oracle": 4,
+        "known_selected": 4,
+        "planned_feasible": 4,
+        "regret_s": 13.125,
+        "selected_s": 13.125
+      },
+      "test15": {
+        "bounds_s": [
+          3.125,
+          3.125
+        ],
+        "complete_oracle": 4,
+        "known_selected": 4,
+        "planned_feasible": 4,
+        "regret_s": 3.125,
+        "selected_s": 3.125
+      },
+      "test16": {
+        "bounds_s": [
+          5.25,
+          5.25
+        ],
+        "complete_oracle": 4,
+        "known_selected": 4,
+        "planned_feasible": 4,
+        "regret_s": 5.25,
+        "selected_s": 5.25
+      },
+      "test17": {
+        "bounds_s": [
+          21.25,
+          21.25
+        ],
+        "complete_oracle": 4,
+        "known_selected": 4,
+        "planned_feasible": 4,
+        "regret_s": 21.25,
+        "selected_s": 21.25
+      },
+      "test18": {
+        "bounds_s": [
+          16.125,
+          16.125
+        ],
+        "complete_oracle": 4,
+        "known_selected": 4,
+        "planned_feasible": 4,
+        "regret_s": 16.125,
+        "selected_s": 16.125
+      },
+      "test19": {
+        "bounds_s": [
+          23.875,
+          23.875
+        ],
+        "complete_oracle": 4,
+        "known_selected": 4,
+        "planned_feasible": 4,
+        "regret_s": 23.875,
+        "selected_s": 23.875
+      },
+      "test20": {
+        "bounds_s": [
+          6.75,
+          6.75
+        ],
+        "complete_oracle": 4,
+        "known_selected": 4,
+        "planned_feasible": 4,
+        "regret_s": 6.75,
+        "selected_s": 6.75
+      }
+    },
+    "complete_oracle_cases": 80,
+    "feasible_paired_cases": 80,
+    "full_grid_draws": [],
+    "known_selected_cases": 80,
+    "minimum_coverage_passed": true,
+    "planned_cases": 100,
+    "primary_interval": {
+      "all_draws_present": true,
+      "available_draws_only_t95_s": null,
+      "bootstrap95_s": [
+        9.1,
+        15.6125
+      ],
+      "bootstrap_draws_per_resample": 20,
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 524001,
+      "degrees_of_freedom": 19,
+      "draw_values_s": {
+        "test01": 15.125,
+        "test02": 8.0,
+        "test03": 2.875,
+        "test04": 8.25,
+        "test05": 2.125,
+        "test06": 14.25,
+        "test07": 13.25,
+        "test08": 14.875,
+        "test09": 6.125,
+        "test10": 9.0,
+        "test11": 13.25,
+        "test12": 16.0,
+        "test13": 32.375,
+        "test14": 13.125,
+        "test15": 3.125,
+        "test16": 5.25,
+        "test17": 21.25,
+        "test18": 16.125,
+        "test19": 23.875,
+        "test20": 6.75
+      },
+      "mean_s": 12.25,
+      "planned_draws": 20,
+      "point_draws": 20,
+      "sd_s": 7.633784844533646,
+      "t95_s": [
+        8.677278717248285,
+        15.822721282751715
+      ]
+    },
+    "primitive_interactions": {
+      "A": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          13.9125,
+          23.3375
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": 19.5,
+          "test02": 8.0,
+          "test03": 5.75,
+          "test04": 16.5,
+          "test05": 4.25,
+          "test06": 28.5,
+          "test07": 21.25,
+          "test08": 19.0,
+          "test09": 12.25,
+          "test10": 15.75,
+          "test11": 26.5,
+          "test12": 24.25,
+          "test13": 42.75,
+          "test14": 26.25,
+          "test15": 6.25,
+          "test16": 10.5,
+          "test17": 42.5,
+          "test18": 16.25,
+          "test19": 17.0,
+          "test20": 6.75
+        },
+        "mean_s": 18.4875,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 11.040438528189759,
+        "t95_s": [
+          13.320415715613773,
+          23.654584284386228
+        ]
+      },
+      "T": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          2.625,
+          9.9375
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": 10.75,
+          "test02": 8.0,
+          "test03": 0.0,
+          "test04": 0.0,
+          "test05": 0.0,
+          "test06": 0.0,
+          "test07": 5.25,
+          "test08": 10.75,
+          "test09": 0.0,
+          "test10": 2.25,
+          "test11": 0.0,
+          "test12": 7.75,
+          "test13": 22.0,
+          "test14": 0.0,
+          "test15": 0.0,
+          "test16": 0.0,
+          "test17": 0.0,
+          "test18": 16.0,
+          "test19": 30.75,
+          "test20": 6.75
+        },
+        "mean_s": 6.0125,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 8.571477717590934,
+        "t95_s": [
+          2.0009249438601993,
+          10.0240750561398
+        ]
+      },
+      "T_minus_A": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          -17.95,
+          -7.1125
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": -8.75,
+          "test02": 0.0,
+          "test03": -5.75,
+          "test04": -16.5,
+          "test05": -4.25,
+          "test06": -28.5,
+          "test07": -16.0,
+          "test08": -8.25,
+          "test09": -12.25,
+          "test10": -13.5,
+          "test11": -26.5,
+          "test12": -16.5,
+          "test13": -20.75,
+          "test14": -26.25,
+          "test15": -6.25,
+          "test16": -10.5,
+          "test17": -42.5,
+          "test18": -0.25,
+          "test19": 13.75,
+          "test20": 0.0
+        },
+        "mean_s": -12.475,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 12.55485332870373,
+        "t95_s": [
+          -18.3508522283223,
+          -6.5991477716777
+        ]
+      }
+    },
+    "selected_only_interval": {
+      "all_draws_present": true,
+      "available_draws_only_t95_s": null,
+      "bootstrap95_s": [
+        9.1,
+        15.6125
+      ],
+      "bootstrap_draws_per_resample": 20,
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 524001,
+      "degrees_of_freedom": 19,
+      "draw_values_s": {
+        "test01": 15.125,
+        "test02": 8.0,
+        "test03": 2.875,
+        "test04": 8.25,
+        "test05": 2.125,
+        "test06": 14.25,
+        "test07": 13.25,
+        "test08": 14.875,
+        "test09": 6.125,
+        "test10": 9.0,
+        "test11": 13.25,
+        "test12": 16.0,
+        "test13": 32.375,
+        "test14": 13.125,
+        "test15": 3.125,
+        "test16": 5.25,
+        "test17": 21.25,
+        "test18": 16.125,
+        "test19": 23.875,
+        "test20": 6.75
+      },
+      "mean_s": 12.25,
+      "planned_draws": 20,
+      "point_draws": 20,
+      "sd_s": 7.633784844533646,
+      "t95_s": [
+        8.677278717248285,
+        15.822721282751715
+      ]
+    },
+    "status": "COMPLETE_POINT_INFERENCE"
+  },
+  "soc15": {
+    "all_feasible_bounds_s": [
+      11.15,
+      11.15
+    ],
+    "arm_counts": {
+      "R_complete": 100,
+      "R_feasible": 100,
+      "U_complete": 100,
+      "U_feasible": 100
+    },
+    "arm_coverage": {
+      "R": 1.0,
+      "U": 1.0
+    },
+    "by_draw": {
+      "test01": {
+        "bounds_s": [
+          25.0,
+          25.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 25.0,
+        "selected_s": 25.0
+      },
+      "test02": {
+        "bounds_s": [
+          20.5,
+          20.5
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 20.5,
+        "selected_s": 20.5
+      },
+      "test03": {
+        "bounds_s": [
+          2.3,
+          2.3
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 2.3,
+        "selected_s": 2.3
+      },
+      "test04": {
+        "bounds_s": [
+          6.6,
+          6.6
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 6.6,
+        "selected_s": 6.6
+      },
+      "test05": {
+        "bounds_s": [
+          1.7,
+          1.7
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 1.7,
+        "selected_s": 1.7
+      },
+      "test06": {
+        "bounds_s": [
+          11.4,
+          11.4
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 11.4,
+        "selected_s": 11.4
+      },
+      "test07": {
+        "bounds_s": [
+          10.6,
+          10.6
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 10.6,
+        "selected_s": 10.6
+      },
+      "test08": {
+        "bounds_s": [
+          11.9,
+          11.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 11.9,
+        "selected_s": 11.9
+      },
+      "test09": {
+        "bounds_s": [
+          4.9,
+          4.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 4.9,
+        "selected_s": 4.9
+      },
+      "test10": {
+        "bounds_s": [
+          7.2,
+          7.2
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 7.2,
+        "selected_s": 7.2
+      },
+      "test11": {
+        "bounds_s": [
+          10.6,
+          10.6
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 10.6,
+        "selected_s": 10.6
+      },
+      "test12": {
+        "bounds_s": [
+          12.8,
+          12.8
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 12.8,
+        "selected_s": 12.8
+      },
+      "test13": {
+        "bounds_s": [
+          25.9,
+          25.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 25.9,
+        "selected_s": 25.9
+      },
+      "test14": {
+        "bounds_s": [
+          10.5,
+          10.5
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 10.5,
+        "selected_s": 10.5
+      },
+      "test15": {
+        "bounds_s": [
+          2.5,
+          2.5
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 2.5,
+        "selected_s": 2.5
+      },
+      "test16": {
+        "bounds_s": [
+          4.2,
+          4.2
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 4.2,
+        "selected_s": 4.2
+      },
+      "test17": {
+        "bounds_s": [
+          17.0,
+          17.0
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 17.0,
+        "selected_s": 17.0
+      },
+      "test18": {
+        "bounds_s": [
+          12.9,
+          12.9
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 12.9,
+        "selected_s": 12.9
+      },
+      "test19": {
+        "bounds_s": [
+          19.1,
+          19.1
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 19.1,
+        "selected_s": 19.1
+      },
+      "test20": {
+        "bounds_s": [
+          5.4,
+          5.4
+        ],
+        "complete_oracle": 5,
+        "known_selected": 5,
+        "planned_feasible": 5,
+        "regret_s": 5.4,
+        "selected_s": 5.4
+      }
+    },
+    "complete_oracle_cases": 100,
+    "feasible_paired_cases": 100,
+    "full_grid_draws": [
+      "test01",
+      "test02",
+      "test03",
+      "test04",
+      "test05",
+      "test06",
+      "test07",
+      "test08",
+      "test09",
+      "test10",
+      "test11",
+      "test12",
+      "test13",
+      "test14",
+      "test15",
+      "test16",
+      "test17",
+      "test18",
+      "test19",
+      "test20"
+    ],
+    "known_selected_cases": 100,
+    "minimum_coverage_passed": true,
+    "planned_cases": 100,
+    "primary_interval": {
+      "all_draws_present": true,
+      "available_draws_only_t95_s": null,
+      "bootstrap95_s": [
+        8.14,
+        14.34
+      ],
+      "bootstrap_draws_per_resample": 20,
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 524001,
+      "degrees_of_freedom": 19,
+      "draw_values_s": {
+        "test01": 25.0,
+        "test02": 20.5,
+        "test03": 2.3,
+        "test04": 6.6,
+        "test05": 1.7,
+        "test06": 11.4,
+        "test07": 10.6,
+        "test08": 11.9,
+        "test09": 4.9,
+        "test10": 7.2,
+        "test11": 10.6,
+        "test12": 12.8,
+        "test13": 25.9,
+        "test14": 10.5,
+        "test15": 2.5,
+        "test16": 4.2,
+        "test17": 17.0,
+        "test18": 12.9,
+        "test19": 19.1,
+        "test20": 5.4
+      },
+      "mean_s": 11.15,
+      "planned_draws": 20,
+      "point_draws": 20,
+      "sd_s": 7.257845120245656,
+      "t95_s": [
+        7.753223924160594,
+        14.546776075839407
+      ]
+    },
+    "primitive_interactions": {
+      "A": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          12.88,
+          22.45
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": 41.4,
+          "test02": 34.6,
+          "test03": 4.6,
+          "test04": 13.2,
+          "test05": 3.4,
+          "test06": 22.8,
+          "test07": 17.0,
+          "test08": 15.2,
+          "test09": 9.8,
+          "test10": 12.6,
+          "test11": 21.2,
+          "test12": 19.4,
+          "test13": 34.2,
+          "test14": 21.0,
+          "test15": 5.0,
+          "test16": 8.4,
+          "test17": 34.0,
+          "test18": 13.0,
+          "test19": 13.6,
+          "test20": 5.4
+        },
+        "mean_s": 17.49,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 11.158848271073593,
+        "t95_s": [
+          12.267498250083658,
+          22.71250174991634
+        ]
+      },
+      "T": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          2.1,
+          7.95
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": 8.6,
+          "test02": 6.4,
+          "test03": 0.0,
+          "test04": 0.0,
+          "test05": 0.0,
+          "test06": 0.0,
+          "test07": 4.2,
+          "test08": 8.6,
+          "test09": 0.0,
+          "test10": 1.8,
+          "test11": 0.0,
+          "test12": 6.2,
+          "test13": 17.6,
+          "test14": 0.0,
+          "test15": 0.0,
+          "test16": 0.0,
+          "test17": 0.0,
+          "test18": 12.8,
+          "test19": 24.6,
+          "test20": 5.4
+        },
+        "mean_s": 4.8100000000000005,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 6.857182174072748,
+        "t95_s": [
+          1.6007399550881591,
+          8.019260044911842
+        ]
+      },
+      "T_minus_A": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          -17.63,
+          -7.68
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": -32.8,
+          "test02": -28.2,
+          "test03": -4.6,
+          "test04": -13.2,
+          "test05": -3.4,
+          "test06": -22.8,
+          "test07": -12.8,
+          "test08": -6.6,
+          "test09": -9.8,
+          "test10": -10.8,
+          "test11": -21.2,
+          "test12": -13.2,
+          "test13": -16.6,
+          "test14": -21.0,
+          "test15": -5.0,
+          "test16": -8.4,
+          "test17": -34.0,
+          "test18": -0.2,
+          "test19": 11.0,
+          "test20": 0.0
+        },
+        "mean_s": -12.68,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 11.50549525455691,
+        "t95_s": [
+          -18.064737532128536,
+          -7.295262467871463
+        ]
+      }
+    },
+    "selected_only_interval": {
+      "all_draws_present": true,
+      "available_draws_only_t95_s": null,
+      "bootstrap95_s": [
+        8.14,
+        14.34
+      ],
+      "bootstrap_draws_per_resample": 20,
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 524001,
+      "degrees_of_freedom": 19,
+      "draw_values_s": {
+        "test01": 25.0,
+        "test02": 20.5,
+        "test03": 2.3,
+        "test04": 6.6,
+        "test05": 1.7,
+        "test06": 11.4,
+        "test07": 10.6,
+        "test08": 11.9,
+        "test09": 4.9,
+        "test10": 7.2,
+        "test11": 10.6,
+        "test12": 12.8,
+        "test13": 25.9,
+        "test14": 10.5,
+        "test15": 2.5,
+        "test16": 4.2,
+        "test17": 17.0,
+        "test18": 12.9,
+        "test19": 19.1,
+        "test20": 5.4
+      },
+      "mean_s": 11.15,
+      "planned_draws": 20,
+      "point_draws": 20,
+      "sd_s": 7.257845120245656,
+      "t95_s": [
+        7.753223924160594,
+        14.546776075839407
+      ]
+    },
+    "status": "COMPLETE_POINT_INFERENCE"
+  },
+  "soc8": {
+    "all_feasible_bounds_s": [
+      0.0,
+      0.0
+    ],
+    "arm_counts": {
+      "R_complete": 20,
+      "R_feasible": 20,
+      "U_complete": 20,
+      "U_feasible": 20
+    },
+    "arm_coverage": {
+      "R": 1.0,
+      "U": 1.0
+    },
+    "by_draw": {
+      "test01": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 1,
+        "known_selected": 1,
+        "planned_feasible": 1,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test02": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 1,
+        "known_selected": 1,
+        "planned_feasible": 1,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test03": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 1,
+        "known_selected": 1,
+        "planned_feasible": 1,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test04": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 1,
+        "known_selected": 1,
+        "planned_feasible": 1,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test05": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 1,
+        "known_selected": 1,
+        "planned_feasible": 1,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test06": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 1,
+        "known_selected": 1,
+        "planned_feasible": 1,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test07": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 1,
+        "known_selected": 1,
+        "planned_feasible": 1,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test08": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 1,
+        "known_selected": 1,
+        "planned_feasible": 1,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test09": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 1,
+        "known_selected": 1,
+        "planned_feasible": 1,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test10": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 1,
+        "known_selected": 1,
+        "planned_feasible": 1,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test11": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 1,
+        "known_selected": 1,
+        "planned_feasible": 1,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test12": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 1,
+        "known_selected": 1,
+        "planned_feasible": 1,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test13": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 1,
+        "known_selected": 1,
+        "planned_feasible": 1,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test14": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 1,
+        "known_selected": 1,
+        "planned_feasible": 1,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test15": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 1,
+        "known_selected": 1,
+        "planned_feasible": 1,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test16": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 1,
+        "known_selected": 1,
+        "planned_feasible": 1,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test17": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 1,
+        "known_selected": 1,
+        "planned_feasible": 1,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test18": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 1,
+        "known_selected": 1,
+        "planned_feasible": 1,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test19": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 1,
+        "known_selected": 1,
+        "planned_feasible": 1,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      },
+      "test20": {
+        "bounds_s": [
+          0.0,
+          0.0
+        ],
+        "complete_oracle": 1,
+        "known_selected": 1,
+        "planned_feasible": 1,
+        "regret_s": 0.0,
+        "selected_s": 0.0
+      }
+    },
+    "complete_oracle_cases": 20,
+    "feasible_paired_cases": 20,
+    "full_grid_draws": [],
+    "known_selected_cases": 20,
+    "minimum_coverage_passed": true,
+    "planned_cases": 100,
+    "primary_interval": {
+      "all_draws_present": true,
+      "available_draws_only_t95_s": null,
+      "bootstrap95_s": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_draws_per_resample": 20,
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 524001,
+      "degrees_of_freedom": 19,
+      "draw_values_s": {
+        "test01": 0.0,
+        "test02": 0.0,
+        "test03": 0.0,
+        "test04": 0.0,
+        "test05": 0.0,
+        "test06": 0.0,
+        "test07": 0.0,
+        "test08": 0.0,
+        "test09": 0.0,
+        "test10": 0.0,
+        "test11": 0.0,
+        "test12": 0.0,
+        "test13": 0.0,
+        "test14": 0.0,
+        "test15": 0.0,
+        "test16": 0.0,
+        "test17": 0.0,
+        "test18": 0.0,
+        "test19": 0.0,
+        "test20": 0.0
+      },
+      "mean_s": 0.0,
+      "planned_draws": 20,
+      "point_draws": 20,
+      "sd_s": 0.0,
+      "t95_s": [
+        0.0,
+        0.0
+      ]
+    },
+    "primitive_interactions": {
+      "A": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          0.0,
+          0.0
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": 0.0,
+          "test02": 0.0,
+          "test03": 0.0,
+          "test04": 0.0,
+          "test05": 0.0,
+          "test06": 0.0,
+          "test07": 0.0,
+          "test08": 0.0,
+          "test09": 0.0,
+          "test10": 0.0,
+          "test11": 0.0,
+          "test12": 0.0,
+          "test13": 0.0,
+          "test14": 0.0,
+          "test15": 0.0,
+          "test16": 0.0,
+          "test17": 0.0,
+          "test18": 0.0,
+          "test19": 0.0,
+          "test20": 0.0
+        },
+        "mean_s": 0.0,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 0.0,
+        "t95_s": [
+          0.0,
+          0.0
+        ]
+      },
+      "T": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          0.0,
+          0.0
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": 0.0,
+          "test02": 0.0,
+          "test03": 0.0,
+          "test04": 0.0,
+          "test05": 0.0,
+          "test06": 0.0,
+          "test07": 0.0,
+          "test08": 0.0,
+          "test09": 0.0,
+          "test10": 0.0,
+          "test11": 0.0,
+          "test12": 0.0,
+          "test13": 0.0,
+          "test14": 0.0,
+          "test15": 0.0,
+          "test16": 0.0,
+          "test17": 0.0,
+          "test18": 0.0,
+          "test19": 0.0,
+          "test20": 0.0
+        },
+        "mean_s": 0.0,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 0.0,
+        "t95_s": [
+          0.0,
+          0.0
+        ]
+      },
+      "T_minus_A": {
+        "all_draws_present": true,
+        "available_draws_only_t95_s": null,
+        "bootstrap95_s": [
+          0.0,
+          0.0
+        ],
+        "bootstrap_draws_per_resample": 20,
+        "bootstrap_repetitions": 10000,
+        "bootstrap_seed": 524001,
+        "degrees_of_freedom": 19,
+        "draw_values_s": {
+          "test01": 0.0,
+          "test02": 0.0,
+          "test03": 0.0,
+          "test04": 0.0,
+          "test05": 0.0,
+          "test06": 0.0,
+          "test07": 0.0,
+          "test08": 0.0,
+          "test09": 0.0,
+          "test10": 0.0,
+          "test11": 0.0,
+          "test12": 0.0,
+          "test13": 0.0,
+          "test14": 0.0,
+          "test15": 0.0,
+          "test16": 0.0,
+          "test17": 0.0,
+          "test18": 0.0,
+          "test19": 0.0,
+          "test20": 0.0
+        },
+        "mean_s": 0.0,
+        "planned_draws": 20,
+        "point_draws": 20,
+        "sd_s": 0.0,
+        "t95_s": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "selected_only_interval": {
+      "all_draws_present": true,
+      "available_draws_only_t95_s": null,
+      "bootstrap95_s": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_draws_per_resample": 20,
+      "bootstrap_repetitions": 10000,
+      "bootstrap_seed": 524001,
+      "degrees_of_freedom": 19,
+      "draw_values_s": {
+        "test01": 0.0,
+        "test02": 0.0,
+        "test03": 0.0,
+        "test04": 0.0,
+        "test05": 0.0,
+        "test06": 0.0,
+        "test07": 0.0,
+        "test08": 0.0,
+        "test09": 0.0,
+        "test10": 0.0,
+        "test11": 0.0,
+        "test12": 0.0,
+        "test13": 0.0,
+        "test14": 0.0,
+        "test15": 0.0,
+        "test16": 0.0,
+        "test17": 0.0,
+        "test18": 0.0,
+        "test19": 0.0,
+        "test20": 0.0
+      },
+      "mean_s": 0.0,
+      "planned_draws": 20,
+      "point_draws": 20,
+      "sd_s": 0.0,
+      "t95_s": [
+        0.0,
+        0.0
+      ]
+    },
+    "status": "COMPLETE_POINT_INFERENCE"
+  }
+}

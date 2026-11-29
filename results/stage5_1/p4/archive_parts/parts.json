@@ -1,0 +1,47 @@
+{
+  "archive_bytes": 5840924,
+  "archive_name": "p4_review_witnesses.tar.xz",
+  "archive_sha256": "c4c737048b64752831fc7cc2180ad1ff89952b2d514fa9edbe3e73b37dfa29e7",
+  "parts": [
+    {
+      "bytes": 800000,
+      "name": "part-01",
+      "sha256": "9836d5fb4cf3e3bc752a919433ae816ccaf065c3a3c4ecb81296c46775f096b4"
+    },
+    {
+      "bytes": 800000,
+      "name": "part-02",
+      "sha256": "ec9c99657fc3c9f3e0ce65555bfe8fa92df1b530a99cdf72098824d00a048ecf"
+    },
+    {
+      "bytes": 800000,
+      "name": "part-03",
+      "sha256": "181d51550e076fcd91b397f7d8d611de5514125f2c292c89578c71dbf25c1835"
+    },
+    {
+      "bytes": 800000,
+      "name": "part-04",
+      "sha256": "e0d0ad1ec89239704542391ff448d5a1c48f140d9a7c951540296e9208fa2287"
+    },
+    {
+      "bytes": 800000,
+      "name": "part-05",
+      "sha256": "3798601940f6f82b264a6b3d234aaa71db8edd0664cd8dbaf107f9527a021f32"
+    },
+    {
+      "bytes": 800000,
+      "name": "part-06",
+      "sha256": "c1516d0e35a077b6994a0695340befc98d088933b5af6147bb4f17eb629a53b0"
+    },
+    {
+      "bytes": 800000,
+      "name": "part-07",
+      "sha256": "7f393d7d5eb6613dff95bb53fdd2ff292212113014f5e56ed0eb89cb997988d8"
+    },
+    {
+      "bytes": 240924,
+      "name": "part-08",
+      "sha256": "90b4c3c9de9c3471b16f6ca300cb4c6f0e6cdd695922eff10c137ca338478e85"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "raw_probe_sample": {
+    "planned": 14,
+    "status": "VERIFIED_PHYSICAL_OUTPUTS",
+    "statuses": {
+      "valid": 14
+    }
+  },
+  "sample_job_ids": [
+    "test01_R_q03",
+    "test01_R_q09",
+    "test01_R_q14",
+    "test01_U_q03",
+    "test01_U_q09",
+    "test01_U_q14",
+    "test11_U_q05",
+    "test13_R_q05",
+    "test20_R_q03",
+    "test20_R_q09",
+    "test20_R_q14",
+    "test20_U_q03",
+    "test20_U_q09",
+    "test20_U_q14"
+  ],
+  "settings": {
+    "lexicographic": {
+      "checked": {
+        "R_complete": 100,
+        "R_feasible": 100,
+        "U_complete": 100,
+        "U_feasible": 100,
+        "deadlines": 5000,
+        "policy_choices": 1000
+      },
+      "draws": {
+        "test01": 25.0,
+        "test02": 20.5,
+        "test03": 2.3,
+        "test04": 6.6,
+        "test05": 1.7,
+        "test06": 11.4,
+        "test07": 10.6,
+        "test08": 11.9,
+        "test09": 4.9,
+        "test10": 7.2,
+        "test11": 10.6,
+        "test12": 12.8,
+        "test13": 25.9,
+        "test14": 10.5,
+        "test15": 2.5,
+        "test16": 4.2,
+        "test17": 17.0,
+        "test18": 12.9,
+        "test19": 14.0,
+        "test20": 5.4
+      },
+      "known_selected_cases": 100
+    },
+    "primary": {
+      "checked": {
+        "R_complete": 100,
+        "R_feasible": 100,
+        "U_complete": 100,
+        "U_feasible": 100,
+        "deadlines": 5000,
+        "policy_choices": 1000
+      },
+      "draws": {
+        "test01": 25.0,
+        "test02": 20.5,
+        "test03": 2.3,
+        "test04": 6.6,
+        "test05": 1.7,
+        "test06": 11.4,
+        "test07": 10.6,
+        "test08": 11.9,
+        "test09": 4.9,
+        "test10": 7.2,
+        "test11": 10.6,
+        "test12": 12.8,
+        "test13": 25.9,
+        "test14": 10.5,
+        "test15": 2.5,
+        "test16": 4.2,
+        "test17": 17.0,
+        "test18": 12.9,
+        "test19": 19.1,
+        "test20": 5.4
+      },
+      "known_selected_cases": 100
+    },
+    "single_site": {
+      "checked": {
+        "R_complete": 100,
+        "R_feasible": 100,
+        "U_complete": 100,
+        "U_feasible": 100,
+        "deadlines": 5000,
+        "policy_choices": 1000
+      },
+      "draws": {
+        "test01": -5.6,
+        "test02": 0.0,
+        "test03": -0.2,
+        "test04": 0.0,
+        "test05": -12.0,
+        "test06": 0.0,
+        "test07": 0.0,
+        "test08": 0.0,
+        "test09": 0.0,
+        "test10": 26.6,
+        "test11": 0.0,
+        "test12": 3.3,
+        "test13": 0.0,
+        "test14": 0.0,
+        "test15": -6.8,
+        "test16": 0.0,
+        "test17": -12.9,
+        "test18": 0.0,
+        "test19": 0.1,
+        "test20": 3.9
+      },
+      "known_selected_cases": 100
+    }
+  },
+  "status": "INDEPENDENT_NUMERICAL_AGREEMENT"
+}
