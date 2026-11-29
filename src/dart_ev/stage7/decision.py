@@ -91,6 +91,10 @@ def joined_cases(predictions, labels, geometry, model, config, grid):
     truth = {(r["draw"], r["arm"], r["route"]): r for r in labels}
     require(len(expect) == len(predictions) and len(truth) == len(labels) and expect.keys() == truth.keys(),
             "duplicate or unmatched forecast/outcome rows")
+    required_times = {traffic for traffic,_,_ in POLICIES.values()}
+    required_energy = {energy for _,energy,_ in POLICIES.values()}
+    require(all(required_times <= row["times"].keys() and required_energy <= row["energy_wh"].keys()
+                for row in predictions), "missing or swapped method fields in forecasts")
     index = {r["route"]:r for r in geometry["routes"]}
     cases = defaultdict(list)
     for key, forecast in expect.items():
@@ -107,7 +111,8 @@ def joined_cases(predictions, labels, geometry, model, config, grid):
             observed = {key[2]: access_bounds(truth[key],budget,horizon) for key,_,_ in menu}
             oracle = [min(result[n] for result in observed.values()) for n in (0,1)]
             known = all(a==b for a,b in observed.values())
-            winners = [key for key,(lo,hi) in observed.items() if lo==hi and hi<horizon]
+            winners = [key[2] for key,_,_ in menu if metrics_from_choice(
+                key, truth[key], budget, horizon)["safe_arrival"] is True]
             winning_sites = {index[key]["site"] for key in winners}
             for label, policy, threshold in registers:
                 ranked = []
@@ -116,7 +121,7 @@ def joined_cases(predictions, labels, geometry, model, config, grid):
                     score,risk,eligible = scores(policy,pred,model,budget,horizon,threshold)
                     forecast_risks[key[2]] = risk
                     if eligible:
-                        ranked.append((score, key,route["site"]))
+                        ranked.append((round(score,10), key,route["site"]))
                     if label in ("proposed", "historical-risk", "fixed-risk"):
                         truth_row=truth[key]
                         unsafe = (truth_row["physical"]["peak_wh"] > budget) if truth_row["status"] == "valid" else None
@@ -132,7 +137,7 @@ def joined_cases(predictions, labels, geometry, model, config, grid):
                 case |= {"draw":draw,"arm":arm,"origin":origin,"soc":soc,"policy":label,
                          "route":chosen[2] if chosen else None,"second":second[2] if second else None,
                          "risk":forecast_risks[chosen[2]] if chosen else None,"oracle":oracle, "oracle_complete":known,
-                         "oracle_reachable":oracle[1]<horizon,"known_safe_routes":len(winners),
+                         "oracle_reachable":bool(winners),"known_safe_routes":len(winners),
                          "known_safe_sites":len(winning_sites), "menu_size":len(menu),
                          "regret_bounds":[max(0.,first_range[0]-oracle[1]),max(0.,first_range[1]-oracle[0])],
                          "two_site_bounds":[max(first_range[i],second_range[i]) for i in range(2)],
@@ -186,6 +191,12 @@ def contrast(cases, baseline, comparison, band, arm, seed, *, origin_subset=None
     known = [r["effect"] for r in rows if r["known"]]
     exact = interval(known,seed,bootstrap=bootstrap) if len(known)==len(rows) else {}
     complete = [r["complete_effect"] for r in rows if r["complete_effect"] is not None]
+    identification = None
+    if bootstrap and rows and not exact:
+        endpoints = {bound:interval([r[bound] for r in rows],seed) for bound in ("lo","hi")}
+        identification = {"lower_endpoint":endpoints["lo"],"upper_endpoint":endpoints["hi"],
+                          "bootstrap_envelope":[endpoints["lo"]["bootstrap95"][0],endpoints["hi"]["bootstrap95"][1]]}
     return {"baseline":baseline,"comparison":comparison,"arm":arm,"rows":rows,"exact":exact,
             "bounds":[mean(r[k] for r in rows) for k in ("lo","hi")] if rows else None,
+            "uncertain_effect_intervals":identification,
             "complete_oracle_sensitivity":interval(complete,seed,bootstrap=False)}

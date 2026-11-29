@@ -2,7 +2,12 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
-from dart_ev.stage7.decision import access_bounds, metrics_from_choice
+from dart_ev.stage7.decision import (
+    POLICIES,
+    access_bounds,
+    joined_cases,
+    metrics_from_choice,
+)
 from dart_ev.stage7.energy import Tick, account, first_crossing, read_trace, reconcile
 from dart_ev.stage7.models import causal_view, profile_cost, route_times
 from dart_ev.stage7.runner import state_structure
@@ -84,3 +89,32 @@ def test_entry_fusion_uses_predicted_downstream_time():
     assert obs["times"]["H+C-entry"] != obs["times"]["H+C-fixed"]
     assert obs["entry_age_s"] > 60
     assert profile_cost([],1500,105) == (105,False)
+
+
+def test_wrong_draw_and_duplicate_observations_fail_before_decisions():
+    a = {"draw":"held-out-1","arm":"U2","route":"a"}
+    with pytest.raises(ValueError,match="duplicate or unmatched"):
+        joined_cases([a,a],[a],{}, {},{},[])
+    with pytest.raises(ValueError,match="duplicate or unmatched"):
+        joined_cases([a],[a|{"draw":"held-out-2"}],{}, {},{},[])
+    with pytest.raises(ValueError,match="swapped method"):
+        joined_cases([a|{"times":{"E-D":10},"energy_wh":{"F0":10}}],[a],{}, {},{},[])
+
+
+def test_distinct_site_order_statistic_matches_pair_enumeration():
+    definitions = [("a", "primary", 9),("b", "primary", 9),("c", "other", 10),("d", "third", 12)]
+    context = {"draw":"draw","arm":"R"}
+    geometry = {"routes":[{"route":route,"site":site,"origin":"origin"} for route,site,_ in definitions]}
+    predictions = []
+    observations = []
+    for route,_,elapsed in definitions:
+        predictions.append(context | {"route":route,"times":{time:elapsed for time,_,_ in POLICIES.values()},
+                                      "energy_wh":{energy:1 for _,energy,_ in POLICIES.values()},"anomaly_share":1})
+        observations.append(context | {"route":route,"status":"valid",
+                                        "physical":{"request_to_arrival_s":elapsed,"peak_wh":1}})
+    model = {"historical_route":{},"residuals":{f"{time}/{energy}":[[0,0]] for time,energy,_ in POLICIES.values()}}
+    config = {"vehicle":{"reserve_soc":.05,"capacity_wh":100},
+              "experiment":{"loss_horizon_s":100,"risk_primary":.10,"risk_sensitivity":[.05,.20]}}
+    cases,_ = joined_cases(predictions,observations,geometry,model,config,[.10])
+    brute = min((max(t1,t2), min(r1,r2),max(r1,r2)) for r1,s1,t1 in definitions for r2,s2,t2 in definitions if s1!=s2)
+    assert all((c["route"],c["second"],c["two_site_bounds"])==(brute[1],brute[2],[brute[0]]*2) for c in cases)

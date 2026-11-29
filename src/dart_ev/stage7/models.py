@@ -123,19 +123,21 @@ def route_times(routes, geometry, observed, profile, request, cutoff, *, fixed, 
     return rows
 
 
-def energy_features(route, predicted_s, *, full):
+def energy_features(route, predicted_s, *, feature_level):
     km = (route["external_m"]+route["internal_m"])/1000
     hours = predicted_s/3600
     features = [1., km, hours]
-    if full:
-        features += [route["junctions"]/100, km*(km/max(hours, 0.0005)/50)**2]
+    if feature_level in ("historical", "full"):
+        features.append(route["junctions"]/100)
+    if feature_level == "full":
+        features.append(km*(km/max(hours, 0.0005)/50)**2)
     return features
 
 
-def energy_fit(rows, *, method, full):
+def energy_fit(rows, *, method, feature_level):
     """Nonnegative ridge with a scale for a small number of interpretable features."""
     require(len({row["draw"] for row in rows}) >= 3, "energy fitting needs at least three independent draws")
-    x = np.array([energy_features(r["route"], r["prediction"]["times"][method], full=full) for r in rows])
+    x = np.array([energy_features(r["route"], r["prediction"]["times"][method], feature_level=feature_level) for r in rows])
     y = np.array([r["peak_wh"] / 1000 for r in rows])
     scaling = np.maximum(x.std(axis=0), .1)
     penalty = .1*np.eye(x.shape[1])
@@ -147,5 +149,5 @@ def energy_fit(rows, *, method, full):
 def peak_forecast(method, route, times, coefficients, ev):
     if method == "E-D":
         return (route["external_m"] + route["internal_m"]) * ev["comparison_kwh_per_km"]
-    hints = energy_features(route, times, full=method != "E-HT")
+    hints = energy_features(route, times, feature_level=method)
     return max(0., 1000.*sum(a*b for a,b in zip(coefficients, hints, strict=True)))

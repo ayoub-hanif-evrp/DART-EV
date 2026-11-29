@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+import json
 import shutil
 import subprocess
 from collections import Counter, defaultdict
 from datetime import UTC, datetime
 from math import sqrt
-from statistics import mean
+from statistics import mean, stdev
 
 from scipy.stats import t
 
@@ -38,10 +39,10 @@ from dart_ev.stage7.models import (
 DEV_ARMS = ("R", "U1")
 EVAL_ARMS = ("R", "U2")
 ENERGY_SPECS = {
-    "E-HT": ("H-TD", False),
-    "E-fixed": ("H+C-fixed", True),
-    "E-entry": ("H+C-entry", True),
-    "E-duration": ("H+C-entry", False),
+    "E-HT": ("H-TD", "historical"),
+    "E-fixed": ("H+C-fixed", "full"),
+    "E-entry": ("H+C-entry", "full"),
+    "E-duration": ("H+C-entry", "duration"),
 }
 
 
@@ -69,8 +70,9 @@ def develop(geometry, config):
 def soc_screen(development, routes, config):
     by_case = defaultdict(list)
     for label in development:
+        menu = by_case[label["draw"],label["arm"],routes[label["route"]]["origin"]]
         if label["status"] == "valid":
-            by_case[label["draw"],label["arm"],routes[label["route"]]["origin"]].append(label["physical"]["peak_wh"])
+            menu.append(label["physical"]["peak_wh"])
     require(by_case, "no valid development menus to screen SOC")
 
     def scan(grid):
@@ -83,6 +85,8 @@ def soc_screen(development, routes, config):
             for soc in band:
                 budget = energy_budget(config["vehicle"],soc)
                 for (_, _, origin), labels in by_case.items():
+                    if not labels:
+                        continue
                     feasible_cases += min(labels) <= budget
                     if min(labels)<=budget<max(labels):
                         mixed.append(origin)
@@ -103,16 +107,21 @@ def soc_screen(development, routes, config):
         retry = scan(grid)
         passing = [row for row in retry if qualified(row)]
     result = {"original_grid":exp["soc_grid"],"grid":grid,"original":initial,"registered_refinement":retry,
-              "selected":passing[0] if passing else None,"route_sets":len(by_case)}
+              "selected":passing[0] if passing else None,"route_sets":len(by_case),
+              "route_sets_without_valid_labels":sum(not values for values in by_case.values())}
     save(OUTPUT/"soc_screen.json",result)
-    require(passing, "energy-criticality gate failed in the initial grid and one prespecified refinement")
     return result
 
 
 def sources(geometry, training):
-    return [{"draw":row["draw"],"archetype":row["archetype"],
-             "observations":read(run_home(geometry,row,"R","full") / "profile-view.json")}
-            for row in training]
+    rows = []
+    for draw in training:
+        require(draw["split"] == "training", "historical profile donors must be in training")
+        path = run_home(geometry,draw,"R","full") / "profile-view.json"
+        rows.append({"draw":draw["draw"],"archetype":draw["archetype"],
+                     "source":path.relative_to(ROOT).as_posix(),"source_sha256":sha(path),
+                     "observations":read(path)})
+    return rows
 
 
 def historical(geometry, bank, draw, cutoff, *, exclude=()):
@@ -183,14 +192,14 @@ def model_rows(geometry,config,bank,draws,routes,hyper,truth,*,exclude=()):
 
 def predict_energy(forecast,route,coefficients,config):
     results = {"E-D":peak_forecast("E-D",route,0.,[],config["vehicle"])}
-    for name,(time_method,full) in ENERGY_SPECS.items():
-        results[name] = peak_forecast("full" if full else "E-HT",route,forecast["times"][time_method],
+    for name,(time_method,feature_level) in ENERGY_SPECS.items():
+        results[name] = peak_forecast(feature_level,route,forecast["times"][time_method],
                                       coefficients[name],config["vehicle"])
     return forecast | {"energy_wh":results}
 
 
 def coefficients(records):
-    return {name:energy_fit(records,method=spec[0],full=spec[1]) for name,spec in ENERGY_SPECS.items()}
+    return {name:energy_fit(records,method=spec[0],feature_level=spec[1]) for name,spec in ENERGY_SPECS.items()}
 
 
 def train(geometry,config,bank,training,routes,hyper):
@@ -233,14 +242,76 @@ def predict(geometry,config,bank,fitted,draws,routes,arms):
     return predicted
 
 
+def violation_precision(cases, baseline, band, n_test):
+    menus = defaultdict(dict)
+    for row in cases:
+        if row["soc"] in band and row["arm"] == "U1" and row["policy"] in (baseline, "proposed"):
+            menus[row["draw"],row["origin"],row["soc"]][row["policy"]] = row
+    paired = defaultdict(list)
+    for (draw, _, _), options in menus.items():
+        a, b = (options[name]["reserve_violation"] for name in (baseline, "proposed"))
+        lo = int(a is True) - int(b is not False)
+        hi = int(a is not False) - int(b is True)
+        if options[baseline]["route"] == options["proposed"]["route"]:
+            lo = hi = 0
+        paired[draw].append((lo,hi))
+    by_draw = {draw:[mean(item[i] for item in rows) for i in (0,1)] for draw,rows in sorted(paired.items())}
+    complete = [lo for lo,hi in by_draw.values() if lo == hi]
+    sd = None
+    if len(complete) == len(by_draw) and len(complete) > 1:
+        sd = stdev(complete)
+    return {"validation_draw_bounds":by_draw,"validation_sd":sd,"interpretation_pp":5,
+            "half_width_pp":100*float(t.ppf(.975,n_test-1))*sd/sqrt(n_test) if sd is not None else None}
+
+
+def development_diagnostics(geometry, training, validation, predictions):
+    catalog={r["route"]:r for r in geometry["routes"]}
+    data=defaultdict(dict)
+    for row in training["labels"]:
+        if row["status"]=="valid":
+            data[row["draw"],catalog[row["route"]]["origin"],row["route"]][row["arm"]]=row["physical"]
+    panels=defaultdict(list)
+    for (draw,origin,route),arms in data.items():
+        if set(arms)==set(DEV_ARMS):
+            panels[draw,origin].append((route,arms))
+    changes=[]
+    for (draw,origin),menu in sorted(panels.items()):
+        if len(menu)<2:
+            continue
+        fastest=[min(menu,key=lambda r:(r[1][arm]["request_to_arrival_s"],r[0]))[0] for arm in DEV_ARMS]
+        efficient=[min(menu,key=lambda r:(r[1][arm]["peak_wh"],r[0]))[0] for arm in DEV_ARMS]
+        changes.append({"draw":draw,"origin":origin,"valid_shared_routes":len(menu),
+                        "fastest_routes":fastest,"least_peak_routes":efficient})
+    outcomes = truth_index(validation["labels"])
+    fits = defaultdict(list)
+    for row in predictions:
+        o=outcomes[key(row)]
+        if o["status"]=="valid":
+            for fields,units,observed in (("times","s","motion_s"),("energy_wh","Wh","peak_wh")):
+                for name,estimate in row[fields].items():
+                    fits[row["arm"],name,units,row["draw"]].append(estimate-o["physical"][observed])
+    aggregated=defaultdict(list)
+    for (arm,name,unit,_),errors in fits.items():
+        aggregated[arm,name,unit].append({"abs":mean(map(abs,errors)),"signed":mean(errors)})
+    summary=[{"arm":arm,"method":name,"unit":unit,"draws":len(results),
+              "mae":mean(r["abs"] for r in results),"bias":mean(r["signed"] for r in results)}
+             for (arm,name,unit),results in sorted(aggregated.items())]
+    save(OUTPUT/"development_diagnostics.json",{"paired_route_order":changes,"validation_forecast_summary":summary,
+            "fastest_route_changed_menus":sum(a["fastest_routes"][0]!=a["fastest_routes"][1] for a in changes),
+            "least_peak_route_changed_menus":sum(a["least_peak_routes"][0]!=a["least_peak_routes"][1] for a in changes)})
+
+
 def fit(geometry, config):
     gates()
     training, validation = (read(OUTPUT/f"{split}.json") for split in ("training","validation"))
     route_list = [row for row in geometry["routes"] if not row["heldout_origin"]]
     allowed = {row["route"]:row for row in route_list}
-    lineage = {d["draw"] for d in training["draws"]+validation["draws"]}
-    require(all(r["draw"] in lineage and r["arm"] in DEV_ARMS and r["route"] in allowed
-                for r in training["labels"]+validation["labels"]), "held-out labels or origins accessed during model fitting")
+    for name, cohort in (("training",training),("validation",validation)):
+        expected = {(d["draw"],arm,route) for d in cohort["draws"] for arm in DEV_ARMS for route in allowed}
+        require(all(d["split"]==name for d in cohort["draws"]) and
+                len(cohort["draws"])==config["experiment"][f"{name}_draws"] and
+                len(cohort["labels"])==len(expected) and {key(row) for row in cohort["labels"]}==expected,
+                f"missing, duplicated or held-out inputs in the {name} cohort")
     require({d["draw"] for d in training["draws"]}.isdisjoint(d["draw"] for d in validation["draws"]),
             "development fitting and selection overlap")
     screen = soc_screen(training["labels"],allowed,config)
@@ -249,6 +320,11 @@ def fit(geometry, config):
     fitted = train(geometry,config,bank,training,route_list,hyper)
     predictions = predict(geometry,config,bank,fitted,validation["draws"],route_list,DEV_ARMS)
     cases,_ = joined_cases(predictions,validation["labels"],geometry,fitted,config,screen["grid"])
+    development_diagnostics(geometry,training,validation,predictions)
+    save(OUTPUT/"history_bank.json",bank)
+    save(OUTPUT/"validation_forecasts.json",predictions)
+    save(OUTPUT/"validation_decisions.json",cases)
+    require(screen["selected"], "energy-criticality gate failed in the initial grid and one prespecified refinement")
     band = screen["selected"]["band"]
     losses = defaultdict(list)
     for case in cases:
@@ -270,16 +346,26 @@ def fit(geometry, config):
                  "ci_half_width_proxy_s":width}
     projected["probe_projected_bytes"] = npr*projected["probe_p90_bytes"]
     projected["probe_projected_wall_h"] = npr*projected["probe_p90_s"]/config["experiment"]["workers"]/3600
+    projected["loss_interpretation_s"] = 30
+    projected["reserve_violation_precision"] = violation_precision(cases,baseline,band,test_n)
     disk=shutil.disk_usage(ROOT)
     projected["disk_free_bytes_at_fit"] = disk.free
-    require(disk.free-projected["probe_projected_bytes"]-4_000_000_000 >= disk.total*projected["reserve_fraction"],
+    current_bytes = sum(path.stat().st_size for path in RAW.rglob("*") if path.is_file())
+    projected["archive_and_controls_allowance_bytes"] = current_bytes+projected["probe_projected_bytes"]+4_000_000_000
+    projected["working_bytes_at_fit"] = current_bytes
+    projected["planning_comparison"]=[
+        {"test_draws":n,"probe_executions":len(geometry["routes"])*n*len(EVAL_ARMS),
+         "probe_hours_p90":projected["probe_projected_wall_h"]*n/test_n,
+         "ci_half_width_s":float(t.ppf(.975,n-1))*sd/sqrt(n) if sd is not None else None}
+        for n in (20,24,30)]
+    require(disk.free-projected["probe_projected_bytes"]-projected["archive_and_controls_allowance_bytes"] >=
+            disk.total*projected["reserve_fraction"],
             "measured allocation violates working disk reserve")
     result = fitted | {"baseline":baseline,"band":band,"grid":screen["grid"],"validation_mean_loss":scores,
                        "validation_contrast":precision,"allocation":projected,"fit_draws":[d["draw"] for d in training["draws"]],
                        "selection_draws":[d["draw"] for d in validation["draws"]],"fit_route_ids":sorted(allowed),
                        "energy_model_design":"nonnegative ridge, grouped OOF residual pairs"}
     save(OUTPUT/"fitted.json",result)
-    save(OUTPUT/"validation_decisions.json",cases)
     print("Locked candidate comparison",baseline,"vs proposed; validation",scores[baseline],scores["proposed"],"SOC",band,flush=True)
     print("Allocation",projected,flush=True)
     return result
@@ -301,6 +387,8 @@ def code_hash(path):
 
 def lock(geometry,config):
     gates()
+    require(not (OUTPUT/"lock.json").exists() and not (RAW/"evaluation-started.json").exists(),
+            "evaluation lock already exists; resume the committed experiment")
     fitted = read(OUTPUT/"fitted.json")
     files = code_paths()
     for file in files:
@@ -315,6 +403,9 @@ def lock(geometry,config):
     payload = {"utc":datetime.now(UTC).isoformat(),"code_commit":git("rev-parse","HEAD"),
                "source_hashes":{p.relative_to(ROOT).as_posix():code_hash(p) for p in files},
                "geometry_sha256":sha(OUTPUT/"geometry-panel-v1.json"),"fit_sha256":sha(OUTPUT/"fitted.json"),
+               "development_hashes":{name:sha(OUTPUT/name) for name in (
+                   "training.json","validation.json","validation_forecasts.json","validation_decisions.json","history_bank.json",
+                   "soc_screen.json","development_diagnostics.json")},
                "allocations":fitted["allocation"],"seeds":all_draws,"test":test,"arms":list(EVAL_ARMS),
                "plan":plan,"band":fitted["band"],"baseline":fitted["baseline"],"config":config,
                "features":{"traffic":"stopped control rows and distinct historical fitted draws",
@@ -331,10 +422,12 @@ def require_lock(config):
     registered=read(raw)
     expectedID=registered.pop("lock_id")
     require(digest(registered)==expectedID,"lock fingerprint differs")
-    require(read(raw)==__import__("json").loads(git("show","HEAD:results/stage7/lock.json")),"evaluation requires committed lock")
+    require(read(raw)==json.loads(git("show","HEAD:results/stage7/lock.json")),"evaluation requires committed lock")
     require(registered["config"]==config,"configuration differs from the lock")
     require(registered["geometry_sha256"]==sha(OUTPUT/"geometry-panel-v1.json")
             and registered["fit_sha256"]==sha(OUTPUT/"fitted.json"),"geometry or fitted artifact changed")
+    for name,value in registered["development_hashes"].items():
+        require(sha(OUTPUT/name)==value,f"development evidence differs from evaluation lock: {name}")
     for name,value in registered["source_hashes"].items():
         require(code_hash(ROOT/name)==value,f"code differs from evaluation lock: {name}")
     return registered | {"lock_id":expectedID}
@@ -350,9 +443,8 @@ def forecast(geometry, config):
         return
     require(not (RAW/"evaluation-started.json").is_file(),"cannot issue from scratch after evaluation started")
     matched = controls(geometry,config,registered["test"],EVAL_ARMS,retry=True)
-    training=read(OUTPUT/"training.json")
     fitted=read(OUTPUT/"fitted.json")
-    predictions=predict(geometry,config,sources(geometry,training["draws"]),fitted,registered["test"],
+    predictions=predict(geometry,config,read(OUTPUT/"history_bank.json"),fitted,registered["test"],
                         geometry["routes"],EVAL_ARMS)
     require(set(map(key,predictions))=={tuple(r) for r in registered["plan"]},"forecast plan differs")
     save(OUTPUT/"predictions.json",predictions)

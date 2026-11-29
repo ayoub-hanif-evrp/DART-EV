@@ -77,11 +77,15 @@ def physical_snapshot(node):
     return (node.tag,sorted(node.attrib.items())," ".join((node.text or "").split()),content)
 
 
+def raw_events(directory, manifest):
+    with gzip.open(member(directory,manifest,"events.json.gz"),"rb") as stream:
+        return json.load(stream)
+
+
 def battery(directory):
     manifest = read(directory/"manifest.json")
     ensure(all(sha(directory/name)==val for name,val in manifest["files"].items()), f"modified raw file {directory}")
-    with gzip.open(member(directory,manifest,"events.json.gz"),"rb") as stream:
-        events = json.load(stream)
+    events = raw_events(directory,manifest)
     rows = []
     for step in tree(member(directory,manifest,"battery.xml.gz")):
         if not len(step):
@@ -97,12 +101,19 @@ def battery(directory):
     for row in rows:
         row["net_wh"] = row["gross_wh"]-row["regen_wh"]
     ends = [trip for trip in tree(member(directory,manifest,"tripinfo.xml.gz")) if trip.get("id")==ID]
-    ensure(len(ends)==1,"probe trip identity differs")
-    trip = ends[0]
     status = manifest["physical"]["status"]
     if status == "censored":
-        ensure(all(v!=ID for _,v in events["arrive"]) and trip.get("vaporized")=="end", "censor evidence disagrees")
+        occupancy=manifest["physical"]["horizon"]
+        ensure(all(v!=ID for _,v in events["arrive"]), "censored probe has an arrival")
+        if occupancy["pending"]:
+            ensure(not ends and not rows and not any(v==ID for _,v in events["depart"]),
+                   "pending-insertion censor evidence disagrees")
+        else:
+            ensure(len(ends)==1 and ends[0].get("vaporized")=="end" and bool(rows),
+                   "in-network censor evidence disagrees")
         return manifest, rows
+    ensure(len(ends)==1,"probe trip identity differs")
+    trip = ends[0]
     ensure(status=="valid" and not any(vid==ID for k in ("teleport_start","teleport_end") for _,vid in events[k]),
            "unexpected valid or teleported probe status")
     terminal = trip.find("battery").attrib
@@ -160,6 +171,177 @@ def physics():
 
 def average(x):
     return math.fsum(x)/len(x)
+
+
+def reconstruct_view(directory, manifest, edges, cutoff, bin_size):
+    events=raw_events(directory,manifest)
+    teleports={vehicle for category in ("teleport_start","teleport_end") for _,vehicle in events[category]}
+    departures={vehicle:clock for clock,vehicle in events["depart"]}
+    current={edge:[0.,0.,0,0.] for edge in edges}
+    profiles=defaultdict(lambda:defaultdict(lambda:[0,0.]))
+    for period in tree(member(directory,manifest,"edge.xml.gz")).findall("interval"):
+        start,stop=map(float,(period.get("begin"),period.get("end")))
+        if stop-start != 60 or not cutoff-300 < stop <= cutoff:
+            continue
+        for row in period.findall("edge"):
+            edge=row.get("id")
+            n,speed=map(float,(row.get("sampledSeconds",0),row.get("speed",-1)))
+            if edge in current and n > 0 and speed >= 0:
+                current[edge][0]+=n
+                current[edge][1]+=n*speed
+    for car in tree(member(directory,manifest,"vehroute.xml.gz")).findall("vehicle"):
+        vid=car.get("id")
+        if vid not in departures or vid in teleports or abs(float(car.get("depart",-100))-departures[vid])>1:
+            continue
+        route=car.find("route")
+        if route is None or "exitTimes" not in route.attrib:
+            continue
+        edge_ids=route.get("edges").split()
+        exits=list(map(float,route.get("exitTimes").split()))
+        external=[i for i,edge in enumerate(edge_ids) if edge[:1]!=":"]
+        for i in external[1:-1]:
+            edge=edge_ids[i]
+            if i>=len(exits) or edge not in current:
+                continue
+            enter,leave=exits[i-1:i+1]
+            if not 0 <= enter < leave <= manifest["spec"]["end"]:
+                continue
+            elapsed=leave-enter
+            center=int(enter/bin_size)*bin_size+bin_size//2
+            bucket=profiles[edge][str(center)]
+            bucket[0]+=1
+            bucket[1]+=elapsed
+            if cutoff-300 < leave <= cutoff:
+                current[edge][2]+=1
+                current[edge][3]+=elapsed
+    return current,{edge:dict(bins) for edge,bins in profiles.items()}
+
+
+def same_view(current, original):
+    return current.keys()==original.keys() and all(
+        math.isclose(n,old,rel_tol=1e-13,abs_tol=1e-9)
+        for edge,vector in current.items() for n,old in zip(vector,original[edge],strict=True))
+
+
+def historical_link(bank, edge):
+    windows=[row["observations"]["current"][edge] for row in bank]
+    hist=[math.fsum(w[i] for w in windows if (w[0]>=30 if i<2 else w[2]>=3)) for i in range(4)]
+    support=defaultdict(list)
+    for row in bank:
+        for clock,(n,total) in row["observations"]["entry_profiles"].get(edge,{}).items():
+            if n>=3:
+                support[int(clock)].append((n,total))
+    return hist,{clock:math.fsum(x[1] for x in items)/sum(x[0] for x in items) for clock,items in support.items()}
+
+
+def historical_time(profile, clock, fallback):
+    nearby=sorted(profile,key=lambda k:(abs(k-clock),-k))
+    if not nearby or abs(nearby[0]-clock)>450:
+        return fallback,False
+    before=max((x for x in profile if x<=clock),default=None)
+    after=min((x for x in profile if x>=clock),default=None)
+    if before is None or after is None or after==before or after-before>600:
+        return profile[nearby[0]],True
+    fraction=(clock-before)/(after-before)
+    return (1-fraction)*profile[before]+fraction*profile[after],True
+
+
+def check_costs(pred, route, geometry, current, bank, fitted, cfg):
+    methods=tuple(pred["times"])
+    times=dict.fromkeys(methods,0.)
+    coverage=dict(times)
+    exp,ev=cfg["experiment"],cfg["vehicle"]
+    length_age=with_anomaly=0.
+    k,decay=fitted["hyper"]["entry"]
+    for i,edge in enumerate(route["edges"]):
+        length=geometry[edge]["length_m"]
+        free=length/geometry[edge]["speed_mps"]
+        history,profile=bank[edge]
+        past_n, now_n=history[2],current[edge][2]
+        past_t=history[3]/past_n if past_n>=3 else free
+        now_t=current[edge][3]/now_n if now_n>=3 else free
+        both=past_n>=3 and now_n>=3
+        delta=now_t-past_t if both else 0.
+        past_a, now_a=(length/max(.5,v[1]/v[0]) if v[0]>=30 else free for v in (history,current[edge]))
+        pieces={"F0":(free,False),"HA":(past_a,history[0]>=30),"CA":(now_a,current[edge][0]>=30),
+                "HT":(past_t,past_n>=3),"CT":(now_t,now_n>=3)}
+        for method in ("H-TD","H+C-fixed","H+C-entry"):
+            clock=exp["request_s"]+times[method]
+            cost,supported=historical_time(profile,clock,past_t)
+            correction=0.
+            if method=="H+C-fixed":
+                correction=delta*fitted["hyper"]["fixed"]
+            if method=="H+C-entry":
+                age=clock-exp["cutoff_s"]
+                correction=(delta*now_n/(now_n+k)*math.exp(-age/decay)) if now_n>=3 else 0.
+                length_age+=length*age
+                with_anomaly+=length*both
+            pieces[method]=(max(length/45.,min(4*max(cost,free),cost+correction)),supported or past_n>=3)
+        junction=route["connector_s"][i] if i<len(route["connector_s"]) else 0.
+        for method,(cost,observed) in pieces.items():
+            times[method]+=cost+junction
+            coverage[method]+=length*observed
+    exposure=route["external_m"]
+    distance=(exposure+route["internal_m"])/1000
+    energy={"E-D":distance*1000*ev["comparison_kwh_per_km"]}
+    for model,time in (("E-HT","H-TD"),("E-fixed","H+C-fixed"),("E-entry","H+C-entry"),("E-duration","H+C-entry")):
+        hours=times[time]/3600
+        features=[1.,distance,hours]
+        if model!="E-duration":
+            features.append(route["junctions"]/100)
+        if model in ("E-fixed","E-entry"):
+            features.append(distance*(distance/max(hours,.0005)/50)**2)
+        energy[model]=1000*math.fsum(a*b for a,b in zip(features,fitted["coefficients"][model],strict=True))
+    expected={"times":times,"coverage":{m:c/exposure for m,c in coverage.items()},"energy_wh":energy}
+    for family,values in expected.items():
+        ensure(values.keys()==pred[family].keys() and all(abs(value-pred[family][m])<1e-7 for m,value in values.items()),
+               f"independently rebuilt {family} differs for {pred['draw']}/{pred['arm']}/{pred['route']}")
+    ensure(abs(pred["entry_age_s"]-length_age/exposure)<1e-7 and
+           abs(pred["anomaly_share"]-with_anomaly/exposure)<1e-7,"entry-age or anomaly-share differs")
+
+
+def causal_forecasts(lock, fitted, predictions):
+    geom=read(RESULTS/"geometry-panel-v1.json")
+    bank=read(RESULTS/"history_bank.json")
+    ensure({r["draw"] for r in bank}==set(fitted["fit_draws"]),"history-bank donor membership differs")
+    exp=lock["config"]["experiment"]
+    cutoff,bin_size=exp["cutoff_s"],exp["profile_bin_s"]
+    for row in bank:
+        path=Path(row["source"])
+        ensure(path.parts[-4:-1] == (row["draw"],"R","full"),"history donor path differs")
+        ensure(sha(path)==row["source_sha256"] and read(path)==row["observations"],"historical view seal differs")
+        m=read(path.parent/"manifest.json")
+        direct= reconstruct_view(path.parent,m,geom["geometry"],cutoff,bin_size)
+        ensure(same_view(direct[0],row["observations"]["current"]) and
+               direct[1]==row["observations"]["entry_profiles"],
+               f"independently rebuilt history differs: {row['draw']}")
+    draw_by_id={d["draw"]:d for d in lock["test"]}
+    selected={min(draw_by_id),max(draw_by_id)}
+    route_by_id={r["route"]:r for r in geom["routes"]}
+    count=0
+    for draw in sorted(selected):
+        compatible=[row for row in bank if row["archetype"]==draw_by_id[draw]["archetype"]]
+        history={edge:historical_link(compatible if len(compatible)>=3 else bank,edge) for edge in geom["geometry"]}
+        for arm in lock["arms"]:
+            path=RAW/geom["version"]/draw/arm/"stopped"
+            m=read(path/"manifest.json")
+            sealed=path/"forecast-view.json"
+            frozen=read(sealed)
+            ensure(m["spec"]["end"]==cutoff and m["identity"]==frozen["stopped_identity"]
+                   and m["files"]==frozen["stopped_files"] and
+                   all(sha(path/name)==digest for name,digest in m["files"].items()),"causal raw manifest differs")
+            current,_=reconstruct_view(path,m,geom["geometry"],cutoff,bin_size)
+            view=frozen["view"]
+            ensure(set(view)=={"cutoff_s","horizon_s","current"} and view["cutoff_s"]==view["horizon_s"]==cutoff and
+                   same_view(current,view["current"]),
+                   "independently observed cutoff values differ")
+            view_sha=sha(sealed)
+            for row in predictions:
+                if row["draw"]==draw and row["arm"]==arm:
+                    ensure(row["view_sha256"]==view_sha,"sealed prediction depends on another view")
+                    check_costs(row,route_by_id[row["route"]],geom["geometry"],current,history,fitted,lock["config"])
+                    count+=1
+    return {"views":len(selected)*len(lock["arms"]),"historical_donors":len(bank),"route_forecasts":count}
 
 
 def compare_results(lock, fitted, predictions, labels, published):
@@ -266,13 +448,40 @@ def compare_results(lock, fitted, predictions, labels, published):
 def audit(compact_only=False):
     lock = read(RESULTS/"lock.json")
     issued=read(RESULTS/"issued_forecasts.json")
-    ensure(issued["lock_id"]==lock["lock_id"] and issued["results_sha256"]==sha(RESULTS/"predictions.json"),
+    lock_payload={key:value for key,value in lock.items() if key!="lock_id"}
+    lock_bytes=json.dumps(lock_payload,sort_keys=True,allow_nan=False,separators=(",",":")).encode("utf-8")
+    ensure(hashlib.sha256(lock_bytes).hexdigest()==lock["lock_id"],"lock fingerprint differs")
+    ensure(issued["lock_id"]==lock["lock_id"] and issued["results_sha256"]==sha(RESULTS/"predictions.json")
+           and issued["controls_sha256"]==sha(RESULTS/"evaluation_controls.json"),
            "issued forecast seal differs")
+    for name,value in lock["development_hashes"].items():
+        ensure(sha(RESULTS/name)==value,f"development evidence differs: {name}")
     fitted,predictions,labels,published=(read(RESULTS/file) for file in
         ("fitted.json","predictions.json","outcomes.json","decisions.json"))
-    ensure(set(fitted["fit_draws"]).isdisjoint(d["draw"] for d in lock["test"]),"training includes evaluation seed")
+    seeds=[d[field] for d in lock["seeds"] for field in ("demand_seed","behavior_seed")]
+    ensure(len(seeds)==len(set(seeds)),"demand and behavior seeds overlap")
+    split={d["draw"]:d["split"] for d in lock["seeds"]}
+    ensure(set(fitted["fit_draws"])=={d for d,s in split.items() if s=="training"} and
+           set(fitted["selection_draws"])=={d for d,s in split.items() if s=="validation"} and
+           {d["draw"] for d in lock["test"]}=={d for d,s in split.items() if s=="test"},
+           "fit/selection/test draw split differs")
+    geometry=read(RESULTS/"geometry-panel-v1.json")
+    development_routes={r["route"] for r in geometry["routes"] if not r["heldout_origin"]}
+    ensure(set(fitted["fit_route_ids"])==development_routes,"fit includes an unregistered candidate")
+    for split_name,draw_ids in (("training",fitted["fit_draws"]),("validation",fitted["selection_draws"])):
+        development=read(RESULTS/f"{split_name}.json")
+        ensure({(r["draw"],r["arm"],r["route"]) for r in development["labels"]}==
+               {(draw,arm,route) for draw in draw_ids for arm in ("R","U1") for route in development_routes},
+               f"forbidden or missing labels in {split_name}")
+    ensure(all(set(ids)==set(fitted["fit_draws"]) for ids in fitted["residual_draw_ids"].values()),
+           "cross-fitted residual lineage differs")
     outcome=compare_results(lock,fitted,predictions,labels,published)
     if not compact_only:
+        start=read(RAW/"evaluation-started.json")
+        ensure(start["issued"]==issued and start["lock_id"]==lock["lock_id"] and
+               datetime.fromisoformat(start["started_utc"])>=datetime.fromisoformat(issued["issued_utc"])>=
+               datetime.fromisoformat(lock["utc"]),"forecasts, release and outcome timestamps are out of order")
+        outcome["causal_forecasts"]=causal_forecasts(lock,fitted,predictions)
         rows = sorted(labels,key=lambda r:(r["draw"],r["arm"],r["route"]))
         first,last = rows[0]["draw"],rows[-1]["draw"]
         valid = [r for r in rows if r["status"]=="valid"]
@@ -288,18 +497,29 @@ def audit(compact_only=False):
         for name,row in selected.items():
             directory=Path(name)
             if row["status"]=="missing":
-                ensure(row["attempts"]>0,"a missing witness lacks an attempted execution")
+                attempts=list(directory.glob("attempt-*"))
+                ensure(len(attempts)==row["attempts"]>0 and any((p/"failure.json").is_file() for p in attempts),
+                       "a missing witness lacks an attempted execution")
                 continue
             manifest=read(directory/"manifest.json")
             ensure(datetime.fromisoformat(manifest["started_utc"])>=datetime.fromisoformat(issued["issued_utc"]),
                    "probe started before forecast issuance")
             if row["status"] in ("valid","censored"):
                 battery(directory)
+            else:
+                events=raw_events(directory,manifest)
+                ensure(row["status"]=="invalid" and any(
+                    vehicle==ID for kind in ("teleport_start","teleport_end") for _,vehicle in events[kind]),
+                    "invalid route has no raw teleport witness")
             control=directory.parent/"full"
             no_probe=read(control/"manifest.json")
             state_file=f"state-{lock['config']['experiment']['request_s']}.xml.gz"
             ensure(physical_snapshot(tree(member(control,no_probe,state_file)))==
                    physical_snapshot(tree(member(directory,manifest,state_file))),"raw predecision snapshot differs")
+            request=lock["config"]["experiment"]["request_s"]
+            original, counterfactual=raw_events(control,no_probe),raw_events(directory,manifest)
+            ensure(original=={kind:[event for event in seq if event[0]<=request] for kind,seq in counterfactual.items()},
+                   "UID event prefix differs at the decision time")
             verified+=1
         outcome["raw_witnesses"]=verified
     emit("independent_audit.json",outcome)
