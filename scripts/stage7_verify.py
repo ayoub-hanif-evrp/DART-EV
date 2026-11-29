@@ -339,6 +339,9 @@ def causal_forecasts(lock, fitted, predictions):
                direct[1]==row["observations"]["entry_profiles"],
                f"independently rebuilt history differs: {row['draw']}")
     draw_by_id={d["draw"]:d for d in lock["test"]}
+    control_stamps={(r["draw"],r["arm"]):r for r in read(RESULTS/"evaluation_controls.json")}
+    ensure(control_stamps.keys()=={(draw,arm) for draw in draw_by_id for arm in lock["arms"]},
+           "stopped-control ledger membership differs")
     selected={min(draw_by_id),max(draw_by_id)}
     route_by_id={r["route"]:r for r in geom["routes"]}
     count=0
@@ -358,6 +361,9 @@ def causal_forecasts(lock, fitted, predictions):
             ensure(set(view)=={"cutoff_s","horizon_s","current"} and view["cutoff_s"]==view["horizon_s"]==cutoff and
                    same_view(current,view["current"]),
                    "independently observed cutoff values differ")
+            total=[math.fsum(current[edge][i] for edge in geom["corridors"]["U2"]["edges"]) for i in range(4)]
+            ensure(control_stamps[draw,arm]["stopped"]==m["identity"] and all(abs(a-b)<1e-8 for a,b in zip(
+                total,control_stamps[draw,arm]["u2_corridor_window"],strict=True)),"sealed corridor observation differs")
             view_sha=sha(sealed)
             for row in predictions:
                 if row["draw"]==draw and row["arm"]==arm:
@@ -367,7 +373,50 @@ def causal_forecasts(lock, fitted, predictions):
     return {"views":len(selected)*len(lock["arms"]),"historical_donors":len(bank),"route_forecasts":count}
 
 
+def trajectory_witnesses(lock, geometry, labels):
+    corridor=set(geometry["corridors"]["U2"]["edges"])
+    route_ids={}
+    for row in sorted(geometry["routes"],key=lambda route:route["route"]):
+        if corridor.intersection(row["edges"]):
+            route_ids.setdefault(row["origin"], row["route"])
+    ids={row["draw"] for row in lock["test"]}
+    endpoints={min(ids),max(ids)}
+    selected=[r for r in labels if r["draw"] in endpoints and r["route"] in route_ids.values()]
+    evidence=[]
+    for row in selected:
+        path=Path(row["directory"])
+        outcome={key:row[key] for key in ("draw","arm","route","status","directory")}
+        if row["status"]=="valid":
+            _,series=battery(path)
+            physical=row["physical"]
+            outcome.update({"battery_ticks":len(series),"stopped_ticks":sum(x["speed_mps"]<=.10 for x in series),
+                            "internal_ticks":sum(x["lane"].startswith(":") for x in series),
+                            "positive_acceleration_ticks":sum(x["accel_mps2"]>.10 for x in series),
+                            "braking_ticks":sum(x["accel_mps2"]<-.10 for x in series),
+                            "mean_exported_speed_mps":average([x["speed_mps"] for x in series]),
+                            "gross_wh":physical["gross_wh"],"regenerated_wh":physical["regenerated_wh"],
+                            "peak_wh":physical["peak_wh"],"motion_s":physical["motion_s"]})
+        evidence.append(outcome)
+    emit("motion_witnesses.json",{"scope":"first and last draw; lexical first corridor path per exposed origin",
+                                  "routes_by_origin":route_ids,"records":evidence})
+    return len(evidence)
+
+
+def seed_values(value):
+    if isinstance(value,dict):
+        for key,item in value.items():
+            if isinstance(item,int) and "seed" in key.lower():
+                yield item
+            else:
+                yield from seed_values(item)
+    elif isinstance(value,list):
+        for row in value:
+            yield from seed_values(row)
+
+
 def verify_development():
+    import yaml
+
     fit,screen,training,validation=(read(RESULTS/name) for name in
         ("fitted.json","soc_screen.json","training.json","validation.json"))
     geometry=read(RESULTS/"geometry-panel-v1.json")
@@ -423,8 +472,15 @@ def verify_development():
         ensure(best[field]==fit["hyper"][field],"chosen traffic shrinkage differs")
     ensure(all(set(groups)==tr for groups in fit["residual_draw_ids"].values()),
            "cross-fitted residual donors differ from the training split")
+    exp=yaml.safe_load(Path("configs/stage7.yaml").read_text(encoding="utf-8"))["experiment"]
+    allocated=[seed for split,first in exp["seed_bases"].items()
+               for seed in range(first,first+2*exp.get(f"{split}_draws",2))]
+    previous=set(seed_values(read(Path("results/stage5_1/p4/lock.json"))["plan"]))
+    ensure(len(allocated)==len(set(allocated)) and not previous.intersection(allocated),
+           "stage7 seeds overlap among splits or with prior P4")
     out={"result":"PASS","training_draws":len(tr),"validation_draws":len(val),"primary_soc":fit["band"],
          "selected_baseline":fit["baseline"],"validation_policies":len(scores),"seed_split_disjoint":True,
+         "all_stage7_seeds_checked":len(allocated),"prior_p4_seeds_checked":len(previous),
          "development_rows":len(training["labels"])+len(validation["labels"])}
     emit("development_audit.json",out)
     print(out,flush=True)
@@ -664,6 +720,7 @@ def audit(compact_only=False):
                    "UID event prefix differs at the decision time")
             verified+=1
         outcome["raw_witnesses"]=verified
+        outcome["trajectory_witnesses"]=trajectory_witnesses(lock,geometry,labels)
     emit("independent_audit.json",outcome)
     print(outcome,flush=True)
 

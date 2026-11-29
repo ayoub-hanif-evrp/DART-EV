@@ -2,3 +2,4 @@ Split,Independent draws,Origins,Candidate routes,Site proxies,Held-out origins,A
 Geometry,,6,24,3,2,,,,,,,,,
 Engineering,2,,,,,R/U1/U2,9,9,9,12,,,,
 training,12,,,,,R/U1,384,384,381,48,0,3,0,173690806
+validation,8,,,,,R/U1,256,256,251,32,3,2,0,117068833

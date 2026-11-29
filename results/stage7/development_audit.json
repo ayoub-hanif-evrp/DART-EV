@@ -1,0 +1,16 @@
+{
+  "all_stage7_seeds_checked": 88,
+  "development_rows": 640,
+  "primary_soc": [
+    0.08,
+    0.1,
+    0.12
+  ],
+  "prior_p4_seeds_checked": 46,
+  "result": "PASS",
+  "seed_split_disjoint": true,
+  "selected_baseline": "CT-distance",
+  "training_draws": 12,
+  "validation_draws": 8,
+  "validation_policies": 15
+}

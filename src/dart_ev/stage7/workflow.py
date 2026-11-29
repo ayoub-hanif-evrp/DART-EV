@@ -466,10 +466,17 @@ def forecast(geometry, config):
                         geometry["routes"],EVAL_ARMS)
     require(set(map(key,predictions))=={tuple(r) for r in registered["plan"]},"forecast plan differs")
     save(OUTPUT/"predictions.json",predictions)
-    save(OUTPUT/"evaluation_controls.json",[
-        {"draw":draw,"arm":arm,"stopped":group["stopped"]["identity"],"full":group["full"]["identity"],
-         "full_state":group["full"]["physical"]["state_hashes"],"full_event":group["full"]["physical"]["prefix_hashes"]}
-        for (draw,arm),group in sorted(matched.items())])
+    draw_details={row["draw"]:row for row in registered["test"]}
+    corridor=geometry["corridors"]["U2"]["edges"]
+    control_rows=[]
+    for (draw,arm),group in sorted(matched.items()):
+        here=run_home(geometry,draw_details[draw],arm,"stopped")/"forecast-view.json"
+        current=read(here)["view"]["current"]
+        control_rows.append({"draw":draw,"arm":arm,"stopped":group["stopped"]["identity"],"full":group["full"]["identity"],
+                             "full_state":group["full"]["physical"]["state_hashes"],
+                             "full_event":group["full"]["physical"]["prefix_hashes"],
+                             "u2_corridor_window":[sum(current[edge][i] for edge in corridor) for i in range(4)]})
+    save(OUTPUT/"evaluation_controls.json",control_rows)
     save(issued,{"lock_id":registered["lock_id"],"issued_utc":datetime.now(UTC).isoformat(),
                  "results_sha256":sha(OUTPUT/"predictions.json"),"controls_sha256":sha(OUTPUT/"evaluation_controls.json"),
                  "route_costs":len(predictions)})

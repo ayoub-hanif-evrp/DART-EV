@@ -80,6 +80,26 @@ def verify_calibration(rows):
     return output
 
 
+def matched_corridor(controls):
+    index=indexed(controls,("draw","arm"))
+    rows=[]
+    for draw in sorted({row["draw"] for row in controls}):
+        details={"draw":draw}
+        for arm in ("R","U2"):
+            n,weighted,count,total=index[draw,arm]["u2_corridor_window"]
+            details.update({f"{arm}_sampled_vehicle_s":n,f"{arm}_completed_passages":count,
+                            f"{arm}_speed_mps":weighted/n if n else None,
+                            f"{arm}_mean_completed_transit_s":total/count if count else None})
+        if details["R_speed_mps"] and details["U2_speed_mps"] is not None:
+            details["relative_cutoff_speed_change"]=details["U2_speed_mps"]/details["R_speed_mps"]-1
+        rows.append(details)
+    export(PLOT,"matched_eval_corridor",rows)
+    shifts=[r["relative_cutoff_speed_change"] for r in rows if "relative_cutoff_speed_change" in r]
+    return {"draws":len(rows),"valid_paired_speed":len(shifts),
+            "median_relative_speed_change":median(shifts) if shifts else None,
+            "draws_below_minus_20pct":sum(x<=-.20 for x in shifts)}
+
+
 def decision_comparisons(lock, model, arr, cases):
     baseline=model["baseline"]
     cfg=lock["config"]["experiment"]
@@ -123,6 +143,7 @@ def main():
         ("lock.json","fitted.json","geometry-panel-v1.json","outcomes.json","decisions.json","calibration.json"))
     results={"physical":physical_pairing(lock["config"],geom,model,rows),
              "decision":decision_comparisons(lock,model,rows,cases),
+             "corridor":matched_corridor(read(OUTPUT/"evaluation_controls.json")),
              "calibration_strata":len(verify_calibration(risk))}
     save(OUTPUT/"diagnostics.json",results)
     print("Completed paired boundary, risk calibration, and outcome coverage diagnostics.",flush=True)

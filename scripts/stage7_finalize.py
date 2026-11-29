@@ -46,6 +46,8 @@ def main():
     baseline,proposal=(next(r for r in pcols if r["Policy"]==name) for name in (fit["baseline"],"proposed"))
     effect=primary["exact"]
     chosen=verdict(primary,lock,diagnostics,ablations)
+    corridor=diagnostics["corridor"]
+    relative_change=corridor["median_relative_speed_change"]
     result=[
         "# Stage 7 scientific decision",
         "",
@@ -83,6 +85,12 @@ def main():
         +", ".join(f"{count} {name}" for name,count in sorted(Counter(primary["counts"]).items()))
         +f". Valid or verified-censored coverage was {100*primary['run_coverage']:.2f}%. Complete oracle coverage was "
         +", ".join(f"{100*x:.2f}% in {arm}" for arm,x in primary["coverage"].items())+".",
+        "",
+        (f"At the causal cutoff the U2 corridor's median paired relative speed change was "
+         f"{fmt(None if relative_change is None else 100*relative_change)}%. "
+         f"A decline of at least 20% occurred in {corridor['draws_below_minus_20pct']} of "
+         f"{corridor['valid_paired_speed']} draws with observed speed in both arms. "
+         "[Paired cutoff observations](../../results/stage7/figure_data/matched_eval_corridor.csv)"),
         "",
         (f"Of {diagnostics['physical']['matched_route_draws']} valid R/U2 route pairs, "
         f"{diagnostics['physical']['primary_band_changed_routes']} shifted peak demand by at least 2 Wh and changed "
