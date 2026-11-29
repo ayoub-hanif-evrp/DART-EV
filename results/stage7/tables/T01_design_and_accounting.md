@@ -8,3 +8,4 @@ A draw is the joint demand and behavior seed. The engineering draws are disjoint
 | Engineering | 2 | NA | NA | NA | NA | R/U1/U2 | 9 | 9 | 9 | 12 | NA | NA | NA | NA |
 | training | 12 | NA | NA | NA | NA | R/U1 | 384 | 384 | 381 | 48 | 0 | 3 | 0 | 173690806 |
 | validation | 8 | NA | NA | NA | NA | R/U1 | 256 | 256 | 251 | 32 | 3 | 2 | 0 | 117068833 |
+| test | 20 | NA | NA | NA | NA | R/U2 | 960 | 960 | 954 | 80 | 3 | 3 | 0 | 433952084 |

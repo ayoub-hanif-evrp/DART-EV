@@ -21,9 +21,9 @@ Geometry screening uses `stage7_run.py design`, `pilot`, `engineering` and `stag
 & $python scripts/stage7_verify.py
 & $python scripts/stage7_diagnostics.py
 & $python scripts/stage7_tables.py
-& $python scripts/stage7_figures.py
+& $python scripts/stage7_render_verified.py
 & $python scripts/stage7_evidence.py archive
-& $python scripts/stage7_reproduce.py
+& $python scripts/stage7_reproduce_package.py
 & $python scripts/stage7_finalize.py
 & $python scripts/stage7_evidence.py index
 & $python scripts/stage7_evidence.py verify
@@ -32,6 +32,8 @@ Geometry screening uses `stage7_run.py design`, `pilot`, `engineering` and `stag
 On a compact checkout, run `stage7_verify.py --compact-only` to reconstruct decisions and statistics. To check the frozen compact archive index, run `stage7_evidence.py verify` before regenerating artifacts in a scratch checkout. Clean reconstruction verifies the data-bearing tables, figure source and figure hashes and executes the six-process deterministic SUMO fixture. T09 includes run-specific reproduction details.
 
 The first clean reproduction produced identical physical and event metrics. Saved fixture state digests differed because the accepted original toy ran before the canonical state normalization was finalized. The independent normalized XML read found the same pre-decision structure. The numerical portability check compares measured fields and independently checks complete normalized state trees where the original raw fixture is available. The original and first clean attempts remain preserved.
+
+The first full render stopped at Figure 03 because a color variable reused the third axes name. The original renderer and its lock hash remain intact. The released rendering entry point corrects that local variable conflict and uses the locked comparator in Figure 09. The CSVs, methods, decisions and simulation evidence are the same. The clean reproduction of the released package uses this presentation entry point.
 
 ## Raw files
 
