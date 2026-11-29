@@ -5,7 +5,9 @@
 | Independent P5 acceptance and P6 authorization | RECORDED | [Authorization](authorization.json) cites review of commit 184dd1e350c696ae04fd0a9ab5c9481f436a7af4 and the accepted results ID. |
 | Accepted numerical and vector inputs | VERIFIED | The 45-file P5 manifest verified before preparation. The paper tables are generated from verified P5 JSON and the four copied vector PDFs match the frozen hashes. |
 | Conference requirements | CHECKED_2026_11_29 | The organizer lists 31 January 2027 and has yet to publish the format. The manuscript uses a provisional plain article layout. |
-| Manuscript and full release review | IN_PROGRESS | P6 comprises a manuscript and evidence package for independent peer review. |
+| Manuscript draft and evidence checks | VERIFIED | The six-page draft, 13 DOI-verified references, headline estimates and figure placement passed. A clean-checkout rebuild is pending. |
 | Conference submission | REQUIRES_RESEARCHER_AUTHORIZATION | The researcher authorizes manuscript preparation and publication to GitHub main. |
 
 P6 uses this separate tracker. The earlier progress tracker is part of the frozen P5 manifest. Scientific results are locked at results ID 0aa0318a6a6a6ff60c1215e92cbe015a8ef313946c6ced2b43bbde3f4278a9d2. The experimental campaign is closed.
+
+Commit fde1e8b6049d9ee9c82cf6e3847584e4e2985cb4 records authorization and the table and figure inputs. The manuscript uses an author-free review copy and a provisional article layout.

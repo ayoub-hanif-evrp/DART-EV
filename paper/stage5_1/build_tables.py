@@ -80,9 +80,9 @@ def table_contents(numbers: dict) -> dict[str, str]:
         "ExposureCI": interval(exploratory["exposed_minus_comparison"]),
         "AggregateInteraction": signed(settings["primary"]["primitive_interactions"]["A"]["mean_s"]),
         "TraversalInteraction": signed(settings["primary"]["primitive_interactions"]["T"]["mean_s"]),
-        "RecurringCAToHT": f'{-advantage["R:C-A_vs_H-T"]["inference"]["mean_s"]:.2f}',
+        "RecurringCAToHT": signed(advantage["R:C-A_vs_H-T"]["inference"]["mean_s"]),
         "RecurringCAToHTCI": interval(advantage["R:C-A_vs_H-T"]["inference"]),
-        "DisruptedCAToHT": f'{advantage["U:C-A_vs_H-T"]["inference"]["mean_s"]:.2f}',
+        "DisruptedCAToHT": signed(advantage["U:C-A_vs_H-T"]["inference"]["mean_s"]),
         "DisruptedCAToHTCI": interval(advantage["U:C-A_vs_H-T"]["inference"]),
         "DisruptedCTRegret": f'{methods["U:C-T"]["mean_regret_s"]:.2f}',
         "CorridorMean": f'{short["inference"]["mean_s"]:.2f}',
@@ -109,8 +109,15 @@ def table_contents(numbers: dict) -> dict[str, str]:
         method_rows.append(row(method, *values))
     return {
         "values.tex": "\n".join(r"\newcommand{" + "\\" + key + "}{" + value + "}" for key, value in cells.items()),
-        "effects.tex": "\n".join(effect_rows),
-        "estimators.tex": "\n".join(method_rows),
+        "effects.tex": "\n".join([
+            r"\begin{tabular}{lrr}", r"\toprule", row("Contrast", "Mean (s)", "95\\% CI (s)"),
+            r"\midrule", *effect_rows, r"\bottomrule", r"\end{tabular}",
+        ]),
+        "estimators.tex": "\n".join([
+            r"\begin{tabular}{lrrrr}", r"\toprule",
+            row("Method", "Recurring MAE", "Recurring regret", "Disrupted MAE", "Disrupted regret"),
+            r"\midrule", *method_rows, r"\bottomrule", r"\end{tabular}",
+        ]),
     }
 
 
