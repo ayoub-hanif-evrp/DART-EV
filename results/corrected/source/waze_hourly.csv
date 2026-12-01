@@ -1,0 +1,337 @@
+dataset,day,hour,median_kmh,n
+Waze OD,Friday,0,25.2282634032634,120
+Waze endpoints inside,Friday,0,26.318725099601593,1
+Waze OD,Friday,1,24.543081494057724,140
+Waze endpoints inside,Friday,1,22.418823529411764,5
+Waze OD,Friday,2,24.360000000000003,139
+Waze endpoints inside,Friday,2,26.066076772934288,4
+Waze OD,Friday,3,24.86021505376344,142
+Waze endpoints inside,Friday,3,27.18087469628601,4
+Waze OD,Friday,4,24.586666666666666,135
+Waze endpoints inside,Friday,4,21.815730337078655,5
+Waze OD,Friday,5,25.280000000000005,131
+Waze endpoints inside,Friday,5,24.844672299611787,4
+Waze OD,Friday,6,25.67323943661972,147
+Waze endpoints inside,Friday,6,27.004441652097903,4
+Waze OD,Friday,7,24.893878420100073,146
+Waze endpoints inside,Friday,7,25.436102328255252,2
+Waze OD,Friday,8,24.717241379310344,149
+Waze endpoints inside,Friday,8,24.146341463414632,3
+Waze OD,Friday,9,24.82816901408451,131
+Waze endpoints inside,Friday,9,22.68141135972461,4
+Waze OD,Friday,10,25.589743589743595,121
+Waze endpoints inside,Friday,10,23.28139534883721,4
+Waze OD,Friday,11,24.81352657004831,124
+Waze endpoints inside,Friday,11,20.437894736842107,3
+Waze OD,Friday,12,23.70566037735849,125
+Waze endpoints inside,Friday,12,22.872893617021276,2
+Waze OD,Friday,13,23.717447916666664,126
+Waze endpoints inside,Friday,13,22.421739130434784,7
+Waze OD,Friday,14,25.771428571428572,141
+Waze endpoints inside,Friday,14,22.821556886227548,3
+Waze OD,Friday,15,25.021386554621852,148
+Waze endpoints inside,Friday,15,31.360291595197253,4
+Waze OD,Friday,16,24.642857142857142,133
+Waze endpoints inside,Friday,16,23.95378298708591,6
+Waze OD,Friday,17,22.66587186197538,152
+Waze endpoints inside,Friday,17,25.689171974522296,1
+Waze OD,Friday,18,20.718610526315793,142
+Waze endpoints inside,Friday,18,21.2659793814433,3
+Waze OD,Friday,19,23.659354838709678,123
+Waze endpoints inside,Friday,19,22.916666666666664,3
+Waze OD,Friday,20,24.251858779518358,144
+Waze endpoints inside,Friday,20,28.894915254237286,3
+Waze OD,Friday,21,25.77627118644068,137
+Waze endpoints inside,Friday,21,23.260563380281692,5
+Waze OD,Friday,22,27.16216216216216,149
+Waze endpoints inside,Friday,22,27.62465753424658,3
+Waze OD,Friday,23,26.290550688360455,130
+Waze endpoints inside,Friday,23,23.571428571428573,5
+Waze OD,Monday,0,27.257324391104834,417
+Waze endpoints inside,Monday,0,34.12171023482499,12
+Waze OD,Monday,1,27.387080279529574,417
+Waze endpoints inside,Monday,1,31.86326875880909,12
+Waze OD,Monday,2,27.13783897709709,417
+Waze endpoints inside,Monday,2,31.895431300790378,12
+Waze OD,Monday,3,24.194117647058825,417
+Waze endpoints inside,Monday,3,26.683328280620806,12
+Waze OD,Monday,4,24.058131487889273,417
+Waze endpoints inside,Monday,4,24.11057243847855,12
+Waze OD,Monday,5,24.363636363636363,417
+Waze endpoints inside,Monday,5,25.922715633046188,12
+Waze OD,Monday,6,24.047761194029846,417
+Waze endpoints inside,Monday,6,25.6546993009334,12
+Waze OD,Monday,7,24.281142857142857,417
+Waze endpoints inside,Monday,7,24.097536262618455,12
+Waze OD,Monday,8,23.26,417
+Waze endpoints inside,Monday,8,21.207536666484607,12
+Waze OD,Monday,9,24.30098332620778,417
+Waze endpoints inside,Monday,9,22.167326151221914,12
+Waze OD,Monday,10,24.02986106310914,417
+Waze endpoints inside,Monday,10,23.970067397911986,12
+Waze OD,Monday,11,23.548675962645518,417
+Waze endpoints inside,Monday,11,23.494230575827913,12
+Waze OD,Monday,12,23.475466038140134,417
+Waze endpoints inside,Monday,12,25.086683704103883,12
+Waze OD,Monday,13,23.958817668548658,417
+Waze endpoints inside,Monday,13,24.72388624495575,12
+Waze OD,Monday,14,23.984116479152878,417
+Waze endpoints inside,Monday,14,24.306345934554628,12
+Waze OD,Monday,15,23.982089552238808,417
+Waze endpoints inside,Monday,15,24.136273217915473,12
+Waze OD,Monday,16,23.796770382040172,417
+Waze endpoints inside,Monday,16,22.41109906047528,12
+Waze OD,Monday,17,22.69879518072289,417
+Waze endpoints inside,Monday,17,20.525828436163017,12
+Waze OD,Monday,18,21.69139185486157,417
+Waze endpoints inside,Monday,18,20.682218278279542,12
+Waze OD,Monday,19,22.41294752329574,417
+Waze endpoints inside,Monday,19,22.14696202374921,12
+Waze OD,Monday,20,24.08040352330046,417
+Waze endpoints inside,Monday,20,25.700914086535498,12
+Waze OD,Monday,21,25.214959804264243,417
+Waze endpoints inside,Monday,21,26.839711059561303,12
+Waze OD,Monday,22,25.48660407602473,417
+Waze endpoints inside,Monday,22,26.26573708871592,12
+Waze OD,Monday,23,25.357142857142858,417
+Waze endpoints inside,Monday,23,28.44490878948028,12
+Waze OD,Saturday,0,26.20165289256198,143
+Waze endpoints inside,Saturday,0,33.32881245944192,2
+Waze OD,Saturday,1,25.46456692913386,143
+Waze endpoints inside,Saturday,1,24.99529411764706,5
+Waze OD,Saturday,2,25.610894780447392,138
+Waze endpoints inside,Saturday,2,29.434838709677418,3
+Waze OD,Saturday,3,24.92727272727273,151
+Waze endpoints inside,Saturday,3,20.924550898203595,3
+Waze OD,Saturday,4,23.568813559322034,153
+Waze endpoints inside,Saturday,4,31.212761904761905,8
+Waze OD,Saturday,5,23.590419161676646,137
+Waze endpoints inside,Saturday,5,26.530150393888757,4
+Waze OD,Saturday,6,23.733009279717187,140
+Waze endpoints inside,Saturday,6,33.96296296296297,3
+Waze OD,Saturday,7,23.81095890410959,137
+Waze endpoints inside,Saturday,7,21.896385542168673,5
+Waze OD,Saturday,8,26.00672268907563,143
+Waze endpoints inside,Saturday,8,27.01812882541533,4
+Waze OD,Saturday,9,24.875675675675677,149
+Waze endpoints inside,Saturday,9,26.033647058823526,2
+Waze OD,Saturday,10,24.452830188679247,135
+Waze endpoints inside,Saturday,10,32.78145695364238,3
+Waze OD,Saturday,11,24.84878048780488,141
+Waze endpoints inside,Saturday,11,25.90975609756098,5
+Waze OD,Saturday,12,24.610047846889955,158
+Waze endpoints inside,Saturday,12,27.70015538290788,4
+Waze OD,Saturday,13,22.665772262284086,146
+Waze endpoints inside,Saturday,13,25.890410958904113,1
+Waze OD,Saturday,14,22.119587628865975,141
+Waze endpoints inside,Saturday,14,21.741666666666664,3
+Waze OD,Saturday,15,24.49459459459459,145
+Waze endpoints inside,Saturday,15,26.939257981018116,6
+Waze OD,Saturday,16,23.528374094202896,140
+Waze endpoints inside,Saturday,16,27.584140969162995,3
+Waze OD,Saturday,17,23.754411663807893,132
+Waze endpoints inside,Saturday,17,29.77780322748568,4
+Waze OD,Saturday,18,23.87333333333333,147
+Waze endpoints inside,Saturday,18,27.81859125425504,4
+Waze OD,Saturday,19,24.462857142857143,119
+Waze endpoints inside,Saturday,19,25.346666666666668,5
+Waze OD,Saturday,20,24.14664179104478,120
+Waze endpoints inside,Saturday,20,23.052080627858395,6
+Waze OD,Saturday,21,24.689712918660284,138
+Waze endpoints inside,Saturday,21,28.162962962962965,3
+Waze OD,Saturday,22,26.60377358490566,137
+Waze endpoints inside,Saturday,22,30.03594117647059,4
+Waze OD,Saturday,23,25.47149389289069,120
+Waze endpoints inside,Saturday,23,23.758835386338188,2
+Waze OD,Sunday,0,27.174489442713746,138
+Waze endpoints inside,Sunday,0,29.574740222935954,4
+Waze OD,Sunday,1,26.286792452830188,145
+Waze endpoints inside,Sunday,1,32.74285714285715,3
+Waze OD,Sunday,2,25.564502814258912,142
+Waze endpoints inside,Sunday,2,24.95901454833465,4
+Waze OD,Sunday,3,26.616867469879516,131
+Waze endpoints inside,Sunday,3,35.09538461538462,3
+Waze OD,Sunday,4,27.012587412587408,145
+Waze endpoints inside,Sunday,4,33.059016393442626,7
+Waze OD,Sunday,5,26.910897435897436,128
+Waze endpoints inside,Sunday,5,32.231249999999996,5
+Waze OD,Sunday,6,27.599999999999998,123
+Waze endpoints inside,Sunday,6,33.90379746835443,3
+Waze OD,Sunday,7,26.46628959276018,138
+Waze endpoints inside,Sunday,7,28.35971223021583,3
+Waze OD,Sunday,8,26.206451612903226,135
+Waze endpoints inside,Sunday,8,25.273300492610836,4
+Waze OD,Sunday,9,26.316981132075473,131
+Waze endpoints inside,Sunday,9,31.88571428571429,3
+Waze OD,Sunday,10,26.73423913043478,128
+Waze endpoints inside,Sunday,10,31.93248104008667,8
+Waze OD,Sunday,11,25.092537313432835,145
+Waze endpoints inside,Sunday,11,32.74285714285715,7
+Waze OD,Sunday,12,26.18201456509287,138
+Waze endpoints inside,Sunday,12,29.23621035728623,2
+Waze OD,Sunday,13,26.22007407407407,144
+Waze endpoints inside,Sunday,13,32.82912087912088,2
+Waze OD,Sunday,14,26.17058823529412,139
+Waze endpoints inside,Sunday,14,31.47502311164283,4
+Waze OD,Sunday,15,26.465000000000003,130
+Waze endpoints inside,Sunday,15,28.35971223021583,5
+Waze OD,Sunday,16,26.02901960784314,142
+Waze endpoints inside,Sunday,16,28.527008584635706,4
+Waze OD,Sunday,17,25.950920245398773,131
+Waze endpoints inside,Sunday,17,33.129056603773584,5
+Waze OD,Sunday,18,25.06510826771654,144
+Waze endpoints inside,Sunday,18,22.401772264067347,2
+Waze OD,Sunday,19,25.12983606557377,146
+Waze endpoints inside,Sunday,19,29.450769230769232,6
+Waze OD,Sunday,20,24.978444236176195,136
+Waze endpoints inside,Sunday,20,23.248979591836736,3
+Waze OD,Sunday,21,26.642941176470586,138
+Waze endpoints inside,Sunday,21,28.875949367088605,3
+Waze OD,Sunday,22,27.77799812030075,150
+Waze endpoints inside,Sunday,22,27.263309352517982,3
+Waze OD,Sunday,23,27.56749364425353,130
+Waze endpoints inside,Sunday,23,33.34285714285714,5
+Waze OD,Thursday,0,25.000707619105718,132
+Waze endpoints inside,Thursday,0,27.819159101767795,4
+Waze OD,Thursday,1,24.98108108108108,145
+Waze endpoints inside,Thursday,1,27.504,5
+Waze OD,Thursday,2,25.226470588235294,136
+Waze endpoints inside,Thursday,2,27.815172413793107,5
+Waze OD,Thursday,3,24.717587939698493,123
+Waze endpoints inside,Thursday,3,27.251351351351353,5
+Waze OD,Thursday,4,23.35813953488372,133
+Waze endpoints inside,Thursday,4,26.302040816326528,5
+Waze OD,Thursday,5,24.892394366197184,130
+Waze endpoints inside,Thursday,5,27.658536585365855,3
+Waze OD,Thursday,6,23.35813953488372,139
+Waze endpoints inside,Thursday,6,24.822680412371135,7
+Waze OD,Thursday,7,24.73785782442748,140
+Waze endpoints inside,Thursday,7,25.520792079207922,5
+Waze OD,Thursday,8,23.977099236641223,139
+Waze endpoints inside,Thursday,8,24.557142857142857,5
+Waze OD,Thursday,9,25.65931914893617,140
+Waze endpoints inside,Thursday,9,28.165086206896554,6
+Waze OD,Thursday,10,23.999999999999996,141
+Waze endpoints inside,Thursday,10,24.32121212121212,3
+Waze OD,Thursday,11,24.13994908497046,130
+Waze endpoints inside,Thursday,11,23.169937970757644,4
+Waze OD,Thursday,12,23.669522534582775,126
+Waze endpoints inside,Thursday,12,27.751020408163264,6
+Waze OD,Thursday,13,22.67222222222222,125
+Waze endpoints inside,Thursday,13,22.220689655172414,3
+Waze OD,Thursday,14,25.089466337377857,136
+Waze endpoints inside,Thursday,14,21.246108685834717,8
+Waze OD,Thursday,15,24.160629921259844,137
+Waze endpoints inside,Thursday,15,23.18606099935107,6
+Waze OD,Thursday,16,22.919132771240616,144
+Waze endpoints inside,Thursday,16,17.697196261682244,3
+Waze OD,Thursday,17,23.261176470588236,153
+Waze endpoints inside,Thursday,17,20.423762376237626,3
+Waze OD,Thursday,18,22.118345922417106,126
+Waze endpoints inside,Thursday,18,24.150898203592817,3
+Waze OD,Thursday,19,22.6,145
+Waze endpoints inside,Thursday,19,20.112244897959183,3
+Waze OD,Thursday,20,24.404175824175827,142
+Waze endpoints inside,Thursday,20,24.881165616561656,4
+Waze OD,Thursday,21,25.225611888111885,138
+Waze endpoints inside,Thursday,21,29.543558282208586,3
+Waze OD,Thursday,22,26.298795180722895,145
+Waze endpoints inside,Thursday,22,28.52261394624075,6
+Waze OD,Thursday,23,25.765949203616017,134
+Waze endpoints inside,Thursday,23,28.491895424836606,2
+Waze OD,Tuesday,0,24.873139745916518,140
+Waze endpoints inside,Tuesday,0,23.91111111111111,5
+Waze OD,Tuesday,1,23.622727762803237,146
+Waze endpoints inside,Tuesday,1,22.864135922330096,4
+Waze OD,Tuesday,2,23.60363636363636,152
+Waze endpoints inside,Tuesday,2,26.745283018867926,5
+Waze OD,Tuesday,3,23.919780219780222,150
+Waze endpoints inside,Tuesday,3,25.67853881278539,8
+Waze OD,Tuesday,4,23.384999999999998,145
+Waze endpoints inside,Tuesday,4,22.8974205082365,8
+Waze OD,Tuesday,5,23.81095890410959,141
+Waze endpoints inside,Tuesday,5,27.59351351351351,5
+Waze OD,Tuesday,6,23.44192764192764,150
+Waze endpoints inside,Tuesday,6,22.016384180790958,4
+Waze OD,Tuesday,7,24.107234617985124,138
+Waze endpoints inside,Tuesday,7,23.442192513368983,4
+Waze OD,Tuesday,8,23.07992399771993,158
+Waze endpoints inside,Tuesday,8,22.967988993350147,6
+Waze OD,Tuesday,9,23.51292682926829,136
+Waze endpoints inside,Tuesday,9,20.72322884012539,4
+Waze OD,Tuesday,10,24.623809523809523,135
+Waze endpoints inside,Tuesday,10,19.574193548387093,5
+Waze OD,Tuesday,11,24.92727272727273,139
+Waze endpoints inside,Tuesday,11,22.642326203208555,8
+Waze OD,Tuesday,12,24.2379746835443,145
+Waze endpoints inside,Tuesday,12,17.567,2
+Waze OD,Tuesday,13,23.582222222222224,161
+Waze endpoints inside,Tuesday,13,23.60839770021488,6
+Waze OD,Tuesday,14,24.94693877551021,159
+Waze endpoints inside,Tuesday,14,24.637500000000003,9
+Waze OD,Tuesday,15,22.906329113924052,153
+Waze endpoints inside,Tuesday,15,19.145278217208883,4
+Waze OD,Tuesday,16,24.295685393258427,140
+Waze endpoints inside,Tuesday,16,19.04230769230769,4
+Waze OD,Tuesday,17,22.359228876127975,140
+Waze endpoints inside,Tuesday,17,17.337066088117492,8
+Waze OD,Tuesday,18,22.228571428571428,149
+Waze endpoints inside,Tuesday,18,22.706422018348622,5
+Waze OD,Tuesday,19,23.298795180722887,130
+Waze endpoints inside,Tuesday,19,21.90258806613947,4
+Waze OD,Tuesday,20,23.924999999999997,129
+Waze endpoints inside,Tuesday,20,22.652631578947368,3
+Waze OD,Tuesday,21,26.373822607412873,130
+Waze endpoints inside,Tuesday,21,25.32815183785641,6
+Waze OD,Tuesday,22,25.882926829268293,143
+Waze endpoints inside,Tuesday,22,29.12817531305903,4
+Waze OD,Tuesday,23,24.46422001639195,128
+Waze endpoints inside,Tuesday,23,25.87448275862069,2
+Waze OD,Wednesday,0,25.366423357664235,141
+Waze endpoints inside,Wednesday,0,27.81476380193512,8
+Waze OD,Wednesday,1,24.299250824093498,148
+Waze endpoints inside,Wednesday,1,30.01578947368421,3
+Waze OD,Wednesday,2,24.198058252427185,147
+Waze endpoints inside,Wednesday,2,30.159574468085104,3
+Waze OD,Wednesday,3,24.321325403568395,142
+Waze endpoints inside,Wednesday,3,25.488268156424585,5
+Waze OD,Wednesday,4,23.54025974025974,143
+Waze endpoints inside,Wednesday,4,28.008333333333336,1
+Waze OD,Wednesday,5,24.15244984711761,150
+Waze endpoints inside,Wednesday,5,19.454349809352266,4
+Waze OD,Wednesday,6,24.424720179085384,138
+Waze endpoints inside,Wednesday,6,28.204195804195805,5
+Waze OD,Wednesday,7,24.650847457627115,123
+Waze endpoints inside,Wednesday,7,21.772340425531915,6
+Waze OD,Wednesday,8,24.070100920483533,140
+Waze endpoints inside,Wednesday,8,27.251351351351353,5
+Waze OD,Wednesday,9,24.169247273377437,118
+Waze endpoints inside,Wednesday,9,25.91464047036483,4
+Waze OD,Wednesday,10,25.104761904761904,139
+Waze endpoints inside,Wednesday,10,28.008333333333336,3
+Waze OD,Wednesday,11,25.292857142857144,145
+Waze endpoints inside,Wednesday,11,30.693975903614458,3
+Waze OD,Wednesday,12,22.959804878048786,124
+Waze endpoints inside,Wednesday,12,18.394654377880187,2
+Waze OD,Wednesday,13,23.3335636154289,146
+Waze endpoints inside,Wednesday,13,18.9943738317757,4
+Waze OD,Wednesday,14,24.162814960629923,140
+Waze endpoints inside,Wednesday,14,29.25430519480519,4
+Waze OD,Wednesday,15,24.095333333333336,122
+Waze endpoints inside,Wednesday,15,26.61433881737455,2
+Waze OD,Wednesday,16,23.93846153846154,163
+Waze endpoints inside,Wednesday,16,23.800212405377927,2
+Waze OD,Wednesday,17,23.25228981544771,140
+Waze endpoints inside,Wednesday,17,19.834615384615383,3
+Waze OD,Wednesday,18,22.628571428571426,151
+Waze endpoints inside,Wednesday,18,23.15966144080023,6
+Waze OD,Wednesday,19,21.916710963455145,134
+Waze endpoints inside,Wednesday,19,22.402307692307694,2
+Waze OD,Wednesday,20,23.26753246753247,141
+Waze endpoints inside,Wednesday,20,21.46056423563187,2
+Waze OD,Wednesday,21,24.623376623376625,137
+Waze endpoints inside,Wednesday,21,22.918292836459777,6
+Waze OD,Wednesday,22,25.162685284640173,136
+Waze endpoints inside,Wednesday,22,27.24117647058824,1
+Waze OD,Wednesday,23,25.668403261085707,144
+Waze endpoints inside,Wednesday,23,35.396178343949046,1

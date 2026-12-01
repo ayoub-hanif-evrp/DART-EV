@@ -2,6 +2,8 @@
 
 DART-EV computes the minimum starting battery energy needed to reach the best k distinct charging sites by one absolute deadline. It builds a backward index on a finite time-expanded network and repairs it after batches of travel-time, energy, arc and site-availability edits.
 
+The corrected release uses a geographically defined Casablanca road footprint, fitted movement times, continuous boundary-speed energy accounting, and independent SUMO confirmation. [Results and figures](results/corrected/RESULTS.md) · [Corrected report](FINAL_REPORT_CORRECTED.md) · [DTA 2027 manuscript](paper/CORRECTED_MANUSCRIPT.pdf)
+
 The index is exact for the input graph, integer signed energy samples, a fixed reserve and capacity, strictly advancing time, and deterministic costs independent of incoming SOC. Distinct sites are independent route alternatives. The method excludes en-route charging, traffic assignment equilibrium, continuous-time guarantees and operational safety claims.
 
 ## Install and run
@@ -14,7 +16,7 @@ python3 -m venv .venv
 python -m pip install -c requirements.lock.txt -e ".[dev,publication]"
 dart-ev demo
 python -m pytest
-dart-ev reproduce
+python -m dart_ev.realism_cli reproduce
 ```
 
 On Windows PowerShell, use python -m venv .venv and .venv/Scripts/Activate.ps1 before the same commands. Activation is optional. The Windows executables are also available directly under .venv/Scripts.
@@ -29,7 +31,13 @@ dart-ev query tmp/patched.json 0 12
 
 The graph and update schema, sentinel, and query restrictions are described in [the model contract](docs/model_contract.md). Use the in-memory Index API for rapid repeated queries or repairs. CLI loads rebuild and compare packed labels to reject corrupt and stale indexes.
 
-## Evidence and verdict
+## Correction evidence
+
+The primary comparison used the same 144 fixed routes and assigned batteries across the old and corrected forecasts, from 12 paired independent SUMO draws. Median absolute arrival error was 30 s, compared with 248.5 s for the old field. Median absolute reserve-margin error was 51.6 Wh, compared with 815 Wh. The corrected forecasts made two false-feasible and zero false-infeasible joint predictions. These outcomes concern simulation under the stated conditions.
+
+The empirical assessment uses screened georeferenced OD estimates from the Casablanca workbook and complete measured battery-power trips from a separate Nissan Leaf cohort. Their coverage and relationship to simulator conditions are documented in [data provenance](docs/data_provenance.md). The [corrected protocol](docs/corrected_protocol.md), [theory](docs/theory.md) and [reproduction instructions](docs/corrected_reproducibility.md) describe the experiments and model limits.
+
+## Archived baseline evidence
 
 **SUPPORTED_METHOD within the discrete model.** The exhaustive and randomized checks found zero unexplained mismatches. All 88 performance jobs completed. Localized changes gave a 3.59× median paired end-to-end ratio against full compressed rebuild across seven seed clusters, with a 95% bootstrap interval of 2.40–4.81×. Global changes favored rebuild in 20 of 22 pairs. The distinction from closest work is the tested integration of signed feasibility, distinct-site witness compression and mixed batch repair.
 

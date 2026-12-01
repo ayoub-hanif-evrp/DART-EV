@@ -22,3 +22,4 @@
 /results/corrected/**/*.json text eol=lf
 /results/corrected/**/*.csv text eol=lf
 /results/corrected/**/*.md text eol=lf
+/results/corrected/**/*.tex text eol=lf

@@ -17,3 +17,7 @@ jobs:
       - run: dart-ev demo
       - if: hashFiles('results/final/output_manifest.json') != ''
         run: dart-ev reproduce
+      - if: hashFiles('results/corrected/manifest.json') != ''
+        run: python -m dart_ev.realism_cli reproduce
+      - if: hashFiles('results/corrected/manifest.json') != ''
+        run: python scripts/verify_correction.py

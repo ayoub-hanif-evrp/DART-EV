@@ -15,6 +15,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest==8.3.3"]
 publication = ["matplotlib==3.9.2"]
+data = ["openpyxl==3.1.5"]
 
 [project.scripts]
 dart-ev = "dart_ev.incremental.cli:main"

@@ -1,5 +1,11 @@
 # Implementation status
 
+## Final transportation correction
+
+The starting release stays recoverable at archive/pre-realism-correction. Commit 952f2d9 sealed the new model, deterministic geometry, metrics, power/precision rule and held-out draw plan before any confirmatory probe. All 144 fixed routes, eight indexed witness replays and sixteen menu selections completed. The other eight planned menu selections had no forecast witness and remain in the denominator. See [the corrected report](../FINAL_REPORT_CORRECTED.md) for C0–C9 and [corrected evidence](../results/corrected/RESULTS.md) for generated displays and practical targets.
+
+## Original incremental release
+
 | Gate | Status | Evidence |
 |---|---|---|
 | G0 | Verified archival tag, 12 legacy ZIPs and explicit retirement ledger. | archive/pre-incremental-routing, legacy_archive.md |
