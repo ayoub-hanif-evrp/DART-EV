@@ -1,1 +1,0 @@
-{"command":[".venv/Scripts/python.exe","-m","pytest","-o","addopts=","-q","--basetemp","tmp/stage7-audit-final-tests/run"],"exit_code":0,"failed":0,"passed":124,"skip_reason":"Legacy long SUMO smoke test requires RUN_SUMO_SIM. Stage 7 real simulator runs are recorded separately.","skipped":1,"stage7_tests":11}

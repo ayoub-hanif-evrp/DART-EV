@@ -1,9 +1,0 @@
-{
-  "primary_surrogate": {
-    "alpha_kwh_per_km": 0.16134120076229969,
-    "p_aux_kw": -1.9225848277588413,
-    "n_train": 19,
-    "n_test": 5,
-    "seed": 20261125
-  }
-}

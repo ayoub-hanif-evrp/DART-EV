@@ -1,7 +1,0 @@
-version: stage5.1-p2-screen-v2
-parent: configs/stage5_1_p2.yaml
-training_windows_are_unchanged: true
-min_posted_cap_headroom_s: 25
-min_headroom_draws_per_window: 3
-comparison_origin_max_nearest_network_distance_gap_m: 2500
-require_exposed_free_flow_route_to_top_two_sites: true

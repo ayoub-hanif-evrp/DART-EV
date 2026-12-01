@@ -1,4 +1,0 @@
-baseline,comparator,metric,n,median_delta_s,mean_delta_s,wins_ties_losses,positive_fraction
-B3,B1,T2_request_arrival_s,54,0.0,18.24074074074074,"[26, 6, 22]",0.48148148148148145
-B3,B2,T2_request_arrival_s,54,0.0,14.703703703703704,"[26, 7, 21]",0.48148148148148145
-B3,BH,T2_request_arrival_s,54,-0.5,-12.314814814814815,"[25, 2, 27]",0.46296296296296297

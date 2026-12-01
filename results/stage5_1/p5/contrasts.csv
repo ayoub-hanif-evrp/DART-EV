@@ -1,7 +1,0 @@
-contrast,classification,estimate_s,lower_t95_s,upper_t95_s,draw_sd_s,independent_draws,positive_draws
-Primary interaction,confirmatory,11.15,7.753223924160594,14.546776075839407,7.257845120245656,20,20
-Freshness benefit in recurring traffic,prespecified secondary,7.65,2.715504652352095,12.584495347647906,10.54346891881914,20,14
-Freshness benefit in disrupted traffic,prespecified secondary,18.8,13.273694667191302,24.3263053328087,11.807981243744909,20,20
-One-site sensitivity,prespecified secondary,-0.17999999999999994,-3.7750023128173433,3.415002312817344,7.681392417633942,20,4
-Two-site minus one-site interaction,post-confirmatory exploratory,11.33,6.155594384010058,16.504405615989942,11.056081917588212,20,19
-Exposed minus comparison interaction,post-confirmatory exploratory,16.5,8.552584565177245,24.447415434822755,16.981134182635003,20,16

@@ -1,1 +1,0 @@
-{"source_sha256": "cf238eda205bf1ad8775748b4a583ab6ac5d526ad3b183a6f320e667c682b0b9", "bin_seconds": 60, "n_bins": 111, "n_edge_records": 225865, "sparse": true, "horizon": "stage4_drainage", "interval_semantics": "end_leq_as_of_for_causal"}

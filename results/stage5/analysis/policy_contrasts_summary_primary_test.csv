@@ -1,6 +1,0 @@
-baseline,comparator,metric,n,median_delta_s,mean_delta_s,wins_ties_losses,positive_fraction
-B3,B1,T2_request_arrival_s,216,6.0,19.21759259259259,"[118, 21, 77]",0.5462962962962963
-B3,B2,T2_request_arrival_s,216,-6.0,-32.736111111111114,"[78, 21, 117]",0.3611111111111111
-B3,BH,T2_request_arrival_s,216,-6.0,-23.84722222222222,"[90, 10, 116]",0.4166666666666667
-BR,BH,T2_request_arrival_s,36,0.0,2.138888888888889,"[2, 33, 1]",0.05555555555555555
-BR,B3,T2_request_arrival_s,36,-14.0,-3.9444444444444446,"[14, 0, 22]",0.3888888888888889

@@ -1,1 +1,0 @@
-"""Frozen numerical opportunity pilot."""

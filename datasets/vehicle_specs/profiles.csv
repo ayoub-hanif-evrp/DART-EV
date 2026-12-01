@@ -1,3 +1,0 @@
-profile_id,label,usable_capacity_kwh,gross_capacity_kwh,mass_kg,connectors,source_url,source_date,notes,sumo_vehicle_type
-dacia_spring_representative,Dacia Spring representative (small battery),26.8,27.4,1015,"['type2_ac', 'ccs_dc_optional']",https://www.dacia.ma/gamme-electrique-et-hybride/spring-city-car/compare-specifications.html,2026-11-25,Verify trim; CCS may be optional. Simulation assumptions separated from verified fields.,electric_passenger_small
-megane_etech_representative,Renault Megane E-Tech representative,60.0,60.0,1755,"['type2_ac', 'ccs_dc']",https://www.renault.ma/e-tech-electric/recharge.html,2026-11-25,Usable vs gross not independently re-verified on this date; marked as representative.,electric_passenger_medium

@@ -1,1 +1,0 @@
-{"command":["C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\.venv\\Scripts\\python.exe","-m","pytest","-o","addopts=","-q","--basetemp","C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\tmp\\stage8-release-tests\\run"],"counts":{"passed":130,"skipped":1},"exit_code":0,"skip_reason":"Legacy RUN_SUMO_SIM opt-in. Fresh Stage 8 SUMO evidence is separate."}

@@ -1,8 +1,0 @@
-{
-  "alpha_kwh_per_km": 0.11724962015962706,
-  "p_aux_kw": 0.0,
-  "n_train": 19,
-  "n_test": 5,
-  "seed": 20261125,
-  "note": "p_aux_clipped_to_zero_due_to_regen_dominated_fit"
-}

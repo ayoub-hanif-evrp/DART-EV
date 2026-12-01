@@ -1,148 +1,30 @@
-# Python
 __pycache__/
 *.py[cod]
-*$py.class
 *.egg-info/
-.eggs/
-dist/
-build/
 .venv/
 venv/
-.env
-.env.*
-!.env.example
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+build/
+dist/
+tmp/
+*.tmp
 
-# IDE / OS
 .idea/
 .vscode/
-*.swp
 .DS_Store
 Thumbs.db
 desktop.ini
-
-# Secrets / credentials
+.env
+.env.*
 *.pem
 *.key
 credentials.json
 secrets/
 
-# Large raw datasets and simulation outputs (retain locally; manifests in Git)
-datasets/casablanca_sumo/raw/
-datasets/casablanca_sumo/extracted/
-datasets/casablanca_traffic/raw/
-datasets/charging_stations/raw/
-
-# Large result artifacts / SUMO outputs
-results/stage1/sumo_runs/
-results/stage1/edge_data/
-results/stage1/probes/raw/
-results/stage1/cache/
-results/stage1/simulations/**/*.xml
-results/stage1/simulations/**/*.pkl
-results/stage1/simulations/**/edgedata_bins_60.json
-results/stage1/energy/**/*_battery.xml
-results/stage1/energy/**/*_tripinfo.xml
-results/stage1/energy/**/*.rou.xml
-results/stage1/energy/**/*.sumocfg
-results/stage1/energy/_emclass_test/
-*.xml.gz
-*.net.xml
-*.rou.xml
-*.sumocfg
-*.log
-
-# Keep compact derived results and manifests
-!results/stage1/*.json
-!results/stage1/*.csv
-!results/stage1/*.md
-!results/stage1/*.jsonl
-!results/stage1/plots/
-!results/stage1/manifests/
-!results/stage1/energy/*.json
-!results/stage1/energy/*.csv
-!results/stage1/simulations/*.json
-!results/stage1/simulations/**/run_summary.json
-!results/stage1/simulations/**/run_failed.json
-!results/stage1/simulations/**/*.done.json
-!results/stage1/simulations/**/*.meta.json
-
-# Stage 2 compact results (exclude huge logs / caches)
-results/stage2/**/*.pkl
-results/stage2/**/*.xml
-results/stage2/pilot_full.log
-results/stage2/pilot_outcomes.csv
-results/stage2/candidate_table.csv
-!results/stage2/*.json
-!results/stage2/*.csv
-!results/stage2/*.csv.gz
-!results/stage2/*.md
-!results/stage2/plots/
-!results/stage2/plots/*.png
-!results/stage2/energy/*.json
-!results/stage2/energy/*.csv
-# Prefer compact/gzipped redistributable tables
-!results/stage2/pilot_outcomes_compact.csv
-!results/stage2/pilot_outcomes.csv.gz
-!results/stage2/g6_frontier.csv
-!results/stage2/time_accessibility_rows.csv
-
-# Stage 3
-results/stage3/**/*.pkl
-results/stage3/**/*.xml
-results/stage3/*.log
-results/stage3/paired_probes/**/*.rou.xml
-results/stage3/paired_probes/**/*.sumocfg
-!results/stage3/*.json
-!results/stage3/*.csv
-!results/stage3/plots/
-!results/stage3/plots/*.png
-!results/stage3/plots/*.csv
-!results/stage3/paired_probes/*.json
-!results/stage3/paired_probes/*.csv
-!results/stage3/energy/*.json
-
-# Stage 4 (keep compact JSON/CSV/plots; raw SUMO locally)
-results/stage4/**/*.pkl
-results/stage4/**/*.xml
-results/stage4/**/*.sumocfg
-results/stage4/**/*.rou.xml
-results/stage4/**/*.log
-!results/stage4/*.json
-!results/stage4/*.csv
-!results/stage4/plots/
-!results/stage4/plots/*.png
-!results/stage4/plots/*.pdf
-!results/stage4/plots/*.csv
-!results/stage4/probes/**/*.json
-!results/stage4/probes/**/*.csv
-!results/stage4/simulations/**/run_summary.json
-!results/stage4/simulations/*.json
-
-# Large tidy workbook reconstruction (regenerate via stage3 workbook-tti)
-datasets/casablanca_traffic/processed/tti_hourly_long.csv
-
-# Pytest / coverage / mypy
-.pytest_cache/
-.coverage
-htmlcov/
-.mypy_cache/
-.ruff_cache/
-
-# Jupyter
-.ipynb_checkpoints/
-
-# Temporary
-tmp/
-*.tmp
-
-# Stage 5.1 raw attempts remain available locally. Commit compact audit artifacts.
-results/stage5_1/raw/
-
-# Stage 7 retains simulator evidence locally.
-results/stage7/raw/
-
-# Stage 8 attempt ledgers and raw archives remain local.
-results/stage8/raw/
-
+/datasets/casablanca_sumo/raw/
+/datasets/casablanca_sumo/extracted/
 /results/final/raw/
 /results/final/reproduced/

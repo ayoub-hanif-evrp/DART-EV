@@ -1,7 +1,0 @@
-draw,cutoff_s,qualifies,paired_passage_support,paired_duration,relative_speed,recurring_full_passages,disrupted_full_passages,shared_passages,median_paired_increase_s,recurring_weighted_speed_mps,disrupted_weighted_speed_mps,event_speed_ratio
-pilot01,1440,True,True,True,True,16,12,12,41.5,9.088474369154016,5.675488975230639,0.624471032728338
-pilot01,2040,False,True,False,False,14,20,14,3.5,4.843074289231531,4.714029273866626,0.9733547313837755
-pilot02,1440,True,True,True,True,15,10,10,36.5,9.874249431900038,6.214033238216058,0.629317021113607
-pilot02,2040,False,True,False,False,14,18,13,21.0,4.049449852911532,4.731416433337368,1.1684096865492744
-pilot03,1440,True,True,True,True,14,10,10,34.0,8.588315077172192,6.209671802031628,0.723037260071767
-pilot03,2040,False,True,True,False,14,18,14,36.0,4.703848857988419,3.906809076822597,0.8305558266796284

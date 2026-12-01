@@ -1,6 +1,0 @@
-scenario,status,inserted,arrived,running_final,teleports_max,collisions_max,meanTravelTime,meanSpeed,official_inserted,official_arrived,official_teleports,edgedata_ok
-normal,ok,3600,3175,425,3,0,406.41,9.29,3600,3171,3,True
-rush_hour,ok,5997,5124,873,25,0,436.33,7.76,5999,5130,62,True
-night,ok,900,794,106,6,0,388.01,8.8,900,794,4,True
-friday_prayer,ok,1125,998,127,0,0,393.54,9.45,1125,996,0,False
-ramadan_iftar,ok,6542,5423,1119,71,0,451.36,6.15,6544,5543,49,False

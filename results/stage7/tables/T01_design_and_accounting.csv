@@ -1,6 +1,0 @@
-Split,Independent draws,Origins,Candidate routes,Site proxies,Held-out origins,Arms,Probes attempted,Probes planned,Valid probes,Controls,Censored probes,Invalid probes,Missing probes,Verified probe bytes
-Geometry,,6,24,3,2,,,,,,,,,
-Engineering,2,,,,,R/U1/U2,9,9,9,12,,,,
-training,12,,,,,R/U1,384,384,381,48,0,3,0,173690806
-validation,8,,,,,R/U1,256,256,251,32,3,2,0,117068833
-test,20,,,,,R/U2,960,960,954,80,3,3,0,433952084
