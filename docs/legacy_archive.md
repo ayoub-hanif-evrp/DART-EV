@@ -8,6 +8,8 @@ To recover local-only evidence, check the requested ZIP against its receipt, ext
 
 The retained file closure contains the representative vehicle specification, Type 2-compatible station inventory, Casablanca network and two demand archetypes, and source provenance. The application modules selectively migrate from-zero replay, observations, terminal battery reconciliation and their regression cases. Legacy RCSP, forecast selection, risk policies, historical notebooks and campaign runners are recoverable by archival revision. They are outside the active method's executable workflow.
 
+Archive-excluded nested checkout metadata and reproducible build/cache residue were relocated to workspace-residue within the local archive. This was a reversible move, with archive-eligible non-Git contents hashed before and after. It kept the legacy nested Git metadata physically intact. The cleanup_residue.json receipt records the original and new paths.
+
 Read the path-level retirement ledger with the following check.
 
 ```python

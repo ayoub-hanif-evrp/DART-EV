@@ -6,11 +6,13 @@
 | G1 | Reviewed closest methods and recent work. Two full papers were unavailable. Limited engineering claim documented. | literature_and_novelty.md |
 | G2 | Inverse, compression and repair proved with non-strict tie semantics. | theory.md |
 | G3 | Exactness verified against direct and independent forward references. | results/final/verification/model_exactness.json |
-| G4 | API, CLI, serialization guard and CI tested locally. Clean-checkout smoke checks pending. | src/dart_ev/incremental, examples |
+| G4 | API, CLI, serialization guard and CI available. Clean Windows editable install, commands and tests passed. | clean_checkout_receipt.json |
 | G5 | Frozen design executed. All 88 jobs completed, 594 matched phase checks agreed. | protocol.md, results/final/benchmark_timings.json |
 | G6 | Completed 12 controls and 18 of 32 prespecified physical slots. Fourteen no-route slots remain in the denominator. | results/final/application_plan.json, application_raw_audit.json |
-| G7 | Retired legacy files after verified backup. Twelve retained tests pass locally. | repository_inventory.md, legacy_archive.md |
-| G8 | Independent raw and compact audits complete. Figures and tables generated. Clean-checkout reproduction pending. | results/final |
-| G9 | DTA 2027 draft compiled. Final completion report pending clean-checkout reproduction. | paper/MANUSCRIPT.tex |
+| G7 | Legacy paths retired after verified backup. Original data recovery and clean-checkout test suite passed. | repository_inventory.md, legacy_archive.md, cleanup_residue.json |
+| G8 | Independent raw and compact audits complete. Six figure pairs regenerated and 14 numerical files matched byte for byte from a clean checkout. | results/final, clean_checkout_receipt.json |
+| G9 | Five-page editable DTA 2027 draft and final report complete. | paper/MANUSCRIPT.tex, paper/MANUSCRIPT.pdf, FINAL_REPORT.md |
 
 Baseline commit 25cd85d73e8f843fd2887e3c2bb9d5188ce9ca04, tree 7b07fde9b09c82e31f655bc15f49e8145ea76d14. The active branch is dart-ev-incremental-routing. Local archives reside in %LOCALAPPDATA%/DART-EV-archives/pre-incremental-25cd85d. The authoritative implementation prompt is retained under prompts.
+
+Protocol and execution code were sealed at 14272ea. Verified research retirement is 4e0e41b. The independently reproduced evidence and manuscript revision is 1d8f52c8cb04c734339a69e40b67d2e1e4bb60b4. Final verdict is SUPPORTED_METHOD under the deterministic discretized model. Physical prediction accuracy was limited.

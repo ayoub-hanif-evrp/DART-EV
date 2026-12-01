@@ -1,0 +1,38 @@
+﻿[
+    {
+        "source":  "results/stage5_1",
+        "local_destination":  "workspace-residue/results_stage5_1",
+        "verified_files":  110,
+        "action":  "reversible local move of archive-excluded Git copies and build/cache residue"
+    },
+    {
+        "source":  "tmp",
+        "local_destination":  "workspace-residue/tmp",
+        "verified_files":  83,
+        "action":  "reversible local move of archive-excluded Git copies and build/cache residue"
+    },
+    {
+        "source":  ".pytest_cache",
+        "local_destination":  "workspace-residue/.pytest_cache",
+        "verified_files":  6,
+        "action":  "reversible local move of archive-excluded Git copies and build/cache residue"
+    },
+    {
+        "source":  ".ruff_cache",
+        "local_destination":  "workspace-residue/.ruff_cache",
+        "verified_files":  8,
+        "action":  "reversible local move of archive-excluded Git copies and build/cache residue"
+    },
+    {
+        "source":  "paper/MANUSCRIPT.log",
+        "local_destination":  "workspace-residue/paper_MANUSCRIPT.log",
+        "verified_files":  1,
+        "action":  "reversible local move of archive-excluded Git copies and build/cache residue"
+    },
+    {
+        "source":  "paper/MANUSCRIPT.blg",
+        "local_destination":  "workspace-residue/paper_MANUSCRIPT.blg",
+        "verified_files":  1,
+        "action":  "reversible local move of archive-excluded Git copies and build/cache residue"
+    }
+]
