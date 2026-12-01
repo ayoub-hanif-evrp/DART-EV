@@ -56,10 +56,15 @@ def write_outputs(output, stats, geo, data, fixed, audit, checks, measured, ved,
         f"Median and maximum signed-sample quantization bounds were {fmt(stats['numerical_wh_rounding_bound']['median'])} Wh "
         f"and {fmt(stats['numerical_wh_rounding_bound']['max'])} Wh over active forecasts. These are fixed-path accumulation bounds.")
     validation=[row for row in stats["summaries"] if row["scope"]=="fixed"]
+    active_cases=[r for r in data["route_cases"] if r["scope"]=="fixed" and r["method"]==stats["active"]
+                  and r["status"]=="valid"]
+    traces={r["case"]:r for r in data["trace_diagnostics"]}
+    assessed=[(r,traces[r["case"]]) for r in active_cases if traces[r["case"]]["trace_threshold_wh"] is not None]
+    trace_agreement=sum(r["actual_reserve"]==(t["initial_wh"]>=t["trace_threshold_wh"]) for r,t in assessed)
     table("T04_traffic_forecast","Timing error against matched SUMO routes",["Model","Stratum","N",
           "MAE (s)","MedAE (s)","Bias (s)","RMSE (s)","p90 AE (s)"],
           [(row["method"],row["category"],e["n"],e["mae"],e["medae"],e["mean_bias"],e["rmse"],e["p90ae"])
-           for row in validation if row["facet"] in {"overall","condition","issue_s","budget_s"}
+           for row in validation if row["facet"] in {"overall","condition","arm","issue_s","budget_s"}
            for e in [row["errors"]["arrival_s"]]],
           "Errors are forecast minus request-to-arrival. Waze aggregates appear on their own clock in F03. "
           "Missing, conflicted or unlabeled workbook cells are excluded before calculating the measured OD aggregates.")
@@ -68,8 +73,10 @@ def write_outputs(output, stats, geo, data, fixed, audit, checks, measured, ved,
           [(name,e["n"],e["mae"],e["medae"],e["mean_bias"],e["rmse"],e["p90ae"],row["errors"]["margin_soc_pp"]["medae"],
             " / ".join(fmt(row["errors"][key]["medae"]) for key in ("gross_wh","regen_wh","net_wh","peak_wh","terminal_wh")))
            for name,row in fixed.items() for e in [row["errors"]["margin_wh"]]],
-          f"VED has {len(ved['trips'])} independent eligible trips with median "
-          f"{fmt(median(r['net_wh_per_km'] for r in ved['trips']))} net Wh/km. Their vehicle parameters were not transferred.")
+          f"The {len(ved['trips'])} held-out VED trips from {ved['vehicles_evaluated']} Leafs had median "
+          f"{fmt(median(r['net_wh_per_km'] for r in ved['trips']))} net Wh/km. Trips share vehicles. "
+          f"Back-propagating experienced signed samples agrees with directly measured reserve classification on "
+          f"{trace_agreement}/{len(assessed)} evaluable fixed routes. That diagnostic holds the experienced trajectory fixed.")
     table("T06_feasibility","Case flow and feasibility",["Scope / estimator / endpoint","Planned / valid","No witness",
           "Invalid / censored / other unknown","TP / FP / TN / FN","Sensitivity (%)","Specificity (%)","Balanced accuracy (%)",
           "FP / predicted feasible","FN / predicted infeasible","All-slot error bounds (%)"],
@@ -126,6 +133,14 @@ def write_outputs(output, stats, geo, data, fixed, audit, checks, measured, ved,
     table("T10_comparison_and_gates","Frozen practical study gates",["Endpoint","Criterion","Observed","Decision"],
           stats["gate_rows"]+stats["performance_targets"],
           "The gate direction is lower for errors and false-feasible rate increase. Gain, coverage and class support have lower-bound targets.")
+    comparisons=tablestring("Matched old and corrected predictors",
+        ["Endpoint","Paired cases","Draws","Old MedAE","Corrected MedAE","Reduction (%)","95% draw-cluster interval (%)"],
+        [(label,stats["paired"]["pairs"],stats["paired"]["draws"],f"{value['old']:.4g}",fmt(value["corrected"]),
+          pct(value["relative_reduction"])," to ".join(pct(v) for v in value["relative_reduction_ci"]))
+         for key,label in (("arrival_s","Arrival (s)"),("margin_wh","Reserve margin (Wh)"))
+         for value in [stats["paired"][key]]])
+    t10=tables/"T10_comparison_and_gates.md"
+    t10.write_bytes(t10.read_bytes()+b"\n"+comparisons.encode())
     emit_manuscript(output,stats,geo,fixed,checks,ved,data)
     emit_results(output,stats,geo,fixed,audit,data)
 
@@ -168,7 +183,7 @@ def emit_results(output,stats,geo,fixed,audit,data):
     ct=fixed[stats["active"]]["confusion"]["joint"]
     intro=[
         "# Corrected DART-EV results","",f"**{stats['verdict']}**","",
-        f"The active physical surrogate is {stats['active']}. {ct['valid']} of {ct['n']} prespecified independent fixed-route "
+        f"The active physical surrogate is {stats['active']}. {ct['valid']} of {ct['n']} prespecified fixed-route "
         f"probes were evaluable across {pair['draws']} paired demand draws.",
         f"Old and corrected arrival MedAE were {pair['arrival_s']['old']:.4g} and {fmt(pair['arrival_s']['corrected'])} s. "
         f"Corresponding reserve-margin MedAE were {fmt(pair['margin_wh']['old'])} and {fmt(pair['margin_wh']['corrected'])} Wh.",

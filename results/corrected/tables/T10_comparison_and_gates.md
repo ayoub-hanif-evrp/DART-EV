@@ -15,3 +15,10 @@
 | synthetic localized update ratio | ≥1.5 and lower interval >1 | 4.06 | PASS |
 
 The gate direction is lower for errors and false-feasible rate increase. Gain, coverage and class support have lower-bound targets.
+
+# Matched old and corrected predictors
+
+| Endpoint | Paired cases | Draws | Old MedAE | Corrected MedAE | Reduction (%) | 95% draw-cluster interval (%) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Arrival (s) | 144 | 12 | 248.5 | 30 | 87.9 | 85.3 to 94.3 |
+| Reserve margin (Wh) | 144 | 12 | 815 | 51.6 | 93.7 | 89.7 to 96.2 |

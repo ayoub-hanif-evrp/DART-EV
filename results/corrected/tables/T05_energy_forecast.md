@@ -9,4 +9,4 @@
 | recent_motion | 144 | 93.6 | 54.6 | -44.1 | 158 | 187 | 0.204 | 117 / 69.1 / 53.3 / 54.6 / 53.3 |
 | recent_reset | 144 | 699 | 582 | -699 | 883 | 1.34e+03 | 2.17 | 1.47e+03 / 922 / 557 / 582 / 557 |
 
-VED has 59 independent eligible trips with median 208 net Wh/km. Their vehicle parameters were not transferred.
+The 59 held-out VED trips from 2 Leafs had median 208 net Wh/km. Trips share vehicles. Back-propagating experienced signed samples agrees with directly measured reserve classification on 144/144 evaluable fixed routes. That diagnostic holds the experienced trajectory fixed.

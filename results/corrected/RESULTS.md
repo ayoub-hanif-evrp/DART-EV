@@ -2,7 +2,7 @@
 
 **SUPPORTED_METHOD_AND_SIMULATION_APPLICATION**
 
-The active physical surrogate is historical_motion. 144 of 144 prespecified independent fixed-route probes were evaluable across 12 paired demand draws.
+The active physical surrogate is historical_motion. 144 of 144 prespecified fixed-route probes were evaluable across 12 paired demand draws.
 Old and corrected arrival MedAE were 248.5 and 30 s. Corresponding reserve-margin MedAE were 815 and 51.6 Wh.
 Joint feasibility yielded 80 true positives, 2 false positives, 62 true negatives and 0 false negatives. The table of gates includes failed thresholds and undefined results.
 
