@@ -13,4 +13,4 @@
 | G8 | Pending experimental outputs. | results/final |
 | G9 | Pending final evidence and verdict. | DTA 2027 short-paper draft |
 
-Baseline commit 25cd85d73e8f843fd2887e3c2bb9d5188ce9ca04, tree 7b07fde9b09c82e31f655bc15f49e8145ea76d14. The active branch is dart-ev-incremental-routing. Local archives are adjacent to the repository under archive/DART-EV-pre-incremental-25cd85d. The authoritative implementation prompt is retained under prompts.
+Baseline commit 25cd85d73e8f843fd2887e3c2bb9d5188ce9ca04, tree 7b07fde9b09c82e31f655bc15f49e8145ea76d14. The active branch is dart-ev-incremental-routing. Local archives reside in %LOCALAPPDATA%/DART-EV-archives/pre-incremental-25cd85d. The authoritative implementation prompt is retained under prompts.

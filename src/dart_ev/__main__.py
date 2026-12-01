@@ -1,4 +1,4 @@
-from dart_ev.cli import main
+from dart_ev.incremental.cli import main
 
 if __name__ == "__main__":
     raise SystemExit(main())

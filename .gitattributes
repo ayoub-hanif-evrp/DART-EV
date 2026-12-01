@@ -1,0 +1,5 @@
+/configs/experiment.yaml text eol=lf
+/configs/experiment.lock.json text eol=lf
+/docs/protocol.md text eol=lf
+/datasets/casablanca_sumo/geometry.json text eol=crlf
+/datasets/charging_stations/processed/sites_primary_snapped.csv text eol=crlf
