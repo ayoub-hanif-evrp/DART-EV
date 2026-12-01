@@ -5,29 +5,19 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "dart-ev"
 version = "0.1.0"
-description = "DART-EV Stage 1: energy-feasible EV routing feasibility pilot for Casablanca"
+description = "Exact incremental deadline and battery feasibility for distinct charging sites"
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
-license = { text = "Research prototype — see reports for data licenses" }
-authors = [{ name = "DART-EV research agent" }]
 dependencies = [
-  "numpy==2.1.3",
-  "scipy==1.14.1",
-  "pandas==2.2.3",
-  "networkx==3.4.2",
-  "pyproj==3.7.0",
-  "openpyxl==3.1.5",
-  "matplotlib==3.9.2",
   "PyYAML==6.0.2",
-  "requests==2.32.3",
-  "pytest==8.3.3",
 ]
 
 [project.optional-dependencies]
 dev = ["pytest==8.3.3"]
+publication = ["matplotlib==3.9.2"]
 
 [project.scripts]
-dart-ev = "dart_ev.cli:main"
+dart-ev = "dart_ev.incremental.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

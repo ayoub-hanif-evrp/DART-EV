@@ -1,0 +1,71 @@
+schema: 1
+protocol: dart-ev-incremental-v1
+geometry: datasets/casablanca_sumo/geometry.json
+inventory: datasets/charging_stations/processed/sites_primary_snapped.csv
+binary_version: 1.28.0
+benchmark:
+  repetitions: 2
+  queries_per_patch: 16
+  bootstrap_seed: 427013
+  bootstrap_repetitions: 5000
+  limits: {max_states: 90000, max_arcs: 260000, timeout_seconds: 150}
+  cases:
+    - {id: grid-small, topology: grid, width: 8, sites: 3, minutes: 15, step: 60, k: 1, seed: 90411}
+    - {id: grid-k2, topology: grid, width: 14, sites: 25, minutes: 15, step: 30, k: 2, seed: 90412}
+    - {id: grid-k4, topology: grid, width: 14, sites: 25, minutes: 15, step: 30, k: 4, seed: 90412}
+    - {id: grid-k8, topology: grid, width: 14, sites: 25, minutes: 15, step: 30, k: 8, seed: 90412}
+    - {id: grid-sites10, topology: grid, width: 14, sites: 10, minutes: 15, step: 30, k: 4, seed: 90412}
+    - {id: grid-sites50, topology: grid, width: 14, sites: 50, minutes: 15, step: 30, k: 4, seed: 90412}
+    - {id: irregular-small, topology: irregular, width: 9, sites: 10, minutes: 15, step: 60, k: 2, seed: 90511}
+    - {id: irregular-medium, topology: irregular, width: 15, sites: 25, minutes: 30, step: 30, k: 4, seed: 90512}
+    - {id: irregular-large, topology: irregular, width: 18, sites: 100, minutes: 30, step: 10, k: 4, seed: 90513}
+    - {id: casa-subgraph, topology: casablanca, width: 8, sites: 3, minutes: 15, step: 30, k: 2, seed: 90611}
+    - {id: casa-footprint, topology: casablanca, width: 0, sites: 3, minutes: 30, step: 30, k: 2, seed: 90612}
+vehicle:
+  capacity_wh: 26800.0
+  mass_kg: 1015.0
+  resistance_area_m2: 1.9
+  drag_coefficient: 0.31
+  rotating_mass_kg: 32.0
+  radial_drag: 0.10
+  rolling_coefficient: 0.011
+  propulsion_efficiency: 0.90
+  recuperation_efficiency: 0.65
+  auxiliary_w: 800.0
+  maximum_power_w: 33000.0
+  reference_soc: 0.60
+  stopping_threshold_mps: 0.10
+physics:
+  clock_tolerance_s: 1
+  xml_absolute_tolerance_wh: 0.002
+  tripinfo_absolute_tolerance_wh: 2.0
+  tripinfo_relative_tolerance: 0.005
+  endpoint_tolerance_m: 0.02
+application:
+  synthetic_start_utc: '2026-01-01T00:00:00Z'
+  grid_s: 10
+  deadline_s: 3300
+  issues_s: [1500, 2340]
+  information_lag_s: 60
+  history_bin_s: 300
+  current_horizon_s: 300
+  minimum_traversals: 3
+  boundary_speed_mps: 3.0
+  reserve_wh: 1340
+  max_k: 2
+  arms: [R, U2]
+  near_threshold_wh: [-20, 20]
+  demand_jitter_s: 45
+  follow_up_s: 600
+  workers: 4
+  timeout_seconds: 420
+  minimum_free_bytes: 5368709120
+  draws:
+    - {id: fit-normal-1, split: fitting, condition: normal, seed: 691001}
+    - {id: fit-normal-2, split: fitting, condition: normal, seed: 691003}
+    - {id: fit-rush-1, split: fitting, condition: rush_hour, seed: 691005}
+    - {id: fit-rush-2, split: fitting, condition: rush_hour, seed: 691007}
+    - {id: validation-normal-1, split: validation, condition: normal, seed: 691101}
+    - {id: validation-normal-2, split: validation, condition: normal, seed: 691103}
+    - {id: validation-rush-1, split: validation, condition: rush_hour, seed: 691105}
+    - {id: validation-rush-2, split: validation, condition: rush_hour, seed: 691107}

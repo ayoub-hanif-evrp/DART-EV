@@ -143,3 +143,6 @@ results/stage7/raw/
 
 # Stage 8 attempt ledgers and raw archives remain local.
 results/stage8/raw/
+
+/results/final/raw/
+/results/final/reproduced/
