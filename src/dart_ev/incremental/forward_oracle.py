@@ -4,6 +4,8 @@
 def reachable_forward(graph, source, battery):
     """Explore forward without an inverse, label pruning, or repair logic."""
     capacity, reserve = graph.grid.capacity_wh, graph.grid.reserve_wh
+    if not reserve <= battery <= capacity:
+        return set()
     pending = [(source, battery)]
     seen = set(pending)
     sites = set()
