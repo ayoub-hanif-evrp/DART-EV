@@ -1,52 +1,40 @@
 # DART-EV
 
-Dynamic Energy-Feasible Electric Vehicle Routing under Urban Congestion and Limited Charging Infrastructure: A Casablanca Case Study.
+DART-EV computes the minimum starting battery energy needed to reach the best k distinct charging sites by one absolute deadline. It builds a backward index on a finite time-expanded network and repairs it after batches of travel-time, energy, arc and site-availability edits.
 
-## Stage 8 final technical validation
+The index is exact for the input graph, integer signed energy samples, a fixed reserve and capacity, strictly advancing time, and deterministic costs independent of incoming SOC. Distinct sites are independent route alternatives. The method excludes en-route charging, traffic assignment equilibrium, continuous-time guarantees and operational safety claims.
 
-The [Stage 8 evidence package](reports/stage8/RESULTS_INDEX.md) includes the locked fresh SUMO experiment, six figures, six generated numerical tables and independent reproduction records. The verdict was **SUPPORTED_SELECTIVE_POLICY** for the zero-margin entry-point fallback versus CT-distance at the registered 5-percentage-point safe-access tolerance. The calibrated margin variants failed the development gate. See the [scientific decision and scope](reports/stage8/FINAL_DECISION.md).
+## Install and run
 
-Stages 1–3 of 5 for a DTA 2027 short-paper opportunity assessment. Stage 1–2 found insufficient energy-routing headroom (REVISE). Stage 3 implements an **exact frozen-snapshot energy-constrained charging accessibility** engine and measures the value of dynamic traffic information (verdict **GO-ANALYSIS**). It does **not** implement a full dynamic traffic assignment solver.
+Use Python 3.11 or 3.12. The demo and correctness tests are offline after installation. Linux or macOS setup follows.
 
-## Requirements
-
-- Python 3.11 or 3.12
-- Eclipse SUMO with `sumo` on `PATH` (Stage 1 used **1.28.0**; source network converted with 1.26.0 — differences are documented in `reports/SUMO_REPRODUCTION.md`)
-- Environment variable `SUMO_HOME` pointing at the SUMO install root
-- Optional: `OCM_API_KEY` for Open Charge Map API access
-
-## Setup
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-$env:SUMO_HOME = "C:\Program Files (x86)\SUMO"   # adjust if needed
-$env:Path = "$env:SUMO_HOME\bin;$env:Path"
-pip install -e .
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -c requirements.lock.txt -e ".[dev,publication]"
+dart-ev demo
+python -m pytest
+dart-ev reproduce
 ```
 
-## CLI
+On Windows PowerShell, use python -m venv .venv and .venv/Scripts/Activate.ps1 before the same commands. Activation is optional. The Windows executables are also available directly under .venv/Scripts.
 
-```powershell
-python -m dart_ev.cli data fetch
-python -m dart_ev.cli data audit
-python -m dart_ev.cli simulate --all
-python -m dart_ev.cli energy probe
-python -m dart_ev.cli pilot freeze
-python -m dart_ev.cli pilot run
-python -m dart_ev.cli pilot replay
-python -m dart_ev.cli report
-python -m dart_ev.cli stage2 pilot
-python -m dart_ev.cli stage3 test-rcsp --n 100
-python -m dart_ev.cli stage3 run
+```sh
+dart-ev validate examples/tiny_graph.json
+dart-ev build-index examples/tiny_graph.json tmp/index.json --k 2
+dart-ev query tmp/index.json 0 12 --expect-graph examples/tiny_graph.json
+dart-ev apply-updates tmp/index.json examples/updates.json tmp/patched.json
+dart-ev query tmp/patched.json 0 12
 ```
 
-Commands support resume: existing manifests and atomic result files are reused unless `--force` is passed. See `reports/PROMPT_03_HANDOFF.md` for Stage 3.
+The graph and update schema, sentinel, and query restrictions are described in [the model contract](docs/model_contract.md). Use the in-memory Index API for rapid repeated queries or repairs. CLI loads rebuild and compare packed labels to reject corrupt and stale indexes.
 
-## Layout
+## Evidence and verdict
 
-See `prompts/PROMPT_01_DART_EV_DATA_AND_FEASIBILITY.md` for the Stage 1 specification. Reports live under `reports/`; compact machine-readable outcomes under `results/stage1/`. Large raw downloads and SUMO outputs are retained locally under `datasets/` and `results/stage1/` and are listed in manifests (not all committed to Git).
+**SUPPORTED_METHOD within the discrete model.** The exhaustive and randomized checks found zero unexplained mismatches. All 88 performance jobs completed. Localized changes gave a 3.59× median paired end-to-end ratio against full compressed rebuild across seven seed clusters, with a 95% bootstrap interval of 2.40–4.81×. Global changes favored rebuild in 20 of 22 pairs. The distinction from closest work is the tested integration of signed feasibility, distinct-site witness compression and mixed batch repair.
 
-## License note
+Casablanca SUMO evaluated 18 of 32 prespecified slots after 14 had no forecast witness at the requested rank. Eight of the 18 were forecast infeasible and satisfied the experienced deadline and reserve. Forecast error limits this application. The route forecasts cannot support a safety assessment.
 
-Code in this repository is a research prototype. Upstream datasets retain their own licenses (CC BY 4.0 for Casablanca-SUMO and the Rouky & Bousouf traffic workbook; ODbL for OSM; Open Charge Map terms for OCM records). See `reports/DATA_PROVENANCE.md`.
+The [results](results/final/tables), [numerical sources](results/final/source), [verification records](results/final/verification), [editable paper](paper/MANUSCRIPT.tex), and [claim-evidence matrix](docs/claim_evidence_matrix.md) document the experiment. The [frozen protocol](docs/protocol.md), [theory](docs/theory.md), [literature review](docs/literature_and_novelty.md) and [reproduction guide](docs/reproducibility.md) describe its scope.
+
+For a fresh SUMO repetition, obtain the exact source data with python scripts/fetch_casablanca.py and install SUMO 1.28.0 with its TraCI tools. Run dart-ev simulate --output tmp/sumo-repeat and dart-ev benchmark --output tmp/benchmark-repeat to keep new output separate from the sealed release. Earlier results and drafts are recoverable from the [legacy archive](docs/legacy_archive.md).

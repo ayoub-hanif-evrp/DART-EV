@@ -5,10 +5,10 @@ from itertools import product
 
 from .energy import Inverse, reverse_steps
 from .fixtures import tiny, tiny_edit
+from .forward_oracle import forward_thresholds, reachable_forward
 from .graph import Arc, Graph, Grid
 from .index import Index
-from .reference import forward_thresholds, full_direct, reachable_forward
-from .schema import pack_index, digest
+from .reference import full_direct
 
 
 def require(condition, context):

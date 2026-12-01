@@ -14,7 +14,7 @@ from xml.etree import ElementTree as ET
 from .benchmark import load_protocol
 from .forecast import CostField, differences, mean_history, predicted_minimum
 from .index import Index
-from .schema import checksum, digest, read, write
+from .schema import campaign_output, checksum, digest, read, write
 from .sumo_observations import measure, output_file
 from .sumo_replay import execute
 from .sumo_support import PROBE, load_sumo, require
@@ -297,7 +297,7 @@ def _prediction(root, raw, topo, app, replay, protocol, control, draws, geometry
                         if row.get("entry_profiles") is not None}}
 
 
-def run_application(root, config_path):
+def run_application(root, config_path, output_path="results/final"):
     root = Path(root).resolve()
     config, protocol = load_protocol(root, config_path)
     app = config["application"]
@@ -305,7 +305,9 @@ def run_application(root, config_path):
     replay = {key: config[key] for key in ("vehicle", "physics", "binary_version")} | {
         "experiment": {"max_run_seconds": app["timeout_seconds"]}
     }
-    output = root / "results/final"
+    output = campaign_output(root, output_path)
+    if (output / "output_manifest.json").exists():
+        raise ValueError("sealed release exists; select another simulator output directory")
     raw = output / "raw/application"
     if shutil.disk_usage(root).free < app["minimum_free_bytes"]:
         raise MemoryError("insufficient free disk for frozen simulator panel")

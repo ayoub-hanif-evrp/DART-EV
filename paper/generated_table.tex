@@ -1,0 +1,14 @@
+\begin{table}[ht]
+\centering
+\caption{Median end-to-end latencies (ms) and matched cluster median ratio. Ratios with a 95\% percentile interval greater than one favor repair.}
+\begin{tabular}{lrrrr}
+\toprule
+Update & Pairs & DART-EV & FULL-K & Ratio [95\% interval]\\
+\midrule
+Localized & 22 & 12.24 & 49.93 & 3.59 [2.40, 4.81] \\
+Corridor closure & 22 & 11.81 & 46.99 & 2.18 [2.06, 3.37] \\
+Random 5\% & 22 & 41.56 & 43.25 & 1.05 [0.96, 1.64] \\
+Global & 22 & 122.23 & 112.90 & 0.96 [0.93, 0.96] \\
+\bottomrule
+\end{tabular}
+\end{table}

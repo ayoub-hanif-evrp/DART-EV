@@ -17,7 +17,7 @@ import yaml
 
 from .graph import Arc, Batch, Graph, Grid
 from .index import Index
-from .schema import checksum, digest, read, write
+from .schema import campaign_output, checksum, digest, read, write
 from .verification import label_rows
 
 METHODS = ("FULL-S", "FULL-K", "REPAIR-S", "DART-EV")
@@ -211,14 +211,16 @@ def load_protocol(root, config_path):
     return yaml.safe_load(path.read_text(encoding="utf-8")), frozen
 
 
-def run_panel(root, config_path):
+def run_panel(root, config_path, output_path="results/final"):
     root = Path(root).resolve()
     full, protocol = load_protocol(root, config_path)
     config = full["benchmark"]
     limits = config["limits"]
     if shutil.disk_usage(root).free < 1024**3:
         raise MemoryError("less than 1 GiB workspace space")
-    output = root / "results/final"
+    output = campaign_output(root, output_path)
+    if (output / "output_manifest.json").exists():
+        raise ValueError("sealed release exists; select another benchmark output directory")
     checkpoint = output / "raw/benchmark"
     geometry = root / full["geometry"]
     completed = []

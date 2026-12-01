@@ -1,0 +1,97 @@
+arm,draw,forecast,issue_s,origin,sites,thresholds_wh,xy,k1_wh,k2_wh
+R,validation-normal-1,validation-normal-1-R-1500,1500,-483255343,"['curated/fastvolt_afriquia_panoramique', 'curated/fastvolt_marina_shopping']","[2906, 6408]","[5562.69, 956.2]",2906,6408
+R,validation-normal-1,validation-normal-1-R-1500,1500,1499521291,"['curated/fastvolt_afriquia_panoramique', 'curated/plugshare_massira_corner']","[2635, 3350]","[833.09, 878.06]",2635,3350
+R,validation-normal-1,validation-normal-1-R-1500,1500,1499539057,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[4755, 5019]","[8045.55, 7620.11]",4755,5019
+R,validation-normal-1,validation-normal-1-R-1500,1500,1499542138,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[5527, 5592]","[10021.67, 4436.15]",5527,5592
+R,validation-normal-1,validation-normal-1-R-1500,1500,1499543106,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[4881, 4919]","[10352.74, 1847.675]",4881,4919
+R,validation-normal-1,validation-normal-1-R-1500,1500,730160329,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[4503, 4573]","[8208.0, 5249.11]",4503,4573
+R,validation-normal-1,validation-normal-1-R-2340,2340,-483255343,['curated/fastvolt_afriquia_panoramique'],[2909],"[5562.69, 956.2]",2909,
+R,validation-normal-1,validation-normal-1-R-2340,2340,1499521291,['curated/fastvolt_afriquia_panoramique'],[2648],"[833.09, 878.06]",2648,
+R,validation-normal-1,validation-normal-1-R-2340,2340,1499539057,[],[],"[8045.55, 7620.11]",,
+R,validation-normal-1,validation-normal-1-R-2340,2340,1499542138,[],[],"[10021.67, 4436.15]",,
+R,validation-normal-1,validation-normal-1-R-2340,2340,1499543106,[],[],"[10352.74, 1847.675]",,
+R,validation-normal-1,validation-normal-1-R-2340,2340,730160329,['curated/fastvolt_marina_shopping'],[4867],"[8208.0, 5249.11]",4867,
+U2,validation-normal-1,validation-normal-1-U2-1500,1500,-483255343,"['curated/fastvolt_afriquia_panoramique', 'curated/fastvolt_marina_shopping']","[2906, 6409]","[5562.69, 956.2]",2906,6409
+U2,validation-normal-1,validation-normal-1-U2-1500,1500,1499521291,"['curated/fastvolt_afriquia_panoramique', 'curated/plugshare_massira_corner']","[2635, 3350]","[833.09, 878.06]",2635,3350
+U2,validation-normal-1,validation-normal-1-U2-1500,1500,1499539057,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[4755, 5019]","[8045.55, 7620.11]",4755,5019
+U2,validation-normal-1,validation-normal-1-U2-1500,1500,1499542138,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[5527, 5592]","[10021.67, 4436.15]",5527,5592
+U2,validation-normal-1,validation-normal-1-U2-1500,1500,1499543106,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[4884, 4922]","[10352.74, 1847.675]",4884,4922
+U2,validation-normal-1,validation-normal-1-U2-1500,1500,730160329,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[4498, 4580]","[8208.0, 5249.11]",4498,4580
+U2,validation-normal-1,validation-normal-1-U2-2340,2340,-483255343,['curated/fastvolt_afriquia_panoramique'],[2909],"[5562.69, 956.2]",2909,
+U2,validation-normal-1,validation-normal-1-U2-2340,2340,1499521291,['curated/fastvolt_afriquia_panoramique'],[2653],"[833.09, 878.06]",2653,
+U2,validation-normal-1,validation-normal-1-U2-2340,2340,1499539057,[],[],"[8045.55, 7620.11]",,
+U2,validation-normal-1,validation-normal-1-U2-2340,2340,1499542138,[],[],"[10021.67, 4436.15]",,
+U2,validation-normal-1,validation-normal-1-U2-2340,2340,1499543106,[],[],"[10352.74, 1847.675]",,
+U2,validation-normal-1,validation-normal-1-U2-2340,2340,730160329,['curated/fastvolt_marina_shopping'],[4869],"[8208.0, 5249.11]",4869,
+R,validation-normal-2,validation-normal-2-R-1500,1500,-483255343,"['curated/fastvolt_afriquia_panoramique', 'curated/fastvolt_marina_shopping']","[2906, 6408]","[5562.69, 956.2]",2906,6408
+R,validation-normal-2,validation-normal-2-R-1500,1500,1499521291,"['curated/fastvolt_afriquia_panoramique', 'curated/plugshare_massira_corner']","[2636, 3350]","[833.09, 878.06]",2636,3350
+R,validation-normal-2,validation-normal-2-R-1500,1500,1499539057,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[4755, 5020]","[8045.55, 7620.11]",4755,5020
+R,validation-normal-2,validation-normal-2-R-1500,1500,1499542138,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[5527, 5592]","[10021.67, 4436.15]",5527,5592
+R,validation-normal-2,validation-normal-2-R-1500,1500,1499543106,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[4879, 4917]","[10352.74, 1847.675]",4879,4917
+R,validation-normal-2,validation-normal-2-R-1500,1500,730160329,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[4493, 4575]","[8208.0, 5249.11]",4493,4575
+R,validation-normal-2,validation-normal-2-R-2340,2340,-483255343,['curated/fastvolt_afriquia_panoramique'],[2909],"[5562.69, 956.2]",2909,
+R,validation-normal-2,validation-normal-2-R-2340,2340,1499521291,['curated/fastvolt_afriquia_panoramique'],[2655],"[833.09, 878.06]",2655,
+R,validation-normal-2,validation-normal-2-R-2340,2340,1499539057,[],[],"[8045.55, 7620.11]",,
+R,validation-normal-2,validation-normal-2-R-2340,2340,1499542138,[],[],"[10021.67, 4436.15]",,
+R,validation-normal-2,validation-normal-2-R-2340,2340,1499543106,[],[],"[10352.74, 1847.675]",,
+R,validation-normal-2,validation-normal-2-R-2340,2340,730160329,['curated/fastvolt_marina_shopping'],[4861],"[8208.0, 5249.11]",4861,
+U2,validation-normal-2,validation-normal-2-U2-1500,1500,-483255343,"['curated/fastvolt_afriquia_panoramique', 'curated/fastvolt_marina_shopping']","[2906, 6408]","[5562.69, 956.2]",2906,6408
+U2,validation-normal-2,validation-normal-2-U2-1500,1500,1499521291,"['curated/fastvolt_afriquia_panoramique', 'curated/plugshare_massira_corner']","[2637, 3350]","[833.09, 878.06]",2637,3350
+U2,validation-normal-2,validation-normal-2-U2-1500,1500,1499539057,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[4756, 5021]","[8045.55, 7620.11]",4756,5021
+U2,validation-normal-2,validation-normal-2-U2-1500,1500,1499542138,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[5527, 5592]","[10021.67, 4436.15]",5527,5592
+U2,validation-normal-2,validation-normal-2-U2-1500,1500,1499543106,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[4884, 4919]","[10352.74, 1847.675]",4884,4919
+U2,validation-normal-2,validation-normal-2-U2-1500,1500,730160329,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[4493, 4575]","[8208.0, 5249.11]",4493,4575
+U2,validation-normal-2,validation-normal-2-U2-2340,2340,-483255343,['curated/fastvolt_afriquia_panoramique'],[2909],"[5562.69, 956.2]",2909,
+U2,validation-normal-2,validation-normal-2-U2-2340,2340,1499521291,['curated/fastvolt_afriquia_panoramique'],[2656],"[833.09, 878.06]",2656,
+U2,validation-normal-2,validation-normal-2-U2-2340,2340,1499539057,[],[],"[8045.55, 7620.11]",,
+U2,validation-normal-2,validation-normal-2-U2-2340,2340,1499542138,[],[],"[10021.67, 4436.15]",,
+U2,validation-normal-2,validation-normal-2-U2-2340,2340,1499543106,[],[],"[10352.74, 1847.675]",,
+U2,validation-normal-2,validation-normal-2-U2-2340,2340,730160329,['curated/fastvolt_marina_shopping'],[4849],"[8208.0, 5249.11]",4849,
+R,validation-rush-1,validation-rush-1-R-1500,1500,-483255343,"['curated/fastvolt_afriquia_panoramique', 'curated/fastvolt_marina_shopping']","[2891, 6459]","[5562.69, 956.2]",2891,6459
+R,validation-rush-1,validation-rush-1-R-1500,1500,1499521291,"['curated/fastvolt_afriquia_panoramique', 'curated/plugshare_massira_corner']","[2626, 3353]","[833.09, 878.06]",2626,3353
+R,validation-rush-1,validation-rush-1-R-1500,1500,1499539057,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[4523, 5023]","[8045.55, 7620.11]",4523,5023
+R,validation-rush-1,validation-rush-1-R-1500,1500,1499542138,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[5509, 5564]","[10021.67, 4436.15]",5509,5564
+R,validation-rush-1,validation-rush-1-R-1500,1500,1499543106,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[5074, 5107]","[10352.74, 1847.675]",5074,5107
+R,validation-rush-1,validation-rush-1-R-1500,1500,730160329,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[4360, 4429]","[8208.0, 5249.11]",4360,4429
+R,validation-rush-1,validation-rush-1-R-2340,2340,-483255343,['curated/fastvolt_afriquia_panoramique'],[2885],"[5562.69, 956.2]",2885,
+R,validation-rush-1,validation-rush-1-R-2340,2340,1499521291,['curated/fastvolt_afriquia_panoramique'],[2623],"[833.09, 878.06]",2623,
+R,validation-rush-1,validation-rush-1-R-2340,2340,1499539057,[],[],"[8045.55, 7620.11]",,
+R,validation-rush-1,validation-rush-1-R-2340,2340,1499542138,[],[],"[10021.67, 4436.15]",,
+R,validation-rush-1,validation-rush-1-R-2340,2340,1499543106,[],[],"[10352.74, 1847.675]",,
+R,validation-rush-1,validation-rush-1-R-2340,2340,730160329,['curated/fastvolt_marina_shopping'],[4806],"[8208.0, 5249.11]",4806,
+U2,validation-rush-1,validation-rush-1-U2-1500,1500,-483255343,"['curated/fastvolt_afriquia_panoramique', 'curated/fastvolt_marina_shopping']","[2891, 6458]","[5562.69, 956.2]",2891,6458
+U2,validation-rush-1,validation-rush-1-U2-1500,1500,1499521291,"['curated/fastvolt_afriquia_panoramique', 'curated/plugshare_massira_corner']","[2629, 3351]","[833.09, 878.06]",2629,3351
+U2,validation-rush-1,validation-rush-1-U2-1500,1500,1499539057,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[4524, 5024]","[8045.55, 7620.11]",4524,5024
+U2,validation-rush-1,validation-rush-1-U2-1500,1500,1499542138,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[5511, 5566]","[10021.67, 4436.15]",5511,5566
+U2,validation-rush-1,validation-rush-1-U2-1500,1500,1499543106,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[5075, 5108]","[10352.74, 1847.675]",5075,5108
+U2,validation-rush-1,validation-rush-1-U2-1500,1500,730160329,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[4361, 4430]","[8208.0, 5249.11]",4361,4430
+U2,validation-rush-1,validation-rush-1-U2-2340,2340,-483255343,['curated/fastvolt_afriquia_panoramique'],[2886],"[5562.69, 956.2]",2886,
+U2,validation-rush-1,validation-rush-1-U2-2340,2340,1499521291,['curated/fastvolt_afriquia_panoramique'],[2622],"[833.09, 878.06]",2622,
+U2,validation-rush-1,validation-rush-1-U2-2340,2340,1499539057,[],[],"[8045.55, 7620.11]",,
+U2,validation-rush-1,validation-rush-1-U2-2340,2340,1499542138,[],[],"[10021.67, 4436.15]",,
+U2,validation-rush-1,validation-rush-1-U2-2340,2340,1499543106,[],[],"[10352.74, 1847.675]",,
+U2,validation-rush-1,validation-rush-1-U2-2340,2340,730160329,['curated/fastvolt_marina_shopping'],[4810],"[8208.0, 5249.11]",4810,
+R,validation-rush-2,validation-rush-2-R-1500,1500,-483255343,"['curated/fastvolt_afriquia_panoramique', 'curated/fastvolt_marina_shopping']","[2889, 6466]","[5562.69, 956.2]",2889,6466
+R,validation-rush-2,validation-rush-2-R-1500,1500,1499521291,"['curated/fastvolt_afriquia_panoramique', 'curated/plugshare_massira_corner']","[2634, 3354]","[833.09, 878.06]",2634,3354
+R,validation-rush-2,validation-rush-2-R-1500,1500,1499539057,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[4525, 5025]","[8045.55, 7620.11]",4525,5025
+R,validation-rush-2,validation-rush-2-R-1500,1500,1499542138,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[5512, 5567]","[10021.67, 4436.15]",5512,5567
+R,validation-rush-2,validation-rush-2-R-1500,1500,1499543106,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[5079, 5112]","[10352.74, 1847.675]",5079,5112
+R,validation-rush-2,validation-rush-2-R-1500,1500,730160329,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[4393, 4462]","[8208.0, 5249.11]",4393,4462
+R,validation-rush-2,validation-rush-2-R-2340,2340,-483255343,['curated/fastvolt_afriquia_panoramique'],[2887],"[5562.69, 956.2]",2887,
+R,validation-rush-2,validation-rush-2-R-2340,2340,1499521291,['curated/fastvolt_afriquia_panoramique'],[2623],"[833.09, 878.06]",2623,
+R,validation-rush-2,validation-rush-2-R-2340,2340,1499539057,[],[],"[8045.55, 7620.11]",,
+R,validation-rush-2,validation-rush-2-R-2340,2340,1499542138,[],[],"[10021.67, 4436.15]",,
+R,validation-rush-2,validation-rush-2-R-2340,2340,1499543106,[],[],"[10352.74, 1847.675]",,
+R,validation-rush-2,validation-rush-2-R-2340,2340,730160329,['curated/fastvolt_marina_shopping'],[4809],"[8208.0, 5249.11]",4809,
+U2,validation-rush-2,validation-rush-2-U2-1500,1500,-483255343,"['curated/fastvolt_afriquia_panoramique', 'curated/fastvolt_marina_shopping']","[2891, 6468]","[5562.69, 956.2]",2891,6468
+U2,validation-rush-2,validation-rush-2-U2-1500,1500,1499521291,"['curated/fastvolt_afriquia_panoramique', 'curated/plugshare_massira_corner']","[2632, 3351]","[833.09, 878.06]",2632,3351
+U2,validation-rush-2,validation-rush-2-U2-1500,1500,1499539057,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[4523, 5023]","[8045.55, 7620.11]",4523,5023
+U2,validation-rush-2,validation-rush-2-U2-1500,1500,1499542138,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[5508, 5563]","[10021.67, 4436.15]",5508,5563
+U2,validation-rush-2,validation-rush-2-U2-1500,1500,1499543106,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[5080, 5113]","[10352.74, 1847.675]",5080,5113
+U2,validation-rush-2,validation-rush-2-U2-1500,1500,730160329,"['curated/fastvolt_marina_shopping', 'curated/plugshare_massira_corner']","[4360, 4429]","[8208.0, 5249.11]",4360,4429
+U2,validation-rush-2,validation-rush-2-U2-2340,2340,-483255343,['curated/fastvolt_afriquia_panoramique'],[2887],"[5562.69, 956.2]",2887,
+U2,validation-rush-2,validation-rush-2-U2-2340,2340,1499521291,['curated/fastvolt_afriquia_panoramique'],[2622],"[833.09, 878.06]",2622,
+U2,validation-rush-2,validation-rush-2-U2-2340,2340,1499539057,[],[],"[8045.55, 7620.11]",,
+U2,validation-rush-2,validation-rush-2-U2-2340,2340,1499542138,[],[],"[10021.67, 4436.15]",,
+U2,validation-rush-2,validation-rush-2-U2-2340,2340,1499543106,[],[],"[10352.74, 1847.675]",,
+U2,validation-rush-2,validation-rush-2-U2-2340,2340,730160329,['curated/fastvolt_marina_shopping'],[4809],"[8208.0, 5249.11]",4809,

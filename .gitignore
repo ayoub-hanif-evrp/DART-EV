@@ -28,3 +28,5 @@ secrets/
 /datasets/casablanca_sumo/extracted/
 /results/final/raw/
 /results/final/reproduced/
+/paper/*.log
+/paper/*.blg

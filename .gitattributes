@@ -3,3 +3,12 @@
 /docs/protocol.md text eol=lf
 /datasets/casablanca_sumo/geometry.json text eol=crlf
 /datasets/charging_stations/processed/sites_primary_snapped.csv text eol=crlf
+/results/final/**/*.json text eol=lf
+/results/final/**/*.csv text eol=lf
+/results/final/**/*.md text eol=lf
+/paper/*.tex text eol=lf
+/paper/*.bib text eol=lf
+/paper/*.md text eol=lf
+*.png binary
+*.pdf binary
+*.gz binary

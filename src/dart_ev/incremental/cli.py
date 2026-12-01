@@ -41,6 +41,8 @@ def _parser():
         command.add_argument("--root", default=".")
         if name in {"benchmark", "simulate", "reproduce"}:
             command.add_argument("--config", default="configs/experiment.yaml")
+        if name in {"benchmark", "simulate"}:
+            command.add_argument("--output", default="results/final", help="Unsealed workspace output directory")
     return parser
 
 
@@ -70,11 +72,11 @@ def run(args):
     if command == "benchmark":
         from .benchmark import run_panel
 
-        return run_panel(args.root, args.config)
+        return run_panel(args.root, args.config, args.output)
     if command == "simulate":
         from .casablanca import run_application
 
-        return run_application(args.root, args.config)
+        return run_application(args.root, args.config, args.output)
     from .publication import report, reproduce
 
     return reproduce(args.root, args.config) if command == "reproduce" else report(args.root)

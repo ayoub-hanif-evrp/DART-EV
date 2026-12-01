@@ -20,6 +20,13 @@ class ResourceLimit(ValueError):
     """An input exceeds an explicit implementation bound."""
 
 
+def campaign_output(root, requested):
+    destination = (root / requested).resolve()
+    if destination == root or not destination.is_relative_to(root):
+        raise ValueError("campaign output must be a subdirectory of the project")
+    return destination
+
+
 def canonical(data):
     return json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=True, allow_nan=False).encode()
 
