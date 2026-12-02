@@ -1,0 +1,40 @@
+schema: 1
+baseline: bd3f78e9a497af5e0ada44c367bfacdba9beedc3
+baseline_tree: 01d4d8c6ce46d5fb45ff804037e5ef40a7b5809b
+archive: DART-EV-archives/realism-correction-31218479fe16/raw
+limits:
+  max_index_states: 600000
+  max_index_arcs: 1500000
+  max_peak_mib: 2400
+  worker_s: 150
+  minimum_disk_gib: 5
+geometry:
+  horizons: [300, 600, 1200, 1800]
+  grids: [1, 2, 5]
+  development_issue: 900
+  case: tune-01
+realistic:
+  repetitions: 5
+  cases:
+  # Index one or two origins per workload. Across workloads use different
+  # geographic starts. Larger all-origin requests are assessed separately.
+    - {draw: 0, origins: [0], horizon: 300, step: 2}
+    - {draw: 1, origins: [2, 3], horizon: 300, step: 5}
+    - {draw: 2, origins: [4], horizon: 600, step: 5}
+    - {draw: 3, origins: [5], horizon: 600, step: 5}
+    - {draw: 4, origins: [6, 7], horizon: 300, step: 2}
+validation:
+  seeds: [286101, 286103, 286105, 286107, 286109, 286111, 286113, 286115]
+  issue_s: [900, 1500]
+  worker_count: 4
+  search_horizon: 600
+  search_grids: [2, 5]
+  matched_margin_wh: 80
+  deadline_offsets_s: [-12, 12]
+  alternative_socs: [0.065, 0.085, 0.12, 0.16]
+  med_abs_arrival_target_s: 60
+  med_abs_margin_target_wh: 268
+  bootstrap_samples: 4000
+  bootstrap_seed: 286401
+acceptance:
+  pipeline_stretch_ratio: 1.5
