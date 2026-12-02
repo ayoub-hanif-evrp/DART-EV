@@ -27,6 +27,19 @@
 
 The forward baseline returns thresholds on the same graph. DART-EV also reconstructs its indexed paths. Break-even is a projection holding per-query time constant.
 
+# Measured query batches on one development graph
+
+| Requests | Method | Process repetitions | Query batch (ms) | Total with setup (ms) |
+| --- | --- | --- | --- | --- |
+| 1 | Forward on demand | 3 | 178.116 | 460.38 |
+| 1 | Indexed witnesses | 3 | 0.028 | 358.41 |
+| 4 | Forward on demand | 3 | 657.235 | 941.54 |
+| 4 | Indexed witnesses | 3 | 0.063 | 358.43 |
+| 8 | Forward on demand | 3 | 1,248.475 | 1,536.08 |
+| 8 | Indexed witnesses | 3 | 0.084 | 358.47 |
+
+The batches alternate two fixed origins on the same 300 s, 5 s grid graph. Neither method caches completed queries. All thresholds agree. The indexed method includes witness reconstruction and index construction in the applicable columns.
+
 # Localized source exposure
 
 | Sequence | Matched phases | Different time arcs | Median edits | New state mean | Median full-pipeline ratio |

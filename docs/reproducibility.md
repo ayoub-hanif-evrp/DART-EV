@@ -27,6 +27,7 @@ Restore the archived working files using the archive instructions. The inputs in
 python -m dart_ev.release_publication raw-audit
 python -m dart_ev.realism.release_study horizons
 python scripts/profile_release.py
+python scripts/profile_release.py query-counts
 python -m dart_ev.realism.release_benchmark
 ```
 

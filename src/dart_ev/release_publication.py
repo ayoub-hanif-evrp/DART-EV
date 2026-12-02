@@ -7,7 +7,7 @@ from statistics import median
 
 from dart_ev.incremental.schema import checksum, read, write
 from dart_ev.realism.statistics import percentile
-from .release_analysis import PRIOR, VERIFICATION, analyze, raw_audit
+from .release_analysis import PRIOR, SOURCE, VERIFICATION, analyze, raw_audit
 from .release_figures import render
 
 
@@ -200,6 +200,20 @@ def supplemental_tables(s,folder,fresh,timings):
     detail+="\n"+table("Amortization of a single-origin threshold request",
         ["Draw","Common graph setup (ms)","Index build (ms)","Forward thresholds (ms)","Indexed witness query (ms)","Query break-even"],
         amort,"The forward baseline returns thresholds on the same graph. DART-EV also reconstructs its indexed paths. Break-even is a projection holding per-query time constant.")
+    batches=read(SOURCE/"release_query_counts.json")
+    rows=[]
+    for count in (1,4,8):
+        for method in ("forward","index"):
+            selected=[r for r in batches if r["queries"]==count and r["method"]==method]
+            query=median(r["query_ms"] for r in selected)
+            total=median(r["graph_setup_ms"]+r["query_ms"]+(r["index_build_ms"] if method=="index" else 0)
+                         for r in selected)
+            rows.append((count,"Forward on demand" if method=="forward" else "Indexed witnesses",len(selected),
+                         n(query,3),n(total,2)))
+    detail+="\n"+table("Measured query batches on one development graph",
+         ["Requests","Method","Process repetitions","Query batch (ms)","Total with setup (ms)"],rows,
+         "The batches alternate two fixed origins on the same 300 s, 5 s grid graph. Neither method caches completed queries. "
+         "All thresholds agree. The indexed method includes witness reconstruction and index construction in the applicable columns.")
     detail+="\n"+table("Localized source exposure",
         ["Sequence","Matched phases","Different time arcs","Median edits","New state mean","Median full-pipeline ratio"],
         [(r["draw"]+1,r["pairs"],r["changed"],n(r["median_changed_arcs"]),n(r["mean_added_states"],1),n(r["ratio"],2))
