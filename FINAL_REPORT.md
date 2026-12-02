@@ -18,7 +18,7 @@
 | Deadline-failure discrimination among selected witnesses | NOT APPLICABLE | Selected witnesses all arrived on time. The 16 fixed-alternative stress probes include two late arrivals. |
 | Matched field calibration | BLOCKED | Public Waze summaries and other accessible local sources do not supply matched dated link paths, comparable counts or local drive-energy traces. VED provides an external energy-scale comparison. |
 | Publication package | PASS | Six main and three supplementary PNGs, four main and three supplementary Markdown tables, one manuscript, and compact generated sources. |
-| Clean checkout | See verification receipt | Fresh installation, exactness run, independent numerical reconciliation, artifact reproduction and manuscript compilation are recorded with the verified revision. |
+| Clean checkout | PASS | 34 tests, exhaustive and random reference checks, 50 deposit checksums, 22 byte-identical outputs and a fresh seven-page manuscript compilation. |
 
 ## Baseline, decisions and scope
 
@@ -50,4 +50,6 @@ The retained three charging proxies are legal directed street approaches. This e
 
 Windows 11, Python 3.12 and SUMO 1.28.0 were used. Independent raw checking covered exact legal route and endpoint, signed battery ticks, separate cumulative gross and regenerative counters, terminal increment and absence of probe teleports. The fresh case seal, individual index attempts, follow-up statuses, hashes and timing records are in the compact source. The actual control and probe commands and XML remain in the separately checksummed local archive. Additional hardware and execution checks are recorded in the reproducibility receipt.
 
-The publication package uses a single editable manuscript with a separate generated numerical input and compiled PDF. Original artifacts were archived before removing the obsolete packages from the active tree. All required display formats and counts are verified against the active manifest. The manuscript is ready for researcher review in provisional layout. The official submission page still gives 31 January 2027 and says the detailed length and template are forthcoming. [DTA 2027 instructions](https://dta2027.org/submissions/)
+The publication package uses a single editable manuscript with a separate generated numerical input and compiled PDF. Original artifacts were archived before removing the obsolete packages from the active tree. All nine 450 dpi PNGs were inspected in color and grayscale, and all seven manuscript pages were checked for layout, figure boundaries and references. The first clean checkout reproduced all nine images pixel for pixel. The original workspace used a different Pillow version, so the deposit was encoded with the pinned version before final verification. The independently checked scientific revision is `7f1cfd0deeae21373eaac4b9ddf846101dcd91ce`. [Clean checkout receipt](docs/clean_checkout_receipt.json) · [Visual audit](results/verification/visual_review.json)
+
+The manuscript is ready for researcher review in provisional layout. The official submission page lists 31 January 2027 and says the detailed length and template are forthcoming. [DTA 2027 instructions](https://dta2027.org/submissions/)

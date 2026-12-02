@@ -1,0 +1,48 @@
+{
+  "checked_revision": "7f1cfd0deeae21373eaac4b9ddf846101dcd91ce",
+  "checked_tree": "c3aeb3c895b6e419904ab647d40a16833d355116",
+  "baseline_revision": "bd3f78e9a497af5e0ada44c367bfacdba9beedc3",
+  "protocol_digest": "7ccb317a240e36fa7576a5dec9aa6b2cb9ade333ad8c3d5bed2c779b8e8a4cf5",
+  "lock_file_sha256": "0872c0ab524a304d6bf8e8b4893ca718e94619aa383acd69cf5cf38699cae988",
+  "release_manifest_sha256": "df16699b0a221307f0f1e3b91038201527c3b5823f137589dfd92ece48ba4b73",
+  "platform": {
+    "os": "Windows 11",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1",
+    "logical_cpus": 24,
+    "python": "3.12.10",
+    "sumo": "1.28.0",
+    "matplotlib": "3.9.2",
+    "pillow": "11.0.0",
+    "tectonic": "0.16.9"
+  },
+  "commands": [
+    "git -c core.autocrlf=true clone --depth 1 --no-local --single-branch --branch dart-ev-realism-correction -- <workspace> <fresh checkout>",
+    "python -m pip install --constraint requirements.lock.txt -e '.[dev,publication,data]'",
+    "python -m pip check",
+    "python -m pytest -p no:cacheprovider --tb=short",
+    "python -c 'from dart_ev.incremental.verification import run; print(run())'",
+    "dart-ev demo",
+    "dart-ev reproduce",
+    "python scripts/verify_final_release.py",
+    "tectonic --only-cached --keep-logs --outdir <scratch paper> MANUSCRIPT.tex",
+    "git status --porcelain"
+  ],
+  "observed": {
+    "test_passes": 34,
+    "inverse_checks": 95200,
+    "exhaustive_graphs": 13824,
+    "random_graphs": 1100,
+    "random_batches": 2200,
+    "deposit_checksums": 50,
+    "byte_identical_outputs": 22,
+    "byte_identical_pngs": 9,
+    "independent_manuscript_values": 22,
+    "paired_sumo_probes_raw_audited": 32,
+    "manuscript_pages": 7,
+    "pdf_sha256": "c863ae0a28c8969cb78056c2e9e74ac5dae339978d605456fd56a520041d4638",
+    "clean_checkout": true
+  },
+  "figure_encoding_recovery": "The first independent checkout reproduced all nine decoded images exactly. The original workspace used Pillow 13.0.0, so compression bytes differed. The deposited figures were encoded with the lock's Pillow 11.0.0 and all nine PNGs then matched byte for byte in two clean checkouts.",
+  "additional_cli_smoke": "Serialized build, query and transactional update passed on evidence revision 9d574846819f3d2685e8024f4507c6f51c4ef78d.",
+  "tex_note": "Cached fonts resolved. The compiler printed a platform Fontconfig configuration message and produced the complete seven-page PDF with no overfull or undefined-reference warnings."
+}
