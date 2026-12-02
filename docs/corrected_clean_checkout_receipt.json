@@ -1,0 +1,61 @@
+{
+  "verified_evidence_revision": "52b704a45daa37ec7f37af2d97ad6169cc4c663e",
+  "verified_tree": "cd6d8098c84470733e75d37ebcc218e9dc1dd3b6",
+  "expected_branch": "dart-ev-realism-correction",
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "architecture": "Intel64 Family 6 Model 183 Stepping 1",
+    "logical_cpus": 24,
+    "python": "3.12.10",
+    "pip": "25.0.1",
+    "pytest": "8.3.3",
+    "matplotlib": "3.9.2",
+    "tectonic": "0.16.9"
+  },
+  "commands": [
+    "git -c core.autocrlf=true clone --quiet --no-hardlinks --single-branch --branch dart-ev-realism-correction -- <workspace> <scratch-checkout>",
+    "python -m pip install --quiet --no-index --no-build-isolation --constraint requirements.lock.txt -e '.[dev,publication,data]'",
+    "python -m pip check",
+    "python -m pytest -p no:cacheprovider",
+    "python -m dart_ev.realism_cli reproduce",
+    "python scripts/verify_correction.py",
+    "dart-ev demo",
+    "dart-ev reproduce",
+    "tectonic --only-cached --keep-logs --outdir <scratch-paper> CORRECTED_MANUSCRIPT.tex (from paper)",
+    "git status --porcelain"
+  ],
+  "clean_worktree_after_reproduction": true,
+  "tests_passed": 17,
+  "manuscript": {
+    "pages": 5,
+    "recomputed_numeric_fields": 25,
+    "pdf_sha256_in_release": "0fcd431bfcab95924867c2c137c867393ef6e3ea174f8826a2d0dad2e1644922",
+    "compilation_return_code": 0,
+    "fontconfig_message": "Default system configuration unavailable. Bundled TeX resources resolved and the PDF compiled."
+  },
+  "corrected_result": {
+    "verdict": "SUPPORTED_METHOD_AND_SIMULATION_APPLICATION",
+    "manifest_sha256": "55dcbc6396c19b89698134d401f334736fbcbe908c726139c87ec938e4dbe5b8",
+    "manifest_files": 68,
+    "byte_exact_generated_artifacts": 30,
+    "regenerated_png": 11,
+    "regenerated_pdf_figures": 11,
+    "fixed_physical_cases": 144,
+    "benchmark_processes": 220,
+    "phase_comparisons": 765
+  },
+  "original_result": {
+    "manifest_files": 40,
+    "byte_exact_generated_numeric_artifacts": 14,
+    "regenerated_figures": 12,
+    "completed_jobs": 88,
+    "matched_phase_comparisons": 594
+  },
+  "local_archive_verified_separately": {
+    "return_code": 0,
+    "checksummed_raw_output_files": 2857,
+    "checksummed_observed_input_files": 16,
+    "raw_sumo_probes_reparsed_before_relocation": 168,
+    "receipt": "../results/corrected/raw_archive_receipt.json"
+  }
+}

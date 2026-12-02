@@ -2,7 +2,7 @@
 
 ## Final transportation correction
 
-The starting release stays recoverable at archive/pre-realism-correction. Commit 952f2d9 sealed the new model, deterministic geometry, metrics, power/precision rule and held-out draw plan before any confirmatory probe. All 144 fixed routes, eight indexed witness replays and sixteen menu selections completed. The other eight planned menu selections had no forecast witness and remain in the denominator. See [the corrected report](../FINAL_REPORT_CORRECTED.md) for C0–C9 and [corrected evidence](../results/corrected/RESULTS.md) for generated displays and practical targets.
+The starting release is recoverable at archive/pre-realism-correction. Commit 952f2d9 sealed the model, case construction, metrics, resource rule and held-out plan before any confirmatory probe. All 144 fixed routes, eight indexed witness replays and 16 menu selections completed. Eight planned menu selections had no forecast witness and remain in the denominator. Evidence revision 52b704a passed [fresh-checkout reproduction](corrected_clean_checkout_receipt.json). The verdict is SUPPORTED_METHOD_AND_SIMULATION_APPLICATION. The geographic 1.5× full-pipeline target failed. See [the corrected report](../FINAL_REPORT_CORRECTED.md) for C0–C9 and [corrected evidence](../results/corrected/RESULTS.md) for generated displays and practical targets.
 
 ## Original incremental release
 
