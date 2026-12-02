@@ -1,0 +1,24 @@
+{
+  "baseline_revision": "bd3f78e9a497af5e0ada44c367bfacdba9beedc3",
+  "baseline_tree": "01d4d8c6ce46d5fb45ff804037e5ef40a7b5809b",
+  "baseline_zip": {
+    "bytes": 9661546,
+    "entries": 197,
+    "sha256": "a1df5c541f371f02e5a7fb0f73eb374957b696bc1a6b725b1cb8df984a9643c6",
+    "verified_corrected_artifacts": 68
+  },
+  "local_raw_zip": {
+    "bytes": 129654288,
+    "sha256": "8b00670205d1f6a37af4366951bffe8e383fd13a6d0f56ff82669f2a134b5b51",
+    "verified_bytes": 169027711,
+    "verified_files": 514
+  },
+  "new_raw_zip": {
+    "bytes": 93826278,
+    "files": 717,
+    "sha256": "9433e01a19dcac343e90e9df8fe4488fb195f6d861af36889aa748f1cd317e71",
+    "uncompressed_bytes": 130747380
+  },
+  "path_relative_to_localappdata": "DART-EV-archives/pre-final-release-bd3f78e",
+  "prior_external_raw_verified_files": 2873
+}

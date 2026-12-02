@@ -1,0 +1,360 @@
+"""Generate the authoritative report, tables and manuscript inputs from evidence."""
+
+import argparse
+import csv
+from pathlib import Path
+from statistics import median
+
+from dart_ev.incremental.schema import checksum, read, write
+from dart_ev.realism.statistics import percentile
+from .release_analysis import PRIOR, VERIFICATION, analyze, raw_audit
+from .release_figures import render
+
+
+RESULTS=Path("results")
+
+
+def n(value, places=0):
+    return "Not evaluated" if value is None else f"{value:,.{places}f}"
+
+
+def pct(value, places=1):
+    return n(value*100,places)+"%" if value is not None else "Undefined"
+
+
+def interval(values, places=0):
+    if any(x is None for x in values):
+        return "Undefined"
+    return f"{n(values[0],places)}–{n(values[1],places)}"
+
+
+def table(title, columns, rows, note=""):
+    parts = [f"# {title}","","| "+" | ".join(columns)+" |",
+             "| "+" | ".join(["---"]*len(columns))+" |"]
+    parts.extend("| "+" | ".join(str(v) for v in row)+" |" for row in rows)
+    if note:
+        parts += ["",note]
+    return "\n".join(parts)+"\n"
+
+
+def text(path, value):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_bytes(value.encode("utf-8"))
+
+
+def write_csv(path,rows):
+    keys=list(dict.fromkeys(k for row in rows for k in row))
+    with path.open("w",encoding="utf-8",newline="") as f:
+        writer=csv.DictWriter(f,fieldnames=keys,lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def metrics(s):
+    return [("Earlier forecast",s["prior_metrics"]["old"]),
+            ("Corrected forecast",s["prior_metrics"]["historical_motion"]),
+            ("New index witness",s["fresh_metrics"]["index"]),
+            ("New fixed alternative",s["fresh_metrics"]["alternative"])]
+
+
+def energy_scope(summary):
+    geometry = read(PRIOR/"network_display.json")
+    v = read(PRIOR/"verification.json")
+    return [
+        ("Road footprint",f"{geometry['n_roads']:,} passenger roads, {geometry['n_turns']:,} legal turns"),
+        ("Access",f"{len(geometry['origins'])} origins and {len(geometry['stations'])} compatible street proxies"),
+        ("Battery model","26.8 kWh pack, 5% reserve, signed 0.1 Wh samples"),
+        ("Prior fit and tune","Eight fitting draws and four separate tuning draws"),
+        ("Earlier held-out sample",f"{summary['prior_effect']['pairs']} matched routes in {summary['prior_effect']['draws']} draws"),
+        ("New held-out sample","Eight paired draws and 32 planned simulator probe slots"),
+        ("Signed inverse",f"{v['model']['exhaustive']['inverse_comparisons']:,} independent comparisons"),
+        ("Exact labels",f"{v['model']['exhaustive']['graphs']:,} exhaustive and {v['model']['randomized']['graphs']:,} random comparison graphs"),
+        ("Exact repair",f"{v['model']['randomized']['batches']:,} original mixed batches and 96 new construction/field comparisons"),
+        ("Online full references",f"{summary['performance']['verification'].get('direct_reference_rows',0):,} state rows checked against a direct all-site recurrence"),
+        ("New raw simulator audit",f"{summary['verification']['raw_readbacks']} independent reads of matched prefixes, route identity and charge"),
+    ]
+
+
+def main_tables(s,root):
+    folder=root/"tables/main"
+    text(folder/"T01_study_and_exactness.md",table("Study and exactness",["Item","Evidence"],energy_scope(s),
+         "The graph and charging street proxies come from the pinned Casablanca network. Demand and vehicle experience come from simulation."))
+    summary=metrics(s)
+    rows=[]
+    for cohort,item in summary:
+        c=item["classification"]["joint"]
+        arrival=item["errors"]["arrival_s"]
+        energy=item["errors"]["margin_wh"]
+        rows.append((cohort,f"{c['valid']}/{c['n']}",n(arrival["medae"],1),n(energy["medae"],1),
+                     f"{c['tp']} / {c['fp']} / {c['tn']} / {c['fn']}",
+                     f"{c['fp']}/{c['tp']+c['fp']}",f"{c['fn']}/{c['tn']+c['fn']}",pct(c["balanced_accuracy"])))
+    prior=s["prior_effect"]
+    effect=[]
+    for key,label in (("arrival_s","Arrival time"),("margin_wh","Reserve margin")):
+        item=prior[key]
+        effect.append(f"{label} improved {pct(item['relative_reduction'])}, with a 95% draw-cluster interval of "
+                      f"{pct(item['relative_reduction_ci'][0])} to {pct(item['relative_reduction_ci'][1])}.")
+    note=" ".join(effect)+(" The error columns show median absolute errors. Counts are true feasible, false feasible, true infeasible, false infeasible. The conditional rates use predicted "
+                          "positives and negatives, respectively. The two earlier false-feasible outcomes came from a single paired draw.")
+    text(folder/"T02_prediction_and_feasibility.md",table("Prediction and feasibility",
+         ["Cohort","Valid / planned","Median arrival error (s)","Median margin error (Wh)",
+          "Joint counts","False feasible","False infeasible","Balanced accuracy"],rows,note))
+    p=s["performance"]
+    data=[]
+    for row in p["ratios"]:
+        data.append((row["scope"],row["endpoint"],row["pairs"],row["clusters"],
+                     f"{n(row['repair_ms'],1)} / {n(row['repair_p90_ms'],1)}",
+                     f"{n(row['full_ms'],1)} / {n(row['full_p90_ms'],1)}",
+                     f"{n(row['ratio'],2)} [{interval((row['lo'],row['hi']),2)}]",
+                     f"{row['rebuild_wins']}/{row['pairs']}"))
+    stretch=next((r for r in p["ratios"] if r["scope"]=="Local" and r["endpoint"]=="Full pipeline"),None)
+    passed=stretch and stretch["ratio"]>=1.5 and stretch["lo"]>1
+    state="Passed" if passed else "Missed" if stretch else "Not evaluated"
+    text(folder/"T03_computational_performance.md",table("Causal update performance",
+         ["Change","Boundary","Pairs","Draws","DART-EV median / p90 (ms)","Full rebuild median / p90 (ms)",
+          "Paired speed ratio [95% interval]","Rebuild faster"],
+         data,f"{state} the 1.5-fold local end-to-end goal with lower endpoint above one. The historical 1.13-fold result "
+              "used a separate offline workload. Online rows include each repeat’s field work. Upstream observation acquisition and input loading are excluded."))
+    observations={(r["budget_s"],r["step_s"],r["scope"]):r for r in s["horizons"]}
+    def cells(b,step,scope):
+        row=observations[b,step,scope]
+        label={"ok":"Complete","resource_limit":"Resource limit","failure":"Execution failure","timeout":"Timeout"}[row["status"]]
+        if row["status"]!="ok":
+            return f"{label} ({n(row.get('states'))} states)"
+        return f"{n(row['states'])} / {n(row['arcs'])} / {n(row['peak_mib'])}"
+    slots=list({(x["origin"],x["arm"]):x for x in s["thresholds"]}.values())
+    access=[r for r in slots if r["status"]=="ok"]
+    one=sum(bool(r["answers"]["sites"]) for r in access)
+    two=sum(len(r["answers"]["sites"])>1 for r in access)
+    menu=s["menu"]
+    note=(f"Each complete cell shows states / arcs / peak MiB. Indexed validation attempts at the 600 s horizon yielded "
+          f"{one}/{len(slots)} first-site and {two}/{len(slots)} second-site witnesses. State/arc caps were 600,000 and 1,500,000. "
+          f"The same-grid menu comparison at assigned alternative battery levels gave {menu.get('menu_available',0)}/{menu['requests']} "
+          f"modeled feasible requests for the fixed menu and {menu.get('index_available',0)}/{menu['requests']} for the index. "
+          "Resource limits do not identify inaccessible destinations.")
+    text(folder/"T04_scalability_and_access.md",table("Practically available horizons",
+         ["Horizon (min)","Clock step (s)","One origin","Eight origins"],
+         [(b//60,step,cells(b,step,"one"),cells(b,step,"eight")) for b in (300,600,1200,1800) for step in (1,2,5)],note))
+    return span_status(stretch),one,two
+
+
+def span_status(stretch):
+    if stretch is None:
+        return "not evaluated"
+    return "met" if stretch["ratio"]>=1.5 and stretch["lo"]>1 else "missed"
+
+
+def supplemental_tables(s,folder,fresh,timings):
+    where=folder/"tables/supplementary"
+    rows=[]
+    for cohort,item in metrics(s):
+        for key,label in (("arrival_s","Arrival (s)"),("margin_wh","Margin (Wh)")):
+            v=item["errors"][key]
+            c=item["classification"]["joint"]
+            rows.append((cohort,label,v["n"],n(v["mean_bias"],1),n(v["rmse"],1),n(v["p90ae"],1),
+                         interval(v["interval"],1),pct(c["sensitivity"]),pct(c["specificity"])))
+    miss=s["verification"]["prior_misses"]
+    note=("The 95% percentile intervals resample whole draws. Prior false feasible records share one draw. " +
+          " ".join(f"{r['case']} forecast/experienced gross {n(r['pred_gross_wh'])}/{n(r['gross_wh'])} Wh, "
+                   f"regeneration {n(r['pred_regen_wh'])}/{n(r['regenerated_wh'])} Wh, "
+                   f"margin {n(r['pred_margin_wh'],1)}/{n(r['actual_margin_wh'],1)} Wh, "
+                   f"{r['stopped_s']} stopped and {r['internal_s']} connector ticks."
+                   for r in miss))
+    text(where/"ST01_validation_details.md",table("Secondary physical validation metrics",
+         ["Cohort","Measure","N","Signed bias","RMSE","p90 error","Median 95% interval","Sensitivity","Specificity"],
+         rows,note))
+    rows=[]
+    for step in (1,2,5):
+        g=[r for r in s["grids"] if r["step_s"]==step]
+        rows.append((step,len(g),n(median(r["padding_s"] for r in g),1),
+                     n(percentile([r["padding_s"] for r in g],.9),1),
+                     n(median(abs(r["threshold_difference_wh"]) for r in g),1),
+                     n(median(r["absolute_error_s"] for r in g),1)))
+    clock=table("Clock discretization on fixed development paths",
+         ["Grid (s)","Paths","Median padding (s)","p90 padding (s)","Median threshold difference (Wh)",
+          "Median actual arrival error (s)"],rows,
+         "The reference propagates the forecast along the same path on a continuous clock. The numerical padding adds no physical idle energy.")
+    clock+="\n"+table("Eight-origin search at 300 s compared with the 1 s index",
+        ["Grid (s)","Origins","Membership or order changes","Witness path changes","Finite first pairs","Median absolute first threshold shift (Wh)"],
+        [(r["step_s"],r["origins"],r["distinct_site_set_changes"],r["witness_changes"],
+          r["comparable_first_sites"],n(r["med_abs_first_wh"],1)) for r in s["grid_checks"]],
+        "Search witnesses can change with resolution. The fine discrete baseline and the continuous-clock fixed-route reference answer different questions.")
+    text(where/"ST02_discretization_and_ablation.md",clock)
+    p=s["performance"]
+    all_methods=("DART-EV","FULL-K","REPAIR-S","FULL-S")
+    rows=[]
+    for phase in ("restriction","reopening","recent observations"):
+        for method in all_methods:
+            sample=[r for r in timings if r.get("phase")==phase and r["method"]==method and r["status"]=="ok"]
+            parts=["forecast_input_ms","discovery_ms","mapping_ms","mutation_ms","label_ms","query_ms","serialization_ms"]
+            rows.append(({"DART-EV":"DART-EV","FULL-K":"Full rebuild","REPAIR-S":"All-site repair","FULL-S":"All-site rebuild"}[method],
+                         phase,len(sample),*(n(median(r[k] for r in sample),2) if sample else "Not evaluated" for k in parts)))
+    amort=[]
+    for row in p["amortization"]:
+        advantage=row["threshold_query_ms"]-row["index_query_ms"]
+        crossover=max(1,1+int(row["labels_ms"]/advantage)) if advantage>0 else "No observed break-even"
+        amort.append((row["draw"]+1,n(row["setup_ms"],1),n(row["labels_ms"],1),n(row["threshold_query_ms"],1),
+                      n(row["index_query_ms"],3),crossover))
+    detail=table("Computation by path and phase",
+        ["Method","Phase","N","Field (ms)","Discovery (ms)","Mapping (ms)","Mutation (ms)","Labels (ms)","Query (ms)","Serialize (ms)"],rows)
+    detail+="\n"+table("Amortization of a single-origin threshold request",
+        ["Draw","Common graph setup (ms)","Index build (ms)","Forward thresholds (ms)","Indexed witness query (ms)","Query break-even"],
+        amort,"The forward baseline returns thresholds on the same graph. DART-EV also reconstructs its indexed paths. Break-even is a projection holding per-query time constant.")
+    detail+="\n"+table("Localized source exposure",
+        ["Sequence","Matched phases","Different time arcs","Median edits","New state mean","Median full-pipeline ratio"],
+        [(r["draw"]+1,r["pairs"],r["changed"],n(r["median_changed_arcs"]),n(r["mean_added_states"],1),n(r["ratio"],2))
+         for r in p["local_diagnostics"]],
+        "The primary comparison includes every workload. A supplied corridor revision can lie outside the queried paths. "
+        "Full rebuild avoids recomputing rows when the graph patch is empty.")
+    c=s["cold_build"]
+    detail+="\n"+table("Matched cold-build development request",
+        ["Construction","Total (ms)","Expansion (ms)","Graph compile (ms)","Index (ms)","Peak (MiB)"],
+        [(label,*(n(c[version][k],1) for k in ("total_ms","expansion_ms","compile_ms","labels_ms","peak_mib")))
+         for version,label in (("previous","Earlier"),("online","Current"))],
+        "The same two origins, 300 s horizon and 2 s grid produced identical responses in three matched process pairs. "
+        "The separate profiler calls are excluded from these medians.")
+    text(where/"ST03_benchmark_details.md",detail)
+
+
+def captions(s):
+    k=s["fresh_metrics"]["index"]["classification"]["joint"]
+    done=sum(r["status"]=="ok" for r in s["horizons"])
+    return [
+        ("main/F01_method","A hypothetical road update changes the energy cost to site B. The terminal thresholds for sites A and B stay at the 2 Wh reserve. The two ancestor states recompute their distinct-site labels."),
+        ("main/F02_study_area","Casablanca study footprint in the pinned metric SUMO grid. The dashed boundary contains the legal passenger graph used for expansion. Markers show eight origins and three compatible street-access proxies. Orange marks the two speed-restriction corridors. Geometry source is Casablanca-SUMO v2.2 based on OpenStreetMap."),
+        ("main/F03_prediction_accuracy",f"Empirical error distributions for the earlier and corrected forecasts on the same 144 legal paths across 12 independent draws. The dashed line shows a separate sample of {k['valid']} new index-selected drives forecast at their actual search grid. The horizontal scale is linear up to 10 and logarithmic beyond."),
+        ("main/F04_charging_access","Starting battery needed to reach the first and second distinct sites within 600 s. Compare recurring and restricted arms for the eight assigned origin–draw combinations. Lines join matched grids. Origins whose 2 s expansion exceeded its cap use the documented 5 s fallback."),
+        ("main/F05_update_performance","Paired rebuild-to-repair ratios across five independently seeded forecast sequences. Whiskers are 95% percentile intervals clustered by sequence. Ratios above one favor repair. The full pipeline includes field construction, discovery and replies. The shorter boundary measures graph mutation and index update after discovery."),
+        ("main/F06_scalability",f"Cold build time and peak process memory for {done} completed geographic horizon–grid requests. Marker shape distinguishes one origin from eight. The scalability table records the attempted requests that hit resource limits."),
+        ("supplementary/S01_discretization","Clock padding and minimum-charge difference for 12 fixed development routes. Each dot is a route and each diamond is a median. The comparison propagates the forecast along the same path on a continuous clock."),
+        ("supplementary/S02_energy_and_trace","Measured net-electricity scale from 59 held-out VED traces from two Leafs and 144 earlier Casablanca SUMO probes. Diamonds indicate medians with interquartile spans. The right panel shows the first evaluable fresh selected route. Positive ticks consume and negative ticks regenerate electricity."),
+        ("supplementary/S03_reserve_decisions",f"Forecast and experienced minimum reserves relative to the 5% boundary. The panels show the earlier 144 fixed routes and the {k['valid']} fresh selected routes. Hollow diamonds identify the fresh restriction arm. Crosses identify the two earlier reserve misses from one paired draw."),
+    ]
+
+
+def tex_numbers(s,root,status):
+    a,b=s["prior_effect"]["arrival_s"],s["prior_effect"]["margin_wh"]
+    e=s["fresh_metrics"]["index"]
+    p=s["performance"]
+    ratio={(v["scope"],v["endpoint"]):v for v in p["ratios"]}
+    def times(scope,name,key="ratio"):
+        return n(ratio.get((scope,name),{}).get(key),2)
+    earlier,corrected=(s["prior_metrics"][k]["classification"]["joint"] for k in ("old","historical_motion"))
+    old_pipeline=next(r for r in csv_read_prior_ratios() if r["family"]=="realistic" and r["phase"]=="localized" and r["endpoint"]=="pipeline")
+    local=p["local_diagnostics"]
+    rows=dict(BaselineArrival=n(a["old"],1),CorrectedArrival=n(a["corrected"]),
+              BaselineMargin=n(b["old"]),CorrectedMargin=n(b["corrected"],1),
+              PriorValid=corrected["valid"],OldJoint=", ".join(str(earlier[k]) for k in ("tp","fp","tn","fn")),
+              CorrectedJoint=", ".join(str(corrected[k]) for k in ("tp","fp","tn","fn")),
+              NewArrival=n(e["errors"]["arrival_s"]["medae"],1),
+              NewMargin=n(e["errors"]["margin_wh"]["medae"],1),
+              NewValid=e["classification"]["joint"]["valid"],NewFP=e["classification"]["joint"]["fp"],
+              NewFN=e["classification"]["joint"]["fn"],NewTP=e["classification"]["joint"]["tp"],
+              NewTN=e["classification"]["joint"]["tn"],
+              LocalRatio=times("Local","Full pipeline"),LocalLow=times("Local","Full pipeline","lo"),
+              LocalHigh=times("Local","Full pipeline","hi"),LocalPatchRatio=times("Local","After discovery"),
+              BroadRatio=times("Broad","Full pipeline"),LocalRepairMs=times("Local","Full pipeline","repair_ms"),
+              LocalFullMs=times("Local","Full pipeline","full_ms"),GateResult=status,
+              NoOpPairs=sum(r["pairs"]-r["changed"] for r in local),LocalPairs=sum(r["pairs"] for r in local),
+              OldPipelineRatio=n(float(old_pipeline["ratio"]),2),
+              ColdOld=n(s["cold_build"]["previous"]["total_ms"]/1000,2),ColdNew=n(s["cold_build"]["online"]["total_ms"]/1000,2),
+              BenchmarkJobs=p["jobs"].get("ok",0),MatchedRows=p["verification"].get("matching_full_row_pairs",0))
+    write(root/"source/manuscript_values.json",rows)
+    text(root/"source/manuscript_values.tex","".join("\\newcommand{\\"+k+"}{"+str(v)+"}\n" for k,v in rows.items()))
+
+
+def csv_read_prior_ratios():
+    with (PRIOR/"ratios.csv").open(encoding="utf-8",newline="") as file:
+        return list(csv.DictReader(file))
+
+
+def results_text(root,s,caption_rows,status,access):
+    e=s["fresh_metrics"]["index"]
+    c=e["classification"]["joint"]
+    a,b=s["prior_effect"]["arrival_s"],s["prior_effect"]["margin_wh"]
+    work=s["performance"]
+    perf=next((r for r in work["ratios"] if r["scope"]=="Local" and r["endpoint"]=="Full pipeline"),None)
+    early=f"{n(a['old'],1)} to {n(a['corrected'])} s and {n(b['old'])} to {n(b['corrected'],1)} Wh"
+    selected=f"{n(e['errors']['arrival_s']['medae'],1)} s and {n(e['errors']['margin_wh']['medae'],1)} Wh"
+    runtime=(f"The new local end-to-end ratio was {n(perf['ratio'],2)}× "
+             f"[{interval((perf['lo'],perf['hi']),2)}] and {status} the 1.5× target." if perf else
+             "The local end-to-end target was not evaluated.")
+    doc=["# DART-EV results","",
+         "The mathematical index remains exact under the finite prediction model. Causal state discovery and repair "
+         "are supported by full row and witness checks. Independent SUMO replays establish the following application scope.","",
+         f"Matched earlier forecast errors fell from {early}. On {c['valid']} new selected drives, median absolute errors were "
+         f"{selected}. Joint counts were {c['tp']} true feasible, {c['fp']} false feasible, {c['tn']} true infeasible and "
+         f"{c['fn']} false infeasible. The fresh paths use their actual search resolution.",
+         "",runtime,
+         f"An eight-origin 600-second index fit at 5 s in the development probe. The 600-second selected-route panel yielded "
+         f"{access[0]} first-site and {access[1]} second-site witnesses. Longer horizon caps bound the application.",
+         "","## Figures",""]
+    for path,caption in caption_rows:
+        if path.startswith("main/"):
+            doc.extend([f"![{caption}](figures/{path}.png)","",caption,""])
+    doc.extend(["## Tables",""])
+    doc += [f"- [{p.stem.replace('_',' ')}](tables/main/{p.name})" for p in sorted((root/"tables/main").glob("*.md"))]
+    doc.extend(["","## Supplementary evidence",""])
+    doc += [f"- [{p.split('/')[1].replace('_',' ')}](figures/{p}.png)" for p,_ in caption_rows if p.startswith("supplementary")]
+    doc += [f"- [{p.stem.replace('_',' ')}](tables/supplementary/{p.name})" for p in sorted((root/"tables/supplementary").glob("*.md"))]
+    doc.extend(["","[Complete captions](figures/CAPTIONS.md) · [Checked numeric sources](source/) · [Audit receipts](verification/)","",
+                "Road geometry is observational. Demand and EV outcomes are simulated. External OD estimates and measured Leaf trips "
+                "provide aggregate plausibility. Three street proxies establish modeled approach eligibility. "
+                "Station operations and local on-road battery behavior remain unmeasured.",""])
+    text(root/"RESULTS.md","\n".join(doc))
+
+
+def build(root):
+    science,prior,fresh,timings=analyze()
+    root.mkdir(parents=True,exist_ok=True)
+    (root/"source").mkdir(exist_ok=True)
+    write(root/"source/release_summary.json",science)
+    write_csv(root/"source/physical_cases.csv",fresh)
+    state,first,second=main_tables(science,root)
+    supplemental_tables(science,root,fresh,timings)
+    caption_rows=captions(science)
+    image_dir=root/"figures"
+    text(image_dir/"CAPTIONS.md","# Figure captions\n\n"+"\n\n".join(
+        f"## {key.split('/')[1].replace('_',' ')}\n\n{caption}" for key,caption in caption_rows)+"\n")
+    render(image_dir,science,prior,fresh)
+    tex_numbers(science,root,state)
+    results_text(root,science,caption_rows,state,(first,second))
+    return science
+
+
+def reproduce():
+    manifest=read(VERIFICATION/"release_manifest.json")
+    for name,expected in manifest["files"].items():
+        if checksum(Path(name))!=expected["sha256"] or Path(name).stat().st_size!=expected["bytes"]:
+            raise ValueError(f"package checksum mismatch: {name}")
+    folder=Path("tmp/release-reproduction")
+    build(folder)
+    regen=[path for path in folder.rglob("*") if path.is_file()]
+    for path in regen:
+        target=RESULTS/path.relative_to(folder)
+        if path.suffix==".png":
+            # Font expansion can differ by platform. Validate every deposited PNG
+            # checksum above and its regenerated raster dimensions below.
+            from PIL import Image
+            with Image.open(target) as expected,Image.open(path) as actual:
+                if expected.size!=actual.size or round(actual.info["dpi"][0])<300:
+                    raise ValueError(f"render dimensions differ: {path.name}")
+        elif checksum(path)!=checksum(target):
+            raise ValueError(f"numerical or textual reproduction differs: {path.name}")
+    print(f"Verified {len(manifest['files'])} deposit checksums and regenerated {len(regen)} publication artifacts")
+
+
+def main():
+    args=argparse.ArgumentParser(description=__doc__)
+    args.add_argument("mode",choices=["build","reproduce","raw-audit"])
+    mode=args.parse_args().mode
+    if mode=="raw-audit":
+        raw_audit()
+    elif mode=="build":
+        build(RESULTS)
+    else:
+        reproduce()
+
+
+if __name__=="__main__":
+    main()
