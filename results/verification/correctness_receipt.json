@@ -1,0 +1,47 @@
+{
+ "kind": "step-4 correctness receipt (independent instances, revisions, threshold checks, executed witness replays, not-applicable counts, mismatches, seeds)",
+ "seeds": {
+  "abstract": [
+   31000,
+   31059
+  ],
+  "online_fixture": "tests/test_realism.py fixture"
+ },
+ "abstract": {
+  "graphs": 60,
+  "revisions": 720,
+  "batches": 540,
+  "noop_batches": 180,
+  "reversal_batches": 180,
+  "threshold_checks": 4308,
+  "demand_checks": 4308,
+  "witness_replays_executed": 1751,
+  "witness_skipped_no_site": 285,
+  "demand_cache_rows_max": 16,
+  "apply_ms": {
+   "p50": 0.013,
+   "p95": 0.064,
+   "max": 0.2
+  },
+  "mismatch_total": 0
+ },
+ "online": {
+  "revisions": 40,
+  "rebuild_checks": 40,
+  "slow_checks": 8,
+  "states_first": 24,
+  "states_max": 66,
+  "states_last": 66,
+  "arcs_max": 42,
+  "mismatch_total": 0,
+  "update_ms": {
+   "p50": 0.216,
+   "p95": 0.501,
+   "max": 1.054
+  }
+ },
+ "adversarial_catalogue": "tests/test_exactness_adversarial.py (14 scenarios, pytest)",
+ "retained_corpus": "results/source/comparator_verification.json (1,100 graphs / 2,200 batches)",
+ "mismatches": [],
+ "mismatch_total": 0
+}

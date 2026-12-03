@@ -119,6 +119,18 @@ def decisive():
             "decisive_gap_wh":[part3["gap_first_wh"]["median"],part3["gap_first_wh"]["max"]]}
 
 
+def correctness():
+    receipt=load(ROOT/"results/verification/correctness_receipt.json")
+    assert receipt["mismatch_total"]==0,receipt["mismatches"][:3]
+    abstract,online=receipt["abstract"],receipt["online"]
+    assert abstract["graphs"]>=60 and abstract["threshold_checks"]>0
+    assert abstract["witness_replays_executed"]>0 and abstract["demand_checks"]>0
+    assert online["revisions"]>=40 and online["slow_checks"]>0
+    return {"correctness_mismatches":0,
+            "stress_witness_replays":abstract["witness_replays_executed"],
+            "stress_threshold_checks":abstract["threshold_checks"]}
+
+
 def verify():
     previous=earlier()
     p,c=previous["old"],previous["historical_motion"]
@@ -136,7 +148,7 @@ def verify():
     manifest=load_manifest(ROOT)
     errors=verify_manifest(ROOT,manifest)
     assert not errors,errors[:3]
-    extra=decisive()
+    extra=decisive() | correctness()
     print(json.dumps({"independent_manuscript_values":len(expected),
                       "checksummed_files":len(manifest["files"]),
                       "figures":9,"tables":7,"fixed_matched_routes":144,

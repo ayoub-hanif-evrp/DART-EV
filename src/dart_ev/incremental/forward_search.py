@@ -34,14 +34,17 @@ from bisect import bisect_left
 from .energy import INF, reverse_steps
 from .index import Label, _order
 
-_BIG = 1 << 62
-
-
 def forward_transform(samples, capacity, reserve):
     """Return (shift, cap, requirement) for one arc's exact battery map."""
-    shift, cap = 0, _BIG
+    # The clipping bound follows K_i = min(capacity, K_{i-1} - d_i) from a
+    # truly unbounded K_0.  Seeding it with a finite constant (formerly
+    # 1 << 62) corrupts the map for legal samples near the integer limit
+    # (up to 2**63 - 1 per sample): the bound went negative and silently
+    # destroyed reachable labels.  Python integers are exact, so keep the
+    # unbounded start symbolic (None) instead.
+    shift, cap = 0, None
     for demand in samples:
-        cap = min(capacity, cap - demand)
+        cap = capacity if cap is None else min(capacity, cap - demand)
         shift += demand
     requirement = reverse_steps(samples, reserve, capacity, reserve)
     return shift, cap, requirement

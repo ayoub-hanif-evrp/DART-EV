@@ -108,7 +108,7 @@ def main():
     receipt = {"corpus": "verification.randomized seeds 14000-15099, updates=2",
                "counters": counters, "mismatches": mismatches,
                "mismatch_total": counters.get("mismatch_total", 0)}
-    OUT.write_text(json.dumps(receipt, indent=1) + "\n", encoding="utf-8")
+    OUT.write_bytes((json.dumps(receipt, indent=1) + "\n").encode("utf-8"))
     print(json.dumps(receipt["counters"]))
     if receipt["mismatch_total"]:
         print("MISMATCHES:", json.dumps(mismatches[:3]))

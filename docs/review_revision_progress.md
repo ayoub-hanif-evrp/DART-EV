@@ -158,3 +158,42 @@ The Step 1 suspicion is confirmed with git plumbing. `git ls-files --eol` at the
 ### Next
 
 Step 4 — Strengthen exactness and online-update robustness. STOPPED; awaiting researcher instruction.
+
+---
+
+## Step 4 — Strengthen exactness and online-update robustness (R7, §3)
+
+- **Date:** 2026-12-03 (Africa/Casablanca)
+- **Status:** PASS
+- **Resulting commits (local, not pushed):** implementation commit (forward-comparator fix, adversarial catalogue, stress harness, receipt, verifier/manifest wiring, model-contract note) plus this docs checkpoint. No frozen protocol file touched.
+
+### Genuine defect found and fixed (narrowly scoped, editable code only)
+
+The adversarial catalogue's extreme-legal-integers scenario exposed a real bug in `src/dart_ev/incremental/forward_search.py::forward_transform` (editable; not protocol-locked): the clipping bound was seeded with `_BIG = 1 << 62`, so a legal arc sample near the integer limit (`LIMIT = 2^63−1`) drove the bound negative (`min(capacity, 2^62 − (2^63−2)) < 0`) and `ForwardModel.propagate` silently destroyed a reachable label — it returned no sites where the independent direct inverse proves threshold `LIMIT−1` (capacity `LIMIT`, reserve 0, single sample `LIMIT−1`). The frozen Index/reference were correct; only the forward comparator was wrong. Fix: the bound recurrence now starts from a symbolic unbounded value (`None`) instead of a finite constant; the dead `_BIG` constant was removed. Regression evidence: the scenario is a permanent test; the retained 1,100-graph / 2,200-batch comparator corpus re-ran with **zero mismatches** (20,895 rank + 47,121 known-charge + 20,895 demand + 20,895 menu checks), so ordinary-scale behavior is unchanged. Three further initial test failures were defects of the new tests' hand-computed expectations (tie arithmetic across the reserve floor, k>S query semantics, a duplicate terminal *pair* the Batch contract rightly rejects), each verified against the direct inverse before correction — recorded here so the fix/test distinction is auditable.
+
+### Implemented
+
+- **Adversarial catalogue** `tests/test_exactness_adversarial.py` (14 tests): ordered positive/negative samples, saturation clipping, intermediate reserve violation (net-zero path infeasible below 14), empty domains, site-at-origin (empty witness), extreme legal integers (2^62-scale capacities, `LIMIT−1` samples), zero reserve, reserve == capacity, duplicate terminal states for one site, k > S, tie plateau from regeneration (equal thresholds, both sites minimal at −1 tick), simultaneous arc+terminal batch, close/reopen/reversal, newly reachable regions, local-vs-broad equivalence, nine invalid-batch forms each proven atomic (labels/revision/arc set untouched), revision-guard staleness, `ResourceLimit` vs `unreachable` semantics, forward-model stale-revision refusal vs demand-cache invalidation, demand/index witness replay + `path_threshold` agreement, shared-index multi-origin consistency. Every scenario cross-checks compressed Index, all-site Index, ForwardModel and DemandDrivenBackward against `reference.full_direct`; witnesses are replayed sample-by-sample and proven minimal one tick below threshold (forward `sites_at`).
+- **Long-sequence stress** `scripts/stress_exactness.py` → receipt `results/verification/correctness_receipt.json` (now deposited; verifier asserts it): Part A — 60 seeded graphs × 12 revisions (random edits, no-ops, exact snapshot-reversal batches); after **every** revision, repair Index and a revision-spanning DemandDrivenBackward equal a fresh rebuild on every state (4,308 + 4,308 checks), 1,751 witness replays executed, 285 no-site states skipped (counted separately), demand cache ≤ 16 rows, apply latency p50 0.013 ms / p95 0.064 / max 0.2 (tiny fixtures, indicative). Part B — 40 online forecast revisions on the synthetic footprint (restrictions, reopenings, recent/free traffic changes): rebuild equivalence after every update, independent loose-bound + direct-inverse reconciliation 8 times, ID stability throughout; registered states grew 24 → 66 and saturated (max == last), arcs ≤ 42, update latency p50 0.216 / max 1.054 ms. **Zero mismatches in both parts.**
+- **Wiring**: receipt added to the deposit manifest (67 files) and asserted by `scripts/verify_final_release.py` (mismatch_total == 0, executed replays > 0). `docs/model_contract.md` now states the verified update semantics, atomicity, resource-limit distinction and the measured (not claimed-bounded) registration growth.
+
+### Evidence
+
+| Command | Result |
+|---|---|
+| `python -m pytest tests -q` | **78 passed** (64 + 14 adversarial) |
+| `python scripts/verify_comparators.py` | zero mismatches — 1,100 graphs, 2,200 batches, 3,300 revisions (retained corpus preserved) |
+| `python scripts/stress_exactness.py` | zero mismatches; receipt written (counters above) |
+| `.venv\Scripts\dart-ev.exe reproduce` | Verified 67 deposit checksums, 22 artifacts regenerated |
+| `python scripts/verify_final_release.py` | PASS — incl. `correctness_mismatches: 0`, `stress_threshold_checks: 4308`, `stress_witness_replays: 1751` |
+| `python scripts/verify_unit_correction.py` | PASS |
+
+### Limitations
+
+- The forward-comparator defect means any *previously deposited* result that relied on `ForwardModel` at extreme integer scales would have been wrong; no deposited artifact uses such scales (geographic ticks ≤ 268,000, tiny-fixture samples ≤ capacity ≤ 8 in the retained corpus, which re-verified identically), so no historical number changes. The 0.32 ms/1,371 ms-style unequal-service figures are untouched (Step 6/7 territory).
+- Growth evidence is one cyclic synthetic footprint: registration is monotonic by design and bounded only by the finite discoverable state space under the predeclared caps; no eviction was warranted on this evidence and none was implemented.
+- Menu repricing semantics (Step 5), equal-service adapters (Step 6) and the benchmark campaign (Step 7) remain open; R7 is therefore only partially addressed.
+
+### Next
+
+Step 5 — Repair route-menu comparator and quantify modeled completeness fairly. STOPPED; awaiting researcher instruction.

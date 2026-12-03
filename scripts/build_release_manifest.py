@@ -38,6 +38,7 @@ EXTRA = [
     "results/source/menu_diagnostic_wh.json",
     "results/source/decisive_fresh_rows_wh.json",
     "results/verification/unit_correction.json",
+    "results/verification/correctness_receipt.json",
     "results/source/menu_diagnostic.json",
 ]
 
