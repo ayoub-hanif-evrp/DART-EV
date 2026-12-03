@@ -303,6 +303,38 @@ def feasibility(folder,prior,fresh):
     save(folder,"S03_reserve_decisions",fig)
 
 
+def decisive(folder,summary):
+    fig,axes=plt.subplots(1,2,figsize=(6.67,2.75),layout="constrained")
+    part2=summary["part2"]
+    rest={c["origins"]:c for c in part2["cumulative"]["restriction"]}
+    init={c["origins"]:c for c in part2["cumulative"]["initial"]}
+    xs=[1,4,8]
+    ax=axes[0]
+    for key,label,color,marker in (("index_total_ms","Maintained index",BLUE,"o"),
+                                   ("forward_total_ms","Search from every origin",ORANGE,"s"),
+                                   ("demand_total_ms","Backward search on demand",TEAL,"^")):
+        ax.plot(xs,[rest[x][key] for x in xs],color=color,marker=marker,lw=1.5,label=label)
+        ax.plot(xs,[init[x][key] for x in xs],color=color,marker=marker,lw=.8,ls=":",alpha=.65)
+    ax.set(xscale="log",yscale="log",xticks=xs,xticklabels=[str(x) for x in xs],
+           xlabel="Distinct origins answered",ylabel="Total time (ms)")
+    ax.get_xaxis().set_major_formatter(FuncFormatter(lambda v,_:f"{v:g}"))
+    panel(ax,"a","Answer every origin (after an update)")
+    horizontal_grid(ax)
+    ax=axes[1]
+    seqs=summary["part1"]["sequences"]
+    xs2=[s["per_method"]["full-rebuild"]["total_ms_median"] for s in seqs.values()]
+    ys2=[s["per_method"]["index-repair"]["total_ms_median"] for s in seqs.values()]
+    ax.scatter(xs2,ys2,color=BLUE,s=30,zorder=4)
+    lo=min(min(xs2),min(ys2))*.7; hi=max(max(xs2),max(ys2))*1.4
+    ax.plot([lo,hi],[lo,hi],color=SLATE,lw=.9,ls="--")
+    ax.set(xscale="log",yscale="log",xlim=(lo,hi),ylim=(lo,hi),
+           xlabel="Rebuild everything (ms per sequence)",ylabel="Repair the index (ms per sequence)")
+    panel(ax,"b","Update cost in eight sequences")
+    horizontal_grid(ax)
+    fig.legend(*axes[0].get_legend_handles_labels(),loc="outside lower center",ncol=3)
+    save(folder,"F05_update_performance",fig)
+
+
 def render(folder,science,prior,fresh):
     style()
     main,supp=folder/"main",folder/"supplementary"
@@ -310,7 +342,10 @@ def render(folder,science,prior,fresh):
     study_area(main)
     prediction(main,prior,fresh)
     access(main,science["thresholds"])
-    speed(main,science["performance"]["ratios"])
+    if science.get("decisive"):
+        decisive(main,science["decisive"])
+    else:
+        speed(main,science["performance"]["ratios"])
     scaling(main,science["horizons"])
     grids(supp,science)
     energy(supp,prior,fresh)

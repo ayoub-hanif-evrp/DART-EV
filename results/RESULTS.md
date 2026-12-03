@@ -5,6 +5,8 @@ The mathematical index remains exact under the finite prediction model. Causal s
 Matched earlier forecast errors fell from 248.5 to 30 s and 815 to 51.6 Wh. On 16 new selected drives, median absolute errors were 26.0 s and 51.0 Wh. Joint counts were 8 true feasible, 0 false feasible, 8 true infeasible and 0 false infeasible. The fresh paths use their actual search resolution.
 
 The new local end-to-end ratio was 1.02× [0.85–94.80] and missed the 1.5× target.
+
+A frozen decisive panel (configs/decisive_manifest.json; 8 sequences, pre-registered) asked when maintaining the exact index pays. Repair's median paired ratio to the fastest other exact method was 0.96 [0.85, 1.17]; the work-budgeted variant was worse (1.17 [1.04, 1.39]) and was not retained. After one restriction repair, eight origins were answered in 0.32 ms of queries versus 1371 ms for repeated on-demand search. A two-path route menu overstated the first-site starting charge by a median of 46 Wh and missed an exactly reachable site in 5 of 160 battery cells.
 An eight-origin 600-second index fit at 5 s in the development probe. The 600-second selected-route panel yielded 16 first-site and 16 second-site witnesses. Longer horizon caps bound the application.
 
 ## Figures
@@ -25,9 +27,9 @@ Empirical error distributions for the earlier and corrected forecasts on the sam
 
 Starting battery needed to reach the first and second distinct sites within 600 s. Compare recurring and restricted arms for the eight assigned origin–draw combinations. Lines join matched grids. Origins whose 2 s expansion exceeded its cap use the documented 5 s fallback.
 
-![Paired rebuild-to-repair ratios across five independently seeded forecast sequences. Whiskers are 95% percentile intervals clustered by sequence. Ratios above one favor repair. The full pipeline includes field construction, discovery and replies. The shorter boundary measures graph mutation and index update after discovery.](figures/main/F05_update_performance.png)
+![Frozen decisive panel (design in configs/decisive_manifest.json). Left: total time to answer one, four or eight distinct origins after a speed restriction (solid) and before it (dotted). The maintained index pays one build and one repair; the alternatives search again for every origin. Right: median update time per sequence for repairing the index against rebuilding it; points below the dashed line favor repair (five of eight sequences).](figures/main/F05_update_performance.png)
 
-Paired rebuild-to-repair ratios across five independently seeded forecast sequences. Whiskers are 95% percentile intervals clustered by sequence. Ratios above one favor repair. The full pipeline includes field construction, discovery and replies. The shorter boundary measures graph mutation and index update after discovery.
+Frozen decisive panel (design in configs/decisive_manifest.json). Left: total time to answer one, four or eight distinct origins after a speed restriction (solid) and before it (dotted). The maintained index pays one build and one repair; the alternatives search again for every origin. Right: median update time per sequence for repairing the index against rebuilding it; points below the dashed line favor repair (five of eight sequences).
 
 ![Cold build time and peak process memory for 8 completed geographic horizon–grid requests. Marker shape distinguishes one origin from eight. The scalability table records the attempted requests that hit resource limits.](figures/main/F06_scalability.png)
 

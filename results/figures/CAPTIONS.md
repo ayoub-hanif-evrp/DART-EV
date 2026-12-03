@@ -18,7 +18,7 @@ Starting battery needed to reach the first and second distinct sites within 600 
 
 ## F05 update performance
 
-Paired rebuild-to-repair ratios across five independently seeded forecast sequences. Whiskers are 95% percentile intervals clustered by sequence. Ratios above one favor repair. The full pipeline includes field construction, discovery and replies. The shorter boundary measures graph mutation and index update after discovery.
+Frozen decisive panel (design in configs/decisive_manifest.json). Left: total time to answer one, four or eight distinct origins after a speed restriction (solid) and before it (dotted). The maintained index pays one build and one repair; the alternatives search again for every origin. Right: median update time per sequence for repairing the index against rebuilding it; points below the dashed line favor repair (five of eight sequences).
 
 ## F06 scalability
 

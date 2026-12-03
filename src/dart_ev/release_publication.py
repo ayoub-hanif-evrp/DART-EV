@@ -114,7 +114,8 @@ def main_tables(s,root):
          ["Change","Boundary","Pairs","Draws","DART-EV median / p90 (ms)","Full rebuild median / p90 (ms)",
           "Paired speed ratio [95% interval]","Rebuild faster"],
          data,f"{state} the 1.5-fold local end-to-end goal with lower endpoint above one. The historical 1.13-fold result "
-              "used a separate offline workload. Online rows include each repeat’s field work. Upstream observation acquisition and input loading are excluded."))
+              "used a separate offline workload. Online rows include each repeat’s field work. Upstream observation acquisition and input loading are excluded."
+              + decisive_note(s)))
     observations={(r["budget_s"],r["step_s"],r["scope"]):r for r in s["horizons"]}
     def cells(b,step,scope):
         row=observations[b,step,scope]
@@ -136,6 +137,24 @@ def main_tables(s,root):
          ["Horizon (min)","Clock step (s)","One origin","Eight origins"],
          [(b//60,step,cells(b,step,"one"),cells(b,step,"eight")) for b in (300,600,1200,1800) for step in (1,2,5)],note))
     return span_status(stretch),one,two
+
+
+def decisive_note(s):
+    d=s.get("decisive")
+    if not d:
+        return ""
+    p1,p2,p3=d["part1"],d["part2"],d["part3"]
+    r=p1["repair_ratio_vs_fastest_other"]; a=p1["adaptive_ratio_vs_fastest_other"]
+    rest={c["origins"]:c for c in p2["cumulative"]["restriction"]}
+    return (f" A frozen decisive panel (8 sequences; configs/decisive_manifest.json) measured solver service only: "
+            f"repair's median paired ratio to the fastest other exact method was {r['median']:.2f} "
+            f"[{r['lo']:.2f}, {r['hi']:.2f}], and budget-limited repair {a['median']:.2f} "
+            f"[{a['lo']:.2f}, {a['hi']:.2f}], so the budget rule was not retained. After one restriction repair, "
+            f"answering eight origins took {rest[8]['index_total_ms']:.2f} ms of index queries against "
+            f"{rest[8]['forward_total_ms']:.0f} ms for repeated on-demand search. A two-path menu overstated the "
+            f"first-site starting charge by a median of {p3['gap_first_wh']['median']:.0f} Wh (largest "
+            f"{p3['gap_first_wh']['max']:.0f} Wh, {p3['gap_first_wh']['n']} positive cells) and missed an exactly "
+            f"reachable site in {p3['menu_below_exact_cells']} of {p3['coverage_cells']} battery cells.")
 
 
 def span_status(stretch):
@@ -238,7 +257,7 @@ def captions(s):
         ("main/F02_study_area","Casablanca study footprint in the pinned metric SUMO grid. The dashed boundary contains the legal passenger graph used for expansion. Markers show eight origins and three compatible street-access proxies. Orange marks the two speed-restriction corridors. Geometry source is Casablanca-SUMO v2.2 based on OpenStreetMap."),
         ("main/F03_prediction_accuracy",f"Empirical error distributions for the earlier and corrected forecasts on the same 144 legal paths across 12 independent draws. The dashed line shows a separate sample of {k['valid']} new index-selected drives forecast at their actual search grid. The horizontal scale is linear up to 10 and logarithmic beyond."),
         ("main/F04_charging_access","Starting battery needed to reach the first and second distinct sites within 600 s. Compare recurring and restricted arms for the eight assigned origin–draw combinations. Lines join matched grids. Origins whose 2 s expansion exceeded its cap use the documented 5 s fallback."),
-        ("main/F05_update_performance","Paired rebuild-to-repair ratios across five independently seeded forecast sequences. Whiskers are 95% percentile intervals clustered by sequence. Ratios above one favor repair. The full pipeline includes field construction, discovery and replies. The shorter boundary measures graph mutation and index update after discovery."),
+        ("main/F05_update_performance","Frozen decisive panel (design in configs/decisive_manifest.json). Left: total time to answer one, four or eight distinct origins after a speed restriction (solid) and before it (dotted). The maintained index pays one build and one repair; the alternatives search again for every origin. Right: median update time per sequence for repairing the index against rebuilding it; points below the dashed line favor repair (five of eight sequences)."),
         ("main/F06_scalability",f"Cold build time and peak process memory for {done} completed geographic horizon–grid requests. Marker shape distinguishes one origin from eight. The scalability table records the attempted requests that hit resource limits."),
         ("supplementary/S01_discretization","Clock padding and minimum-charge difference for 12 fixed development routes. Each dot is a route and each diamond is a median. The comparison propagates the forecast along the same path on a continuous clock."),
         ("supplementary/S02_energy_and_trace","Measured net-electricity scale from 59 held-out VED traces from two Leafs and 144 earlier Casablanca SUMO probes. Diamonds indicate medians with interquartile spans. The right panel shows the first evaluable fresh selected route. Positive ticks consume and negative ticks regenerate electricity."),
@@ -273,6 +292,16 @@ def tex_numbers(s,root,status):
               OldPipelineRatio=n(float(old_pipeline["ratio"]),2),
               ColdOld=n(s["cold_build"]["previous"]["total_ms"]/1000,2),ColdNew=n(s["cold_build"]["online"]["total_ms"]/1000,2),
               BenchmarkJobs=p["jobs"].get("ok",0),MatchedRows=p["verification"].get("matching_full_row_pairs",0))
+    d=s.get("decisive")
+    if d:
+        p1,p3=d["part1"],d["part3"]
+        rows.update(DecisiveRepairRatio=n(p1["repair_ratio_vs_fastest_other"]["median"],2),
+                    DecisiveRepairLo=n(p1["repair_ratio_vs_fastest_other"]["lo"],2),
+                    DecisiveRepairHi=n(p1["repair_ratio_vs_fastest_other"]["hi"],2),
+                    DecisiveAdaptiveRatio=n(p1["adaptive_ratio_vs_fastest_other"]["median"],2),
+                    DecisiveMenuGap=n(p3["gap_first_wh"]["median"]),
+                    DecisiveMenuMax=n(p3["gap_first_wh"]["max"]),
+                    DecisiveMenuMiss=p3["menu_below_exact_cells"],DecisiveMenuCells=p3["coverage_cells"])
     write(root/"source/manuscript_values.json",rows)
     text(root/"source/manuscript_values.tex","".join("\\newcommand{\\"+k+"}{"+str(v)+"}\n" for k,v in rows.items()))
 
@@ -293,6 +322,20 @@ def results_text(root,s,caption_rows,status,access):
     runtime=(f"The new local end-to-end ratio was {n(perf['ratio'],2)}× "
              f"[{interval((perf['lo'],perf['hi']),2)}] and {status} the 1.5× target." if perf else
              "The local end-to-end target was not evaluated.")
+    decisive_par=""
+    d=s.get("decisive")
+    if d:
+        p1,p2,p3=d["part1"],d["part2"],d["part3"]
+        r=p1["repair_ratio_vs_fastest_other"]; a=p1["adaptive_ratio_vs_fastest_other"]
+        rest={c["origins"]:c for c in p2["cumulative"]["restriction"]}
+        decisive_par=(f"A frozen decisive panel (configs/decisive_manifest.json; 8 sequences, pre-registered) asked when "
+            f"maintaining the exact index pays. Repair's median paired ratio to the fastest other exact method was "
+            f"{r['median']:.2f} [{r['lo']:.2f}, {r['hi']:.2f}]; the work-budgeted variant was worse "
+            f"({a['median']:.2f} [{a['lo']:.2f}, {a['hi']:.2f}]) and was not retained. After one restriction repair, "
+            f"eight origins were answered in {rest[8]['index_total_ms']:.2f} ms of queries versus "
+            f"{rest[8]['forward_total_ms']:.0f} ms for repeated on-demand search. A two-path route menu overstated the "
+            f"first-site starting charge by a median of {p3['gap_first_wh']['median']:.0f} Wh and missed an exactly "
+            f"reachable site in {p3['menu_below_exact_cells']} of {p3['coverage_cells']} battery cells.")
     doc=["# DART-EV results","",
          "The mathematical index remains exact under the finite prediction model. Causal state discovery and repair "
          "are supported by full row and witness checks. Independent SUMO replays establish the following application scope.","",
@@ -300,6 +343,7 @@ def results_text(root,s,caption_rows,status,access):
          f"{selected}. Joint counts were {c['tp']} true feasible, {c['fp']} false feasible, {c['tn']} true infeasible and "
          f"{c['fn']} false infeasible. The fresh paths use their actual search resolution.",
          "",runtime,
+         *(["",decisive_par] if decisive_par else []),
          f"An eight-origin 600-second index fit at 5 s in the development probe. The 600-second selected-route panel yielded "
          f"{access[0]} first-site and {access[1]} second-site witnesses. Longer horizon caps bound the application.",
          "","## Figures",""]

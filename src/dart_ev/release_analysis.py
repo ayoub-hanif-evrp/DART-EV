@@ -318,10 +318,12 @@ def analyze():
                      for key in ("total_ms","expansion_ms","compile_ms","labels_ms","peak_mib")}
               for name in ("previous","online")}
     horizons=read(SOURCE/"release_horizons.json")
+    decisive_path=SOURCE/"decisive_summary.json"
+    decisive=json.loads(decisive_path.read_text(encoding="utf-8")) if decisive_path.exists() else None
     return {"prior_effect":past,"prior_metrics":old_metrics,"fresh_metrics":cohorts,
             "performance":{key:v for key,v in bench.items() if key!="timings"},
             "cold_build":profiles,
             "verification":{"raw_readbacks":audit["count"],"prior_misses":audit["prior_reserve_failures"]},
             "thresholds":seal["evidence"]["index_attempts"],"horizons":horizons,
             "grid_checks":compare_grids(horizons),"menu":menu_comparison(seal["evidence"]),
-            "grids":read(SOURCE/"release_grid_routes.json")},rows,physical,bench["timings"]
+            "grids":read(SOURCE/"release_grid_routes.json"),"decisive":decisive},rows,physical,bench["timings"]
