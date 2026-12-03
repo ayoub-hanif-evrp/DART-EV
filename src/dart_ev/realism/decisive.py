@@ -122,6 +122,61 @@ def _phases(inp, draw, make):
     ], base
 
 
+def _run_part1_method(inp, release, draw, repeat, method, footprint, origins, phases, base):
+    """One (sequence, repeat, method) part-1 run; shared by the in-process
+    panel and the fresh-process replication (decisive_fresh)."""
+    active = OnlineIndex(footprint, base, origins, BUDGET, STEP, release["limits"], k=K)
+    build_row = dict(active.build)
+    rows = []
+    for phase, traffic, field in phases:
+        started = perf_counter_ns()
+        if method == "index-adaptive":
+            # Compose the budgeted repair without editing the frozen
+            # OnlineIndex: shadow Index.apply for this call only.
+            adaptive_info = {}
+            index = active.index
+
+            def _apply(batch, *, rebuild=False, diagnostics=True, _index=index):
+                stats, info = apply_adaptive(
+                    _index, batch, ADAPTIVE_BUDGET, diagnostics=diagnostics)
+                adaptive_info.update(info)
+                return stats
+
+            index.apply = _apply
+            try:
+                measurements = active.update(field, traffic=traffic, rebuild=False)
+            finally:
+                del index.apply
+            measurements["adaptive"] = dict(adaptive_info)
+        else:
+            measurements = active.update(
+                field, traffic=traffic, rebuild=method == "full-rebuild")
+        query_started = perf_counter_ns()
+        answers = active.query()
+        query_ms = millis(query_started)
+        elapsed = millis(started)
+        # Independent witness replay for the first labelled origin.
+        replay_ok = None
+        graph = active.index.graph
+        for edge, state in active.sources.items():
+            labels = active.index.labels(state)
+            if labels:
+                witness = active.index.witness(state, labels[0].site)
+                replay = replay_arcs(graph, state, labels[0].need_wh, witness["arc_ids"])
+                replay_ok = labels[0].site in graph.terminals[replay["terminal_state"]]
+                break
+        rows.append({
+            "sequence": draw, "repeat": repeat, "method": method, "phase": phase,
+            "build": build_row, "update": measurements, "query_ms": query_ms,
+            "solver_service_ms": measurements["index_ms"] + query_ms,
+            "pipeline_ms": elapsed, "answers_sha256": digest(answers),
+            "rows_signature": signature(active.index), "witness_replay_ok": replay_ok,
+            "origins": origins,
+        })
+    del active
+    return rows
+
+
 def _run_part1_sequence(inp, release, draw):
     _, _, _, topology, _, _ = inp
     footprint = OnlineFootprint(topology)
@@ -131,54 +186,8 @@ def _run_part1_sequence(inp, release, draw):
     for repeat in range(REPEATS):
         order = [METHODS[(repeat + draw + j) % len(METHODS)] for j in range(len(METHODS))]
         for method in order:
-            active = OnlineIndex(footprint, base, origins, BUDGET, STEP, release["limits"], k=K)
-            build_row = dict(active.build)
-            for phase, traffic, field in phases:
-                started = perf_counter_ns()
-                if method == "index-adaptive":
-                    # Compose the budgeted repair without editing the frozen
-                    # OnlineIndex: shadow Index.apply for this call only.
-                    adaptive_info = {}
-                    index = active.index
-
-                    def _apply(batch, *, rebuild=False, diagnostics=True, _index=index):
-                        stats, info = apply_adaptive(
-                            _index, batch, ADAPTIVE_BUDGET, diagnostics=diagnostics)
-                        adaptive_info.update(info)
-                        return stats
-
-                    index.apply = _apply
-                    try:
-                        measurements = active.update(field, traffic=traffic, rebuild=False)
-                    finally:
-                        del index.apply
-                    measurements["adaptive"] = dict(adaptive_info)
-                else:
-                    measurements = active.update(
-                        field, traffic=traffic, rebuild=method == "full-rebuild")
-                query_started = perf_counter_ns()
-                answers = active.query()
-                query_ms = millis(query_started)
-                elapsed = millis(started)
-                # Independent witness replay for the first labelled origin.
-                replay_ok = None
-                graph = active.index.graph
-                for edge, state in active.sources.items():
-                    labels = active.index.labels(state)
-                    if labels:
-                        witness = active.index.witness(state, labels[0].site)
-                        replay = replay_arcs(graph, state, labels[0].need_wh, witness["arc_ids"])
-                        replay_ok = labels[0].site in graph.terminals[replay["terminal_state"]]
-                        break
-                rows.append({
-                    "sequence": draw, "repeat": repeat, "method": method, "phase": phase,
-                    "build": build_row, "update": measurements, "query_ms": query_ms,
-                    "solver_service_ms": measurements["index_ms"] + query_ms,
-                    "pipeline_ms": elapsed, "answers_sha256": digest(answers),
-                    "rows_signature": signature(active.index), "witness_replay_ok": replay_ok,
-                    "origins": origins,
-                })
-            del active
+            rows += _run_part1_method(inp, release, draw, repeat, method,
+                                      footprint, origins, phases, base)
     return rows
 
 

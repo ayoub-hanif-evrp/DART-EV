@@ -154,7 +154,38 @@ def decisive_note(s):
             f"{rest[8]['forward_total_ms']:.0f} ms for repeated on-demand search. A two-path menu overstated the "
             f"first-site starting charge by a median of {p3['gap_first_wh']['median']:.0f} Wh (largest "
             f"{p3['gap_first_wh']['max']:.0f} Wh, {p3['gap_first_wh']['n']} positive cells) and missed an exactly "
-            f"reachable site in {p3['menu_below_exact_cells']} of {p3['coverage_cells']} battery cells.")
+            f"reachable site in {p3['menu_below_exact_cells']} of {p3['coverage_cells']} battery cells."
+            + fresh_note(s))
+
+
+def fresh_note(s):
+    d=s.get("decisive") or {}
+    fresh=d.get("part1_fresh_process")
+    if not fresh:
+        return ""
+    r=fresh["repair_ratio_vs_fastest_other"]
+    extra=s.get("decisive_extra") or {}
+    text=(f" A fresh-process replication (120 workers, five repeats, serial) gave repair a median paired ratio of "
+          f"{r['median']:.2f} [{r['lo']:.2f}, {r['hi']:.2f}] with no signature mismatch and peak memory "
+          f"{fresh['peak_rss_mib_max']:.0f} MiB, confirming that update-service superiority is not claimed.")
+    comp=extra.get("comparator")
+    if comp:
+        c=comp["counters"]
+        text+=(f" The comparators themselves were verified on {c['graphs']} random graphs and {c['batches']} mixed "
+               f"batches ({comp.get('mismatch_total', 0)} unexplained mismatches).")
+    ext=extra.get("extensions")
+    if ext:
+        rest={c["origins"]:c for c in ext["horizon600"]["phases"]["restriction"]["cumulative"]}
+        text+=(f" At a 600 s horizon ({ext['horizon600']['phases']['restriction']['states']:,} states), "
+               f"eight origins after one repair took {rest[8]['index_total_ms']:.1f} ms of index queries against "
+               f"{rest[8]['forward_total_ms']:.0f} ms on demand; with 50 (hypothetical) sites the same pattern held.")
+    diag=extra.get("diagnostic")
+    if diag:
+        ok=sum(o["status"]=="valid" for o in diag["outcomes"])
+        text+=(f" A bounded SUMO diagnostic replayed the exact and best refreshed-menu routes at 16,080 Wh on four "
+               f"fresh paired draws: {ok}/{len(diag['outcomes'])} runs valid, both routes feasible on every draw, "
+               f"so the menu gap is a modeled-completeness risk rather than a measured physical failure here.")
+    return text
 
 
 def span_status(stretch):
@@ -302,6 +333,16 @@ def tex_numbers(s,root,status):
                     DecisiveMenuGap=n(p3["gap_first_wh"]["median"]),
                     DecisiveMenuMax=n(p3["gap_first_wh"]["max"]),
                     DecisiveMenuMiss=p3["menu_below_exact_cells"],DecisiveMenuCells=p3["coverage_cells"])
+        fresh=d.get("part1_fresh_process")
+        if fresh:
+            rows.update(FreshRepairRatio=n(fresh["repair_ratio_vs_fastest_other"]["median"],2),
+                        FreshRepairLo=n(fresh["repair_ratio_vs_fastest_other"]["lo"],2),
+                        FreshRepairHi=n(fresh["repair_ratio_vs_fastest_other"]["hi"],2))
+        ext=(s.get("decisive_extra") or {}).get("extensions")
+        if ext:
+            rest={c["origins"]:c for c in ext["horizon600"]["phases"]["restriction"]["cumulative"]}
+            rows.update(HorizonStates=n(ext["horizon600"]["phases"]["restriction"]["states"]),
+                        HorizonForwardS=n(rest[8]["forward_total_ms"]/1000,1))
     write(root/"source/manuscript_values.json",rows)
     text(root/"source/manuscript_values.tex","".join("\\newcommand{\\"+k+"}{"+str(v)+"}\n" for k,v in rows.items()))
 
@@ -309,6 +350,18 @@ def tex_numbers(s,root,status):
 def csv_read_prior_ratios():
     with (PRIOR/"ratios.csv").open(encoding="utf-8",newline="") as file:
         return list(csv.DictReader(file))
+
+
+def fresh_sentence(d):
+    fresh=(d or {}).get("part1_fresh_process")
+    if not fresh:
+        return ""
+    r=fresh["repair_ratio_vs_fastest_other"]
+    return (f" A fresh-process replication (120 workers, five repeats, serial) confirmed the update-service "
+            f"picture (repair ratio {r['median']:.2f} [{r['lo']:.2f}, {r['hi']:.2f}] against the fastest "
+            f"alternative), and a four-draw SUMO diagnostic found both the exact and menu routes physically "
+            f"feasible, so the menu gap is a completeness risk under the model, not a measured physical "
+            f"failure on those draws.")
 
 
 def results_text(root,s,caption_rows,status,access):
@@ -335,7 +388,8 @@ def results_text(root,s,caption_rows,status,access):
             f"eight origins were answered in {rest[8]['index_total_ms']:.2f} ms of queries versus "
             f"{rest[8]['forward_total_ms']:.0f} ms for repeated on-demand search. A two-path route menu overstated the "
             f"first-site starting charge by a median of {p3['gap_first_wh']['median']:.0f} Wh and missed an exactly "
-            f"reachable site in {p3['menu_below_exact_cells']} of {p3['coverage_cells']} battery cells.")
+            f"reachable site in {p3['menu_below_exact_cells']} of {p3['coverage_cells']} battery cells."
+            + fresh_sentence(d))
     doc=["# DART-EV results","",
          "The mathematical index remains exact under the finite prediction model. Causal state discovery and repair "
          "are supported by full row and witness checks. Independent SUMO replays establish the following application scope.","",

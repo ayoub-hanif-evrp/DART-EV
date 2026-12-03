@@ -43,6 +43,19 @@ python scripts/build_release_manifest.py
 
 Timings are in-process medians over three repeats with rotated method order; every exact method's thresholds and one witness per part are cross-checked inside the run, and any disagreement raises instead of being recorded. After regenerating deposited artifacts (figures, tables, manuscript values), refresh the deposit checksums with `scripts/build_release_manifest.py` and re-run `python scripts/verify_final_release.py`.
 
+The completion amendment (`configs/decisive_amendment_01.json`, frozen before execution) adds a fresh-process replication, extension cells, a comparator harness, a bounded SUMO diagnostic and the PDF build:
+
+```sh
+python scripts/verify_comparators.py
+python -m dart_ev.realism.decisive_extensions
+python -m dart_ev.realism.decisive_fresh run
+python -m dart_ev.realism.decisive_fresh analyze
+python -m dart_ev.realism.menu_diagnostic
+tectonic paper/MANUSCRIPT.tex --outdir paper
+```
+
+The fresh-process workers checkpoint into the ignored `tmp/decisive_fresh` directory and assemble `results/source/decisive_fresh_rows.json`. The SUMO diagnostic (4 controls + 8 probes, seeds 289001–289007) needs `SUMO_HOME` set and keeps raw trees in `tmp/menu-diagnostic`. Tectonic is a single local binary; the manuscript is 7 pages under the provisional layout.
+
 Use a scratch checkout for full simulator reruns. Restore the training archive and the pinned `tmp/final-release/fitted.json` from the evidence ZIP. For a fresh simulator repeat, move the three committed files `release_forecasts.json`, `release_outcomes.json` and `release_traces.json.gz` from the scratch checkout's `results/source` into its ignored `tmp` directory. Start with no restored `tmp/final-release/physical` and call `python -m dart_ev.realism.release_study physical`. For new process timings, start with no restored `tmp/final-release/benchmark` and use the matched controls in that scratch checkout. These caches are restored for an audit of the deposited runs. The program verifies the sealed plan and refuses to mix case manifests or outcomes. New wall times, clocks and executable metadata belong in the scratch evidence.
 
 The computational interval uses sequence clusters, not process repeats as independent traffic observations. The physical interval resamples whole matched demand draws. Data handling, assumptions and the known measurement boundaries are recorded in the protocol and provenance. [Frozen protocol](release_protocol.md) · [Data provenance](data_provenance.md) · [Archive restore](archives.md)

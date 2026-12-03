@@ -320,10 +320,18 @@ def analyze():
     horizons=read(SOURCE/"release_horizons.json")
     decisive_path=SOURCE/"decisive_summary.json"
     decisive=json.loads(decisive_path.read_text(encoding="utf-8")) if decisive_path.exists() else None
+    def _optional(name):
+        path=SOURCE/name
+        return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+    decisive_extra={"extensions":_optional("decisive_extensions.json"),
+                    "menu3":_optional("decisive_menu3.json"),
+                    "diagnostic":_optional("menu_diagnostic.json"),
+                    "comparator":_optional("comparator_verification.json")}
     return {"prior_effect":past,"prior_metrics":old_metrics,"fresh_metrics":cohorts,
             "performance":{key:v for key,v in bench.items() if key!="timings"},
             "cold_build":profiles,
             "verification":{"raw_readbacks":audit["count"],"prior_misses":audit["prior_reserve_failures"]},
             "thresholds":seal["evidence"]["index_attempts"],"horizons":horizons,
             "grid_checks":compare_grids(horizons),"menu":menu_comparison(seal["evidence"]),
-            "grids":read(SOURCE/"release_grid_routes.json"),"decisive":decisive},rows,physical,bench["timings"]
+            "grids":read(SOURCE/"release_grid_routes.json"),"decisive":decisive,
+            "decisive_extra":decisive_extra},rows,physical,bench["timings"]

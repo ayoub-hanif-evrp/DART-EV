@@ -14,8 +14,14 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "results/verification/release_manifest.json"
 EXTRA = [
     "configs/decisive_manifest.json",
+    "configs/decisive_amendment_01.json",
+    "results/source/comparator_verification.json",
+    "results/source/decisive_extensions.json",
+    "results/source/decisive_fresh_rows.json",
+    "results/source/decisive_menu3.json",
     "results/source/decisive_rows.json",
     "results/source/decisive_summary.json",
+    "results/source/menu_diagnostic.json",
 ]
 
 
