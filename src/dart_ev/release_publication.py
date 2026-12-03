@@ -5,7 +5,8 @@ import csv
 from pathlib import Path
 from statistics import median
 
-from dart_ev.incremental.schema import checksum, read, write
+from dart_ev.incremental.schema import read, write
+from dart_ev.release_integrity import files_equal, verify_manifest
 from dart_ev.realism.statistics import percentile
 from .release_analysis import PRIOR, SOURCE, VERIFICATION, analyze, raw_audit
 from .release_figures import render
@@ -437,10 +438,13 @@ def build(root):
 
 
 def reproduce():
+    # Canonical-byte verification (dart_ev.release_integrity): text payloads
+    # are LF-normalized before hashing, so a fresh LF checkout and a Windows
+    # working tree whose generators emitted CRLF verify identically.
     manifest=read(VERIFICATION/"release_manifest.json")
-    for name,expected in manifest["files"].items():
-        if checksum(Path(name))!=expected["sha256"] or Path(name).stat().st_size!=expected["bytes"]:
-            raise ValueError(f"package checksum mismatch: {name}")
+    errors=verify_manifest(Path("."),manifest)
+    if errors:
+        raise ValueError(f"package {errors[0]}")
     folder=Path("tmp/release-reproduction")
     build(folder)
     regen=[path for path in folder.rglob("*") if path.is_file()]
@@ -453,7 +457,7 @@ def reproduce():
             with Image.open(target) as expected,Image.open(path) as actual:
                 if expected.size!=actual.size or round(actual.info["dpi"][0])<300:
                     raise ValueError(f"render dimensions differ: {path.name}")
-        elif checksum(path)!=checksum(target):
+        elif not files_equal(path,target):
             raise ValueError(f"numerical or textual reproduction differs: {path.name}")
     print(f"Verified {len(manifest['files'])} deposit checksums and regenerated {len(regen)} publication artifacts")
 

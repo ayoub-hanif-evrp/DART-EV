@@ -1,17 +1,27 @@
 """Rebuild results/verification/release_manifest.json deposit checksums.
 
-Preserves the deposited file set, refreshes sha256/bytes for every entry,
-and adds the decisive-panel deposit files. Run after any publication build
-that changes deposited artifacts; scripts/verify_final_release.py then
-reconciles manuscript values against the refreshed inventory.
+Preserves the deposited file set, refreshes canonical sha256/bytes for
+every entry, and adds the decisive-panel deposit files.  Hashing is over
+canonical bytes (see dart_ev.release_integrity): UTF-8 text normalized to
+LF, binary payloads raw, so the manifest equals committed blob hashes on
+every platform.  The builder fails on missing expected files, on
+deposited-category files it does not cover, and never hashes the manifest
+itself.  Run after any publication build that changes deposited artifacts;
+scripts/verify_final_release.py then reconciles manuscript values against
+the refreshed inventory.
 """
 
-from hashlib import file_digest
 import json
 from pathlib import Path
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = ROOT / "results/verification/release_manifest.json"
+sys.path.insert(0, str(ROOT / "src"))
+
+from dart_ev.release_integrity import (  # noqa: E402
+    MANIFEST_NAME, POLICY, file_entry, unexpected_files)
+
+MANIFEST = ROOT / MANIFEST_NAME
 EXTRA = [
     "configs/decisive_manifest.json",
     "configs/decisive_amendment_01.json",
@@ -32,19 +42,29 @@ EXTRA = [
 ]
 
 
-def entry(path):
-    with path.open("rb") as stream:
-        return {"bytes": path.stat().st_size, "sha256": file_digest(stream, "sha256").hexdigest()}
+def build_entries(root, covered):
+    """Canonical manifest entries, raising on missing or uncovered files."""
+    if MANIFEST_NAME in covered:
+        raise ValueError("manifest must not hash itself")
+    missing = sorted(name for name in covered if not (root / name).is_file())
+    if missing:
+        raise ValueError(f"expected deposited files missing: {missing}")
+    uncovered = unexpected_files(root, covered)
+    if uncovered:
+        raise ValueError(
+            "deposited-category files not covered by the manifest "
+            f"(add deliberately to EXTRA): {uncovered}")
+    return {name: file_entry(root, name) for name in sorted(covered)}
 
 
 def main():
-    files = json.loads(MANIFEST.read_text(encoding="utf-8"))["files"]
-    names = sorted(set(files) | set(EXTRA))
-    refreshed = {name: entry(ROOT / name) for name in names}
-    MANIFEST.write_text(
-        json.dumps({"count": len(refreshed), "files": refreshed}, separators=(",", ":")) + "\n",
-        encoding="utf-8")
-    print(f"release manifest refreshed: {len(refreshed)} files")
+    previous = json.loads(MANIFEST.read_text(encoding="utf-8"))["files"]
+    covered = sorted(set(previous) | set(EXTRA))
+    refreshed = build_entries(ROOT, covered)
+    payload = {"policy": POLICY, "count": len(refreshed), "files": refreshed}
+    MANIFEST.write_bytes(
+        (json.dumps(payload, separators=(",", ":")) + "\n").encode("utf-8"))
+    print(f"release manifest refreshed: {len(refreshed)} files (canonical bytes)")
 
 
 if __name__ == "__main__":

@@ -3,6 +3,9 @@ on: [push, pull_request]
 jobs:
   exactness:
     strategy:
+      # Never cancel sibling platforms: a failure on one OS/Python must not
+      # hide the results of the others (review step 3).
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
         python: ['3.11', '3.12']

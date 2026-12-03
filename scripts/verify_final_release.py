@@ -1,15 +1,30 @@
-"""Independently reconcile the principal manuscript values and deposit inventory."""
+"""Independently reconcile the principal manuscript values and deposit inventory.
+
+Beyond checksum equality (canonical bytes, dart_ev.release_integrity), this
+verifier recomputes the manuscript values from per-case records, reconciles
+the corrected Wh decisive exports field by field against the immutable
+tick originals (dart_ev.realism.unit_audit), recomputes the part-3 menu
+statistics and the fresh-process Cartesian product from row payloads, and
+pins the reconciled counts (21 comparable cells = 15 positive / 6 zero,
+160 coverage cells, 5 misses in one group, 0 refreshed misses, 120 fresh
+workers with witness replays split executed / failed / not-applicable).
+"""
 
 from collections import Counter, defaultdict
 import csv
-from hashlib import file_digest
 import json
 from pathlib import Path
 from statistics import median
+import sys
 
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/"results/source"
+sys.path.insert(0,str(ROOT/"src"))
+
+from dart_ev.release_integrity import (check_fresh_product,load_manifest,
+                                       recompute_wh_part3,verify_manifest)
+from dart_ev.realism.unit_audit import verify_repository as verify_units
 
 
 def load(path):
@@ -84,6 +99,26 @@ def timings():
             "BenchmarkJobs":len(jobs)}
 
 
+def decisive():
+    unit=verify_units(SOURCE)
+    assert not unit["errors"],unit["errors"][:3]
+    errors,part3=recompute_wh_part3(load(SOURCE/"decisive_rows_wh.json"),
+                                    load(SOURCE/"decisive_summary_wh.json"))
+    assert not errors,errors
+    assert part3["counts"]=={"first_positive":15,"first_zero":6},part3["counts"]
+    assert part3["coverage_cells"]==160 and part3["menu_below_exact_cells"]==5
+    assert part3["miss_groups"]==["1499531393|restriction|static"],part3["miss_groups"]
+    assert part3["refreshed_misses"]==0
+    errors,fresh=check_fresh_product(load(SOURCE/"decisive_fresh_rows.json"))
+    assert not errors,errors
+    sealed=load(SOURCE/"decisive_summary.json")["part1_fresh_process"]
+    assert sealed["signature_mismatch_cells"]=={} and fresh["signature_mismatch_cells"]==0
+    assert sealed["witness_replays_ok"] is True and fresh["witness_replays"]["failed"]==0
+    assert abs(sealed["peak_rss_mib_max"]-fresh["peak_rss_mib_max"])<0.05
+    return {"fresh_workers":fresh["workers"],"witness_replays":fresh["witness_replays"],
+            "decisive_gap_wh":[part3["gap_first_wh"]["median"],part3["gap_first_wh"]["max"]]}
+
+
 def verify():
     previous=earlier()
     p,c=previous["old"],previous["historical_motion"]
@@ -98,13 +133,15 @@ def verify():
     assert len(list((fig/"main").glob("*.png")))==6 and len(list((fig/"supplementary").glob("*.png")))==3
     tabs=ROOT/"results/tables"
     assert len(list((tabs/"main").glob("*.md")))==4 and len(list((tabs/"supplementary").glob("*.md")))==3
-    files=load(ROOT/"results/verification/release_manifest.json")["files"]
-    for path,receipt in files.items():
-        with (ROOT/path).open("rb") as stream:
-            assert file_digest(stream,"sha256").hexdigest()==receipt["sha256"],path
-    print(json.dumps({"independent_manuscript_values":len(expected),"checksummed_files":len(files),
-                      "figures":9,"tables":7,"fixed_matched_routes":144,"new_selected_routes":expected["NewValid"],
-                      "timed_workers":expected["BenchmarkJobs"]},sort_keys=True))
+    manifest=load_manifest(ROOT)
+    errors=verify_manifest(ROOT,manifest)
+    assert not errors,errors[:3]
+    extra=decisive()
+    print(json.dumps({"independent_manuscript_values":len(expected),
+                      "checksummed_files":len(manifest["files"]),
+                      "figures":9,"tables":7,"fixed_matched_routes":144,
+                      "new_selected_routes":expected["NewValid"],
+                      "timed_workers":expected["BenchmarkJobs"]} | extra,sort_keys=True))
 
 
 if __name__=="__main__":

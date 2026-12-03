@@ -349,6 +349,22 @@ def _bootstrap_median(values, seed=20261203, resamples=2000):
     }
 
 
+def _write_summary(summary):
+    """Write the decisive summary without erasing amendment evidence.
+
+    The part1_fresh_process block is owned by decisive_fresh.analyze;
+    carrying it over keeps the rerun order (decisive analyze executed
+    after fresh analyze) from silently deleting deposited evidence.
+    Immutable inputs and derived outputs stay separate: this module owns
+    parts 1-3, decisive_fresh owns the fresh-process block.
+    """
+    if SUMMARY_PATH.exists():
+        previous = read(SUMMARY_PATH)
+        if "part1_fresh_process" in previous:
+            summary["part1_fresh_process"] = previous["part1_fresh_process"]
+    write(SUMMARY_PATH, summary)
+
+
 def analyze(rows=None):
     rows = rows or read(ROWS_PATH)
     part1 = rows["part1"]
@@ -433,7 +449,7 @@ def analyze(rows=None):
             "menu_below_exact_cells": menu_misses,
         },
     }
-    write(SUMMARY_PATH, summary)
+    _write_summary(summary)
     print(json.dumps(summary, indent=2))
     return summary
 

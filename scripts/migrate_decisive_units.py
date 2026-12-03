@@ -80,7 +80,7 @@ def main():
             source_file=original_name, source_sha256=sha256(source_path),
             note=NOTES.get(original_name))
         out_path = SOURCE / corrected_name
-        out_path.write_text(json.dumps(corrected, indent=1) + "\n", encoding="utf-8")
+        out_path.write_bytes((json.dumps(corrected, indent=1) + "\n").encode("utf-8"))
         files.append({"source": original_name, "source_sha256": sha256(source_path),
                       "corrected": corrected_name, "corrected_sha256": sha256(out_path),
                       "fields_converted": converter.converted})
@@ -131,7 +131,7 @@ def main():
         ],
     }
     out = ROOT / "results/verification/unit_correction.json"
-    out.write_text(json.dumps(receipt, indent=1) + "\n", encoding="utf-8")
+    out.write_bytes((json.dumps(receipt, indent=1) + "\n").encode("utf-8"))
     print("receipt:", out)
 
 
