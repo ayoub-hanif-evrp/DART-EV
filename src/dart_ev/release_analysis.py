@@ -13,6 +13,7 @@ from zipfile import ZipFile
 
 from dart_ev.incremental.independent_audit import _prefix, _trip_singles, verify_trace
 from dart_ev.incremental.units import require_energy_schema
+from dart_ev.release_integrity import file_entry
 from dart_ev.incremental.schema import checksum, digest, read, write
 from dart_ev.realism.release_study import SOURCE, WORK, inputs, locked, read_yaml, DESIGN
 from dart_ev.realism.statistics import confusion, errors, pair_bootstrap, paired_ratio, percentile
@@ -31,8 +32,10 @@ def csv_read(path):
 def prior_rows():
     provenance = read(PRIOR/"source_receipt.json")
     for name,item in provenance["files"].items():
-        here = PRIOR/name
-        if checksum(here)!=item["sha256"] or here.stat().st_size!=item["bytes"]:
+        # Receipts record canonical (LF) bytes; verify canonically so a
+        # CRLF working tree and a fresh LF checkout agree (review step 3).
+        entry = file_entry(PRIOR, name)
+        if entry["sha256"]!=item["sha256"] or entry["bytes"]!=item["bytes"]:
             raise ValueError(f"prior evidence checksum differs: {name}")
     cases = csv_read(PRIOR/"route_cases.csv")
     rows = []
