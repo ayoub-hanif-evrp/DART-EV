@@ -49,6 +49,12 @@ def _capture_keyed_paths(graph, source, menu):
     State keys stay stable across OnlineGraph revisions, so a menu captured
     on an earlier graph can be re-priced later; a missing or rewired arc
     makes that menu path infeasible under the new forecast.
+
+    HISTORICAL (review step 5): this timed-identity repricing is flawed -
+    a travel-time revision that lands the same physical movement on a
+    different time layer discards a still-legal physical route.  Retained
+    only to reproduce the archived part-3 deposit; the corrected
+    comparator is dart_ev.realism.menu_replay (configs/menu_protocol.yaml).
     """
     keyed = {}
     for site, paths in menu.items():

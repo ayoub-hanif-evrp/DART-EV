@@ -1,0 +1,32 @@
+# Physical route-menu comparator protocol (review step 5 freeze).
+# Frozen before the Step 6 confirmatory workload design; Step 6 locks
+# against this file. Changing any value requires a new schema version
+# and a transparent amendment, never a silent edit.
+schema: 1
+name: physical-route-menu comparator
+representation:
+  path: ordered physical movement sequence (footprint move_ids plus node sequence)
+  origin: origin start node and original departure layer
+  station: station ID with directed approach (site node) and terminal position
+  state_identity: timed (arc id, source key, target key) identities are never used for validity
+replay:
+  engine: dart_ev.realism.online.CostView.row under the pricing field
+  recomputed: entry times, legal turn/connector delays, clock snapping, event timing, recent-traffic cutoff, insertion delay
+  rerouting: none (same physical sequence from the original departure)
+  reject_reasons: [movement-unavailable, deadline, energy, terminal-mismatch, origin-mismatch]
+candidates:
+  kinds: [earliest-arrival with successive physical-move banning]
+  limits_per_site: [2, 3, 5, 10]
+  deduplication: identical node sequences, deterministic order
+  exact_solver_witnesses_are_candidates: false
+pricing:
+  method: exact fixed-sequence inverse fold (reverse_steps) over replayed signed samples
+  internal_unit: solver ticks
+  export_unit: Wh via dart_ev.incremental.units only
+accounting:
+  recorded: [actual menu size per site, generation ms, pricing ms, resource status]
+  primary_comparator: exact index and demand-driven backward (menus are secondary approximations)
+  denominators: battery cells per origin-phase group; SOC cells of one group are correlated, never independent failures
+historical:
+  superseded: decisive._capture_keyed_paths/_price_keyed_paths (timed-identity repricing)
+  old_results: retained only as labeled historical diagnostics (decisive part 3, corrected to Wh in step 2)

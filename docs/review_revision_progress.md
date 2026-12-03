@@ -197,3 +197,47 @@ The adversarial catalogue's extreme-legal-integers scenario exposed a real bug i
 ### Next
 
 Step 5 — Repair route-menu comparator and quantify modeled completeness fairly. STOPPED; awaiting researcher instruction.
+
+---
+
+## Step 5 — Repair route-menu comparator and quantify modeled completeness fairly (R3/R7, §6)
+
+- **Date:** 2026-12-03 (Africa/Casablanca)
+- **Status:** PASS
+- **Resulting commits (local, not pushed):** implementation commit (menu comparator, fixtures, diagnostic, protocol freeze, verifier/manifest wiring) plus this docs checkpoint. No frozen protocol file touched; `decisive.py` changed only by a docstring label (behavior unchanged).
+
+### Implemented
+
+- **Corrected comparator** `src/dart_ev/realism/menu_replay.py`: menus are ordered physical movement sequences (footprint move IDs + node sequence, origin start node, station ID); pricing replays the same physical sequence from the original departure through `CostView.row` under the pricing field — entry times, turn/connector delays, clock snapping, event timing, recent cutoff and insertion are recomputed by the same machinery that builds the graph, never rerouted. Rejection only for modeled causes (`movement-unavailable`, `deadline`, `energy`, representation guards). Pricing is the exact fixed-sequence inverse fold in ticks (Wh only at export). Candidates are earliest-arrival paths diversified by physical-move banning at 2/3/5/10 per site with deterministic dedup; exact-solver witnesses are not candidates; menu size and generation/pricing costs are recorded. The flawed keyed functions in `decisive.py` are labeled HISTORICAL in place and retained solely to reproduce the archived deposit.
+- **Protocol frozen** before the diagnostic: `configs/menu_protocol.yaml` (schema 1) + `docs/menu_protocol.md`. Step 6 locks against it.
+- **Regression fixtures** `tests/test_menu_replay.py` (9 tests): same-grid replay == expanded-witness pricing; travel-time revision that rewires timed identities (old rule discards ≥1 legal path) leaves routes legal and exactly repriced; true closure, deadline crossing and station removal each reject with the correct reason and step; menu limits monotone, deduplicated, never undercutting exact; empty menu is not an error; saturation/tie folds; terminal-mismatch and capture guards.
+
+### Development diagnostic on the archived case (`scripts/menu_repricing_diagnostic.py` → `results/verification/menu_repricing.json`)
+
+Reconstruction of the single archived miss group (origin `1499531393`, restriction, static menu) **validates exactly against the deposit**: exact thresholds, flawed keyed menu thresholds and coverage all reproduce (3/3). Findings, with explicit denominators (1 origin × 1 forecast revision × 5 battery cells at 1,608–5,360 Wh — correlated cells, not independent failures):
+
+- Exact thresholds under restriction: rank 1 = 1,498.4 Wh; **rank 2 does not exist** for this origin (one reachable site), reported as null, not zero.
+- Old keyed static menu priced **nothing** (empty price set): 5/5 battery cells missed — the entire archived effect for this group.
+- Corrected static replay prices site 0 at exactly 1,498.4 Wh: **gap 0.0 Wh (0.0% of the 26,800 Wh capacity), 0/5 misses, no rejections**. The archived miss **does not survive** correct physical repricing.
+- Refreshed menus find a single physical corridor (menu size 1 at every limit 2/3/5/10) priced 1,517.4 Wh — gap 19.0 Wh, independently matching Step 2's reconciled refreshed target (15,174 ticks); replay pricing equals expanded-graph pricing on the restricted graph. Costs: capture 34.6 ms, corrected pricing 0.44 ms, refreshed generation ≈28 ms per limit, pricing ≈0.1 ms.
+- Interpretation kept honest: the static menu's zero gap is because its pre-restriction earliest paths happened to contain the optimal physical route here; the refreshed earliest menu sits 19.0 Wh above exact. Both are far below the 51 Wh typical fresh prediction error, so no physical saving is inferred. The old 5/160 figure remains visible only as a labeled historical artifact of the flawed method.
+
+### Evidence
+
+| Command | Result |
+|---|---|
+| `python -m pytest tests -q` | **87 passed** (78 + 9 menu fixtures) |
+| `python scripts/menu_repricing_diagnostic.py` | validation 3/3 vs deposit; misses old 5 → corrected 0; replay==graph pricing |
+| `.venv\Scripts\dart-ev.exe reproduce` | Verified 68 deposit checksums, 22 artifacts regenerated |
+| `python scripts/verify_final_release.py` | PASS — incl. `menu_miss_cells {old 5, corrected 0, refreshed 0}`, `menu_corrected_gap_wh: 0` |
+| `python scripts/verify_unit_correction.py` | PASS |
+
+### Limitations
+
+- The diagnostic is one origin/forecast group by design (the only group with archived misses); panel-wide corrected menu completeness is Step 6/7 confirmatory work under the frozen protocol, not claimed here.
+- Refreshed-menu generation on this network yields one physical corridor to the reachable site; larger menus cannot be evaluated where the network offers no alternatives — recorded as menu size, not hidden.
+- The manuscript still cites the old menu numbers (frozen; flagged since Step 2).
+
+### Next
+
+Step 6 — Implement equivalent query services and freeze a decisive benchmark protocol. STOPPED; awaiting researcher instruction.

@@ -1,0 +1,313 @@
+{
+ "kind": "development diagnostic (not confirmatory): archived static-menu miss under correct physical repricing",
+ "case": {
+  "origin": "1499531393",
+  "phase": "restriction",
+  "menu": "static",
+  "condition": "normal",
+  "issue_s": 900,
+  "budget_s": 300,
+  "step_s": 5,
+  "ticks_per_wh": 10,
+  "capacity_wh": 26800
+ },
+ "validation_against_deposit": {
+  "exact_thresholds_match": true,
+  "old_menu_thresholds_match": true,
+  "old_coverage_match": true
+ },
+ "denominators": {
+  "battery_cells": 5,
+  "independent_groups": 1,
+  "note": "one origin x one forecast revision; battery cells are correlated and are not independent failures"
+ },
+ "exact_thresholds_wh": {
+  "0": 1498.4
+ },
+ "old_keyed_static": {
+  "priced_ticks": {},
+  "priced_wh": {},
+  "gap_first": null,
+  "gap_second": null,
+  "coverage": [
+   {
+    "battery_ticks": 16080,
+    "battery_wh": 1608,
+    "exact_sites": 1,
+    "menu_sites": 0
+   },
+   {
+    "battery_ticks": 21440,
+    "battery_wh": 2144,
+    "exact_sites": 1,
+    "menu_sites": 0
+   },
+   {
+    "battery_ticks": 26800,
+    "battery_wh": 2680,
+    "exact_sites": 1,
+    "menu_sites": 0
+   },
+   {
+    "battery_ticks": 40200,
+    "battery_wh": 4020,
+    "exact_sites": 1,
+    "menu_sites": 0
+   },
+   {
+    "battery_ticks": 53600,
+    "battery_wh": 5360,
+    "exact_sites": 1,
+    "menu_sites": 0
+   }
+  ]
+ },
+ "corrected_static": {
+  "priced_ticks": {
+   "0": 14984
+  },
+  "priced_wh": {
+   "0": 1498.4
+  },
+  "gap_first": {
+   "ticks": 0,
+   "wh": 0,
+   "pct_capacity": 0.0
+  },
+  "gap_second": null,
+  "coverage": [
+   {
+    "battery_ticks": 16080,
+    "battery_wh": 1608,
+    "exact_sites": 1,
+    "menu_sites": 1
+   },
+   {
+    "battery_ticks": 21440,
+    "battery_wh": 2144,
+    "exact_sites": 1,
+    "menu_sites": 1
+   },
+   {
+    "battery_ticks": 26800,
+    "battery_wh": 2680,
+    "exact_sites": 1,
+    "menu_sites": 1
+   },
+   {
+    "battery_ticks": 40200,
+    "battery_wh": 4020,
+    "exact_sites": 1,
+    "menu_sites": 1
+   },
+   {
+    "battery_ticks": 53600,
+    "battery_wh": 5360,
+    "exact_sites": 1,
+    "menu_sites": 1
+   }
+  ],
+  "replay_rejections": []
+ },
+ "refreshed": {
+  "2": {
+   "priced_ticks": {
+    "0": 15174
+   },
+   "gap_first": {
+    "ticks": 190,
+    "wh": 19
+   },
+   "gap_second": null,
+   "menu_size": {
+    "0": 1
+   },
+   "generation_ms": 28.876,
+   "pricing_ms": 0.13,
+   "coverage": [
+    {
+     "battery_ticks": 16080,
+     "battery_wh": 1608,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_ticks": 21440,
+     "battery_wh": 2144,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_ticks": 26800,
+     "battery_wh": 2680,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_ticks": 40200,
+     "battery_wh": 4020,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_ticks": 53600,
+     "battery_wh": 5360,
+     "exact_sites": 1,
+     "menu_sites": 1
+    }
+   ]
+  },
+  "3": {
+   "priced_ticks": {
+    "0": 15174
+   },
+   "gap_first": {
+    "ticks": 190,
+    "wh": 19
+   },
+   "gap_second": null,
+   "menu_size": {
+    "0": 1
+   },
+   "generation_ms": 28.419,
+   "pricing_ms": 0.096,
+   "coverage": [
+    {
+     "battery_ticks": 16080,
+     "battery_wh": 1608,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_ticks": 21440,
+     "battery_wh": 2144,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_ticks": 26800,
+     "battery_wh": 2680,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_ticks": 40200,
+     "battery_wh": 4020,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_ticks": 53600,
+     "battery_wh": 5360,
+     "exact_sites": 1,
+     "menu_sites": 1
+    }
+   ]
+  },
+  "5": {
+   "priced_ticks": {
+    "0": 15174
+   },
+   "gap_first": {
+    "ticks": 190,
+    "wh": 19
+   },
+   "gap_second": null,
+   "menu_size": {
+    "0": 1
+   },
+   "generation_ms": 28.079,
+   "pricing_ms": 0.091,
+   "coverage": [
+    {
+     "battery_ticks": 16080,
+     "battery_wh": 1608,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_ticks": 21440,
+     "battery_wh": 2144,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_ticks": 26800,
+     "battery_wh": 2680,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_ticks": 40200,
+     "battery_wh": 4020,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_ticks": 53600,
+     "battery_wh": 5360,
+     "exact_sites": 1,
+     "menu_sites": 1
+    }
+   ]
+  },
+  "10": {
+   "priced_ticks": {
+    "0": 15174
+   },
+   "gap_first": {
+    "ticks": 190,
+    "wh": 19
+   },
+   "gap_second": null,
+   "menu_size": {
+    "0": 1
+   },
+   "generation_ms": 28.551,
+   "pricing_ms": 0.089,
+   "coverage": [
+    {
+     "battery_ticks": 16080,
+     "battery_wh": 1608,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_ticks": 21440,
+     "battery_wh": 2144,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_ticks": 26800,
+     "battery_wh": 2680,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_ticks": 40200,
+     "battery_wh": 4020,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_ticks": 53600,
+     "battery_wh": 5360,
+     "exact_sites": 1,
+     "menu_sites": 1
+    }
+   ]
+  }
+ },
+ "refreshed_replay_vs_graph_pricing_match": true,
+ "miss_cells_of_5": {
+  "old_keyed": 5,
+  "corrected_static": 0,
+  "refreshed_2": 0,
+  "refreshed_10": 0
+ },
+ "menu_capture_ms": 31.565,
+ "corrected_pricing_ms": 0.358,
+ "verdict": "the archived miss does not survive correct physical repricing",
+ "panel_context_historical": "decisive part 3 (flawed keyed method, Wh-corrected in step 2): 21 comparable first-gap cells (15 positive, 6 zero), median 4.6 Wh, max 26.8 Wh; 5/160 battery cells from this single group; corrected gaps are far below the 51 Wh typical fresh prediction error, so no physical saving is inferred"
+}

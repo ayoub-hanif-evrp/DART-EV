@@ -131,6 +131,15 @@ def correctness():
             "stress_threshold_checks":abstract["threshold_checks"]}
 
 
+def menu_diagnostic():
+    receipt=load(ROOT/"results/verification/menu_repricing.json")
+    assert all(receipt["validation_against_deposit"].values())
+    assert receipt["refreshed_replay_vs_graph_pricing_match"] is True
+    assert receipt["denominators"]["battery_cells"]==5
+    return {"menu_miss_cells":receipt["miss_cells_of_5"],
+            "menu_corrected_gap_wh":receipt["corrected_static"]["gap_first"]["wh"]}
+
+
 def verify():
     previous=earlier()
     p,c=previous["old"],previous["historical_motion"]
@@ -148,7 +157,7 @@ def verify():
     manifest=load_manifest(ROOT)
     errors=verify_manifest(ROOT,manifest)
     assert not errors,errors[:3]
-    extra=decisive() | correctness()
+    extra=decisive() | correctness() | menu_diagnostic()
     print(json.dumps({"independent_manuscript_values":len(expected),
                       "checksummed_files":len(manifest["files"]),
                       "figures":9,"tables":7,"fixed_matched_routes":144,
