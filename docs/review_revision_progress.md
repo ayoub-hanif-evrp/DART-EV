@@ -114,3 +114,47 @@ Local commit on `main` (this checkpoint); **not pushed** (public CI green remain
 ### Next
 
 Step 3 — Reproducibility and public CI repair. STOPPED; awaiting researcher instruction.
+
+---
+
+## Step 3 — Reproducibility and public CI repair (R2/R6)
+
+- **Date:** 2026-12-03 (Africa/Casablanca)
+- **Status:** PASS (public CI green explicitly pending a researcher-authorized push; see Limitations)
+- **Resulting commits (local, not pushed):** `8e78542` (canonical integrity, portable fresh workers, CI matrix), `75fb5b6` (canonical prior-evidence receipt check), plus this docs checkpoint. No frozen protocol file touched (`configs/release.lock.json` inputs unchanged; no `configs/` change).
+
+### Root cause of the public CI failure (byte-proven, not assumed)
+
+The Step 1 suspicion is confirmed with git plumbing. `git ls-files --eol` at the step-2 tree: `i/lf w/crlf attr/text eol=lf` for the deposited JSON. Committed blobs are pure LF (`results/source/comparator_verification.json`: blob 305 B, SHA-256 `25fbab49…`, 0 CRLF), while the Windows working tree held CRLF bytes (320 B, `6447cf52…`, 15 CRLF) rewritten after checkout by Python `write_text` generators (`decisive_fresh` run/analyze, the unit-migration script). `scripts/build_release_manifest.py` hashed raw working-tree bytes, so the manifest stored the Windows CRLF hash (`6447cf52…` = the disk hash). A fresh Ubuntu checkout materializes LF blob bytes, so `release_publication.reproduce()` raised `ValueError: package checksum mismatch: results/source/comparator_verification.json` — the exact run-47214365819 failure. Locally on Windows the same command passed only because disk bytes happened to match the CRLF-hashed manifest. Not a stale manifest (it had just been refreshed in Step 2, over the same CRLF bytes) and not a content change: LF-normalized disk bytes equal the committed blob for every deposited text file probed. `.gitattributes` already pinned `eol=lf`; generators defeated it after checkout, and this machine additionally has `core.autocrlf=true`.
+
+### Implemented
+
+- **Canonical byte policy** `src/dart_ev/release_integrity.py`: text payloads (`.json/.md/.tex/.csv/.bib/.txt/.yaml/.yml`) are UTF-8-decoded and LF-normalized before SHA-256; binary payloads (PNG/PDF/gzip) hashed raw; `bytes` = canonical byte count. One implementation shared by the manifest builder, `release_publication.reproduce` (regenerated-vs-deposited comparison is canonical too) and `scripts/verify_final_release.py`. The prior-evidence receipt check in `release_analysis.prior_rows` is canonical as well (its receipts record LF bytes — proven by the passing LF clone). The two raw `checksum` uses guarding machine-local SUMO archive manifests were deliberately left raw.
+- **Manifest builder hardened**: verifies every expected file exists, rejects deposited-category files it does not cover (scan over `results/source/**`, figures, tables, verification JSON), never hashes itself, writes LF. Working tree normalized to canonical LF bytes (9 files; all byte-identical to their committed blobs afterwards — no content change). Manifest refreshed: 66 files, canonical hashes (e.g. comparator_verification now `25fbab49…`, the blob hash).
+- **Verifier strengthened** (`scripts/verify_final_release.py`): canonical manifest verification plus independent recomputation — manuscript values (22, as before), the tick→Wh unit audit over all corrected exports, part-3 Wh statistics recomputed from corrected rows (pins 21 cells = 15 positive / 6 zero, 160 coverage cells, 5 misses in `1499531393|restriction|static`, 0 refreshed misses), and the fresh-process product (120 workers = 8×5×3 unique keys, signature mismatches recounted, peak RSS recounted). Witness replays are now reported in three disjoint classes — **executed_ok 420, failed 0, not_applicable 60** (of 480 rows); the old summary boolean counted nulls as passing, and the verifier no longer does.
+- **`decisive_fresh.py` portability**: peak RSS is platform-dispatched (Windows peak working set via `GetProcessMemoryInfo`; POSIX `ru_maxrss`, KiB on Linux / bytes on macOS; MiB, process-lifetime peak, null only if the counter is unavailable) — previously it called `ctypes.windll` unconditionally and would crash on Linux. Every checkpoint now carries the SHA-256 of the sealed protocol files; resume reuses only checkpoints whose (sequence, repeat, method, protocol hash) verify, stale ones are recomputed and reported; assembly requires the exact Cartesian product and aborts on stale/extra scratch files; worker failures and timeouts (600 s cap; deposited maximum worker wall ≈ 1 s) abort with an explicit job list and assemble nothing. `_analyze` reports witness counts in the three classes. All its writers emit LF.
+- **Rerun-order safety**: `decisive.analyze` writes its summary through `_write_summary`, which carries over the `part1_fresh_process` block owned by `decisive_fresh.analyze` — running the original analysis after the fresh analysis no longer erases amendment evidence. Migration-script writers emit LF bytes.
+- **CI matrix**: `.github/workflows/verify.yml` gains `fail-fast: false` (matrix was already Ubuntu/Windows × Python 3.11/3.12 with identical commands; the baseline cancellation-by-fail-fast can no longer hide sibling results).
+- **Docs**: `docs/reproducibility.md` documents the integrity policy, the root cause, what compact regeneration is and is not (no SUMO rerun, no manuscript build required), the fresh-worker identity/resume rules, and the licensing state (no license chosen; MIT/BSD-3-Clause/Apache-2.0 recorded as suggestions only; **release decision required** — none applied).
+
+### Evidence (all local, this machine)
+
+| Command | Result |
+|---|---|
+| `python -m pytest tests -q` | **64 passed** (54 + 10 new `tests/test_release_integrity.py`: canonicalization incl. binary-raw, CRLF/LF digest equality, tamper/missing/self-hash rejection, builder missing/uncovered/self-hash rejection, fresh-product duplicate/gap/failed-replay rejection, null-separate witness counts, factor-of-ten tamper rejection in Wh recomputation, rerun-order preservation, stale-checkpoint rejection, portable RSS > 0) |
+| `.venv\Scripts\dart-ev.exe demo` | PASS |
+| `.venv\Scripts\dart-ev.exe reproduce` | Verified 66 deposit checksums, 22 artifacts regenerated |
+| `python scripts/verify_final_release.py` | PASS — 66 files, 22 values, 144 routes, 120 fresh workers, witness 420/0/60, gaps [4.6, 26.8] Wh |
+| `python scripts/verify_unit_correction.py` | PASS — zero errors |
+| Fresh clone at `75fb5b6` (`%TEMP%\dart-ev-fresh-clone`, LF checkout) | pytest 64, reproduce 66, verify, unit audit — all PASS |
+| CRLF-stressed copy (55 deposited text files rewritten CRLF) | reproduce + verify + unit audit — all PASS (the byte state that failed under raw-byte hashing) |
+
+### Limitations
+
+- **Public CI is not green and is not claimed**: the matrix fix is committed locally; no push was authorized. To obtain the public verdict, push the step-2/3 commits (`git push origin main`, carrying `99192f3`, `8e78542`, `75fb5b6` and this checkpoint) and read the actual run. Step 10's gate still requires that green run.
+- Python 3.11 and Linux were not executable on this machine (Python 3.12.10/Windows only); the POSIX RSS branch and 3.11 are covered by the matrix but only locally reviewed, not locally run. The old evidence manifest remains intact in git history (`f28118d`/`5da85f9`); the refreshed manifest supersedes it going forward.
+- `dart-ev reproduce` remains a compact regeneration, not an experiment rerun; SUMO-dependent paths were untouched this step.
+
+### Next
+
+Step 4 — Strengthen exactness and online-update robustness. STOPPED; awaiting researcher instruction.
