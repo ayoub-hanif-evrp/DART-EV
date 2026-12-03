@@ -12,6 +12,7 @@ from statistics import median
 from zipfile import ZipFile
 
 from dart_ev.incremental.independent_audit import _prefix, _trip_singles, verify_trace
+from dart_ev.incremental.units import require_energy_schema
 from dart_ev.incremental.schema import checksum, digest, read, write
 from dart_ev.realism.release_study import SOURCE, WORK, inputs, locked, read_yaml, DESIGN
 from dart_ev.realism.statistics import confusion, errors, pair_bootstrap, paired_ratio, percentile
@@ -318,15 +319,27 @@ def analyze():
                      for key in ("total_ms","expansion_ms","compile_ms","labels_ms","peak_mib")}
               for name in ("previous","online")}
     horizons=read(SOURCE/"release_horizons.json")
-    decisive_path=SOURCE/"decisive_summary.json"
-    decisive=json.loads(decisive_path.read_text(encoding="utf-8")) if decisive_path.exists() else None
-    def _optional(name):
+    def _corrected(name):
+        # Corrected Wh exports only; the tick-labeled originals are immutable
+        # history (unit_correction receipt). Fail fast on unit metadata.
         path=SOURCE/name
-        return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-    decisive_extra={"extensions":_optional("decisive_extensions.json"),
-                    "menu3":_optional("decisive_menu3.json"),
-                    "diagnostic":_optional("menu_diagnostic.json"),
-                    "comparator":_optional("comparator_verification.json")}
+        if not path.exists():
+            return None
+        data=json.loads(path.read_text(encoding="utf-8"))
+        require_energy_schema(data.get("units"), ticks_per_wh=10)
+        return data
+    decisive=_corrected("decisive_summary_wh.json")
+    if decisive is not None:
+        rows_wh=_corrected("decisive_rows_wh.json")
+        part3=rows_wh["part3"]
+        gaps=[r["gap_first_wh"] for r in part3 if r["gap_first_wh"] is not None]
+        decisive["counts"]={"first_positive":sum(1 for g in gaps if g>0),
+                            "first_zero":sum(1 for g in gaps if g==0)}
+    decisive_extra={"extensions":_corrected("decisive_extensions_wh.json"),
+                    "menu3":_corrected("decisive_menu3_wh.json"),
+                    "diagnostic":_corrected("menu_diagnostic_wh.json"),
+                    "comparator":(json.loads((SOURCE/"comparator_verification.json").read_text(encoding="utf-8"))
+                                  if (SOURCE/"comparator_verification.json").exists() else None)}
     return {"prior_effect":past,"prior_metrics":old_metrics,"fresh_metrics":cohorts,
             "performance":{key:v for key,v in bench.items() if key!="timings"},
             "cold_build":profiles,

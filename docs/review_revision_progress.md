@@ -67,3 +67,50 @@ Matched 144 routes: arrival MAE 248.5 → 30 s, margin 815 → 51.6 Wh, joint 80
 ### Next
 
 Step 2 — Fix energy units and independently reconcile historical claims. STOPPED; awaiting researcher instruction.
+
+---
+
+## Step 2 — Fix energy units and independently reconcile historical claims (R1)
+
+- **Date:** 2026-12-03 (Africa/Casablanca)
+- **Status:** PASS
+- **Flag:** no frozen protocol file rewritten. `configs/release.lock.json` (38 files) untouched — verified: `git status` shows no change under `configs/` and no change to the locked modules; the legacy unit-prefixed integer fields in frozen schema/APIs remain a documented integer-abstract API.
+
+### Implemented
+
+- **Boundary helper** `src/dart_ev/incremental/units.py` (schema 1): `ticks_to_wh`, `wh_to_ticks` (raises when a Wh value is not representable on the tick grid), `soc_fraction` (validated), `require_threshold_wh`, `energy_schema`, `require_energy_schema` (fail-fast on missing/unitless metadata).
+- **Migration** `scripts/migrate_decisive_units.py` (run once; originals immutable): **883 fields converted** (decisive_rows 301, decisive_summary 4, decisive_extensions 296, decisive_menu3 279, decisive_fresh_rows 0, menu_diagnostic 3) into `results/source/*_wh.json` (6 corrected exports, each stamped `{"schema": 1, "energy": "Wh", "solver_ticks_per_wh": 10, "capacity_wh": 26800, "reserve_wh": 1340}`), receipt `results/verification/unit_correction.json` (scale 10; capacity 268,000 ticks = 26,800 Wh; reserve 13,400 = 1,340 Wh; before/after headline statistics; per-file conversion counts; explicit not-converted list; raw checks unavailable locally). Row digests are opaque hashes and are untouched; previously physical datasets (SUMO cohorts, e.g. `release_forecasts.json`) were deliberately **not** rescaled.
+- **Independent audit** `src/dart_ev/realism/unit_audit.py` + `scripts/verify_unit_correction.py`: own field specification, structural pair comparison (recursive, only declared energy fields may differ, each exactly original/10), and full statistic recomputation from the original row payloads. **PASS, zero errors.**
+- **Publication rewiring**: `release_analysis.analyze()` loads only the corrected `*_wh.json` exports, validates the units schema on load (fail-fast), and attaches recomputed gap counts (15 positive / 6 zero). Formatting fixed: menu gaps now print at 0.1 Wh precision (`:.1f`, macros `DecisiveMenuGap`/`DecisiveMenuMax` with `places=1`) and the note states "21 comparable cells, 15 positive and 6 zero" (was "21 positive"). Deposit manifest extended with the 6 corrected exports + receipt (66 checksummed files).
+- **Code/comment discipline**: `menu_diagnostic.py` now derives SOC from the real grid capacity instead of the hard-coded `16080/268000` and exports physical Wh with a units block (no SUMO rerun; the deposited output was migrated, and its SOC fraction 0.06 was already correct). Ticks-boundary notes added to `decisive.py` / `decisive_extensions.py`; `docs/model_contract.md` now distinguishes the three layers (schema-1 abstract integer units; geographic 0.1 Wh solver ticks; Wh only at the export boundary) and the tested 1/2/5 s grids; `docs/unit_correction.md` documents the correction of record.
+
+### Corrected deployed statistics (independently recomputed from the deposited originals)
+
+21 comparable first-site cells: **15 positive, 6 zero**; median first gap 46 ticks = **4.6 Wh**, maximum 268 ticks = **26.8 Wh**; second-site gap 456 ticks = **45.6 Wh** (4 cells); 160 coverage cells; 5 static misses, all in the single group `1499531393|restriction|static`; 0 refreshed misses; SUMO diagnostic exact-route threshold 14,984 ticks = **1,498.4 Wh**. Every user-facing artifact now agrees: `\DecisiveMenuGap` = 4.6, `\DecisiveMenuMax` = 26.8, T03 note and RESULTS.md print "median of 4.6 Wh (largest 26.8 Wh; 21 comparable cells, 15 positive and 6 zero)".
+
+### Commands and tests
+
+| Command | Result |
+|---|---|
+| `python scripts/migrate_decisive_units.py` | 883 fields converted; receipt written; originals untouched |
+| `python scripts/verify_unit_correction.py` | PASS — zero errors (structure + recomputed statistics) |
+| `python -m pytest tests -q` | 54 passed (41 baseline + 13 new in `tests/test_energy_units.py`: scale round-trips at 1/10/100, fractional Wh, `None` passthrough, unrepresentable-Wh failure, SOC validation failures, threshold/schema metadata rejection, audit recomputation incl. the 15/6 split and factor-of-ten tamper rejection) |
+| `python -m dart_ev.release_publication build` | OK (known harmless matplotlib font warning) |
+| `python scripts/build_release_manifest.py` | 66 files in the deposit manifest |
+| `python scripts/verify_final_release.py` | PASS — 66 files, 22 manuscript values |
+| `python -m dart_ev.release_publication reproduce` | Verified 66 deposit checksums, 22 artifacts regenerated |
+
+Raw checks recorded as unavailable in the receipt (not recomputed this step): SUMO trace-energy magnitudes and a direct recomputation of base full-graph thresholds outside the decisive summary — deferred to Steps 3/8 evidence. If `menu_diagnostic.py` is ever rerun it now writes Wh directly; the migration + audit must be rerun before publication (recorded in `docs/unit_correction.md`).
+
+### Limitations
+
+- The sealed manuscript PDF still prints the old tenfold numbers; flagged here per campaign rules (manuscript frozen; regenerated `manuscript_values.*` make the PDF stale). No recompile performed.
+- The 0.1 Wh tick grid in frozen code is unchanged; only exported decision quantities cross the unit boundary.
+
+### Repository state
+
+Local commit on `main` (this checkpoint); **not pushed** (public CI green remains a researcher-authorized-push gate, Step 3/10). Working tree clean except the researcher's untracked `prompts/DART_EV_REVIEW_REVISION_PLAN.md` (left untouched).
+
+### Next
+
+Step 3 — Reproducibility and public CI repair. STOPPED; awaiting researcher instruction.

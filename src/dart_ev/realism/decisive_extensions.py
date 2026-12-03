@@ -5,6 +5,10 @@ k=1 cells, a 600 s horizon, hypothetical site-count cells (10/25/50) and a
 3-path menu sensitivity.  The frozen results in decisive_rows.json are
 never modified; outputs land in decisive_extensions.json and
 decisive_menu3.json.  Exact-method disagreement raises, as in part 2.
+
+Recorded quantities are internal 0.1 Wh solver ticks despite ``*_wh``
+names; physical Wh exports come only from the documented migration
+(scripts/migrate_decisive_units.py, dart_ev.incremental.units).
 """
 
 import argparse

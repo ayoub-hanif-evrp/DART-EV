@@ -11,6 +11,12 @@ All methods see the same fields, graph and query contracts.  Field and
 discovery work is shared infrastructure for the index methods and is
 recorded separately from solver service.  Held-out physical cohorts are not
 used: recent-observation inputs come from archived tuning-draw controls.
+
+Unit boundary (review step 2): quantities recorded by this module are in
+internal 0.1 Wh solver ticks despite their ``*_wh`` names; the deposited
+files are immutable originals.  Physical Wh exports are produced only by
+scripts/migrate_decisive_units.py through dart_ev.incremental.units and
+checked by dart_ev.realism.unit_audit.
 """
 
 import argparse

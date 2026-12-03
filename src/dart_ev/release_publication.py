@@ -152,8 +152,10 @@ def decisive_note(s):
             f"[{a['lo']:.2f}, {a['hi']:.2f}], so the budget rule was not retained. After one restriction repair, "
             f"answering eight origins took {rest[8]['index_total_ms']:.2f} ms of index queries against "
             f"{rest[8]['forward_total_ms']:.0f} ms for repeated on-demand search. A two-path menu overstated the "
-            f"first-site starting charge by a median of {p3['gap_first_wh']['median']:.0f} Wh (largest "
-            f"{p3['gap_first_wh']['max']:.0f} Wh, {p3['gap_first_wh']['n']} positive cells) and missed an exactly "
+            f"first-site starting charge by a median of {p3['gap_first_wh']['median']:.1f} Wh (largest "
+            f"{p3['gap_first_wh']['max']:.1f} Wh; {p3['gap_first_wh']['n']} comparable cells, "
+            f"{d.get('counts', {}).get('first_positive', '?')} positive and "
+            f"{d.get('counts', {}).get('first_zero', '?')} zero) and missed an exactly "
             f"reachable site in {p3['menu_below_exact_cells']} of {p3['coverage_cells']} battery cells."
             + fresh_note(s))
 
@@ -330,8 +332,8 @@ def tex_numbers(s,root,status):
                     DecisiveRepairLo=n(p1["repair_ratio_vs_fastest_other"]["lo"],2),
                     DecisiveRepairHi=n(p1["repair_ratio_vs_fastest_other"]["hi"],2),
                     DecisiveAdaptiveRatio=n(p1["adaptive_ratio_vs_fastest_other"]["median"],2),
-                    DecisiveMenuGap=n(p3["gap_first_wh"]["median"]),
-                    DecisiveMenuMax=n(p3["gap_first_wh"]["max"]),
+                    DecisiveMenuGap=n(p3["gap_first_wh"]["median"],1),
+                    DecisiveMenuMax=n(p3["gap_first_wh"]["max"],1),
                     DecisiveMenuMiss=p3["menu_below_exact_cells"],DecisiveMenuCells=p3["coverage_cells"])
         fresh=d.get("part1_fresh_process")
         if fresh:
@@ -387,7 +389,7 @@ def results_text(root,s,caption_rows,status,access):
             f"({a['median']:.2f} [{a['lo']:.2f}, {a['hi']:.2f}]) and was not retained. After one restriction repair, "
             f"eight origins were answered in {rest[8]['index_total_ms']:.2f} ms of queries versus "
             f"{rest[8]['forward_total_ms']:.0f} ms for repeated on-demand search. A two-path route menu overstated the "
-            f"first-site starting charge by a median of {p3['gap_first_wh']['median']:.0f} Wh and missed an exactly "
+            f"first-site starting charge by a median of {p3['gap_first_wh']['median']:.1f} Wh and missed an exactly "
             f"reachable site in {p3['menu_below_exact_cells']} of {p3['coverage_cells']} battery cells."
             + fresh_sentence(d))
     doc=["# DART-EV results","",

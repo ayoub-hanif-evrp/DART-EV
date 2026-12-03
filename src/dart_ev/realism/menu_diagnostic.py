@@ -14,6 +14,7 @@ import json
 from pathlib import Path
 
 from dart_ev.incremental.casablanca import _demand
+from dart_ev.incremental.units import energy_schema, soc_fraction, ticks_to_wh
 from dart_ev.incremental.schema import checksum, digest, read, write
 from dart_ev.realism import replay
 from dart_ev.realism.decisive import BUDGET, K, STEP
@@ -25,7 +26,8 @@ from dart_ev.realism.release_study import inputs, route_at
 ROOT = Path(__file__).resolve().parents[3]
 RAW = ROOT / "tmp/menu-diagnostic"
 ORIGIN, SITE = "1499531393", 0
-ISSUE, HORIZON, SOC_WH = 900, 300, 16080
+ISSUE, HORIZON, SOC_TICKS = 900, 300, 16080
+TICKS_PER_WH = 10  # configs/corrected_protocol.yaml: energy_ticks_per_wh
 SEEDS = (289001, 289003, 289005, 289007)
 
 
@@ -51,7 +53,9 @@ def _routes(inp, release):
                   for a in menu_arcs]
     return (route_at(topology, exact_edges, SITE, ORIGIN, "diag-exact"),
             route_at(topology, menu_edges, SITE, ORIGIN, "diag-menu"),
-            {"exact_threshold_wh": thresholds[SITE], "menu_threshold_wh": menu_value,
+            {"exact_threshold_wh": ticks_to_wh(thresholds[SITE], TICKS_PER_WH),
+             "menu_threshold_wh": ticks_to_wh(menu_value, TICKS_PER_WH),
+             "capacity_ticks": graph.grid.capacity_wh,
              "exact_edges": len(exact_edges), "menu_edges": len(menu_edges)})
 
 
@@ -60,6 +64,8 @@ def main():
     release, _, _, topology, _, replay_cfg = inp
     exact_route, menu_route, route_info = _routes(inp, release)
     print("routes", route_info, flush=True)
+    capacity_wh = ticks_to_wh(route_info.pop("capacity_ticks"), TICKS_PER_WH)
+    initial_soc = soc_fraction(ticks_to_wh(SOC_TICKS, TICKS_PER_WH), capacity_wh)
     geometry = read(ROOT / "datasets/casablanca_sumo/geometry.json")
     (RAW / "demand").mkdir(parents=True, exist_ok=True)
     jobs = []
@@ -87,7 +93,7 @@ def main():
             plans.append({"id": f"diag-{i}-{kind}", "draw": f"diag-{i}", "arm": "U1",
                           "condition": "normal", "route": route, "issue_s": ISSUE,
                           "deadline_s": ISSUE + HORIZON, "budget_s": HORIZON,
-                          "initial_soc": SOC_WH / 268000, "scope": "menu-diagnostic"})
+                          "initial_soc": initial_soc, "scope": "menu-diagnostic"})
     job_table = {(job["draw"], job["arm"]): job for job in jobs}
     outcomes = []
     for case in plans:
@@ -106,7 +112,10 @@ def main():
     write(ROOT / "results/source/menu_diagnostic.json", {
         "selection": "forecast information only; single static-menu miss case from decisive part 3",
         "origin": ORIGIN, "site": SITE, "issue_s": ISSUE, "deadline_s": ISSUE + HORIZON,
-        "initial_charge_wh": SOC_WH, "seeds": list(SEEDS), "routes": route_info,
+        "initial_charge_wh": ticks_to_wh(SOC_TICKS, TICKS_PER_WH),
+        "seeds": list(SEEDS), "routes": route_info,
+        "units": energy_schema(ticks_per_wh=TICKS_PER_WH, capacity_wh=capacity_wh,
+                               reserve_wh=1340, note="outcomes are SUMO physical Wh"),
         "outcomes": outcomes,
     })
     print("diagnostic complete")

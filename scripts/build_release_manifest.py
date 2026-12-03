@@ -21,6 +21,13 @@ EXTRA = [
     "results/source/decisive_menu3.json",
     "results/source/decisive_rows.json",
     "results/source/decisive_summary.json",
+    "results/source/decisive_rows_wh.json",
+    "results/source/decisive_summary_wh.json",
+    "results/source/decisive_extensions_wh.json",
+    "results/source/decisive_menu3_wh.json",
+    "results/source/menu_diagnostic_wh.json",
+    "results/source/decisive_fresh_rows_wh.json",
+    "results/verification/unit_correction.json",
     "results/source/menu_diagnostic.json",
 ]
 

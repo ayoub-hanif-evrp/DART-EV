@@ -1,0 +1,1305 @@
+{
+ "rows": [
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 2,
+     "menu_sites": 2
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 2,
+     "menu_sites": 2
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 2,
+     "menu_sites": 2
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 2,
+     "menu_sites": 2
+    }
+   ],
+   "exact_thresholds": {
+    "1": 1645.4,
+    "2": 1763.1
+   },
+   "gap_first_wh": 0,
+   "gap_second_wh": 45.6,
+   "menu": "static",
+   "menu_thresholds": {
+    "1": 1645.4,
+    "2": 1808.7
+   },
+   "origin": "-97560169",
+   "paths_per_site": 3,
+   "phase": "initial"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 2,
+     "menu_sites": 2
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 2,
+     "menu_sites": 2
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 2,
+     "menu_sites": 2
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 2,
+     "menu_sites": 2
+    }
+   ],
+   "exact_thresholds": {
+    "1": 1645.4,
+    "2": 1763.1
+   },
+   "gap_first_wh": 0,
+   "gap_second_wh": 45.6,
+   "menu": "refreshed",
+   "menu_thresholds": {
+    "1": 1645.4,
+    "2": 1808.7
+   },
+   "origin": "-97560169",
+   "paths_per_site": 3,
+   "phase": "initial"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 1,
+     "menu_sites": 1
+    }
+   ],
+   "exact_thresholds": {
+    "2": 1491.5
+   },
+   "gap_first_wh": 0,
+   "gap_second_wh": null,
+   "menu": "static",
+   "menu_thresholds": {
+    "2": 1491.5
+   },
+   "origin": "1499520521",
+   "paths_per_site": 3,
+   "phase": "initial"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 1,
+     "menu_sites": 1
+    }
+   ],
+   "exact_thresholds": {
+    "2": 1491.5
+   },
+   "gap_first_wh": 0,
+   "gap_second_wh": null,
+   "menu": "refreshed",
+   "menu_thresholds": {
+    "2": 1491.5
+   },
+   "origin": "1499520521",
+   "paths_per_site": 3,
+   "phase": "initial"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 1,
+     "menu_sites": 1
+    }
+   ],
+   "exact_thresholds": {
+    "0": 1664.2
+   },
+   "gap_first_wh": 26.8,
+   "gap_second_wh": null,
+   "menu": "static",
+   "menu_thresholds": {
+    "0": 1691
+   },
+   "origin": "1499520832",
+   "paths_per_site": 3,
+   "phase": "initial"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 1,
+     "menu_sites": 1
+    }
+   ],
+   "exact_thresholds": {
+    "0": 1664.2
+   },
+   "gap_first_wh": 26.8,
+   "gap_second_wh": null,
+   "menu": "refreshed",
+   "menu_thresholds": {
+    "0": 1691
+   },
+   "origin": "1499520832",
+   "paths_per_site": 3,
+   "phase": "initial"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 0,
+     "menu_sites": 0
+    }
+   ],
+   "exact_thresholds": {},
+   "gap_first_wh": null,
+   "gap_second_wh": null,
+   "menu": "static",
+   "menu_thresholds": {},
+   "origin": "1499525906",
+   "paths_per_site": 3,
+   "phase": "initial"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 0,
+     "menu_sites": 0
+    }
+   ],
+   "exact_thresholds": {},
+   "gap_first_wh": null,
+   "gap_second_wh": null,
+   "menu": "refreshed",
+   "menu_thresholds": {},
+   "origin": "1499525906",
+   "paths_per_site": 3,
+   "phase": "initial"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 1,
+     "menu_sites": 1
+    }
+   ],
+   "exact_thresholds": {
+    "0": 1468.3
+   },
+   "gap_first_wh": 0,
+   "gap_second_wh": null,
+   "menu": "static",
+   "menu_thresholds": {
+    "0": 1468.3
+   },
+   "origin": "1499531393",
+   "paths_per_site": 3,
+   "phase": "initial"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 1,
+     "menu_sites": 1
+    }
+   ],
+   "exact_thresholds": {
+    "0": 1468.3
+   },
+   "gap_first_wh": 0,
+   "gap_second_wh": null,
+   "menu": "refreshed",
+   "menu_thresholds": {
+    "0": 1468.3
+   },
+   "origin": "1499531393",
+   "paths_per_site": 3,
+   "phase": "initial"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 0,
+     "menu_sites": 0
+    }
+   ],
+   "exact_thresholds": {},
+   "gap_first_wh": null,
+   "gap_second_wh": null,
+   "menu": "static",
+   "menu_thresholds": {},
+   "origin": "1499532795",
+   "paths_per_site": 3,
+   "phase": "initial"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 0,
+     "menu_sites": 0
+    }
+   ],
+   "exact_thresholds": {},
+   "gap_first_wh": null,
+   "gap_second_wh": null,
+   "menu": "refreshed",
+   "menu_thresholds": {},
+   "origin": "1499532795",
+   "paths_per_site": 3,
+   "phase": "initial"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 1,
+     "menu_sites": 1
+    }
+   ],
+   "exact_thresholds": {
+    "2": 1591
+   },
+   "gap_first_wh": 4.6,
+   "gap_second_wh": null,
+   "menu": "static",
+   "menu_thresholds": {
+    "2": 1595.6
+   },
+   "origin": "1499544660",
+   "paths_per_site": 3,
+   "phase": "initial"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 1,
+     "menu_sites": 1
+    }
+   ],
+   "exact_thresholds": {
+    "2": 1591
+   },
+   "gap_first_wh": 4.6,
+   "gap_second_wh": null,
+   "menu": "refreshed",
+   "menu_thresholds": {
+    "2": 1595.6
+   },
+   "origin": "1499544660",
+   "paths_per_site": 3,
+   "phase": "initial"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 1,
+     "menu_sites": 1
+    }
+   ],
+   "exact_thresholds": {
+    "1": 1539.8
+   },
+   "gap_first_wh": 8.4,
+   "gap_second_wh": null,
+   "menu": "static",
+   "menu_thresholds": {
+    "1": 1548.2
+   },
+   "origin": "571078484",
+   "paths_per_site": 3,
+   "phase": "initial"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 1,
+     "menu_sites": 1
+    }
+   ],
+   "exact_thresholds": {
+    "1": 1539.8
+   },
+   "gap_first_wh": 8.4,
+   "gap_second_wh": null,
+   "menu": "refreshed",
+   "menu_thresholds": {
+    "1": 1548.2
+   },
+   "origin": "571078484",
+   "paths_per_site": 3,
+   "phase": "initial"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 2,
+     "menu_sites": 2
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 2,
+     "menu_sites": 2
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 2,
+     "menu_sites": 2
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 2,
+     "menu_sites": 2
+    }
+   ],
+   "exact_thresholds": {
+    "1": 1645.4,
+    "2": 1763.1
+   },
+   "gap_first_wh": 0,
+   "gap_second_wh": 45.6,
+   "menu": "static",
+   "menu_thresholds": {
+    "1": 1645.4,
+    "2": 1808.7
+   },
+   "origin": "-97560169",
+   "paths_per_site": 3,
+   "phase": "restriction"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 2,
+     "menu_sites": 2
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 2,
+     "menu_sites": 2
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 2,
+     "menu_sites": 2
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 2,
+     "menu_sites": 2
+    }
+   ],
+   "exact_thresholds": {
+    "1": 1645.4,
+    "2": 1763.1
+   },
+   "gap_first_wh": 0,
+   "gap_second_wh": 45.6,
+   "menu": "refreshed",
+   "menu_thresholds": {
+    "1": 1645.4,
+    "2": 1808.7
+   },
+   "origin": "-97560169",
+   "paths_per_site": 3,
+   "phase": "restriction"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 1,
+     "menu_sites": 1
+    }
+   ],
+   "exact_thresholds": {
+    "2": 1491.5
+   },
+   "gap_first_wh": 0,
+   "gap_second_wh": null,
+   "menu": "static",
+   "menu_thresholds": {
+    "2": 1491.5
+   },
+   "origin": "1499520521",
+   "paths_per_site": 3,
+   "phase": "restriction"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 1,
+     "menu_sites": 1
+    }
+   ],
+   "exact_thresholds": {
+    "2": 1491.5
+   },
+   "gap_first_wh": 0,
+   "gap_second_wh": null,
+   "menu": "refreshed",
+   "menu_thresholds": {
+    "2": 1491.5
+   },
+   "origin": "1499520521",
+   "paths_per_site": 3,
+   "phase": "restriction"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 0,
+     "menu_sites": 0
+    }
+   ],
+   "exact_thresholds": {},
+   "gap_first_wh": null,
+   "gap_second_wh": null,
+   "menu": "static",
+   "menu_thresholds": {},
+   "origin": "1499520832",
+   "paths_per_site": 3,
+   "phase": "restriction"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 0,
+     "menu_sites": 0
+    }
+   ],
+   "exact_thresholds": {},
+   "gap_first_wh": null,
+   "gap_second_wh": null,
+   "menu": "refreshed",
+   "menu_thresholds": {},
+   "origin": "1499520832",
+   "paths_per_site": 3,
+   "phase": "restriction"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 0,
+     "menu_sites": 0
+    }
+   ],
+   "exact_thresholds": {},
+   "gap_first_wh": null,
+   "gap_second_wh": null,
+   "menu": "static",
+   "menu_thresholds": {},
+   "origin": "1499525906",
+   "paths_per_site": 3,
+   "phase": "restriction"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 0,
+     "menu_sites": 0
+    }
+   ],
+   "exact_thresholds": {},
+   "gap_first_wh": null,
+   "gap_second_wh": null,
+   "menu": "refreshed",
+   "menu_thresholds": {},
+   "origin": "1499525906",
+   "paths_per_site": 3,
+   "phase": "restriction"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 1,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 1,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 1,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 1,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 1,
+     "menu_sites": 0
+    }
+   ],
+   "exact_thresholds": {
+    "0": 1498.4
+   },
+   "gap_first_wh": null,
+   "gap_second_wh": null,
+   "menu": "static",
+   "menu_thresholds": {},
+   "origin": "1499531393",
+   "paths_per_site": 3,
+   "phase": "restriction"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 1,
+     "menu_sites": 1
+    }
+   ],
+   "exact_thresholds": {
+    "0": 1498.4
+   },
+   "gap_first_wh": 19,
+   "gap_second_wh": null,
+   "menu": "refreshed",
+   "menu_thresholds": {
+    "0": 1517.4
+   },
+   "origin": "1499531393",
+   "paths_per_site": 3,
+   "phase": "restriction"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 0,
+     "menu_sites": 0
+    }
+   ],
+   "exact_thresholds": {},
+   "gap_first_wh": null,
+   "gap_second_wh": null,
+   "menu": "static",
+   "menu_thresholds": {},
+   "origin": "1499532795",
+   "paths_per_site": 3,
+   "phase": "restriction"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 0,
+     "menu_sites": 0
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 0,
+     "menu_sites": 0
+    }
+   ],
+   "exact_thresholds": {},
+   "gap_first_wh": null,
+   "gap_second_wh": null,
+   "menu": "refreshed",
+   "menu_thresholds": {},
+   "origin": "1499532795",
+   "paths_per_site": 3,
+   "phase": "restriction"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 1,
+     "menu_sites": 1
+    }
+   ],
+   "exact_thresholds": {
+    "2": 1591
+   },
+   "gap_first_wh": 4.6,
+   "gap_second_wh": null,
+   "menu": "static",
+   "menu_thresholds": {
+    "2": 1595.6
+   },
+   "origin": "1499544660",
+   "paths_per_site": 3,
+   "phase": "restriction"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 1,
+     "menu_sites": 1
+    }
+   ],
+   "exact_thresholds": {
+    "2": 1591
+   },
+   "gap_first_wh": 4.6,
+   "gap_second_wh": null,
+   "menu": "refreshed",
+   "menu_thresholds": {
+    "2": 1595.6
+   },
+   "origin": "1499544660",
+   "paths_per_site": 3,
+   "phase": "restriction"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 1,
+     "menu_sites": 1
+    }
+   ],
+   "exact_thresholds": {
+    "1": 1539.8
+   },
+   "gap_first_wh": 8.4,
+   "gap_second_wh": null,
+   "menu": "static",
+   "menu_thresholds": {
+    "1": 1548.2
+   },
+   "origin": "571078484",
+   "paths_per_site": 3,
+   "phase": "restriction"
+  },
+  {
+   "coverage": [
+    {
+     "battery_wh": 1608,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2144,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 2680,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 4020,
+     "exact_sites": 1,
+     "menu_sites": 1
+    },
+    {
+     "battery_wh": 5360,
+     "exact_sites": 1,
+     "menu_sites": 1
+    }
+   ],
+   "exact_thresholds": {
+    "1": 1539.8
+   },
+   "gap_first_wh": 8.4,
+   "gap_second_wh": null,
+   "menu": "refreshed",
+   "menu_thresholds": {
+    "1": 1548.2
+   },
+   "origin": "571078484",
+   "paths_per_site": 3,
+   "phase": "restriction"
+  }
+ ],
+ "summary": {
+  "coverage_cells": 160,
+  "gap_first_wh": {
+   "max": 26.8,
+   "median": 4.6,
+   "n": 21
+  },
+  "gap_second_wh": {
+   "max": 45.6,
+   "median": 45.6,
+   "n": 4
+  },
+  "menu_below_exact_cells": 5
+ },
+ "units": {
+  "schema_version": 1,
+  "energy_unit": "Wh",
+  "ticks_per_wh": 10,
+  "capacity_wh": 26800,
+  "reserve_wh": 1340,
+  "source_file": "decisive_menu3.json",
+  "source_sha256": "e8a864dfbe7dbbe7b84bc8e15ca7adb982114151ee272e1cede7cd55108c579e"
+ }
+}

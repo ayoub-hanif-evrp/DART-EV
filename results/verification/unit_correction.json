@@ -1,0 +1,108 @@
+{
+ "schema": 1,
+ "kind": "tick-to-Wh correction receipt (review finding R1)",
+ "date": "2026-12-03",
+ "ticks_per_wh": 10,
+ "capacity_ticks": 268000,
+ "capacity_wh": 26800,
+ "reserve_ticks": 13400,
+ "reserve_wh": 1340,
+ "method": "scripts/migrate_decisive_units.py via dart_ev.incremental.units.ticks_to_wh; originals immutable; independent check in dart_ev.realism.unit_audit",
+ "files": [
+  {
+   "source": "decisive_rows.json",
+   "source_sha256": "92b3a19c8c77b3b6a6dffe32c8a5731225dfa93994946e44275dd021b9c39842",
+   "corrected": "decisive_rows_wh.json",
+   "corrected_sha256": "9780004a00bf4f36a36ce52b250df9569222e1161591ee9950b54f67290502bb",
+   "fields_converted": 301
+  },
+  {
+   "source": "decisive_summary.json",
+   "source_sha256": "bc3d7442616f933769ebeda8da861b57ffb02aaf90a33105c172b584878dd193",
+   "corrected": "decisive_summary_wh.json",
+   "corrected_sha256": "c84d7bb38c16121f38d963653d6ef5a4d18dbe2a1acbe27fa37791fd9ef76d66",
+   "fields_converted": 4
+  },
+  {
+   "source": "decisive_extensions.json",
+   "source_sha256": "bb8619d0b06b1b2cde2085f10d3ce5c84468cde5dff91e4e4d06d5bb7efd45e1",
+   "corrected": "decisive_extensions_wh.json",
+   "corrected_sha256": "87eb1a43a3907ffa3f507c466a157cdc9a558b5d6eef5e00203b5ab609615b26",
+   "fields_converted": 296
+  },
+  {
+   "source": "decisive_menu3.json",
+   "source_sha256": "e8a864dfbe7dbbe7b84bc8e15ca7adb982114151ee272e1cede7cd55108c579e",
+   "corrected": "decisive_menu3_wh.json",
+   "corrected_sha256": "02bc7f61343398ca11a32221a3ec70361b5c0a89c5c47300579a2b6a56880197",
+   "fields_converted": 279
+  },
+  {
+   "source": "decisive_fresh_rows.json",
+   "source_sha256": "05f5d66ef81c6da55adf1a1c6bc670a122f05a690c653c980e67928f92f815ee",
+   "corrected": "decisive_fresh_rows_wh.json",
+   "corrected_sha256": "057d765112f532a65d99c4d1d2e027e6e4488226bb8f11fe55d9937b78e9b2dc",
+   "fields_converted": 0
+  },
+  {
+   "source": "menu_diagnostic.json",
+   "source_sha256": "252fe83945f78eedbc935c728582cdf1d71de36a8f8b5e8d528d3b5b9b496f69",
+   "corrected": "menu_diagnostic_wh.json",
+   "corrected_sha256": "6976815dce57380deb89748675123445132a531dea25711617333d97e7f57684",
+   "fields_converted": 3
+  }
+ ],
+ "headline_before_after": {
+  "menu_first_gap_median": {
+   "ticks": 46,
+   "wh": 4.6
+  },
+  "menu_first_gap_max": {
+   "ticks": 268,
+   "wh": 26.8
+  },
+  "menu_second_gap_median": {
+   "ticks": 456.0,
+   "wh": 45.6
+  },
+  "diagnostic_exact_threshold": {
+   "ticks": 14984,
+   "wh": 1498.4
+  },
+  "diagnostic_menu_threshold": {
+   "ticks": 15174,
+   "wh": 1517.4
+  },
+  "diagnostic_initial_battery": {
+   "ticks": 16080,
+   "wh": 1608
+  },
+  "battery_levels_wh": [
+   1608,
+   2144,
+   2680,
+   4020,
+   5360
+  ]
+ },
+ "counts_from_originals": {
+  "first_gap_comparable_cells": 21,
+  "first_gap_positive": 15,
+  "first_gap_zero": 6,
+  "second_gap_cells": 4,
+  "coverage_battery_cells": 160,
+  "static_menu_miss_cells": 5,
+  "miss_origin_phase_menu_cells": 1,
+  "refreshed_menu_miss_cells": 0
+ },
+ "not_converted": [
+  "SUMO physical cohorts and replay outcomes (already physical Wh via Field.units at export)",
+  "menu_diagnostic outcome minimum_wh values (SUMO battery accounting, physical Wh)",
+  "all times (ms), counts, state/arc numbers and opaque row signatures",
+  "generic tiny-graph schema-1 quantities (abstract integer units, scale 1)"
+ ],
+ "unavailable_raw_checks": [
+  "Diagnostic SUMO per-tick traces were not re-derived from raw output in this migration; minimum_wh consistency was checked arithmetically against the 1,608 Wh start and 1,340 Wh reserve",
+  "Diagnostic starting SOC verified arithmetically (16,080/268,000 ticks = 0.06); no SUMO rerun was needed"
+ ]
+}
