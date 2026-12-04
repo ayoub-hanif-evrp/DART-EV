@@ -335,6 +335,94 @@ def decisive(folder,summary):
     save(folder,"F05_update_performance",fig)
 
 
+def fair_lifecycle(folder,fair):
+    """F05 from the sealed Step 7 fair campaign (ratio = baseline / DART-EV)."""
+    fig,axes=plt.subplots(1,2,figsize=(6.67,2.75),layout="constrained")
+    life=fair["lifecycle_clusters"]["ratios_vs_index_topk"]
+    methods=[("demand-driven","On-demand backward",BLUE,"o"),
+             ("forward","Forward search",ORANGE,"s"),
+             ("index-rebuild","Full rebuild",TEAL,"^")]
+    ax=axes[0]
+    xs=np.arange(len(methods))
+    meds=[life[m]["median"] for m,_,_,_ in methods]
+    p90s=[life[m]["p90"] for m,_,_,_ in methods]
+    ax.axhline(1,color=SLATE,lw=.9,ls="--")
+    for i,((method,label,color,marker),med,p90) in enumerate(zip(methods,meds,p90s)):
+        ax.scatter(i,med,color=color,marker=marker,s=40,zorder=4,label=label)
+        ax.vlines(i,min(med,p90),max(med,p90),color=color,lw=1.4)
+    ax.set(xticks=xs,xticklabels=[m[1] for m in methods],ylabel="Paired lifecycle ratio",
+           ylim=(0.8,max(p90s)*1.15),xlabel="")
+    panel(ax,"a","Lifecycle totals (24 scenario clusters)")
+    horizontal_grid(ax)
+    ax.tick_params(axis="x",labelrotation=12)
+    ax=axes[1]
+    service=fair["lifecycle_clusters"]["service_only_ratios_vs_index_topk"]
+    for i,(method,label,color,marker) in enumerate(methods):
+        med=service[method]["median"]
+        # Cap display of huge query-only ratios; annotate order of magnitude.
+        shown=min(med,50)
+        ax.scatter(i,shown,color=color,marker=marker,s=40,zorder=4)
+        if med>50:
+            ax.text(i,48,f"~{med:.0f}×",ha="center",va="top",fontsize=7,color=color)
+    ax.axhline(1,color=SLATE,lw=.9,ls="--")
+    ax.set(xticks=xs,xticklabels=[m[1] for m in methods],ylabel="Service-only ratio (capped view)",
+           ylim=(0,55),xlabel="")
+    panel(ax,"b","Query service only (not a lifecycle claim)")
+    horizontal_grid(ax)
+    ax.tick_params(axis="x",labelrotation=12)
+    fig.legend(handles=[Line2D([],[],color=c,marker=m,ls="",label=lab)
+                        for _,lab,c,m in methods],
+               loc="outside lower center",ncol=3)
+    save(folder,"F05_update_performance",fig)
+
+
+def fair_scaling(folder,fair):
+    """F06 from sealed cold-origin scaling + resource-limit caps."""
+    fig,axes=plt.subplots(1,2,figsize=(6.67,2.70),layout="constrained")
+    cold=fair.get("cold_scaling") or {}
+    ax=axes[0]
+    for key,row in sorted(cold.items()):
+        # keys like o8_b300_s5_k2
+        parts=key.split("_")
+        origins=int(parts[0][1:])
+        budget=int(parts[1][1:])
+        step=int(parts[2][1:])
+        if row.get("build_ms_median") is None:
+            continue
+        color=BLUE if budget==300 else ORANGE
+        marker="o" if step==5 else "s"
+        ax.scatter(origins,row["build_ms_median"]/1000,color=color,marker=marker,s=36,zorder=4)
+    for cap in fair.get("resource_limit_jobs") or []:
+        ax.scatter(cap.get("origins") or 1,30,color=SLATE,marker="x",s=42,zorder=5)
+    ax.set(xscale="log",yscale="log",xlabel="Origins",ylabel="Cold build (s)",
+           xticks=[1,2,4,8,16,32,64],xticklabels=["1","2","4","8","16","32","64"])
+    panel(ax,"a","Cold construction")
+    horizontal_grid(ax)
+    ax=axes[1]
+    for key,row in sorted(cold.items()):
+        parts=key.split("_")
+        origins=int(parts[0][1:])
+        budget=int(parts[1][1:])
+        if budget!=300 or "s5" not in key:
+            continue
+        services=row.get("services") or {}
+        dart=(services.get("index-topk") or {}).get("cold_query_total_ms")
+        demand=(services.get("demand-driven") or {}).get("cold_query_total_ms")
+        if dart is None or demand is None:
+            continue
+        ax.scatter(origins,demand,color=ORANGE,marker="s",s=30,zorder=3)
+        ax.scatter(origins,dart,color=BLUE,marker="o",s=30,zorder=4)
+    ax.set(xscale="log",yscale="log",xlabel="Origins",ylabel="Cold query total (ms)",
+           xticks=[1,2,4,8,16,32,64],xticklabels=["1","2","4","8","16","32","64"])
+    panel(ax,"b","Shared-graph cold queries @ 300 s / 5 s")
+    horizontal_grid(ax)
+    fig.legend(handles=[Line2D([],[],color=BLUE,marker="o",ls="",label="Maintained index"),
+                        Line2D([],[],color=ORANGE,marker="s",ls="",label="On-demand / 600 s build"),
+                        Line2D([],[],color=SLATE,marker="x",ls="",label="Resource limit")],
+               loc="outside lower center",ncol=3)
+    save(folder,"F06_scalability",fig)
+
+
 def render(folder,science,prior,fresh):
     style()
     main,supp=folder/"main",folder/"supplementary"
@@ -342,11 +430,17 @@ def render(folder,science,prior,fresh):
     study_area(main)
     prediction(main,prior,fresh)
     access(main,science["thresholds"])
-    if science.get("decisive"):
+    fair=science.get("fair_campaign")
+    if fair and fair.get("lifecycle_clusters"):
+        fair_lifecycle(main,fair)
+    elif science.get("decisive"):
         decisive(main,science["decisive"])
     else:
         speed(main,science["performance"]["ratios"])
-    scaling(main,science["horizons"])
+    if fair and fair.get("cold_scaling"):
+        fair_scaling(main,fair)
+    else:
+        scaling(main,science["horizons"])
     grids(supp,science)
     energy(supp,prior,fresh)
     feasibility(supp,prior,fresh)

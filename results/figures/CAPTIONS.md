@@ -18,11 +18,11 @@ Starting battery needed to reach the first and second distinct sites within 600 
 
 ## F05 update performance
 
-Frozen decisive panel (design in configs/decisive_manifest.json). Left: total time to answer one, four or eight distinct origins after a speed restriction (solid) and before it (dotted). The maintained index pays one build and one repair; the alternatives search again for every origin. Right: median update time per sequence for repairing the index against rebuilding it; points below the dashed line favor repair (five of eight sequences).
+Sealed fair campaign (Step 7; ratio = baseline / DART-EV). Left: paired end-to-end lifecycle ratios on 24 scenario clusters versus on-demand backward, forward search and full rebuild (median with p90 whisker; dashed parity). Right: service-only ratios on the same clusters (display capped; annotations show large query-only factors that must not be mixed with lifecycle totals). Historical unequal-service headlines are not plotted.
 
 ## F06 scalability
 
-Cold build time and peak process memory for 8 completed geographic horizon–grid requests. Marker shape distinguishes one origin from eight. The scalability table records the attempted requests that hit resource limits.
+Sealed fair-campaign cold builds versus origin count (left; × marks expected resource limits). Right: shared-graph cold query totals at 300 s / 5 s for the maintained index versus on-demand backward. Longer-horizon caps remain distinct from inaccessible sites.
 
 ## S01 discretization
 

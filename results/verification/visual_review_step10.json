@@ -1,0 +1,16 @@
+{
+  "kind": "step-10 visual review receipt",
+  "figures_main": 6,
+  "figures_supplementary": 3,
+  "tables_main": 4,
+  "tables_supplementary": 3,
+  "formats": ["png", "md"],
+  "duplicate_svg_pdf_jpg": false,
+  "dpi_target": 450,
+  "inspected": {
+    "F05_update_performance.png": "lifecycle medians with p90 whiskers; service-only capped with annotations; parity line present",
+    "F06_scalability.png": "cold build vs origins; resource-limit markers; shared-graph query panel log-scaled"
+  },
+  "pre_rebuild_archive": "%LOCALAPPDATA%/DART-EV-archives/review-revision-step10/pre-rebuild-visuals",
+  "manuscript_edited": false
+}

@@ -343,6 +343,14 @@ def analyze():
                     "diagnostic":_corrected("menu_diagnostic_wh.json"),
                     "comparator":(json.loads((SOURCE/"comparator_verification.json").read_text(encoding="utf-8"))
                                   if (SOURCE/"comparator_verification.json").exists() else None)}
+    fair=None
+    fair_path=SOURCE/"fair_campaign"/"summary.json"
+    if fair_path.exists():
+        fair=json.loads(fair_path.read_text(encoding="utf-8"))
+    step8=None
+    step8_path=SOURCE/"step8_physical"/"summary.json"
+    if step8_path.exists():
+        step8=json.loads(step8_path.read_text(encoding="utf-8"))
     return {"prior_effect":past,"prior_metrics":old_metrics,"fresh_metrics":cohorts,
             "performance":{key:v for key,v in bench.items() if key!="timings"},
             "cold_build":profiles,
@@ -350,4 +358,4 @@ def analyze():
             "thresholds":seal["evidence"]["index_attempts"],"horizons":horizons,
             "grid_checks":compare_grids(horizons),"menu":menu_comparison(seal["evidence"]),
             "grids":read(SOURCE/"release_grid_routes.json"),"decisive":decisive,
-            "decisive_extra":decisive_extra},rows,physical,bench["timings"]
+            "decisive_extra":decisive_extra,"fair_campaign":fair,"step8_physical":step8},rows,physical,bench["timings"]

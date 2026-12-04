@@ -146,10 +146,46 @@ def benchmark_freeze():
     assert smoke["synthetic_smoke"]["cross_check_mismatches"]==[]
     assert lock["preflight_summary"]["synthetic_smoke_mismatches"]==0
     assert lock["preflight_summary"]["cells_ok"]>=8
-    assert lock["status"]=="frozen-awaiting-step-7"
+    assert lock["status"] in {"frozen-awaiting-step-7","executed-step-7"}
     return {"benchmark_preflight_ok":lock["preflight_summary"]["cells_ok"],
             "benchmark_preflight_caps":lock["preflight_summary"]["cells_resource_limit"],
-            "benchmark_legal_origins":lock["preflight_summary"]["legal_origin_edges"]}
+            "benchmark_legal_origins":lock["preflight_summary"]["legal_origin_edges"],
+            "benchmark_lock_status":lock["status"]}
+
+
+def fair_campaign():
+    receipt=load(ROOT/"results/verification/fair_campaign_receipt.json")
+    assert receipt["jobs_total"]==108
+    assert receipt["jobs_ok"]+receipt["jobs_resource_limit"]==108
+    assert receipt["mismatch_total"]==0
+    life=receipt["lifecycle_clusters"]["ratios_vs_index_topk"]["demand-driven"]
+    assert life["n"]==24 and life["wins_gt1"]==24 and life["median"]>1 and life["p90"]>1
+    assert receipt["verdict"]=="EXACT_METHOD_CONDITIONAL_BENEFIT"
+    assert receipt["ratio_direction"].startswith("baseline_elapsed")
+    return {"fair_jobs_ok":receipt["jobs_ok"],"fair_caps":receipt["jobs_resource_limit"],
+            "fair_lifecycle_demand_median":life["median"],"fair_verdict":receipt["verdict"]}
+
+
+def step8_physical():
+    receipt=load(ROOT/"results/verification/step8_physical_receipt.json")
+    assert receipt["overall"]["valid"]==36
+    assert receipt["rank_sites_all_distinct"] is True
+    assert receipt["raw_readbacks"]==36
+    r2=receipt["by_scope"]["rank2"]["classification"]["joint"]
+    assert r2["fp"]==4  # reported false-feasible; must not disappear
+    late=receipt["late_class_support"]
+    assert late["actual_late"]>=1
+    assert receipt["reserve_buffer"]["status"]=="deferred"
+    return {"step8_valid":36,"step8_rank2_fp":r2["fp"],"step8_actual_late":late["actual_late"]}
+
+
+def validated_claims():
+    payload=load(ROOT/"results/source/validated_claims.json")
+    assert payload["manuscript_updated"] is False
+    assert len(payload["claims"])>=8
+    ids={c["id"] for c in payload["claims"]}
+    assert {"fair_lifecycle_vs_demand","historical_1_5x_goal","step8_rank2_false_feasible"}<=ids
+    return {"validated_claims":len(payload["claims"])}
 
 
 def verify():
@@ -169,7 +205,8 @@ def verify():
     manifest=load_manifest(ROOT)
     errors=verify_manifest(ROOT,manifest)
     assert not errors,errors[:3]
-    extra=decisive() | correctness() | menu_diagnostic() | benchmark_freeze()
+    extra=(decisive() | correctness() | menu_diagnostic() | benchmark_freeze()
+           | fair_campaign() | step8_physical() | validated_claims())
     print(json.dumps({"independent_manuscript_values":len(expected),
                       "checksummed_files":len(manifest["files"]),
                       "figures":9,"tables":7,"fixed_matched_routes":144,

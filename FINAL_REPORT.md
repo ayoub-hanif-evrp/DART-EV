@@ -1,65 +1,61 @@
-# DART-EV final release
+# DART-EV final evidence report (review revision campaign)
 
-## Decisive final verdict (supersedes the verdict below)
+**Manuscript status:** `paper/MANUSCRIPT.tex` / `.pdf` are **not updated** and may be stale. Authoritative numbers live in `results/RESULTS.md`, `results/source/validated_claims.json`, and the verification receipts below.
 
-**Decision (b): the method is exact, and its advantage is real but conditional.** A pre-registered decisive panel (eight sequences, frozen in `configs/decisive_manifest.json` before any run) compared the maintained index against strong exact alternatives on identical solver service. All exact methods agreed on every threshold and every replayed witness (no signature mismatches). Repair's median paired ratio to the fastest other exact method was 0.96 [0.85, 1.17]: repair is usually fastest for updates, but full rebuild won clearly in one broad sequence, and the earlier five-sequence full-pipeline ratio of 1.02× [0.85, 94.80] against the prespecified 1.5× goal remains a **miss** and stays visible in the main results table. The maintained index pays off decisively in a different regime: once one revision must serve several origins or repeated threshold queries. After a single restriction repair (23.1 ms of index work plus 18.8 ms of change discovery on 44,711 states), eight origins were answered in 0.32 ms of index queries, against 1,371 ms for repeated exact on-demand search and 210 ms for demand-driven backward search; break-even against on-demand search occurs at the first origin. A work-budgeted repair variant with rebuild fallback was consistently worse (1.17 [1.04, 1.39]; fallback taken 18 times) and was **not retained**; the simpler always-repair rule remains the shipped policy. A menu of at most two earliest paths per site overstated the first-site starting charge by a median of 46 Wh (largest 268 Wh) and missed an exactly reachable site in 5 of 160 battery cells, so exactness also protects against menu incompleteness. For a single query after a broad revision, rebuilding or searching on demand is competitive and we claim no advantage there.
+**Campaign verdict:** `EXACT_METHOD_CONDITIONAL_BENEFIT`  
+**Physical validation:** completed (both ranks + near-deadline); not field safety.  
+**Observed-data scope:** aggregate plausibility only; no local field calibration.
 
-New comparators (`src/dart_ev/incremental/forward_search.py`: exact forward maximum-battery propagation with per-rank threshold binary search, demand-driven backward search on the origin-reachable subgraph, and priced route menus) were verified against the exhaustive forward oracle, the all-site backward reference and the index itself on 250 random graphs plus 300-arc transform property tests; the full suite is 41 tests, all passing. The frozen release protocol hashes the sealed solver files, so the budgeted repair ships as a separate composing module (`src/dart_ev/incremental/adaptive.py`) rather than an edit to the frozen index. The deposit now carries 59 checksummed files; independent verification reconciles 22 manuscript values, and a clean regeneration reproduces all 22 publication artifacts. Literature positioning was extended with Ahmadi and Jalili's energy-optimal profile search (arXiv:2512.01331, full preprint read) and Dastpak, Errico and Jabali's off-line approximate dynamic programming (abstract level); no first-ever claim is made.
+## Method (finite model)
 
-**Completion amendment (configs/decisive_amendment_01.json, frozen before execution).** Every declared deviation of the first pass was then closed. A fresh-process replication (120 serial workers, five repeats, one process per sequence/repeat/method) gave repair a median paired ratio of 1.04 [0.99, 1.16] against the fastest other exact method, with zero signature mismatches and peak memory 119 MiB — update-service superiority over rebuild is therefore not claimed under either timing protocol. The new comparators were verified on the full retained corpus of 1,100 random graphs and 2,200 mixed batches (about 110,000 checks, zero unexplained mismatches; receipt `results/source/comparator_verification.json`). Extension cells cover k=1 (demand-driven search is cheapest for a single first query; the index still wins multi-origin batches), a 600 s horizon (368,584 states; eight origins answered in 1.7 ms of index queries after one repair against 38.8 s on demand), and hypothetical site counts of 10/25/50 (same qualitative pattern; build 0.90 s at 50 sites, repair 34 ms). A three-path menu sensitivity left the menu gaps unchanged (median 46 Wh), so the gap is structural path-set incompleteness rather than a two-path artifact. The §6 diagnostic was executed: on four fresh paired SUMO draws (seeds 289001–289007, disjoint from all splits) at 16,080 Wh, both the exact witness route and the best refreshed-menu route arrived within the deadline with the reserve intact on every draw (exact route minimum battery 1,444–1,459 Wh; menu 1,398–1,449 Wh) — the menu gap is a modeled-completeness risk, not a measured physical failure on these draws. Sixteen distinct origins are infeasible on this footprint, which contains exactly eight legal origins; this is recorded in the amendment rather than omitted. The manuscript PDF was rebuilt with tectonic 0.15.0 (7 pages, no undefined macros or references), and CI already exercises the full test suite, demo, reproduction and independent verification on every push.
+DART-EV maintains a compressed exact index of minimum starting-charge thresholds for distinct charging sites under a fixed finite time-state graph with signed Wh samples, intermediate reserve, and causal forecast revision. Exactness is verified against independent per-site direct inverses (Step 4). Equal-service adapters (Step 6) make lifecycle comparisons fair.
 
-**Remaining researcher-only steps.** (1) Add author names, affiliations and any DTA 2027 template once published (the layout remains the provisional one; recompile with `tectonic MANUSCRIPT.tex` in `paper/` after editing). (2) Submit before the official 31 January 2027 deadline. Nothing was pushed or submitted by this work; all changes are committed locally on `main` only.
+## Corrected historical results (unchanged deposits)
 
-**Verdict (original release) — Exact finite-model indexing and independently measured SUMO application are supported.** Causal graph discovery and sample reuse materially reduced matched cold-build time. The pooled local online ratio missed the prespecified 1.5× goal. Ten-minute requests fit at the measured grid and footprint below. The evidence supports a focused research paper on charging accessibility, with no local on-road calibration.
+| Endpoint | Evidence |
+|---|---|
+| Units | Geographic decisive exports corrected to Wh (`*_wh.json`); originals byte-identical (R1) |
+| 144 matched routes | Arrival MAE 248.5→30 s; margin 815→51.6 Wh; joint 80/2/62/0 (2 FP one draw) |
+| 16 fresh selected (rank-1) | MedAE 26 s / 51 Wh; joint 8/0/8/0 |
+| Historical 1.5× goal | **Missed** (1.02 [0.85, 94.80]) — retained |
+| Menu (corrected) | Physical-sequence repricing; refreshed 0 misses on diagnostic; static misses labeled |
 
-[Results](results/RESULTS.md) · [Manuscript](paper/MANUSCRIPT.pdf) · [Protocol](docs/release_protocol.md) · [Reproduction](docs/reproducibility.md) · [Archive receipt](results/verification/archives.json)
+## Fair confirmatory workloads (Step 7)
 
-## Execution ledger
+- 108 sealed jobs / 105 ok / 3 resource_limit / 0 mismatches  
+- Lifecycle vs demand-driven median ratio **1.239** (p90 1.360, 24/24 wins)  
+- vs forward **2.119**; vs rebuild **~1.000** (near parity)  
+- Traffic label: scenario clusters on shared historical-motion model  
+- Receipt: `results/verification/fair_campaign_receipt.json`
 
-| Requirement | Status | Evidence |
-| --- | --- | --- |
-| Preserve the reviewed source, results and raw evidence | PASS | Baseline tag plus portable archive, 68 checked corrected artifacts and all prior locally archived source files rehashed. |
-| Exact signed transitions, independent references and witness repair | PASS | Core retained. 95,200 inverse checks, 13,824 exhaustive graphs, 1,100 random graphs, 2,200 batches, and 96 new field/expansion comparisons. The frozen initial graph used only the current field. |
-| Diagnose and improve graph construction | PASS | Separate profiler and three matched process pairs on a fixed development request. Cold build fell from 3.88 to 1.61 s with identical witnesses. |
-| Run online matched comparison | PASS | Five independent forecast sequences, 100 fresh-process workers, 300 completed phases and 30 full-row repair/rebuild comparisons. |
-| Local 1.5× end-to-end speed goal | FAIL | 1.02× [0.85, 94.80]. All five sequences, including edits outside the reachable graph, contribute to the predeclared primary endpoint. |
-| Usable geographic horizons | PASS at 5 and 10 minutes | 5-minute eight-origin requests fit at 1, 2 and 5 s. The 10-minute eight-origin request fit at 5 s. The 20- and 30-minute attempts hit caps at all tested resolutions. |
-| Independent selected-route validation | PASS | 32 of 32 probes valid, with 32 independent raw reads. All 16 index witnesses completed on time and cover both experienced reserve classes. |
-| Deadline-failure discrimination among selected witnesses | NOT APPLICABLE | Selected witnesses all arrived on time. The 16 fixed-alternative stress probes include two late arrivals. |
-| Matched field calibration | BLOCKED | Public Waze summaries and other accessible local sources do not supply matched dated link paths, comparable counts or local drive-energy traces. VED provides an external energy-scale comparison. |
-| Publication package | PASS | Six main and three supplementary PNGs, four main and three supplementary Markdown tables, one manuscript, and compact generated sources. |
-| Clean checkout | PASS | 34 tests, exhaustive and random reference checks, 50 deposit checksums, 22 byte-identical outputs and a fresh seven-page manuscript compilation. |
+## Physical validation (Step 8)
 
-## Baseline, decisions and scope
+- 36/36 valid; rank sites distinct; 36 raw readbacks  
+- Rank1 MedAE 29.5 s / 31.1 Wh; joint 8/0/4/0; FP/(TP+FP)=0  
+- Rank2 MedAE 63.0 s / 53.4 Wh; joint 4/4/4/0; FP/(TP+FP)=**0.5** (reported)  
+- Deadline stress: 8 predicted late, 6 actual late  
+- Reserve buffer: **deferred**  
+- Receipt: `results/verification/step8_physical_receipt.json`
 
-The workspace started at commit `bd3f78e9a497af5e0ada44c367bfacdba9beedc3` and tree `01d4d8c6ce46d5fb45ff804037e5ef40a7b5809b`. The locally archived tag points to the complete previous tree. Before editing the existing release, the original 17 tests passed, the independent audit reconciled 25 manuscript values, both historical compact releases reproduced, and both reported numerical and figure manifests were checked. The inherited console executable pointed to an obsolete entry point. Invoking the archived module directly reproduced its 40-artifact deposit, and the current package exposes the authoritative workflow through the CLI.
+## Evidence accessibility (Step 9)
 
-The new experiments were frozen at `1b1ca01` before fresh outcomes. The lock binds existing model inputs to the audited fit. An unused prelaunch lock was superseded when development workers failed to resolve their own module entry point. No held-out physical result or online timing preceded the repaired lock. The original fixed-route data, benchmarks and previous reports remain recoverable in their verified archived versions. The sample model and 5% reserve are unchanged. Four fitting-era tuning draws provide limited support for calibrating a separate reserve buffer, so this release retains the existing decision policy. [Protocol](docs/release_protocol.md) · [Archives and restore](docs/archives.md)
+- Compact git deposit + `replication_bundle.json`  
+- Local-only raw ZIPs with member checksums (`restore_local_archives.py verify`)  
+- No Zenodo/DOI claimed; software LICENSE decision still required  
 
-## Exactness and computation
+## Negative / missing / capped endpoints
 
-The original inverse, top-k recurrence and reverse repair stay intact. The current forward pass uses rounded admissible spatial bounds, per-field movement templates and repeated signed-tuple inverses. When a local revision changes a row, the increasing-time discovery queue adjusts the incoming counts of its successors and visits newly reachable states. Newly discovered states are registered as isolated empty rows before the exact graph batch. Broad revisions use causal re-enumeration. The online methods share the construction, mutation and timing boundary.
+- Missed 1.5× full-pipeline goal  
+- 3 expected resource-limit horizon jobs  
+- Rank-2 false-feasible rate on Step 8 panel  
+- Second network blocked  
+- Public CI green pending researcher-authorized push  
+- No certified operational safety claim from simulation  
 
-The earlier profiled expansion attempted 439,023 movement lookups in one two-origin development request. The matched cold reference took 3.88 s median, with 0.81 s expansion and 2.53 s graph compile. The optimized cold path took 1.61 s, with 0.30 s expansion and 0.93 s compile. Their witnesses were identical across three randomized pairs. Process peak fell from 516 to 291 MiB on this request. Profiling calls were separate from the measurements. The 100 online workers all completed. They yielded 150 matching answer pairs, 30 full retained-row signature pairs, 15 four-way graph checks and 1,331,940 direct all-site row checks. Five independent forward first-origin requests agreed. Actual wide-query throughput and field acquisition are outside these timings. [Component and amortization evidence](results/tables/supplementary/ST03_benchmark_details.md)
+## Reviewer requirement map (R1–R8 / P0–P1)
 
-The new local full-pipeline paired ratio was **1.02× [0.85, 94.80]** with five sequence clusters. Pooled absolute medians were 3.3 ms for repair and 20.8 ms for rebuild. Ratios aggregate within each sequence and therefore differ from a ratio of pooled medians. Twenty of 50 local comparison pairs were empty patches for both methods. Two small active sequences strongly favored repair and the largest active sequence favored rebuilding. The broad full-pipeline ratio was 1.31× [0.95, 1.59], with rebuild faster in 7/25 pairs. The wide intervals describe highly heterogeneous costs and few independent workloads. The earlier 1.13× offline result stays recorded under its own protocol. These samples do not establish a general online speedup. [Main performance table](results/tables/main/T03_computational_performance.md)
+See `docs/review_action_matrix.md`. R8 remains researcher action (DTA dates). Public CI and LICENSE/public raw deposit remain permission blockers, not silent successes.
 
-A separate development diagnostic measured batches of one, four and eight queries without a completed-query cache. The two methods agreed on the exact thresholds. On one shared two-origin graph, the eight-query median including graph and method setup was 358 ms for the index and 1,536 ms for forward queries. Indexed replies include witnesses. The forward comparator returns threshold values. These are measurements from one small development graph, not an independent workload interval. [Amortization table](results/tables/supplementary/ST03_benchmark_details.md)
+## Active presentation set
 
-At a 5-minute horizon the eight-origin 1 s graph completed with 501,324 states. The eight-origin 10-minute, 5 s run reached 368,584 states and 916,888 arcs, with 845 MiB measured peak and 7.90 s cold elapsed time. It is a bounded construction result. The 20- and 30-minute attempts exceeded the 600,000-state or 1,500,000-arc limit. The 1 s fine discrete comparison shows actual site and witness changes as the grid coarsens. Continuous-clock comparisons replay individual fixed paths and quantify a different numerical effect. No failed expansion is counted as a missing route. [Scalability](results/tables/main/T04_scalability_and_access.md) · [Discretization](results/tables/supplementary/ST02_discretization_and_ablation.md)
-
-## Physical validation
-
-Independent compact arithmetic recovered the earlier arrival improvement from 248.5 to 30 s and margin improvement from 815 to 51.6 Wh, with reductions of 87.9% and 93.7% on the same 144 routes across 12 draws. The 80/82 predicted positives that succeeded establish positive predictive value. Sensitivity is 80/80 and specificity is 62/64. The two false-feasible outcomes both belong to the same normal draw, with recurring and restriction arms of one route. The independent raw parser confirmed 471 s elapsed, 120 stopped ticks, 55 internal ticks and no insertion delay in both. Forecast gross battery draw was about 1,223 Wh, compared with 1,595–1,597 Wh observed. Forecast regeneration was about 374 Wh, compared with 525 Wh observed. The last gross increment was about 1.58 Wh. Both intermediate reserve margins crossed zero. Counter and terminal checks support the measurement. The data do not identify one kinetic or traffic mechanism for the residual error. [Prediction and feasibility](results/tables/main/T02_prediction_and_feasibility.md) · [Raw audit](results/verification/physical_readback.json)
-
-Eight fresh matched draws cover all eight origins at two issues. All 16 selected paths were evaluated at the 600 s search horizon. Eight used 2 s and eight used the predeclared 5 s fallback. The selected-route median absolute arrival error was **26 s [15, 43]** and margin error **51.0 Wh [20.5, 114.6]**, with 95% draw-cluster percentile intervals. Eight predicted feasible and eight predicted infeasible cases were classified correctly. These outcomes reflect the prespecified signed battery stress near the forecast thresholds. Zero observed errors over eight paired draws does not determine rare failure risk. In the separate alternative-route cohort, the matched deadline stress had eight true timely forecasts, two true late forecasts and six false late forecasts. Joint feasibility had six true feasible, eight true infeasible and two false infeasible. Its median errors were 44.5 s and 80.1 Wh. The fixed menu limits its modeled claims to its legal paths. [Validation details](results/tables/supplementary/ST01_validation_details.md) · [Fresh outcomes](results/source/physical_cases.csv)
-
-The retained three charging proxies are legal directed street approaches. This evaluates energy access to those positions. Their availability, occupancy and connection status were not measured. Regional data search found geometry, coarse OD summaries, an older planning survey and published descriptions of traffic counts. None supplies a matched field input or counterfactual outcome for these tests. Replays preserve matched background prefixes through injection. Differences after injection can follow the resulting traffic interaction. [Source provenance](docs/data_provenance.md)
-
-## Deposit and review
-
-Windows 11, Python 3.12 and SUMO 1.28.0 were used. Independent raw checking covered exact legal route and endpoint, signed battery ticks, separate cumulative gross and regenerative counters, terminal increment and absence of probe teleports. The fresh case seal, individual index attempts, follow-up statuses, hashes and timing records are in the compact source. The actual control and probe commands and XML remain in the separately checksummed local archive. Additional hardware and execution checks are recorded in the reproducibility receipt.
-
-The publication package uses a single editable manuscript with a separate generated numerical input and compiled PDF. Original artifacts were archived before removing the obsolete packages from the active tree. All nine 450 dpi PNGs were inspected in color and grayscale, and all seven manuscript pages were checked for layout, figure boundaries and references. The first clean checkout reproduced all nine images pixel for pixel. The original workspace used a different Pillow version, so the deposit was encoded with the pinned version before final verification. The independently checked scientific revision is `7f1cfd0deeae21373eaac4b9ddf846101dcd91ce`. [Clean checkout receipt](docs/clean_checkout_receipt.json) · [Visual audit](results/verification/visual_review.json)
-
-The manuscript is ready for researcher review in provisional layout. The official submission page lists 31 January 2027 and says the detailed length and template are forthcoming. [DTA 2027 instructions](https://dta2027.org/submissions/)
+Exactly 6 main PNGs, 3 supplementary PNGs, 4 main Markdown tables, 3 supplementary tables under `results/figures` and `results/tables`. Pre-rebuild visuals archived locally under `%LOCALAPPDATA%/DART-EV-archives/review-revision-step10/pre-rebuild-visuals`.

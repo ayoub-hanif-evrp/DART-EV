@@ -1,7 +1,8 @@
 {
  "schema": 1,
  "name": "review-fair-benchmark",
- "status": "frozen-awaiting-step-7",
+ "status": "executed-step-7",
+ "execution_receipt": "results/verification/fair_campaign_receipt.json",
  "sealed_utc": "2026-12-04T15:54:07Z",
  "protocol": "configs/review_benchmark_protocol.yaml",
  "files": {

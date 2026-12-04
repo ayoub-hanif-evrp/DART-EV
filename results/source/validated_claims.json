@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "kind": "validated_claims",
+  "manuscript_updated": false,
+  "ratio_direction": "baseline_elapsed / dart_ev_elapsed (larger favors DART-EV)",
+  "claims": [
+    {
+      "id": "units_wh_export",
+      "statement": "Decisive exports use physical Wh with ticks_per_wh=10",
+      "value": 10,
+      "unit": "ticks_per_wh",
+      "cohort": "decisive Wh migration",
+      "comparison": "original ticks vs *_wh exports",
+      "source": "results/verification/unit_correction.json",
+      "source_sha256": "fa423ca4f75c5cf7b08735ff47d7cc953fbf105497d2158ee2a99c2ad0401531",
+      "scope": "R1 corrected; originals byte-identical"
+    },
+    {
+      "id": "historical_1_5x_goal",
+      "statement": "Local full-pipeline paired ratio missed the frozen 1.5\u00d7 goal",
+      "value": 1.02,
+      "unit": "ratio baseline/DART-EV interval retained separately",
+      "uncertainty": "[0.85, 94.80]",
+      "cohort": "historical local online clusters",
+      "comparison": "full rebuild / DART-EV",
+      "source": "results/source/prior/ratios.csv",
+      "scope": "negative endpoint retained; not buried"
+    },
+    {
+      "id": "fair_lifecycle_vs_demand",
+      "statement": "Sealed lifecycle totals beat demand-driven on 24 scenario clusters",
+      "value": 1.238852523963578,
+      "unit": "paired ratio baseline/DART-EV",
+      "uncertainty": {
+        "p90": 1.3603896365631367,
+        "wins": 24,
+        "n": 24
+      },
+      "cohort": "fair campaign lifecycle_cluster",
+      "comparison": "demand-driven / index-topk",
+      "numerator": "demand-driven lifecycle_total_ms",
+      "denominator": "index-topk lifecycle_total_ms",
+      "source": "results/verification/fair_campaign_receipt.json",
+      "source_sha256": "16420bd747ead28dcfc19357218730232b304ee0ec1fa2c5ad6636a04285af6e",
+      "scope": "scenario_on_shared_historical_model; conditional benefit"
+    },
+    {
+      "id": "fair_lifecycle_vs_rebuild",
+      "statement": "Lifecycle totals near parity versus full rebuild",
+      "value": 1.000242344342373,
+      "unit": "paired ratio",
+      "uncertainty": {
+        "wins": 13,
+        "losses": 11,
+        "n": 24
+      },
+      "cohort": "fair campaign lifecycle_cluster",
+      "comparison": "index-rebuild / index-topk",
+      "source": "results/verification/fair_campaign_receipt.json",
+      "source_sha256": "16420bd747ead28dcfc19357218730232b304ee0ec1fa2c5ad6636a04285af6e",
+      "scope": "not a general rebuild replacement claim"
+    },
+    {
+      "id": "fair_resource_limits",
+      "statement": "Expected long-horizon builds hit resource limits",
+      "value": 3,
+      "unit": "jobs",
+      "numerator": 3,
+      "denominator": 108,
+      "cohort": "fair campaign",
+      "comparison": "resource_limit vs unreachable",
+      "source": "results/verification/fair_campaign_receipt.json",
+      "scope": "caps are failures to complete, not inaccessible sites"
+    },
+    {
+      "id": "step8_rank1_errors",
+      "statement": "Step 8 rank-1 selected witnesses MedAE",
+      "value": {
+        "arrival_s": 29.5,
+        "margin_wh": 31.104111999999986
+      },
+      "unit": "s and Wh",
+      "cohort": "step8 rank1",
+      "numerator": 12,
+      "denominator": 12,
+      "comparison": "predicted vs SUMO experienced",
+      "source": "results/verification/step8_physical_receipt.json",
+      "source_sha256": "d718863492039082f443166f2485b987686d25141efd77b227411d30c2705fad",
+      "scope": "paired demand draws; timely by indexed horizon construction"
+    },
+    {
+      "id": "step8_rank2_false_feasible",
+      "statement": "Step 8 rank-2 false feasible among predicted feasible",
+      "value": 0.5,
+      "unit": "rate FP/(TP+FP)",
+      "numerator": 4,
+      "denominator": 8,
+      "cohort": "step8 rank2",
+      "comparison": "joint feasibility",
+      "source": "results/verification/step8_physical_receipt.json",
+      "scope": "reported; not hidden; same initial state alternatives"
+    },
+    {
+      "id": "step8_deadline_late_class",
+      "statement": "Near-deadline stress produces actual late arrivals",
+      "value": 6,
+      "unit": "probes",
+      "numerator": 6,
+      "denominator": 12,
+      "cohort": "step8 rank1_deadline",
+      "comparison": "actual_time vs stressed budget",
+      "source": "results/verification/step8_physical_receipt.json",
+      "scope": "separate question from indexed timely prediction"
+    },
+    {
+      "id": "verdict",
+      "statement": "Campaign scientific verdict",
+      "value": "EXACT_METHOD_CONDITIONAL_BENEFIT",
+      "unit": "categorical",
+      "cohort": "steps 4\u20139 combined with fair campaign primary",
+      "comparison": "exact method practical value",
+      "source": "results/verification/fair_campaign_receipt.json",
+      "scope": "EXACT_METHOD_CONDITIONAL_BENEFIT; physical validation separate; no field safety claim"
+    }
+  ]
+}

@@ -424,3 +424,51 @@ Step 9 — Strengthen evidence accessibility, realism scope and reproducibility.
 ### Next
 
 Step 10 — Consolidate results, clean visual presentation, remove obsolete material and perform final release audit. STOPPED; awaiting researcher instruction.
+
+---
+
+## Step 10 — Consolidate results, clean visuals, cleanup and final release audit
+
+- **Date:** 2026-12-04 (Africa/Casablanca)
+- **Status:** PASS (public CI / LICENSE / Zenodo remain researcher permission blockers)
+- **Verdict:** `EXACT_METHOD_CONDITIONAL_BENEFIT`
+- **Resulting commits (local, not pushed):** consolidated RESULTS/FINAL_REPORT/validated_claims; F05/F06 rewired to fair campaign; T02/T03 updated; verifier extended; visual archive; this ledger. **No manuscript edits. No push.**
+
+### 10.1 Authoritative package
+
+- `results/RESULTS.md` — rewritten narrative (stale-manuscript warning; fair campaign + Step 8; missed 1.5× retained)
+- `FINAL_REPORT.md` — method / historical / fair / physical / accessibility / negatives / R-map
+- `results/source/validated_claims.json` — 9 machine-readable claims with sources/hashes/scope
+
+### 10.2 Figures and tables
+
+- Pre-rebuild visuals archived to `%LOCALAPPDATA%/DART-EV-archives/review-revision-step10/pre-rebuild-visuals`
+- Active set unchanged in count: **6** main PNG + **3** supp PNG + **4** main MD + **3** supp MD (PNG/MD only)
+- F05/F06 now plot sealed fair-campaign lifecycle and cold scaling (not unequal-service decisive headlines)
+- T02 adds Step 8 rank1/rank2/deadline rows; T03 footnotes fair-campaign lifecycle ratios
+- Visual review receipt: `results/verification/visual_review_step10.json`
+
+### 10.3 Cleanup
+
+- Retained: paper/, protocol locks, solvers used as baselines, unique deposits, `.gitignore`
+- Archived (not deleted from git history): prior active visuals to local Step 10 archive before regenerate
+- No force-push; no history rewrite; scratch SUMO trees already archived in Step 9
+
+### 10.4 Verification
+
+| Check | Result |
+|---|---|
+| `pytest` | PASS (full suite) |
+| `python -m dart_ev.release_publication reproduce` | PASS — 91 checksums, 22 regen artifacts |
+| `python scripts/verify_final_release.py` | PASS — fair + step8 + validated_claims included |
+| `python scripts/verify_unit_correction.py` | PASS |
+| Public CI | **Pending** researcher-authorized push |
+| Lock status | `configs/review_benchmark.lock.json` → `executed-step-7` |
+
+### Final decision
+
+Exact finite-model method with conditional lifecycle benefit vs strong on-demand baselines on the sealed scenario panel; rebuild near parity; physical ranks/deadlines validated with transparent false-feasible and late-class counts; evidence locally recoverable. Simulation ≠ field safety. Publication acceptance out of scope.
+
+### Next
+
+Campaign complete at Step 10 checkpoint. Researcher may authorize push/CI, LICENSE, and any external deposit separately.

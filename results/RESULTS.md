@@ -2,11 +2,15 @@
 
 The mathematical index remains exact under the finite prediction model. Causal state discovery and repair are supported by full row and witness checks. Independent SUMO replays establish the following application scope.
 
+The manuscript under `paper/` is **not updated** by this revision campaign and may contain stale unequal-service or pre–fair-campaign numbers; use this RESULTS file and `results/source/validated_claims.json` as the authoritative evidence package.
+
 Matched earlier forecast errors fell from 248.5 to 30 s and 815 to 51.6 Wh. On 16 new selected drives, median absolute errors were 26.0 s and 51.0 Wh. Joint counts were 8 true feasible, 0 false feasible, 8 true infeasible and 0 false infeasible. The fresh paths use their actual search resolution.
 
 The new local end-to-end ratio was 1.02× [0.85–94.80] and missed the 1.5× target.
 
-A frozen decisive panel (configs/decisive_manifest.json; 8 sequences, pre-registered) asked when maintaining the exact index pays. Repair's median paired ratio to the fastest other exact method was 0.96 [0.85, 1.17]; the work-budgeted variant was worse (1.17 [1.04, 1.39]) and was not retained. After one restriction repair, eight origins were answered in 0.32 ms of queries versus 1371 ms for repeated on-demand search. A two-path route menu overstated the first-site starting charge by a median of 4.6 Wh and missed an exactly reachable site in 5 of 160 battery cells. A fresh-process replication (120 workers, five repeats, serial) confirmed the update-service picture (repair ratio 1.04 [0.99, 1.16] against the fastest alternative), and a four-draw SUMO diagnostic found both the exact and menu routes physically feasible, so the menu gap is a completeness risk under the model, not a measured physical failure on those draws.
+Sealed fair campaign (108 jobs, 105 ok, 3 resource_limit, 0 mismatches; scenario clusters on a shared historical-motion model): lifecycle median ratios vs maintained index — on-demand 1.239 (p90 1.360, wins 24/24), forward 2.119, rebuild 1.000 (13 wins / 11 losses). Verdict EXACT_METHOD_CONDITIONAL_BENEFIT. Ratio direction baseline/DART-EV. Historical 1.5× goal remains missed. Unequal-service headlines (0.32 vs 1371 ms) are labeled historical and not confirmatory.
+
+Step 8 sealed both-rank / near-deadline panel (36/36 valid; paired seeds 290001–290011): rank-1 arrival/margin MedAE 29.5 s / 31.1 Wh (joint 8/0/4/0); rank-2 MedAE 63.0 s / 53.4 Wh (joint 4/4/4/0; false feasible among predicted feasible 0.5). Deadline stress: 8 predicted late, 6 actual late. Reserve-buffer comparator deferred. Manuscript not updated.
 An eight-origin 600-second index fit at 5 s in the development probe. The 600-second selected-route panel yielded 16 first-site and 16 second-site witnesses. Longer horizon caps bound the application.
 
 ## Figures
@@ -27,13 +31,13 @@ Empirical error distributions for the earlier and corrected forecasts on the sam
 
 Starting battery needed to reach the first and second distinct sites within 600 s. Compare recurring and restricted arms for the eight assigned origin–draw combinations. Lines join matched grids. Origins whose 2 s expansion exceeded its cap use the documented 5 s fallback.
 
-![Frozen decisive panel (design in configs/decisive_manifest.json). Left: total time to answer one, four or eight distinct origins after a speed restriction (solid) and before it (dotted). The maintained index pays one build and one repair; the alternatives search again for every origin. Right: median update time per sequence for repairing the index against rebuilding it; points below the dashed line favor repair (five of eight sequences).](figures/main/F05_update_performance.png)
+![Sealed fair campaign (Step 7; ratio = baseline / DART-EV). Left: paired end-to-end lifecycle ratios on 24 scenario clusters versus on-demand backward, forward search and full rebuild (median with p90 whisker; dashed parity). Right: service-only ratios on the same clusters (display capped; annotations show large query-only factors that must not be mixed with lifecycle totals). Historical unequal-service headlines are not plotted.](figures/main/F05_update_performance.png)
 
-Frozen decisive panel (design in configs/decisive_manifest.json). Left: total time to answer one, four or eight distinct origins after a speed restriction (solid) and before it (dotted). The maintained index pays one build and one repair; the alternatives search again for every origin. Right: median update time per sequence for repairing the index against rebuilding it; points below the dashed line favor repair (five of eight sequences).
+Sealed fair campaign (Step 7; ratio = baseline / DART-EV). Left: paired end-to-end lifecycle ratios on 24 scenario clusters versus on-demand backward, forward search and full rebuild (median with p90 whisker; dashed parity). Right: service-only ratios on the same clusters (display capped; annotations show large query-only factors that must not be mixed with lifecycle totals). Historical unequal-service headlines are not plotted.
 
-![Cold build time and peak process memory for 8 completed geographic horizon–grid requests. Marker shape distinguishes one origin from eight. The scalability table records the attempted requests that hit resource limits.](figures/main/F06_scalability.png)
+![Sealed fair-campaign cold builds versus origin count (left; × marks expected resource limits). Right: shared-graph cold query totals at 300 s / 5 s for the maintained index versus on-demand backward. Longer-horizon caps remain distinct from inaccessible sites.](figures/main/F06_scalability.png)
 
-Cold build time and peak process memory for 8 completed geographic horizon–grid requests. Marker shape distinguishes one origin from eight. The scalability table records the attempted requests that hit resource limits.
+Sealed fair-campaign cold builds versus origin count (left; × marks expected resource limits). Right: shared-graph cold query totals at 300 s / 5 s for the maintained index versus on-demand backward. Longer-horizon caps remain distinct from inaccessible sites.
 
 ## Tables
 
