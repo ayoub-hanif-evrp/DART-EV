@@ -335,8 +335,91 @@ def decisive(folder,summary):
     save(folder,"F05_update_performance",fig)
 
 
+def package2_lifecycle(folder,package2):
+    """F05 from Package 2 corrected equal-service campaign (ratio = baseline / DART-EV)."""
+    fig,axes=plt.subplots(1,2,figsize=(6.67,2.75),layout="constrained")
+    life=package2["lifecycle_designs"]["ratios_vs_index_topk"]
+    methods=[("demand-driven","On-demand backward",BLUE,"o"),
+             ("forward","Forward search",ORANGE,"s"),
+             ("index-rebuild","Full rebuild",TEAL,"^"),
+             ("index-allsite","All-site maintain","#7a6f9b","D")]
+    ax=axes[0]
+    xs=np.arange(len(methods))
+    meds=[life[m]["median"] for m,_,_,_ in methods]
+    p90s=[life[m]["p90"] for m,_,_,_ in methods]
+    ax.axhline(1,color=SLATE,lw=.9,ls="--")
+    for i,((method,label,color,marker),med,p90) in enumerate(zip(methods,meds,p90s)):
+        ax.scatter(i,med,color=color,marker=marker,s=40,zorder=4,label=label)
+        ax.vlines(i,min(med,p90),max(med,p90),color=color,lw=1.4)
+    ax.set(xticks=xs,xticklabels=[m[1] for m in methods],ylabel="Paired lifecycle ratio",
+           ylim=(0.6,max(p90s)*1.12),xlabel="")
+    panel(ax,"a","Lifecycle totals (48 design repeats)")
+    horizontal_grid(ax)
+    ax.tick_params(axis="x",labelrotation=18)
+    ax=axes[1]
+    long=package2["long_revision"]
+    order=[("sparse_local_U1","Sparse local"),
+           ("larger_exposed_U2","Larger exposed"),
+           ("reopen_and_noop","Reopen / no-op"),
+           ("mixed_local_broad","Mixed broad")]
+    xs2=np.arange(len(order))
+    vals=[long[k]["ratio_rebuild_over_repair_median"] for k,_ in order]
+    ax.axhline(1,color=SLATE,lw=.9,ls="--")
+    for i,((key,label),val) in enumerate(zip(order,vals)):
+        ax.scatter(i,val,color=BLUE if val>=2 else ORANGE,marker="o",s=42,zorder=4)
+    ax.set(xticks=xs2,xticklabels=[lab for _,lab in order],ylabel="Rebuild / repair (update-only)",
+           ylim=(0.8,max(vals)*1.15),xlabel="")
+    panel(ax,"b","100-revision update cost")
+    horizontal_grid(ax)
+    ax.tick_params(axis="x",labelrotation=18)
+    fig.legend(handles=[Line2D([],[],color=c,marker=m,ls="",label=lab)
+                        for _,lab,c,m in methods],
+               loc="outside lower center",ncol=4)
+    save(folder,"F05_update_performance",fig)
+
+
+def package2_compression(folder,package2):
+    """F06: label compression vs nominal S and origin-scaling lifecycle ratios."""
+    fig,axes=plt.subplots(1,2,figsize=(6.67,2.70),layout="constrained")
+    by=package2["compression"]["by_S_k2"]
+    ax=axes[0]
+    Ss=sorted(int(s) for s in by)
+    red=[by[str(s)]["label_reduction_median"] for s in Ss]
+    sx=[by[str(s)]["S_x_median_of_medians"] for s in Ss]
+    ax.plot(Ss,red,color=BLUE,marker="o",lw=1.5,label="Label reduction")
+    ax2=ax.twinx()
+    ax2.plot(Ss,sx,color=ORANGE,marker="s",lw=1.2,ls="--",label="Effective S_x")
+    ax.set(xscale="log",xlabel="Nominal site count S",ylabel="1 − L_topk / L_allsite",
+           xticks=Ss,xticklabels=[str(s) for s in Ss],ylim=(-0.05,1.05))
+    ax2.set_ylabel("Median reachable sites S_x")
+    panel(ax,"a","Compression at k=2")
+    horizontal_grid(ax)
+    ax=axes[1]
+    origin=package2["origin_scaling"]
+    keys=sorted(origin,key=lambda k:(int(k.split("_")[0][1:]),int(k.split("_")[1][1:])))
+    for key in keys:
+        row=origin[key]
+        parts=key.split("_")
+        origins=int(parts[0][1:])
+        budget=int(parts[1][1:])
+        ratio=row["ratio_demand_over_index_median"]
+        color=BLUE if budget==300 else ORANGE
+        ax.scatter(origins,ratio,color=color,marker="o" if budget==300 else "^",s=40,zorder=4)
+    ax.axhline(1,color=SLATE,lw=.9,ls="--")
+    ax.set(xscale="log",xlabel="Origins",ylabel="Demand / index lifecycle ratio",
+           xticks=[1,8,16,32,64],xticklabels=["1","8","16","32","64"])
+    panel(ax,"b","Cold origin scaling")
+    horizontal_grid(ax)
+    fig.legend(handles=[Line2D([],[],color=BLUE,marker="o",ls="",label="300 s / 5 s"),
+                        Line2D([],[],color=ORANGE,marker="^",ls="",label="600 s / 5 s"),
+                        Line2D([],[],color=BLUE,marker="o",ls="-",label="Label reduction"),
+                        Line2D([],[],color=ORANGE,marker="s",ls="--",label="Effective S_x")],
+               loc="outside lower center",ncol=4)
+    save(folder,"F06_scalability",fig)
+
+
 def fair_lifecycle(folder,fair):
-    """F05 from the sealed Step 7 fair campaign (ratio = baseline / DART-EV)."""
+    """Legacy F05 from Step 7 fair campaign (superseded for equal-service claims)."""
     fig,axes=plt.subplots(1,2,figsize=(6.67,2.75),layout="constrained")
     life=fair["lifecycle_clusters"]["ratios_vs_index_topk"]
     methods=[("demand-driven","On-demand backward",BLUE,"o"),
@@ -359,7 +442,6 @@ def fair_lifecycle(folder,fair):
     service=fair["lifecycle_clusters"]["service_only_ratios_vs_index_topk"]
     for i,(method,label,color,marker) in enumerate(methods):
         med=service[method]["median"]
-        # Cap display of huge query-only ratios; annotate order of magnitude.
         shown=min(med,50)
         ax.scatter(i,shown,color=color,marker=marker,s=40,zorder=4)
         if med>50:
@@ -377,12 +459,11 @@ def fair_lifecycle(folder,fair):
 
 
 def fair_scaling(folder,fair):
-    """F06 from sealed cold-origin scaling + resource-limit caps."""
+    """Legacy F06 from Step 7 cold-origin scaling."""
     fig,axes=plt.subplots(1,2,figsize=(6.67,2.70),layout="constrained")
     cold=fair.get("cold_scaling") or {}
     ax=axes[0]
     for key,row in sorted(cold.items()):
-        # keys like o8_b300_s5_k2
         parts=key.split("_")
         origins=int(parts[0][1:])
         budget=int(parts[1][1:])
@@ -430,14 +511,19 @@ def render(folder,science,prior,fresh):
     study_area(main)
     prediction(main,prior,fresh)
     access(main,science["thresholds"])
+    package2=science.get("package2_campaign")
     fair=science.get("fair_campaign")
-    if fair and fair.get("lifecycle_clusters"):
+    if package2 and package2.get("lifecycle_designs"):
+        package2_lifecycle(main,package2)
+    elif fair and fair.get("lifecycle_clusters"):
         fair_lifecycle(main,fair)
     elif science.get("decisive"):
         decisive(main,science["decisive"])
     else:
         speed(main,science["performance"]["ratios"])
-    if fair and fair.get("cold_scaling"):
+    if package2 and package2.get("compression"):
+        package2_compression(main,package2)
+    elif fair and fair.get("cold_scaling"):
         fair_scaling(main,fair)
     else:
         scaling(main,science["horizons"])

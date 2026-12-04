@@ -159,11 +159,41 @@ def fair_campaign():
     assert receipt["jobs_ok"]+receipt["jobs_resource_limit"]==108
     assert receipt["mismatch_total"]==0
     life=receipt["lifecycle_clusters"]["ratios_vs_index_topk"]["demand-driven"]
+    # Historical sealed numbers remain recoverable, but Package 1 marks them
+    # invalid as equal-service evidence pending corrected confirmatory timing.
     assert life["n"]==24 and life["wins_gt1"]==24 and life["median"]>1 and life["p90"]>1
     assert receipt["verdict"]=="EXACT_METHOD_CONDITIONAL_BENEFIT"
     assert receipt["ratio_direction"].startswith("baseline_elapsed")
+    amendment=load(ROOT/"results/verification/fair_campaign_timing_amendment.json")
+    assert amendment["status"]=="INVALID_AS_EQUAL_SERVICE_EVIDENCE"
+    assert amendment["invalidated_ratios"]["lifecycle_vs_demand_driven_median"]==1.239
+    assert amendment["invalidated_ratios"]["lifecycle_vs_forward_median"]==2.119
     return {"fair_jobs_ok":receipt["jobs_ok"],"fair_caps":receipt["jobs_resource_limit"],
-            "fair_lifecycle_demand_median":life["median"],"fair_verdict":receipt["verdict"]}
+            "fair_lifecycle_demand_median":life["median"],"fair_verdict":receipt["verdict"],
+            "fair_lifecycle_equal_service_status":amendment["status"]}
+
+
+def package2_campaign():
+    receipt=load(ROOT/"results/verification/package2_campaign_receipt.json")
+    assert receipt["jobs_total"]==114
+    assert receipt["jobs_ok"]==114
+    assert receipt["jobs_resource_limit"]==0
+    assert receipt["mismatch_total"]==0
+    assert receipt["timing_contract"]=="package1-corrected-v1"
+    life=receipt["lifecycle_designs"]["ratios_vs_index_topk"]["demand-driven"]
+    assert life["n"]==48 and life["wins_gt1"]==46 and life["median"]>1 and life["p90"]>1
+    assert receipt["verdict"]=="EXACT_METHOD_DEMONSTRATED_CONDITIONAL_BENEFIT"
+    comp=receipt["compression"]["by_S_k2"]
+    assert comp["3"]["label_reduction_median"]==0.0
+    assert comp["100"]["label_reduction_median"]>0.7
+    assert comp["100"]["S_x_median_of_medians"]==6.0
+    long=receipt["long_revision"]["sparse_local_U1"]
+    assert long["ratio_rebuild_over_repair_median"]>3
+    assert receipt["superseded_step7_equal_service_ratios"]=="INVALID_AS_EQUAL_SERVICE_EVIDENCE"
+    return {"package2_jobs_ok":receipt["jobs_ok"],
+            "package2_demand_median":life["median"],
+            "package2_verdict":receipt["verdict"],
+            "package2_S100_reduction":comp["100"]["label_reduction_median"]}
 
 
 def step8_physical():
@@ -179,13 +209,48 @@ def step8_physical():
     return {"step8_valid":36,"step8_rank2_fp":r2["fp"],"step8_actual_late":late["actual_late"]}
 
 
+def package3_physical():
+    receipt=load(ROOT/"results/verification/package3_physical_receipt.json")
+    assert receipt["verdict"]=="PACKAGE3_PHYSICAL_COMPLETE"
+    assert receipt["overall"]["valid"]==56
+    assert receipt["raw_readbacks"]==56
+    assert receipt["same_soc_contract_ok"] is True
+    assert receipt["step8_unchanged"] is True
+    assert receipt["predictor"]["method"]=="historical_motion"
+    assert receipt["predictor"]["change"]=="none"
+    assert receipt["reserve_buffer"]["status"]=="deferred"
+    assert receipt["rank2_same_soc_arrival_medae_s"]==63.0
+    assert receipt["rank2_same_soc_reserve_fp"]==0
+    r2=receipt["by_scope"]["rank2_same_soc"]["classification"]["joint"]
+    assert r2["fp"]==0 and r2["valid"]==16
+    # Step 8 failures must remain recoverable and not silently erased.
+    step8=load(ROOT/"results/verification/step8_physical_receipt.json")
+    assert step8["by_scope"]["rank2"]["classification"]["joint"]["fp"]==4
+    return {"package3_valid":56,"package3_rank2_fp":0,
+            "package3_rank2_medae":receipt["rank2_same_soc_arrival_medae_s"]}
+
+
 def validated_claims():
     payload=load(ROOT/"results/source/validated_claims.json")
     assert payload["manuscript_updated"] is False
     assert len(payload["claims"])>=8
     ids={c["id"] for c in payload["claims"]}
-    assert {"fair_lifecycle_vs_demand","historical_1_5x_goal","step8_rank2_false_feasible"}<=ids
-    return {"validated_claims":len(payload["claims"])}
+    assert {"fair_lifecycle_vs_demand","historical_1_5x_goal","step8_rank2_false_feasible",
+            "package2_lifecycle_vs_demand","verdict","package3_rank2_same_soc",
+            "package3_panel_complete"}<=ids
+    by={c["id"]:c for c in payload["claims"]}
+    assert by["fair_lifecycle_vs_demand"]["evidence_status"]=="INVALID_AS_EQUAL_SERVICE_EVIDENCE"
+    assert by["fair_lifecycle_vs_rebuild"]["evidence_status"]=="INVALID_AS_EQUAL_SERVICE_EVIDENCE"
+    assert by["historical_1_5x_goal"]["value"]==1.02
+    assert by["package2_lifecycle_vs_demand"]["evidence_status"]=="ACTIVE"
+    assert by["verdict"]["value"]=="EXACT_METHOD_DEMONSTRATED_CONDITIONAL_BENEFIT"
+    assert by["package3_rank2_same_soc"]["value"]["reserve_fp"]==0
+    assert by["package3_rank2_same_soc"]["value"]["arrival_medae_s"]==63.0
+    assert by["package3_panel_complete"]["value"]["valid"]==56
+    return {"validated_claims":len(payload["claims"]),
+            "fair_lifecycle_claim_status":by["fair_lifecycle_vs_demand"]["evidence_status"],
+            "package2_verdict_claim":by["verdict"]["value"],
+            "package3_claim_status":by["package3_rank2_same_soc"]["evidence_status"]}
 
 
 def verify():
@@ -202,11 +267,18 @@ def verify():
     assert len(list((fig/"main").glob("*.png")))==6 and len(list((fig/"supplementary").glob("*.png")))==3
     tabs=ROOT/"results/tables"
     assert len(list((tabs/"main").glob("*.md")))==4 and len(list((tabs/"supplementary").glob("*.md")))==3
+    captions=(ROOT/"results/figures/CAPTIONS.md").read_text(encoding="utf-8")
+    assert "Package 2 corrected equal-service" in captions
+    assert "Package 2 compression" in captions
+    results=(ROOT/"results/RESULTS.md").read_text(encoding="utf-8")
+    assert "Package 3 fresh same-SOC" in results
+    assert "INVALID as equal-service evidence" in results or "INVALID as equal-service" in results
     manifest=load_manifest(ROOT)
     errors=verify_manifest(ROOT,manifest)
     assert not errors,errors[:3]
     extra=(decisive() | correctness() | menu_diagnostic() | benchmark_freeze()
-           | fair_campaign() | step8_physical() | validated_claims())
+           | fair_campaign() | package2_campaign() | step8_physical()
+           | package3_physical() | validated_claims())
     print(json.dumps({"independent_manuscript_values":len(expected),
                       "checksummed_files":len(manifest["files"]),
                       "figures":9,"tables":7,"fixed_matched_routes":144,

@@ -169,6 +169,76 @@ def enforce(limits, states, arcs):
         raise IndexLimit(states,arcs)
 
 
+def build_graph_only(footprint, field, origins, budget, step, limits, *, traffic="historical"):
+    """Expand and compile a reachable OnlineGraph without constructing an Index.
+
+    Used by on-demand exact baselines and prepared-graph experiments so they
+    never pay (or share) index construction they do not use.
+    """
+    start = perf_counter_ns()
+    origins_map = {edge: ("start:" + edge, 0) for edge in sorted(origins)}
+    roots = set(origins_map.values())
+    view = CostView(footprint, field, step, budget, traffic)
+    grid = Grid(field.issue, field.issue + budget, step,
+                round(field.vehicle["capacity_wh"] * field.units),
+                int(field.config["reserve_wh"] * field.units))
+    field_ms = millis(start)
+    start = perf_counter_ns()
+    states, arcs, terminals = view.expand(roots, limits)
+    expand_ms = millis(start)
+    start = perf_counter_ns()
+    keys = sorted(states, key=lambda state: (state[1], state[0]))
+    ids = {key: i for i, key in enumerate(keys)}
+    sources = {edge: ids[key] for edge, key in origins_map.items()}
+    id_ms = millis(start)
+    start = perf_counter_ns()
+    graph = OnlineGraph(grid, keys,
+                        (Arc(i, ids[a], ids[b], s) for i, a, b, s in arcs),
+                        ((ids[key], site) for key, site in terminals))
+    compile_ms = millis(start)
+    return {
+        "graph": graph,
+        "view": view,
+        "sources": sources,
+        "ids": ids,
+        "roots": roots,
+        "grid": grid,
+        "components_ms": {
+            "forecast_preparation_ms": field_ms,
+            "graph_generation_ms": expand_ms,
+            "id_mapping_ms": id_ms,
+            "mutation_ms": compile_ms,
+            "solver_setup_ms": 0.0,
+        },
+        "elapsed_ms": field_ms + expand_ms + id_ms + compile_ms,
+        "states": len(keys),
+        "arcs": len(graph.arcs),
+        "cache_hits": view.hits,
+        "cache_misses": view.misses,
+    }
+
+
+def graph_signature(graph):
+    """Canonical live content for comparing independently built current graphs.
+
+    OnlineIndex may retain unreachable isolate states after local edits; those
+    orphans are ignored. Arc IDs, endpoints (state keys), samples and live
+    terminals must match a fresh expand/compile of the same field.
+    """
+    states = list(graph.states)
+    arcs = sorted(
+        (arc.arc.id, states[arc.arc.source], states[arc.arc.target], tuple(arc.arc.samples))
+        for arc in graph.arcs.values()
+    )
+    terminals = sorted(
+        (states[i], site)
+        for i, sites in enumerate(graph.terminals)
+        for site in sites
+    )
+    return (tuple(arcs), tuple(terminals),
+            graph.grid.capacity_wh, graph.grid.reserve_wh)
+
+
 class OnlineIndex:
     """Issue-specific reachable graph and exact index with causal state migration."""
 

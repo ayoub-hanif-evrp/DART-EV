@@ -1,0 +1,59 @@
+# Package 3 fresh physical validation — frozen BEFORE outcomes.
+schema: 1
+name: physical-validation-package3
+purpose: >
+  Fresh same-SOC both-rank SUMO validation after Step 8 diagnosis.
+  Retains historical_motion predictor. Does not edit Step 8 or prior deposits.
+amends_interpretation_of: configs/physical_validation_step8.yaml
+baseline_release_lock: configs/release.lock.json
+predictor:
+  method: historical_motion
+  change: none
+  selection_evidence: results/source/package3_physical/diagnosis_step8_rank2.md
+reserve_buffer:
+  status: deferred
+  reason: >
+    No independent development-only residual calibration sealed separately from
+    held-out panels; do not tune on Step 8 or this fresh holdout.
+archive: DART-EV-archives/realism-correction-31218479fe16/raw
+limits:
+  max_index_states: 600000
+  max_index_arcs: 1500000
+  max_peak_mib: 2400
+  worker_s: 150
+  minimum_disk_gib: 5
+validation:
+  # Disjoint from fit 283*, tune 284*, holdout 285*, release 286*, bootstrap 286401/287*,
+  # menu 289*, Step 8 290001–290011, fair-benchmark 20261204*.
+  seeds: [291001, 291003, 291005, 291007, 291009, 291011, 291013, 291015]
+  issue_s: [900, 1500]
+  worker_count: 4
+  search_horizon: 600
+  search_grids: [2, 5]
+  k: 2
+  matched_margin_wh: 80
+  ordinary_headroom_wh: 500
+  deadline_offsets_s: [-12, 12]
+  # Prospective slot allocation (frozen before outcomes):
+  # all 8 seeds × 2 arms: same_soc rank1+rank2 (charge = thresh0 + signed margin).
+  # seeds index 0..3: also rank1_deadline.
+  # seeds index 4..5: also ordinary_common_soc for both ranks (charge = max(t0,t1)+500).
+  # seeds index 6..7: also near_reserve_stress for both ranks (charge = max(t0,t1)+80).
+  scopes_all: [rank1_same_soc, rank2_same_soc]
+  scopes_deadline_seed_indices: [0, 1, 2, 3]
+  scopes_ordinary_seed_indices: [4, 5]
+  scopes_stress_seed_indices: [6, 7]
+  planned_probe_rule: >
+    8 seeds × 2 arms × 2 same-SOC ranks = 32;
+    + 4 seeds × 2 arms × 1 deadline = 8;
+    + 2 seeds × 2 arms × 2 ordinary ranks = 8;
+    + 2 seeds × 2 arms × 2 stress ranks = 8;
+    total planned probe slots = 56 (plus matched controls).
+  med_abs_arrival_target_s: 60
+  med_abs_margin_target_wh: 268
+notes:
+  - Step 8 and 144-route deposits remain unchanged.
+  - Same-SOC: rank2 uses the rank1 near-threshold charge, not threshold2+margin.
+  - Ordinary/stress probes evaluate both alternatives at one common charge.
+  - Operational charging status unobserved; sites are approach proxies.
+  - Traffic independence: paired demand draws.

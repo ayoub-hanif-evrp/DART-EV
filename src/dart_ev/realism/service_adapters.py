@@ -73,7 +73,7 @@ class ServiceReply:
 class ExactAdapter:
     """One graph revision, identical service surface for every exact method."""
 
-    def __init__(self, method, graph, k, *, all_sites=False):
+    def __init__(self, method, graph, k, *, all_sites=False, existing_index=None):
         if method not in EXACT_METHODS:
             raise ValueError(f"unknown exact method {method}")
         self.method = method
@@ -84,7 +84,21 @@ class ExactAdapter:
         self._demand = None
         self._forward = None
         self._prep_ms = 0.0
+        self._wrapped_existing_index = False
+        if existing_index is not None:
+            if method not in {"index-topk", "index-rebuild", "index-allsite"}:
+                raise ValueError("existing_index only valid for index methods")
+            if existing_index.graph is not graph:
+                raise ValueError("existing_index graph identity mismatch")
+            self._index = existing_index
+            self._wrapped_existing_index = True
+            return
         self._prepare()
+
+    @classmethod
+    def wrap_index(cls, method, index, k, *, all_sites=False):
+        """Query an already maintained Index without constructing a new one."""
+        return cls(method, index.graph, k, all_sites=all_sites, existing_index=index)
 
     def _prepare(self):
         started = perf_counter_ns()
@@ -97,9 +111,12 @@ class ExactAdapter:
         else:
             self._forward = ForwardModel(self.graph)
         self._prep_ms = _ms(started)
+        self._wrapped_existing_index = False
 
     def rebuild(self):
         """Cold re-preparation on the same graph (rebuild / new ForwardModel)."""
+        if self._wrapped_existing_index:
+            raise ValueError("cannot rebuild() an adapter that wraps a maintained index")
         self._prepare()
 
     def rank_thresholds(self, source, *, witnesses=False):
@@ -127,7 +144,7 @@ class ExactAdapter:
                 witness_ms = 0.0
             eval_ms = _ms(started) - witness_ms
         else:
-            ranked = self._forward.rank_thresholds(source, self.k)
+            ranked = self._forward.rank_thresholds(source, self.k, witnesses=witnesses)
             thresholds = [{"site": r["site"], "threshold_wh": r["threshold_wh"]} for r in ranked]
             wit = [r["witness"] for r in ranked] if witnesses else None
             witness_ms = 0.0 if not witnesses else None

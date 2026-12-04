@@ -24,6 +24,23 @@ def test_fractional_wh_and_absent_thresholds():
     assert ticks_to_wh(268000, 10) == 26800
 
 
+def test_casablanca_capacity_reserve_soc_round_trip():
+    """Solver ticks stay internal; physical Wh boundaries convert exactly once."""
+    ticks_per_wh = 10
+    capacity_wh, reserve_wh, soc06_wh = 26800, 1340, 1608
+    assert wh_to_ticks(capacity_wh, ticks_per_wh) == 268000
+    assert wh_to_ticks(reserve_wh, ticks_per_wh) == 13400
+    assert wh_to_ticks(soc06_wh, ticks_per_wh) == 16080
+    assert ticks_to_wh(268000, ticks_per_wh) == capacity_wh
+    assert ticks_to_wh(13400, ticks_per_wh) == reserve_wh
+    assert ticks_to_wh(16080, ticks_per_wh) == soc06_wh
+    assert soc_fraction(soc06_wh, capacity_wh) == pytest.approx(0.06)
+    block = energy_schema(ticks_per_wh=ticks_per_wh, capacity_wh=capacity_wh,
+                          reserve_wh=reserve_wh, source_file="adapter_export.json")
+    assert block["energy_unit"] == "Wh"
+    assert require_energy_schema(block, ticks_per_wh=ticks_per_wh)["capacity_wh"] == capacity_wh
+
+
 def test_unrepresentable_wh_fails_fast():
     with pytest.raises(ValueError):
         wh_to_ticks(1.234, 10)  # would need 12.34 ticks

@@ -1,4 +1,4 @@
-# Figure captions
+﻿# Figure captions
 
 ## F01 method
 
@@ -18,11 +18,11 @@ Starting battery needed to reach the first and second distinct sites within 600 
 
 ## F05 update performance
 
-Sealed fair campaign (Step 7; ratio = baseline / DART-EV). Left: paired end-to-end lifecycle ratios on 24 scenario clusters versus on-demand backward, forward search and full rebuild (median with p90 whisker; dashed parity). Right: service-only ratios on the same clusters (display capped; annotations show large query-only factors that must not be mixed with lifecycle totals). Historical unequal-service headlines are not plotted.
+Package 2 corrected equal-service campaign (ratio = baseline / DART-EV). Left: paired lifecycle totals on 48 scenario-design repeats versus on-demand backward, forward search, full rebuild and all-site maintenance (median with p90 whisker; dashed parity). Right: 100-revision update-only rebuild/repair ratios on four workloads. Step 7 fair-campaign speed claims remain invalid as equal-service evidence.
 
 ## F06 scalability
 
-Sealed fair-campaign cold builds versus origin count (left; × marks expected resource limits). Right: shared-graph cold query totals at 300 s / 5 s for the maintained index versus on-demand backward. Longer-horizon caps remain distinct from inaccessible sites.
+Package 2 compression and origin scaling. Left: label reduction 1−L_topk/L_allsite at k=2 versus nominal site count S, with median effective reachable sites S_x (hypothetical geometry-only sites beyond Casablanca’s three approaches). Right: demand/index cold lifecycle ratios versus origin count at 300 s and 600 s / 5 s. Label reduction is not total-memory savings.
 
 ## S01 discretization
 

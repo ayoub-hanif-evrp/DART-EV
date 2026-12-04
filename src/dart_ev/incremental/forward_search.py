@@ -179,13 +179,13 @@ class ForwardModel:
             "witnesses": [self.witness(source, battery, site) for site in found] if witnesses else [],
         }
 
-    def rank_thresholds(self, source, k):
+    def rank_thresholds(self, source, k, *, witnesses=True):
         """Threshold contract via shared-cache binary search over ranks.
 
-        Returns a list of ``{site, threshold_wh, witness}`` sorted by
-        (threshold, site), with the finite prefix truncated at k sites.
+        Returns a list of ``{site, threshold_wh}`` (and ``witness`` when
+        requested) sorted by (threshold, site), truncated at k sites.
+        Threshold-only mode does not reconstruct paths then discard them.
         """
-        full = self.sites_at(self.capacity, source)
         thresholds = []
         found_sites = set()
         for rank in range(1, k + 1):
@@ -204,13 +204,10 @@ class ForwardModel:
                 if site in found_sites:
                     continue
                 found_sites.add(site)
-                thresholds.append(
-                    {
-                        "site": site,
-                        "threshold_wh": value,
-                        "witness": self.witness(source, value, site),
-                    }
-                )
+                row = {"site": site, "threshold_wh": value}
+                if witnesses:
+                    row["witness"] = self.witness(source, value, site)
+                thresholds.append(row)
                 if len(thresholds) >= k:
                     break
             if len(thresholds) >= k:

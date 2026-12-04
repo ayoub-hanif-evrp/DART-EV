@@ -8,9 +8,11 @@ Matched earlier forecast errors fell from 248.5 to 30 s and 815 to 51.6 Wh. On 1
 
 The new local end-to-end ratio was 1.02× [0.85–94.80] and missed the 1.5× target.
 
-Sealed fair campaign (108 jobs, 105 ok, 3 resource_limit, 0 mismatches; scenario clusters on a shared historical-motion model): lifecycle median ratios vs maintained index — on-demand 1.239 (p90 1.360, wins 24/24), forward 2.119, rebuild 1.000 (13 wins / 11 losses). Verdict EXACT_METHOD_CONDITIONAL_BENEFIT. Ratio direction baseline/DART-EV. Historical 1.5× goal remains missed. Unequal-service headlines (0.32 vs 1371 ms) are labeled historical and not confirmatory.
+Historical sealed fair campaign (108 jobs, 105 ok, 3 resource_limit, 0 mismatches): lifecycle medians on-demand 1.239, forward 2.119, rebuild 1.000. **Package 1 amendment:** the 1.239× / 2.119× lifecycle ratios are **INVALID as equal-service evidence** (timing defects A–D; `docs/timing_contract_correction.md`). Historical 1.5× goal remains missed. Unequal-service headlines are not confirmatory.
 
 Step 8 sealed both-rank / near-deadline panel (36/36 valid; paired seeds 290001–290011): rank-1 arrival/margin MedAE 29.5 s / 31.1 Wh (joint 8/0/4/0); rank-2 MedAE 63.0 s / 53.4 Wh (joint 4/4/4/0; false feasible among predicted feasible 0.5). Deadline stress: 8 predicted late, 6 actual late. Reserve-buffer comparator deferred. Manuscript not updated.
+Package 2 corrected equal-service campaign (timing contract package1-corrected-v1): 114/114 jobs ok, 0 mismatches, on-demand lifecycle median ratio 1.763 (p90 2.868, wins 46/48), forward 3.271, rebuild 0.860, all-site 0.812. Compression at S=100 k=2 gave median label reduction 0.788 with median S_x=6 (S=3 real approaches: 0). Sparse 100-revision update-only rebuild/repair median ratio was 5.06; mixed broad workload near parity (~1.04). Verdict EXACT_METHOD_DEMONSTRATED_CONDITIONAL_BENEFIT under this scenario panel.
+Package 3 fresh same-SOC physical panel (56/56 valid; seeds 291001–291015; lock sealed before outcomes): predictor historical_motion retained, reserve buffer deferred, rank-2 same-SOC arrival MedAE 63.0 s with reserve FP=0, and near-reserve stress rank-2 reserve FP=2/4. Simulator scope only; no field/safety claim. Step 8 deposits unchanged.
 An eight-origin 600-second index fit at 5 s in the development probe. The 600-second selected-route panel yielded 16 first-site and 16 second-site witnesses. Longer horizon caps bound the application.
 
 ## Figures
@@ -31,13 +33,13 @@ Empirical error distributions for the earlier and corrected forecasts on the sam
 
 Starting battery needed to reach the first and second distinct sites within 600 s. Compare recurring and restricted arms for the eight assigned origin–draw combinations. Lines join matched grids. Origins whose 2 s expansion exceeded its cap use the documented 5 s fallback.
 
-![Sealed fair campaign (Step 7; ratio = baseline / DART-EV). Left: paired end-to-end lifecycle ratios on 24 scenario clusters versus on-demand backward, forward search and full rebuild (median with p90 whisker; dashed parity). Right: service-only ratios on the same clusters (display capped; annotations show large query-only factors that must not be mixed with lifecycle totals). Historical unequal-service headlines are not plotted.](figures/main/F05_update_performance.png)
+![Package 2 corrected equal-service campaign (ratio = baseline / DART-EV). Left: paired lifecycle totals on 48 scenario-design repeats versus on-demand backward, forward search, full rebuild and all-site maintenance (median with p90 whisker; dashed parity). Right: 100-revision update-only rebuild/repair ratios on four workloads. Step 7 fair-campaign speed claims remain invalid as equal-service evidence.](figures/main/F05_update_performance.png)
 
-Sealed fair campaign (Step 7; ratio = baseline / DART-EV). Left: paired end-to-end lifecycle ratios on 24 scenario clusters versus on-demand backward, forward search and full rebuild (median with p90 whisker; dashed parity). Right: service-only ratios on the same clusters (display capped; annotations show large query-only factors that must not be mixed with lifecycle totals). Historical unequal-service headlines are not plotted.
+Package 2 corrected equal-service campaign (ratio = baseline / DART-EV). Left: paired lifecycle totals on 48 scenario-design repeats versus on-demand backward, forward search, full rebuild and all-site maintenance (median with p90 whisker; dashed parity). Right: 100-revision update-only rebuild/repair ratios on four workloads. Step 7 fair-campaign speed claims remain invalid as equal-service evidence.
 
-![Sealed fair-campaign cold builds versus origin count (left; × marks expected resource limits). Right: shared-graph cold query totals at 300 s / 5 s for the maintained index versus on-demand backward. Longer-horizon caps remain distinct from inaccessible sites.](figures/main/F06_scalability.png)
+![Package 2 compression and origin scaling. Left: label reduction 1−L_topk/L_allsite at k=2 versus nominal site count S, with median effective reachable sites S_x (hypothetical geometry-only sites beyond Casablanca’s three approaches). Right: demand/index cold lifecycle ratios versus origin count at 300 s and 600 s / 5 s. Label reduction is not total-memory savings.](figures/main/F06_scalability.png)
 
-Sealed fair-campaign cold builds versus origin count (left; × marks expected resource limits). Right: shared-graph cold query totals at 300 s / 5 s for the maintained index versus on-demand backward. Longer-horizon caps remain distinct from inaccessible sites.
+Package 2 compression and origin scaling. Left: label reduction 1−L_topk/L_allsite at k=2 versus nominal site count S, with median effective reachable sites S_x (hypothetical geometry-only sites beyond Casablanca’s three approaches). Right: demand/index cold lifecycle ratios versus origin count at 300 s and 600 s / 5 s. Label reduction is not total-memory savings.
 
 ## Tables
 

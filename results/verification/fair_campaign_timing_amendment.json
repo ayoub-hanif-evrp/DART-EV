@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "fair_campaign_timing_amendment",
+  "amendment_id": "package1-corrected-v1",
+  "base_revision": "5a1a92b3890882e51b2dbb9413aa6b365d9601ce",
+  "historical_receipt": "results/verification/fair_campaign_receipt.json",
+  "historical_rows": "results/source/fair_campaign/rows.json",
+  "jobs_preserved": 108,
+  "status": "INVALID_AS_EQUAL_SERVICE_EVIDENCE",
+  "invalidated_ratios": {
+    "lifecycle_vs_demand_driven_median": 1.239,
+    "lifecycle_vs_forward_median": 2.119,
+    "lifecycle_vs_rebuild_median": 1.000
+  },
+  "retained_valid": {
+    "historical_1_5x_goal": "1.02 [0.85, 94.80] missed (unchanged)",
+    "resource_limit_jobs": 3,
+    "exact_output_mismatches": 0,
+    "long_sequence_update_only_ratio_approx": 3.36
+  },
+  "defects": {
+    "A": "Double cold OnlineIndex construction charged as shared graph build",
+    "B": "query_all built a fresh ExactAdapter/Index instead of querying maintained labels",
+    "C": "On-demand methods charged imputed mean(repair, rebuild) update cost",
+    "D": "Forward rank_thresholds always reconstructed witnesses then discarded them; battery sweep charged only to forward"
+  },
+  "correction": {
+    "code": [
+      "src/dart_ev/realism/online.py::build_graph_only",
+      "src/dart_ev/realism/fair_campaign.py::lifecycle_cluster_job",
+      "src/dart_ev/realism/fair_campaign.py::cold_scaling_job",
+      "src/dart_ev/realism/service_adapters.py::ExactAdapter.wrap_index",
+      "src/dart_ev/incremental/forward_search.py::ForwardModel.rank_thresholds(witnesses=)"
+    ],
+    "confirmatory_timing": "deferred to Package 2; Package 1 does not declare a new speedup"
+  },
+  "ratio_direction": "baseline_elapsed / dart_ev_elapsed (larger favors DART-EV)"
+}

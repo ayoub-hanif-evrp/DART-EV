@@ -61,3 +61,105 @@ def origin_request_sets(footprint, counts, seed, **kwargs):
 def digest_origins(origins):
     payload = ",".join(origins).encode("utf-8")
     return hashlib.sha256(payload).hexdigest()
+
+
+def synthetic_legal_topology(n_edges=80):
+    """Portable topology with many legal passenger origins (no private archives).
+
+    Each feeder edge reaches a shared hub station under free-flow optimistic
+    bounds, so ``legal_origin_edges`` returns at least ``n_edges`` candidates.
+    """
+    if n_edges < 4:
+        raise ValueError("n_edges must be at least 4")
+    roads = {"hub": [10.0, 10.0, [[0.0, 0.0], [10.0, 0.0]], 1]}
+    turns = {"hub": {}}
+    for i in range(n_edges):
+        edge = f"e{i:03d}"
+        roads[edge] = [10.0, 10.0, [[float(i), 1.0], [float(i) + 1.0, 1.0]], 1]
+        turns[edge] = {"hub": [0, 0.0, []]}
+    return {
+        "roads": roads,
+        "turns": turns,
+        "stations": [{"edge": "hub", "arrival_pos_m": 5.0}],
+        "origins": [f"e{i:03d}" for i in range(min(8, n_edges))],
+    }
+
+
+def place_hypothetical_sites(topology, total, seed, *, min_length_m=80.0):
+    """Deterministic geometry-only placement of hypothetical approach sites.
+
+    Keeps existing real stations and adds extras to reach ``total``.  Never
+    labeled as field-validated chargers.  Placement is independent of timings:
+    spatial 5×5 cells over topology bounds, seeded within-cell shuffle, and a
+    seed-dependent cell traversal rotation for a second representative layout.
+    """
+    from copy import deepcopy
+
+    real = list(topology["stations"])
+    extra = total - len(real)
+    if extra < 0:
+        raise ValueError(f"total {total} < existing stations {len(real)}")
+    if extra == 0:
+        return deepcopy(topology), {
+            "placement_seed": seed, "added_edges": [], "site_ids": [s.get("site", i) for i, s in enumerate(real)],
+            "total": total, "hypothetical": False,
+        }
+    if "bounds" not in topology:
+        raise ValueError("topology bounds required for spatial placement")
+    x0, y0, x1, y1 = topology["bounds"]
+    taken = {s["edge"] for s in real} | set(topology.get("origins") or ())
+    candidates = []
+    for edge, row in topology["roads"].items():
+        length, points = row[0], row[2]
+        if length < min_length_m or edge in taken:
+            continue
+        mx, my = points[len(points) // 2]
+        cell = (min(4, int((mx - x0) / max(1e-9, x1 - x0) * 5)),
+                min(4, int((my - y0) / max(1e-9, y1 - y0) * 5)))
+        candidates.append((edge, length, cell))
+    by_cell = {}
+    for candidate in candidates:
+        by_cell.setdefault(candidate[2], []).append(candidate)
+    rng = random.Random(seed)
+    for cell in by_cell:
+        by_cell[cell].sort(key=lambda c: (-c[1], c[0]))
+        # Seeded perturbation of near-ties without looking at timings.
+        bucket = by_cell[cell]
+        rng.shuffle(bucket)
+        bucket.sort(key=lambda c: (-int(c[1] // 50), c[0]))
+    cells = sorted(by_cell)
+    rotate = seed % max(1, len(cells))
+    cells = cells[rotate:] + cells[:rotate]
+    chosen, used = [], set()
+    while len(chosen) < extra:
+        progressed = False
+        for cell in cells:
+            for candidate in by_cell[cell]:
+                if candidate[0] not in used:
+                    used.add(candidate[0])
+                    chosen.append(candidate)
+                    progressed = True
+                    break
+            if len(chosen) >= extra:
+                break
+        if not progressed:
+            break
+    if len(chosen) < extra:
+        raise ValueError(f"only {len(chosen)} placeable edges for requested extra {extra}")
+    new_topology = deepcopy(topology)
+    added = []
+    for i, (edge, length, _) in enumerate(chosen):
+        site_id = f"hypothetical/H{i + 1:03d}"
+        added.append({
+            "site": site_id, "edge": edge, "arrival_pos_m": length / 2,
+            "name": "Hypothetical candidate site", "hypothetical": True,
+        })
+    new_topology["stations"] = real + added
+    return new_topology, {
+        "placement_seed": seed,
+        "added_edges": [row["edge"] for row in added],
+        "site_ids": [s.get("site", i) for i, s in enumerate(new_topology["stations"])],
+        "total": total,
+        "hypothetical": True,
+        "rule": "spatial_cells_seeded",
+    }

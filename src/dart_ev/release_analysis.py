@@ -351,6 +351,14 @@ def analyze():
     step8_path=SOURCE/"step8_physical"/"summary.json"
     if step8_path.exists():
         step8=json.loads(step8_path.read_text(encoding="utf-8"))
+    package2=None
+    package2_path=SOURCE/"package2_campaign"/"summary.json"
+    if package2_path.exists():
+        package2=json.loads(package2_path.read_text(encoding="utf-8"))
+    package3=None
+    package3_path=SOURCE/"package3_physical"/"summary.json"
+    if package3_path.exists():
+        package3=json.loads(package3_path.read_text(encoding="utf-8"))
     return {"prior_effect":past,"prior_metrics":old_metrics,"fresh_metrics":cohorts,
             "performance":{key:v for key,v in bench.items() if key!="timings"},
             "cold_build":profiles,
@@ -358,4 +366,5 @@ def analyze():
             "thresholds":seal["evidence"]["index_attempts"],"horizons":horizons,
             "grid_checks":compare_grids(horizons),"menu":menu_comparison(seal["evidence"]),
             "grids":read(SOURCE/"release_grid_routes.json"),"decisive":decisive,
-            "decisive_extra":decisive_extra,"fair_campaign":fair,"step8_physical":step8},rows,physical,bench["timings"]
+            "decisive_extra":decisive_extra,"fair_campaign":fair,"step8_physical":step8,
+            "package2_campaign":package2,"package3_physical":package3},rows,physical,bench["timings"]

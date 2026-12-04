@@ -31,12 +31,12 @@ from dart_ev.realism.benchmark_design import digest_origins, origin_request_sets
 from dart_ev.realism.expansion import IndexLimit
 from dart_ev.realism.menu_replay import generate_menu, price_menu
 from dart_ev.realism.models import Field
-from dart_ev.realism.online import CostView, OnlineFootprint, OnlineIndex
+from dart_ev.realism.online import (
+    CostView, OnlineFootprint, OnlineIndex, build_graph_only, graph_signature)
 from dart_ev.realism.release_study import inputs, prepared
 from dart_ev.realism.service_adapters import ExactAdapter, equivalent_thresholds, valid_topk
 from dart_ev.incremental.reference import full_direct
 from dart_ev.incremental.forward_search import ForwardModel
-from dart_ev.incremental.index import Index
 from dart_ev.incremental.units import ticks_to_wh
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -120,13 +120,14 @@ def check_exact_agreement(graph, sources, k):
 
 
 def cold_scaling_job(ctx, origins, budget, step, k, repeat):
+    """Prepared-graph service: one graph-only build shared; each method pays its solver."""
     topo = topology_with_origins(ctx["topology"], origins)
     footprint = OnlineFootprint(topo)
     field = make_field(topo, ctx["fit"], ctx["config"], ctx["vehicle"], "normal", 900)
     limits = ctx["limits"]
     started = perf_counter_ns()
     try:
-        active = OnlineIndex(footprint, field, origins, budget, step, limits, k=k)
+        built = build_graph_only(footprint, field, origins, budget, step, limits)
     except IndexLimit as error:
         return {
             "status": "resource_limit", "states": error.states, "arcs": error.arcs,
@@ -135,15 +136,17 @@ def cold_scaling_job(ctx, origins, budget, step, k, repeat):
             "origins_digest": digest_origins(origins),
         }
     build_ms = _ms(started)
-    graph = active.index.graph
+    graph = built["graph"]
+    sources = built["sources"]
     capacity = graph.grid.capacity_wh
     batteries = [round(f * capacity) for f in BATTERY_FRACTIONS]
+    source0 = next(iter(sources.values()))
     shared = {}
     for method in ("index-topk", "index-allsite", "demand-driven", "forward"):
         adapter = ExactAdapter(method, graph, k, all_sites=(method == "index-allsite"))
         cold = []
         warm = []
-        for origin, source in active.sources.items():
+        for origin, source in sources.items():
             started = perf_counter_ns()
             reply = adapter.rank_thresholds(source, witnesses=True)
             cold.append({"origin": origin, "ms": _ms(started),
@@ -152,13 +155,10 @@ def cold_scaling_job(ctx, origins, budget, step, k, repeat):
             reply2 = adapter.rank_thresholds(source, witnesses=False)
             warm.append({"origin": origin, "ms": _ms(started),
                          "thresholds": [r["threshold_wh"] for r in reply2.thresholds]})
-        sweep_ms = None
-        if method == "forward":
-            # One origin sweep — same batteries for every method comparison cell.
-            source0 = next(iter(active.sources.values()))
-            started = perf_counter_ns()
-            adapter.battery_sweep(source0, batteries, witnesses=False)
-            sweep_ms = _ms(started)
+        # Same battery levels for every method (defect D).
+        started = perf_counter_ns()
+        adapter.battery_sweep(source0, batteries, witnesses=False)
+        sweep_ms = _ms(started)
         shared[method] = {
             "prep_ms": adapter._prep_ms,
             "cold_queries": cold,
@@ -167,17 +167,22 @@ def cold_scaling_job(ctx, origins, budget, step, k, repeat):
             "warm_total_ms": round(sum(r["ms"] for r in warm), 3),
             "sweep_ms": sweep_ms,
         }
-    mismatches, _ = check_exact_agreement(graph, active.sources, k)
+    mismatches, _ = check_exact_agreement(graph, sources, k)
     return {
         "status": "ok", "job": "cold_scaling", "repeat": repeat,
         "origins": len(origins), "budget_s": budget, "step_s": step, "k": k,
         "origins_digest": digest_origins(origins),
-        "build": dict(active.build) | {"elapsed_ms": build_ms,
-                                       "states": len(graph.states),
-                                       "arcs": len(graph.arcs)},
+        "build": {
+            "elapsed_ms": build_ms,
+            "states": built["states"],
+            "arcs": built["arcs"],
+            **built["components_ms"],
+            "index_constructed": False,
+        },
         "shared_graph_services": shared,
         "mismatches": mismatches,
         "boundary": "shared_preconstructed_graph",
+        "accounting_note": "graph-only shared build; each method pays own solver prep+queries+sweep",
     }
 
 
@@ -219,7 +224,153 @@ def _revision_sequence(ctx, topo, condition, issue, kind, corridor_name):
     return phases
 
 
+def _query_maintained(index, sources, method, k):
+    """Time threshold queries against the actual maintained Index instance."""
+    adapter = ExactAdapter.wrap_index(method, index, k)
+    assert adapter._index is index
+    started = perf_counter_ns()
+    out = {}
+    for origin, source in sources.items():
+        reply = adapter.rank_thresholds(source, witnesses=False)
+        out[origin] = [r["threshold_wh"] for r in reply.thresholds]
+    return out, _ms(started), adapter
+
+
+def _run_index_lifecycle(footprint, phases, origins, budget, step, limits, k, *, rebuild):
+    """Independent end-to-end lifecycle for one OnlineIndex maintenance mode."""
+    method = "index-rebuild" if rebuild else "index-topk"
+    components = {
+        "forecast_preparation_ms": 0.0,
+        "graph_generation_ms": 0.0,
+        "id_mapping_ms": 0.0,
+        "mutation_ms": 0.0,
+        "solver_setup_or_repair_ms": 0.0,
+        "threshold_evaluation_ms": 0.0,
+        "witness_reconstruction_ms": 0.0,
+    }
+    rows = []
+    wall0 = perf_counter_ns()
+    label0, traffic0, field0 = phases[0]
+    started = perf_counter_ns()
+    active = OnlineIndex(footprint, field0, origins, budget, step, limits, k=k)
+    cold_ms = _ms(started)
+    build = active.build
+    components["forecast_preparation_ms"] += build.get("static_field_ms", 0.0)
+    components["graph_generation_ms"] += build.get("expansion_ms", 0.0)
+    components["id_mapping_ms"] += build.get("identifiers_ms", 0.0)
+    components["mutation_ms"] += build.get("compile_ms", 0.0)
+    components["solver_setup_or_repair_ms"] += build.get("labels_ms", 0.0)
+    q_out, q_ms, _ = _query_maintained(active.index, active.sources, method, k)
+    components["threshold_evaluation_ms"] += q_ms
+    total = cold_ms + q_ms
+    service_only = q_ms
+    rows.append({
+        "phase": label0, "traffic": traffic0,
+        "update_ms": 0.0, "query_ms": q_ms, "cold_build_ms": cold_ms,
+        "stats": None, "states": len(active.index.graph.states),
+        "arcs": len(active.index.graph.arcs),
+        "changed_arcs": None, "thresholds": q_out,
+        "index_id": id(active.index),
+    })
+    for label, traffic, field in phases[1:]:
+        started = perf_counter_ns()
+        stats = active.update(field, traffic=traffic, rebuild=rebuild)
+        update_ms = _ms(started)
+        components["forecast_preparation_ms"] += stats.get("field_ms", 0.0)
+        components["graph_generation_ms"] += stats.get("discovery_ms", 0.0)
+        components["id_mapping_ms"] += stats.get("mapping_ms", 0.0)
+        components["mutation_ms"] += stats.get("mutation_ms", 0.0)
+        components["solver_setup_or_repair_ms"] += stats.get("label_ms", 0.0)
+        q_out, q_ms, _ = _query_maintained(active.index, active.sources, method, k)
+        components["threshold_evaluation_ms"] += q_ms
+        total += update_ms + q_ms
+        service_only += q_ms
+        rows.append({
+            "phase": label, "traffic": traffic,
+            "update_ms": update_ms, "query_ms": q_ms, "cold_build_ms": 0.0,
+            "stats": stats, "states": len(active.index.graph.states),
+            "arcs": len(active.index.graph.arcs),
+            "changed_arcs": None if stats is None else stats.get("changed_arcs"),
+            "thresholds": q_out, "index_id": id(active.index),
+        })
+    enclosing = _ms(wall0)
+    residual = round(enclosing - total, 3)
+    return {
+        "method": method,
+        "active": active,
+        "rows": rows,
+        "lifecycle_total_ms": round(total, 3),
+        "service_only_ms": round(service_only, 3),
+        "enclosing_wall_ms": enclosing,
+        "residual_ms": residual,
+        "components_ms": {key: round(val, 3) for key, val in components.items()},
+        "final_signature": graph_signature(active.index.graph),
+    }
+
+
+def _run_ondemand_lifecycle(footprint, phases, origins, budget, step, limits, k, method):
+    """Independent lifecycle: each phase pays a fresh graph-only build + solver."""
+    components = {
+        "forecast_preparation_ms": 0.0,
+        "graph_generation_ms": 0.0,
+        "id_mapping_ms": 0.0,
+        "mutation_ms": 0.0,
+        "solver_setup_or_repair_ms": 0.0,
+        "threshold_evaluation_ms": 0.0,
+        "witness_reconstruction_ms": 0.0,
+    }
+    rows = []
+    total = 0.0
+    service_only = 0.0
+    wall0 = perf_counter_ns()
+    last_sig = None
+    for phase_i, (label, traffic, field) in enumerate(phases):
+        started = perf_counter_ns()
+        built = build_graph_only(
+            footprint, field, origins, budget, step, limits, traffic=traffic)
+        graph_ms = _ms(started)
+        for key in (
+            "forecast_preparation_ms", "graph_generation_ms",
+            "id_mapping_ms", "mutation_ms",
+        ):
+            components[key] += built["components_ms"][key]
+        adapter = ExactAdapter(method, built["graph"], k)
+        components["solver_setup_or_repair_ms"] += adapter._prep_ms
+        started_q = perf_counter_ns()
+        out = {}
+        for origin, source in built["sources"].items():
+            reply = adapter.rank_thresholds(source, witnesses=False)
+            out[origin] = [r["threshold_wh"] for r in reply.thresholds]
+        query_ms = _ms(started_q)
+        components["threshold_evaluation_ms"] += query_ms
+        phase_ms = graph_ms + adapter._prep_ms + query_ms
+        total += phase_ms
+        service_only += adapter._prep_ms + query_ms
+        last_sig = graph_signature(built["graph"])
+        rows.append({
+            "phase": label, "traffic": traffic,
+            "graph_only_ms": graph_ms, "prep_ms": adapter._prep_ms,
+            "query_ms": query_ms, "phase_ms": round(phase_ms, 3),
+            "states": built["states"], "arcs": built["arcs"],
+            "thresholds": out, "index_constructed": False,
+            "cold_phase": phase_i == 0,
+        })
+    enclosing = _ms(wall0)
+    residual = round(enclosing - total, 3)
+    return {
+        "method": method,
+        "rows": rows,
+        "lifecycle_total_ms": round(total, 3),
+        "service_only_ms": round(service_only, 3),
+        "enclosing_wall_ms": enclosing,
+        "residual_ms": residual,
+        "components_ms": {key: round(val, 3) for key, val in components.items()},
+        "final_signature": last_sig,
+    }
+
+
 def lifecycle_cluster_job(ctx, cluster_id, origins, budget, step, k, repeat):
+    """Independent equal-service lifecycles per method (timing defects A-D fixed)."""
     protocol = ctx["protocol"]
     kinds = protocol["workload_clusters"]["revision_kinds"]
     conditions = protocol["workload_clusters"]["traffic_conditions"]
@@ -232,108 +383,101 @@ def lifecycle_cluster_job(ctx, cluster_id, origins, budget, step, k, repeat):
     footprint = OnlineFootprint(topo)
     phases = _revision_sequence(ctx, topo, condition, issue, kind, corridor_name)
     limits = ctx["limits"]
-    rows = []
     mismatches = []
-    # Two OnlineIndex instances: repair path and rebuild path.
-    started = perf_counter_ns()
     try:
-        repair_idx = OnlineIndex(footprint, phases[0][2], origins, budget, step, limits, k=k)
-        rebuild_idx = OnlineIndex(footprint, phases[0][2], origins, budget, step, limits, k=k)
+        repair = _run_index_lifecycle(
+            footprint, phases, origins, budget, step, limits, k, rebuild=False)
+        rebuild = _run_index_lifecycle(
+            footprint, phases, origins, budget, step, limits, k, rebuild=True)
+        demand = _run_ondemand_lifecycle(
+            footprint, phases, origins, budget, step, limits, k, "demand-driven")
+        forward = _run_ondemand_lifecycle(
+            footprint, phases, origins, budget, step, limits, k, "forward")
     except IndexLimit as error:
         return {"status": "resource_limit", "states": error.states, "arcs": error.arcs,
-                "elapsed_ms": _ms(started), "cluster_id": cluster_id, "kind": kind}
-    cold_build_ms = _ms(started)
-    # Shared graph construction is charged equally to every method (or would be
-    # omitted from all under a pure shared-graph boundary).  On-demand methods
-    # do not pay OnlineIndex discovery on later revisions; they pay a fresh
-    # solver prep + queries on the current shared graph after each update.
-    lifecycle = {
-        "index-topk": cold_build_ms,
-        "index-rebuild": cold_build_ms,
-        "demand-driven": cold_build_ms,
-        "forward": cold_build_ms,
-    }
-    service_only = {"index-topk": 0.0, "index-rebuild": 0.0,
-                    "demand-driven": 0.0, "forward": 0.0}
+                "elapsed_ms": None, "cluster_id": cluster_id, "kind": kind}
 
-    def query_all(graph, sources, method_name):
-        key = "index-topk" if method_name.startswith("index") else method_name
-        adapter = ExactAdapter(key, graph, k, all_sites=False)
-        started_q = perf_counter_ns()
-        out = {}
-        for origin, source in sources.items():
-            reply = adapter.rank_thresholds(source, witnesses=False)
-            out[origin] = [r["threshold_wh"] for r in reply.thresholds]
-        return out, _ms(started_q)
-
-    for phase_i, (label, traffic, field) in enumerate(phases):
-        if phase_i:
-            started = perf_counter_ns()
-            repair_stats = repair_idx.update(field, traffic=traffic, rebuild=False)
-            repair_ms = _ms(started)
-            started = perf_counter_ns()
-            rebuild_stats = rebuild_idx.update(field, traffic=traffic, rebuild=True)
-            rebuild_ms = _ms(started)
-            lifecycle["index-topk"] += repair_ms
-            lifecycle["index-rebuild"] += rebuild_ms
-            # Shared discovery/mutation is infrastructure for on-demand methods
-            # on this boundary; charge the mean of repair/rebuild discovery to
-            # demand/forward so they do not receive a free updated graph.
-            shared_update = 0.5 * (repair_ms + rebuild_ms)
-            lifecycle["demand-driven"] += shared_update
-            lifecycle["forward"] += shared_update
-        else:
-            repair_stats = rebuild_stats = None
-            repair_ms = rebuild_ms = 0.0
-        graph = repair_idx.index.graph
-        q_repair, q_repair_ms = query_all(graph, repair_idx.sources, "index-topk")
-        lifecycle["index-topk"] += q_repair_ms
-        service_only["index-topk"] += q_repair_ms
-        q_rebuild, q_rebuild_ms = query_all(rebuild_idx.index.graph, rebuild_idx.sources, "index-rebuild")
-        lifecycle["index-rebuild"] += q_rebuild_ms
-        service_only["index-rebuild"] += q_rebuild_ms
-        started = perf_counter_ns()
-        demand = ExactAdapter("demand-driven", graph, k)
-        q_demand = {}
-        for origin, source in repair_idx.sources.items():
-            q_demand[origin] = [r["threshold_wh"] for r in demand.rank_thresholds(source).thresholds]
-        demand_ms = _ms(started)
-        lifecycle["demand-driven"] += demand_ms
-        service_only["demand-driven"] += demand_ms
-        started = perf_counter_ns()
-        forward = ExactAdapter("forward", graph, k)
-        q_forward = {}
-        for origin, source in repair_idx.sources.items():
-            q_forward[origin] = [r["threshold_wh"] for r in forward.rank_thresholds(source).thresholds]
-        forward_ms = _ms(started)
-        lifecycle["forward"] += forward_ms
-        service_only["forward"] += forward_ms
-        for origin in repair_idx.sources:
-            vals = [q_repair[origin], q_rebuild[origin], q_demand[origin], q_forward[origin]]
+    for phase_i, (label, _, _) in enumerate(phases):
+        for origin in repair["rows"][phase_i]["thresholds"]:
+            vals = [
+                repair["rows"][phase_i]["thresholds"][origin],
+                rebuild["rows"][phase_i]["thresholds"][origin],
+                demand["rows"][phase_i]["thresholds"][origin],
+                forward["rows"][phase_i]["thresholds"][origin],
+            ]
             if not all(v == vals[0] for v in vals):
                 mismatches.append({"phase": label, "origin": origin, "values": vals})
-        rows.append({
-            "phase": label, "traffic": traffic,
-            "repair_update_ms": repair_ms, "rebuild_update_ms": rebuild_ms,
-            "repair_query_ms": q_repair_ms, "rebuild_query_ms": q_rebuild_ms,
-            "demand_query_ms": demand_ms, "forward_query_ms": forward_ms,
-            "repair_stats": repair_stats, "rebuild_stats": rebuild_stats,
-            "states": len(graph.states), "arcs": len(graph.arcs),
-            "changed_arcs": None if repair_stats is None else repair_stats.get("changed_arcs"),
-            "thresholds": q_repair,
+
+    final_label, final_traffic, final_field = phases[-1]
+    independent = build_graph_only(
+        footprint, final_field, origins, budget, step, limits, traffic=final_traffic)
+    indep_sig = graph_signature(independent["graph"])
+    if indep_sig != repair["final_signature"]:
+        mismatches.append({
+            "phase": final_label, "kind": "graph_signature",
+            "repair_vs_independent": "mismatch",
         })
+
+    repair_ids = {row["index_id"] for row in repair["rows"]}
+    rebuild_ids = {row["index_id"] for row in rebuild["rows"]}
+    if len(repair_ids) != 1 or len(rebuild_ids) != 1:
+        mismatches.append({"kind": "index_identity", "repair_ids": list(repair_ids),
+                           "rebuild_ids": list(rebuild_ids)})
+
+    lifecycle = {
+        "index-topk": repair["lifecycle_total_ms"],
+        "index-rebuild": rebuild["lifecycle_total_ms"],
+        "demand-driven": demand["lifecycle_total_ms"],
+        "forward": forward["lifecycle_total_ms"],
+    }
+    service_only = {
+        "index-topk": repair["service_only_ms"],
+        "index-rebuild": rebuild["service_only_ms"],
+        "demand-driven": demand["service_only_ms"],
+        "forward": forward["service_only_ms"],
+    }
     return {
         "status": "ok", "job": "lifecycle_cluster", "cluster_id": cluster_id,
         "repeat": repeat, "kind": kind, "condition": condition, "issue_s": issue,
         "corridor": corridor_name, "origins": len(origins), "budget_s": budget,
         "step_s": step, "k": k, "origins_digest": digest_origins(origins),
         "traffic_independence": "scenario_on_shared_historical_model",
-        "accounting_note": "cold graph build charged equally; revision discovery "
-                           "shared to on-demand as mean(repair,rebuild) update cost; "
-                           "each method pays its own solver prep+queries",
-        "rows": rows,
-        "lifecycle_total_ms": {m: round(v, 3) for m, v in lifecycle.items()},
-        "service_only_ms": {m: round(v, 3) for m, v in service_only.items()},
+        "accounting_note": (
+            "Independent complete lifecycle per method on identical sealed inputs. "
+            "Index methods pay one OnlineIndex cold build + their repair/rebuild "
+            "updates and query the same maintained Index instance (wrap_index). "
+            "On-demand methods pay a fresh graph-only expand/compile + solver prep "
+            "on every phase; they never share or impute index update cost. "
+            "Forward threshold-only uses witnesses=False. "
+            "Ratio direction: baseline_elapsed / dart_ev_elapsed."
+        ),
+        "timing_contract_version": "package1-corrected-v1",
+        "rows": {
+            "index-topk": repair["rows"],
+            "index-rebuild": rebuild["rows"],
+            "demand-driven": demand["rows"],
+            "forward": forward["rows"],
+        },
+        "components_ms": {
+            "index-topk": repair["components_ms"],
+            "index-rebuild": rebuild["components_ms"],
+            "demand-driven": demand["components_ms"],
+            "forward": forward["components_ms"],
+        },
+        "enclosing_wall_ms": {
+            "index-topk": repair["enclosing_wall_ms"],
+            "index-rebuild": rebuild["enclosing_wall_ms"],
+            "demand-driven": demand["enclosing_wall_ms"],
+            "forward": forward["enclosing_wall_ms"],
+        },
+        "residual_ms": {
+            "index-topk": repair["residual_ms"],
+            "index-rebuild": rebuild["residual_ms"],
+            "demand-driven": demand["residual_ms"],
+            "forward": forward["residual_ms"],
+        },
+        "lifecycle_total_ms": lifecycle,
+        "service_only_ms": service_only,
         "ratios_vs_index_topk": {
             m: round(paired_ratio(lifecycle[m], lifecycle["index-topk"]), 4)
             for m in lifecycle if m != "index-topk"
@@ -344,6 +488,16 @@ def lifecycle_cluster_job(ctx, cluster_id, origins, budget, step, k, repeat):
         },
         "mismatches": mismatches,
         "boundary": "end_to_end_lifecycle",
+        "historical_defective_ratios_superseded": {
+            "demand_driven_median": 1.239,
+            "forward_median": 2.119,
+            "status": "INVALID_AS_EQUAL_SERVICE_EVIDENCE",
+            "reason": (
+                "prior accounting double-charged OnlineIndex cold build, "
+                "queried freshly rebuilt Index substitutes, and imputed "
+                "mean(repair,rebuild) update cost onto on-demand methods"
+            ),
+        },
     }
 
 

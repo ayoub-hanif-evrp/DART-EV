@@ -1,0 +1,32 @@
+{
+ "schema": 1,
+ "kind": "package2_corrected_campaign_lock",
+ "status": "frozen-awaiting-execution",
+ "sealed_utc": "2026-12-04T20:41:07Z",
+ "timing_contract": "package1-corrected-v1",
+ "platform": {
+  "system": "Windows",
+  "release": "11",
+  "python": "3.12.10",
+  "machine": "AMD64"
+ },
+ "files": {
+  "configs/package2_corrected_campaign.yaml": {
+   "sha256": "c871a84fe06fb770794d92c485101a520a1b51ed97392bdf8fe6cfbf6102069f",
+   "bytes": 3312
+  },
+  "configs/review_benchmark_protocol.yaml": {
+   "sha256": "36bffdeb9b2101e1fc760e26778cd6b5d684dd0445e16fdccd693630830f98c0",
+   "bytes": 5636
+  },
+  "configs/review_benchmark.lock.json": {
+   "sha256": "2ee10a3ca1f3fb9067f96b0e508768e38001eda21d624d9ec326483934b487cd",
+   "bytes": 1535
+  },
+  "results/verification/fair_campaign_timing_amendment.json": {
+   "sha256": "dcd1af89bab022cfa6a318cd5fcce4b65578d68528ede531b988da4312493b33",
+   "bytes": 1726
+  }
+ },
+ "notes": "Frozen before Package 2 confirmatory outcomes. Old Step 7 lifecycle ratios remain INVALID_AS_EQUAL_SERVICE_EVIDENCE."
+}

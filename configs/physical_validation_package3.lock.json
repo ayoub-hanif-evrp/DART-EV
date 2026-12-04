@@ -1,0 +1,34 @@
+{
+ "schema": 1,
+ "kind": "package3_physical_lock",
+ "status": "frozen-awaiting-execution",
+ "sealed_utc": "2026-12-04T21:21:30Z",
+ "predictor": {
+  "method": "historical_motion",
+  "change": "none",
+  "selection_evidence": "results/source/package3_physical/diagnosis_step8_rank2.md"
+ },
+ "reserve_buffer": {
+  "status": "deferred",
+  "reason": "No independent development-only residual calibration sealed separately from held-out panels; do not tune on Step 8 or this fresh holdout.\n"
+ },
+ "files": {
+  "configs/physical_validation_package3.yaml": {
+   "sha256": "ff331e90b457ebbb6e56b163dd5d65c9c9af1ffab85e98a63017d8be55188635",
+   "bytes": 2508
+  },
+  "configs/release.lock.json": {
+   "sha256": "0872c0ab524a304d6bf8e8b4893ca718e94619aa383acd69cf5cf38699cae988",
+   "bytes": 5635
+  },
+  "results/source/package3_physical/diagnosis_step8_rank2.md": {
+   "sha256": "53d1b49a65dc765097fb55bf9a1b74ea494d8017fe77da558094d3031f3439f9",
+   "bytes": 3202
+  },
+  "results/source/step8_physical/summary.json": {
+   "sha256": "d718863492039082f443166f2485b987686d25141efd77b227411d30c2705fad",
+   "bytes": 10071
+  }
+ },
+ "notes": "Frozen before Package 3 confirmatory outcomes; historical_motion retained."
+}
