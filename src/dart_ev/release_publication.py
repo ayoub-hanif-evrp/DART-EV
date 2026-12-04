@@ -236,7 +236,9 @@ def package2_campaign_note(s):
             f"{c['100']['label_reduction_median']:.3f} with median S_x={c['100']['S_x_median_of_medians']:.0f} "
             f"(S=3 real approaches: reduction 0). Sparse 100-revision rebuild/repair ≈ "
             f"{long['ratio_rebuild_over_repair_median']:.2f}. Verdict {package2['verdict']}. "
-            "Ratio direction baseline/DART-EV. Conditional benefit; short-cluster rebuild often faster.")
+            "Ratios are run-level descriptive summaries over 16 scenario designs × 3 repeats; repeats are not "
+            "independent traffic draws. Ratio direction baseline/DART-EV. Conditional benefit; short-cluster rebuild "
+            "often faster.")
 
 
 def decisive_note(s):
