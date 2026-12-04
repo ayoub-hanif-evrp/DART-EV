@@ -378,3 +378,49 @@ Step 8 — Independent physical validation of both site ranks and near-deadline 
 ### Next
 
 Step 9 — Strengthen evidence accessibility, realism scope and reproducibility. STOPPED; awaiting researcher instruction.
+
+---
+
+## Step 9 — Strengthen evidence accessibility, realism scope and reproducibility (R6, P1/P2)
+
+- **Date:** 2026-12-04 (Africa/Casablanca)
+- **Status:** PASS (public raw deposit / Zenodo / LICENSE remain researcher actions)
+- **Resulting commits (local, not pushed):** archive/restore tooling, local raw ZIPs + receipts, replication-bundle index, provenance/repro/model/archives docs, this ledger. No manuscript edits. No Zenodo upload. No LICENSE invented.
+
+### Archived unique evidence (before cleanup)
+
+| ZIP (under `%LOCALAPPDATA%/DART-EV-archives/review-revision-step9/`) | Members | Verified |
+|---|---:|---|
+| menu-diagnostic-raw.zip | 128 | member SHA-256 round-trip |
+| step8-physical-raw.zip | 519 | member SHA-256 round-trip |
+| fair-campaign-scratch.zip | 108 | member SHA-256 round-trip |
+| decisive-fresh-scratch.zip | 120 | member SHA-256 round-trip |
+
+`scripts/restore_local_archives.py verify` PASS for pre-final-release ZIPs **and** the four review ZIPs. Receipt: `results/verification/archives.json` (`review_revision_step9` block). Public availability explicitly **local-only**.
+
+### Redistributable minimal package
+
+- Compact path: git checkout + `dart-ev reproduce` / `verify_final_release.py` (relative paths; no LOCALAPPDATA required).
+- Index: `results/verification/replication_bundle.json` (commands, deps, compact deposit count, raw archive index, license decision-required, field-scope flags).
+- Restore helper: `scripts/restore_local_archives.py` with `$DART_EV_ARCHIVES` override; `scripts/archive_review_raw.py` for recreating review ZIPs.
+- Casablanca scenario fetch remains `scripts/fetch_casablanca.py`.
+
+### Field / license audit
+
+- Documented: no local field calibration; SUMO ≠ measured traffic; VED ≠ local trajectories; charger operating status unobserved; charging-listing redistribution unverified; fixed reserve not a certified safety limit.
+- Software **LICENSE** still absent — release decision required (not applied here).
+- No private GPS redistributed. No DOI/tag suggested as published.
+
+### Docs updated
+
+`docs/archives.md`, `docs/reproducibility.md`, `docs/data_provenance.md`, `docs/model_contract.md` (Steps 4/7/8 scope), `docs/claim_evidence_matrix.md`, action matrix R6/P1/P2.
+
+### Limitations
+
+- Raw archives are not publicly downloadable until the researcher authorizes an external deposit.
+- Immutable public release tag / DOI deferred to post-verification authorization (Step 10 gate / researcher).
+- Literature comparison notes: no separate new file; provenance + model contract carry the scope limits.
+
+### Next
+
+Step 10 — Consolidate results, clean visual presentation, remove obsolete material and perform final release audit. STOPPED; awaiting researcher instruction.

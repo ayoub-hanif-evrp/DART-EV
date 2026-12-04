@@ -46,6 +46,8 @@ EXTRA = [
     "results/source/fair_campaign/summary.json",
     "results/source/fair_campaign/scientific_conclusion.md",
     "results/verification/step8_physical_receipt.json",
+    "results/verification/replication_bundle.json",
+    "results/verification/archives.json",
     "results/source/step8_physical/preflight.json",
     "results/source/step8_physical/forecasts.json",
     "results/source/step8_physical/outcomes.json",

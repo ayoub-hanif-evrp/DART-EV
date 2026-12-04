@@ -20,5 +20,52 @@
     "uncompressed_bytes": 130747380
   },
   "path_relative_to_localappdata": "DART-EV-archives/pre-final-release-bd3f78e",
-  "prior_external_raw_verified_files": 2873
+  "prior_external_raw_verified_files": 2873,
+  "review_revision_step9": {
+    "path_relative_to_archives_root": "review-revision-step9",
+    "archives_root_default": "%LOCALAPPDATA%/DART-EV-archives (or $DART_EV_ARCHIVES)",
+    "public_availability": "local-only; not uploaded; no DOI claimed",
+    "zips": {
+      "menu-diagnostic-raw.zip": {
+        "bytes": 14351541,
+        "sha256": "3f1969a1b6afe79af00ee19ea9c68ad1a4b7e1624d4af152954a11400fbb16d4",
+        "files": 128,
+        "uncompressed_bytes": 26210478,
+        "note": "Step 5 SUMO diagnostic raw trees (4 controls + 8 probes)",
+        "source": "tmp/menu-diagnostic",
+        "verified_members": 128,
+        "path_relative_to_archives_root": "review-revision-step9/menu-diagnostic-raw.zip"
+      },
+      "step8-physical-raw.zip": {
+        "bytes": 87668029,
+        "sha256": "93366cfcc1f045c4364d21a086678dc0d2e1c4576603511aaf532b8892fa1bc1",
+        "files": 519,
+        "uncompressed_bytes": 119266392,
+        "note": "Step 8 both-rank/deadline panel raw trees (12 controls + 36 probes)",
+        "source": "tmp/step8-physical",
+        "verified_members": 519,
+        "path_relative_to_archives_root": "review-revision-step9/step8-physical-raw.zip"
+      },
+      "fair-campaign-scratch.zip": {
+        "bytes": 178602,
+        "sha256": "7ede701bb40b984d8c76651c648dd1c612d7fa14cb3e8095d5864b4def41a173",
+        "files": 108,
+        "uncompressed_bytes": 754563,
+        "note": "Step 7 per-job JSON checkpoints (compact deposit already in results/)",
+        "source": "tmp/fair_campaign",
+        "verified_members": 108,
+        "path_relative_to_archives_root": "review-revision-step9/fair-campaign-scratch.zip"
+      },
+      "decisive-fresh-scratch.zip": {
+        "bytes": 150102,
+        "sha256": "369483fc2bc836de299c0f017ffcb9a208fecf50a7c8db4186f68da6520822c2",
+        "files": 120,
+        "uncompressed_bytes": 585812,
+        "note": "Fresh-process worker checkpoints (compact deposit already in results/)",
+        "source": "tmp/decisive_fresh",
+        "verified_members": 120,
+        "path_relative_to_archives_root": "review-revision-step9/decisive-fresh-scratch.zip"
+      }
+    }
+  }
 }

@@ -1,6 +1,6 @@
 # Transportation and energy data provenance
 
-Source checks were made on 1 December 2026. The compact source receipts give checksums and measurement coverage. GPS trajectories from measured EV data are not redistributed.
+Source checks were made on 1 December 2026 (review step 9 access audit confirmed the same limitations on 4 December 2026). The compact source receipts give checksums and measurement coverage. GPS trajectories from measured EV data are not redistributed. **There is no local field calibration** against matched Casablanca link/turn trajectories: demonstrated evidence remains aggregate plausibility plus sealed SUMO probes. SUMO-generated traffic is **not** measured traffic. VED's different vehicle and region **cannot** validate local trajectory errors. Live charger operating status, connector occupancy and queues remain **unobserved**. Charging-listing redistribution terms stay **unverified** (street-access proxies only). A fixed modeled reserve is **not** a certified real-world safety limit.
 
 | Source | License and version | Verified local use |
 |---|---|---|
