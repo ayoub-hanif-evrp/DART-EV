@@ -15,7 +15,8 @@ from dart_ev.incremental.independent_audit import _prefix, _trip_singles, verify
 from dart_ev.incremental.units import require_energy_schema
 from dart_ev.release_integrity import file_entry
 from dart_ev.incremental.schema import checksum, digest, read, write
-from dart_ev.realism.release_study import SOURCE, WORK, inputs, locked, read_yaml, DESIGN
+from dart_ev.realism.release_study import (
+    SOURCE, WORK, inputs, locked, active_locked, read_yaml, DESIGN)
 from dart_ev.realism.statistics import confusion, errors, pair_bootstrap, paired_ratio, percentile
 
 
@@ -55,8 +56,12 @@ def observed(selected):
     data = forecasts["evidence"]
     if forecasts["plan_sha256"]!=digest(data) or measured["plan_sha256"]!=digest(data):
         raise ValueError("fresh simulation plan does not bind outcomes")
-    if forecasts["protocol_sha256"]!=digest(locked(runtime=False)):
-        raise ValueError("case plan does not bind protocol")
+    # Active compact reproduction accepts only explicitly amended source deltas.
+    # Historical plan hashes must still bind the immutable parent lock.
+    active = active_locked(runtime=False)
+    parent_lock = active["lock"] if isinstance(active, dict) else locked(runtime=False)
+    if forecasts["protocol_sha256"] != digest(parent_lock):
+        raise ValueError("case plan does not bind parent release lock")
     plans = {p["id"]:p for p in data["plans"]}
     predictions = {p["id"]:p for p in data["predictions"]}
     if len(plans)!=32 or set(plans)!={p["id"] for p in measured["results"]}:
@@ -230,7 +235,9 @@ def menu_comparison(forecasts):
 
 def benchmark(design):
     input_data = read(SOURCE/"release_timings.json")
-    if (input_data["protocol_sha256"]!=digest(locked(runtime=False)) or len(input_data["rows"])!=input_data["planned"]):
+    active = active_locked(runtime=False)
+    parent_lock = active["lock"] if isinstance(active, dict) else locked(runtime=False)
+    if (input_data["protocol_sha256"]!=digest(parent_lock) or len(input_data["rows"])!=input_data["planned"]):
         raise ValueError("benchmark completion does not bind protocol")
     groups = defaultdict(dict)
     timing_rows, amortization = [],[]

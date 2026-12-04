@@ -15,7 +15,7 @@
 | 30 | 2 | Resource limit (600,002 states) | Resource limit (600,002 states) |
 | 30 | 5 | Resource limit (600,001 states) | Resource limit (591,003 states) |
 
-Each complete cell shows states / arcs / peak MiB. Indexed validation attempts at the 600 s horizon yielded 16/16 first-site and 16/16 second-site witnesses. State/arc caps were 600,000 and 1,500,000. The same-grid menu comparison at assigned alternative battery levels gave 16/16 modeled feasible requests for the fixed menu and 16/16 for the index. Resource limits do not identify inaccessible destinations.
+Each complete cell shows states / arcs / peak MiB. Indexed validation attempts at the 600 s horizon yielded 16/16 first-site and 16/16 second-site witnesses. State/arc caps were 600,000 and 1,500,000. The same-grid menu comparison at assigned alternative battery levels gave 16/16 modeled feasible requests for the fixed menu and 16/16 for the index. Resource limits do not identify inaccessible destinations. Package 2 compression (k=2; hypothetical sites beyond three real approaches): see second table. Label reduction is not a total-memory claim; median S_x stays far below nominal S.
 
 # Package 2 label compression at k=2
 
@@ -27,4 +27,4 @@ Each complete cell shows states / arcs / peak MiB. Indexed validation attempts a
 | 50 | 6 | 0.636 | 4 | 205,470 | 563,926 | 948 | 1,559 |
 | 100 | 6 | 0.788 | 6 | 241,993 | 1,139,494 | 993 | 2,483 |
 
-Geometry-selected hypothetical sites are not field-validated chargers. Source: `results/verification/package2_campaign_receipt.json`.
+Geometry-selected hypothetical sites are not field-validated chargers. Source: package2_campaign_receipt.json.

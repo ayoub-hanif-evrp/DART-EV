@@ -54,6 +54,7 @@ EXTRA = [
     "configs/package2_corrected_campaign.yaml",
     "configs/package2_corrected_campaign.lock.json",
     "results/verification/package3_physical_receipt.json",
+    "configs/release_active_amendment_01.json",
     "results/source/package3_physical/preflight.json",
     "results/source/package3_physical/forecasts.json",
     "results/source/package3_physical/outcomes.json",

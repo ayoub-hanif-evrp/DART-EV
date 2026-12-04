@@ -12,6 +12,7 @@ workers with witness replays split executed / failed / not-applicable).
 
 from collections import Counter, defaultdict
 import csv
+import hashlib
 import json
 from pathlib import Path
 from statistics import median
@@ -24,11 +25,30 @@ sys.path.insert(0,str(ROOT/"src"))
 
 from dart_ev.release_integrity import (check_fresh_product,load_manifest,
                                        recompute_wh_part3,verify_manifest)
+from dart_ev.incremental.schema import digest
 from dart_ev.realism.unit_audit import verify_repository as verify_units
 
 
 def load(path):
     return json.loads(path.read_bytes())
+
+
+def release_lock_amendment():
+    lock = load(ROOT/"configs/release.lock.json")
+    amend = load(ROOT/"configs/release_active_amendment_01.json")
+    assert amend["parent_lock_path"] == "configs/release.lock.json"
+    assert amend["parent_lock_sha256"] == digest(lock)
+    changed = amend["approved_changed_inputs"]
+    assert set(changed) == {
+        "src/dart_ev/realism/online.py",
+        "src/dart_ev/realism/release_study.py",
+    }
+    for path, row in changed.items():
+        assert lock["inputs"][path] == row["old_sha256"]
+        current = hashlib.sha256((ROOT/path).read_text(
+            encoding="utf-8").encode("utf-8")).hexdigest()
+        assert current == row["new_sha256"]
+    return {"active_amendment_changed_inputs": len(changed)}
 
 
 def earlier():
@@ -278,6 +298,7 @@ def verify():
     assert not errors,errors[:3]
     extra=(decisive() | correctness() | menu_diagnostic() | benchmark_freeze()
            | fair_campaign() | package2_campaign() | step8_physical()
+           | release_lock_amendment()
            | package3_physical() | validated_claims())
     print(json.dumps({"independent_manuscript_values":len(expected),
                       "checksummed_files":len(manifest["files"]),

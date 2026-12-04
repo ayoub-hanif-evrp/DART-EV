@@ -1,4 +1,4 @@
-﻿# Figure captions
+# Figure captions
 
 ## F01 method
 

@@ -29,6 +29,7 @@ SOURCE = ROOT/"results/source"
 WORK = ROOT/"tmp/final-release"
 DESIGN = ROOT/"configs/release.yaml"
 LOCK = ROOT/"configs/release.lock.json"
+ACTIVE_AMENDMENT = ROOT/"configs/release_active_amendment_01.json"
 
 
 def read_yaml(file):
@@ -98,6 +99,38 @@ def locked(runtime=True):
     if runtime and checksum(WORK/"fitted.json")!=lock["fit_sha256"]:
         raise ValueError("fitted data hash mismatch")
     return lock
+
+
+def active_locked(runtime=True):
+    """Validate active-code reproduction against a versioned lock amendment.
+
+    Historical release inputs remain immutable in ``release.lock.json``.  Active
+    compact reproduction can proceed when specific source deltas are explicitly
+    approved by a versioned amendment that records old/new hashes and rationale.
+    """
+    lock = read(LOCK)
+    if not ACTIVE_AMENDMENT.exists():
+        return locked(runtime=runtime)
+    amendment = read(ACTIVE_AMENDMENT)
+    parent = amendment.get("parent_lock_sha256")
+    lock_sha = digest(lock)
+    if parent != lock_sha:
+        raise ValueError("active amendment parent lock mismatch")
+    approved = amendment.get("approved_changed_inputs", {})
+    for name, sha in lock["inputs"].items():
+        current = source_hash(ROOT/name)
+        if name in approved:
+            row = approved[name]
+            if row.get("old_sha256") != sha:
+                raise ValueError(f"active amendment old hash mismatch: {name}")
+            if row.get("new_sha256") != current:
+                raise ValueError(f"active amendment new hash mismatch: {name}")
+            continue
+        if current != sha:
+            raise ValueError(f"unapproved frozen release input changed: {name}")
+    if runtime and checksum(WORK/"fitted.json") != lock["fit_sha256"]:
+        raise ValueError("fitted data hash mismatch")
+    return {"lock": lock, "amendment": amendment, "lock_sha256": lock_sha}
 
 
 def view(inp, condition, issue, event=None, observations=()):

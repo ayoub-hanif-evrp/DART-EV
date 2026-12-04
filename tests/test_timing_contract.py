@@ -9,6 +9,7 @@ from dart_ev.incremental.forward_search import ForwardModel
 from dart_ev.realism.models import Field
 from dart_ev.realism.online import (
     OnlineFootprint, OnlineIndex, build_graph_only, graph_signature)
+from dart_ev.realism.release_study import active_locked
 from dart_ev.realism.service_adapters import ExactAdapter
 from test_realism import fixture
 
@@ -138,3 +139,13 @@ def test_graph_only_matches_online_index_after_empty_and_nonempty_edits():
     src_f = built_r["sources"]["a"]
     assert ([r["threshold_wh"] for r in maintained.rank_thresholds(src_m).thresholds]
             == [r["threshold_wh"] for r in fresh.rank_thresholds(src_f).thresholds])
+
+
+def test_release_active_lock_amendment_is_explicit_and_narrow():
+    status = active_locked(runtime=False)
+    # Allows only the documented lock-contract deltas.
+    approved = status["amendment"]["approved_changed_inputs"]
+    assert set(approved) == {
+        "src/dart_ev/realism/online.py",
+        "src/dart_ev/realism/release_study.py",
+    }
