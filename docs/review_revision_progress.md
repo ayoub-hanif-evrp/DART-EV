@@ -277,3 +277,54 @@ Step 6 — Implement equivalent query services and freeze a decisive benchmark p
 ### Next
 
 Step 7 — Execute the fair computational campaign and diagnose practical value. STOPPED; awaiting researcher instruction.
+
+---
+
+## Step 7 — Execute the fair computational campaign and diagnose practical value (R3/R4/R7, P1)
+
+- **Date:** 2026-12-04 (Africa/Casablanca)
+- **Status:** PASS
+- **Resulting commits (local, not pushed):** fair-campaign runner + sealed results + this docs checkpoint. No manuscript edits. No push. Protocol/lock bytes unchanged during the run.
+
+### Executed
+
+- Lock verified at run start (`configs/review_benchmark.lock.json`, sealed 2026-12-04T15:54:07Z). Job enumeration: **108** sealed jobs (3 resource_limit, 75 cold_scaling, 24 lifecycle_cluster, 5 long_sequence, 1 menu).
+- Runner: `src/dart_ev/realism/fair_campaign.py` — one worker sequence, per-job scratch checkpoints under `tmp/fair_campaign/` (108 JSON; retained for Step 9 archive), assembled deposit `results/source/fair_campaign/{rows,summary}.json`.
+- Lifecycle accounting (fixed before confirmatory run): equal cold-build charge; revision discovery shared to on-demand as mean(repair, rebuild); service-only totals separate. Traffic label on every lifecycle row: `scenario_on_shared_historical_model`.
+- Independent analysis: `python -m dart_ev.realism.fair_campaign analyze` → `results/verification/fair_campaign_receipt.json` + `scientific_conclusion.md`.
+
+### Headline results (ratio = baseline / DART-EV)
+
+| Endpoint | Result |
+|---|---|
+| Jobs | 105 ok / 3 resource_limit / 0 mismatches |
+| Lifecycle vs demand-driven | median **1.239**, p90 **1.360**, wins **24/24** |
+| Lifecycle vs forward | median **2.119**, p90 **2.709**, wins **24/24** |
+| Lifecycle vs rebuild | median **1.000**, 13 wins / 11 losses (near parity) |
+| Service-only vs demand (secondary) | median ≈ **2753** (not a lifecycle claim) |
+| Long sequence repair vs rebuild | median ratio ≈ **3.36**; 0 threshold spot mismatches |
+| Menus | refreshed L2–L10: **0** miss cells; static: **8** miss cells/limit; gap-first median 4.9 Wh |
+| Caps | 600 s/2 s, 1200 s/5 s, 1800 s/5 s → `resource_limit` (states ≈ 600k) |
+| Verdict | `EXACT_METHOD_CONDITIONAL_BENEFIT` — conditional on this panel/boundary; not a general real-time claim |
+| Historical 1.5× goal | still missed; retained |
+
+### Evidence
+
+| Artifact | Role |
+|---|---|
+| `results/source/fair_campaign/rows.json` | All 108 job records |
+| `results/source/fair_campaign/summary.json` | Compact analysis twin of receipt |
+| `results/source/fair_campaign/scientific_conclusion.md` | Honest help / no-help scope |
+| `results/verification/fair_campaign_receipt.json` | Machine-readable receipt |
+| `tmp/fair_campaign/*.json` | Per-job scratch (git-ignored; archive in Step 9) |
+
+### Limitations
+
+- Break-even is observed at cluster lifecycle totals only; denser per-query cumulative curves were not in the sealed cadence.
+- Second network remains blocked.
+- Manuscript not updated (stale performance headlines may remain — flagged, not edited).
+- No algorithm retuning after seeing results; analysis verdict text refined only to avoid overclaiming rebuild superiority.
+
+### Next
+
+Step 8 — Independent physical validation of both site ranks and near-deadline decisions. STOPPED; awaiting researcher instruction.

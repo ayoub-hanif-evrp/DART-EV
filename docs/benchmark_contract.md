@@ -1,6 +1,6 @@
 # Fair benchmark contract (frozen, review step 6)
 
-Machine-readable freeze: `configs/review_benchmark_protocol.yaml` (schema 1) and immutable lock `configs/review_benchmark.lock.json`. Menu comparator freeze: `configs/menu_protocol.yaml`. Smoke/preflight receipt: `results/verification/benchmark_smoke.json`. **Step 7 executes the campaign; this document does not authorize starting it.**
+Machine-readable freeze: `configs/review_benchmark_protocol.yaml` (schema 1) and immutable lock `configs/review_benchmark.lock.json`. Menu comparator freeze: `configs/menu_protocol.yaml`. Smoke/preflight receipt: `results/verification/benchmark_smoke.json`. **Step 7 executed** under this freeze; confirmatory receipt: `results/verification/fair_campaign_receipt.json`.
 
 ## Equal services
 
@@ -48,6 +48,6 @@ Preflight (development field, issue 900 s, release caps): all 1–64 origins at 
 
 Overlapping vs different objectives for published methods are recorded in `docs/literature_and_novelty.md`. No state-of-the-art or first-ever novelty claim is made here.
 
-## Gate for Step 7
+## Gate for Step 7 (closed)
 
-Adapters demonstrably return equivalent output under `tests/test_service_adapters.py`, timing boundaries are machine-readable, the workload plan and resource budget are frozen in the protocol/lock, and original unfair comparisons are labeled. Full confirmatory runs start only after researcher approval of Step 7.
+Adapters demonstrably return equivalent output under `tests/test_service_adapters.py`, timing boundaries are machine-readable, the workload plan and resource budget were frozen before confirmatory runs, and original unfair comparisons are labeled. Step 7 ran the sealed job list without protocol retuning from observed performance; see `results/source/fair_campaign/` and the fair-campaign receipt.
