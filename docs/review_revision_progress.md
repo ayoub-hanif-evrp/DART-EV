@@ -241,3 +241,39 @@ Reconstruction of the single archived miss group (origin `1499531393`, restricti
 ### Next
 
 Step 6 — Implement equivalent query services and freeze a decisive benchmark protocol. STOPPED; awaiting researcher instruction.
+
+---
+
+## Step 6 — Equivalent query services and frozen fair-benchmark protocol (R3/R4/R7)
+
+- **Date:** 2026-12-04 (Africa/Casablanca)
+- **Status:** PASS
+- **Resulting commits (local, not pushed):** implementation + this docs checkpoint. No confirmatory campaign started (Step 7 gate). No frozen release.lock inputs edited.
+
+### Implemented
+
+- **Equal-service adapters** `src/dart_ev/realism/service_adapters.py`: identical contracts for `rank_thresholds`, `thresholds_witnesses`, `known_battery`, `battery_sweep` across exact methods `index-topk`, `index-rebuild` (static-graph equivalent of top-k; lifecycle rebuild is OnlineIndex mode), `index-allsite` (sparse storage, service truncated to k), `demand-driven` (witness reconstruction when requested), `forward` (early-stop known-charge). Approximate `menu-physical` from Step 5 (`exact=False`). Tie rule: ordered threshold values must match the all-site frontier; alternative valid site IDs at equal thresholds accepted (`valid_topk`). Witnesses independently replayed and proven minimal one tick below where applicable.
+- **Cost boundaries** `src/dart_ev/realism/benchmark_boundaries.py`: machine-readable `COMPONENTS` and `BOUNDARIES` (`shared_preconstructed_graph`, `end_to_end_lifecycle`), lifecycle formula, new ratio direction **baseline / DART-EV**, and `HISTORICAL_UNEQUAL_SERVICE` labeling the banned 0.32 vs 1371 ms / 1.7 vs 38.8 s headlines plus the archived component diagnostics and missed 1.5× goal.
+- **Origin sampling** `src/dart_ev/realism/benchmark_design.py`: `optimistic_quartiles` over 6,188 legal edges; independent samples per origin count (not nested prefixes); runtime topology copy so locked Footprint registers `start:` moves for sampled origins.
+- **Preflight + smoke** `scripts/benchmark_preflight.py` → `results/verification/benchmark_smoke.json`: synthetic fixture cross-check **zero mismatches** across all exact methods; Casablanca development field cold builds — **11 ok / 3 resource_limit** (600 s/2 s, 1200 s/5 s, 1800 s/5 s). Notably 1–64 origins at 300 s/5 s all complete; 16 origins at 600 s/5 s completes (381,697 states).
+- **Protocol frozen**: `configs/review_benchmark_protocol.yaml` (24-cluster design, services, boundaries, principal cells, expected caps) + immutable lock `configs/review_benchmark.lock.json` (SHA-256 of protocol/adapters/smoke). Docs: `docs/benchmark_contract.md`. Second network **blocked** (no licensed matched network) — recorded, Casablanca sensitivity substitutes.
+
+### Evidence
+
+| Command | Result |
+|---|---|
+| `python -m pytest tests/test_service_adapters.py tests/test_benchmark_design.py -q` | 9 passed |
+| `python scripts/benchmark_preflight.py` | smoke 0 mismatches; 11 ok / 3 caps; 6,188 legal origins |
+| `python scripts/freeze_benchmark_protocol.py` | lock written |
+| Full suite / reproduce / verifiers | run at checkpoint |
+
+### Limitations
+
+- Full confirmatory campaign is **not** started (awaits Step 7 authorization).
+- `index-rebuild` on a static preconstructed graph is answer-equivalent to top-k; its distinct cost appears only under the lifecycle boundary with OnlineIndex `rebuild=True`.
+- Hypothetical 10/25/50 sites and k=5/10 cells are designed in the protocol but not preflight-executed beyond k=2 cold builds.
+- Second network remains blocked.
+
+### Next
+
+Step 7 — Execute the fair computational campaign and diagnose practical value. STOPPED; awaiting researcher instruction.

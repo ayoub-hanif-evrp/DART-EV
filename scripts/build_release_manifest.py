@@ -40,6 +40,10 @@ EXTRA = [
     "results/verification/unit_correction.json",
     "results/verification/correctness_receipt.json",
     "results/verification/menu_repricing.json",
+    "results/verification/benchmark_smoke.json",
+    "configs/review_benchmark_protocol.yaml",
+    "configs/review_benchmark.lock.json",
+    "configs/menu_protocol.yaml",
     "results/source/menu_diagnostic.json",
 ]
 

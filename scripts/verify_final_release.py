@@ -140,6 +140,18 @@ def menu_diagnostic():
             "menu_corrected_gap_wh":receipt["corrected_static"]["gap_first"]["wh"]}
 
 
+def benchmark_freeze():
+    smoke=load(ROOT/"results/verification/benchmark_smoke.json")
+    lock=load(ROOT/"configs/review_benchmark.lock.json")
+    assert smoke["synthetic_smoke"]["cross_check_mismatches"]==[]
+    assert lock["preflight_summary"]["synthetic_smoke_mismatches"]==0
+    assert lock["preflight_summary"]["cells_ok"]>=8
+    assert lock["status"]=="frozen-awaiting-step-7"
+    return {"benchmark_preflight_ok":lock["preflight_summary"]["cells_ok"],
+            "benchmark_preflight_caps":lock["preflight_summary"]["cells_resource_limit"],
+            "benchmark_legal_origins":lock["preflight_summary"]["legal_origin_edges"]}
+
+
 def verify():
     previous=earlier()
     p,c=previous["old"],previous["historical_motion"]
@@ -157,7 +169,7 @@ def verify():
     manifest=load_manifest(ROOT)
     errors=verify_manifest(ROOT,manifest)
     assert not errors,errors[:3]
-    extra=decisive() | correctness() | menu_diagnostic()
+    extra=decisive() | correctness() | menu_diagnostic() | benchmark_freeze()
     print(json.dumps({"independent_manuscript_values":len(expected),
                       "checksummed_files":len(manifest["files"]),
                       "figures":9,"tables":7,"fixed_matched_routes":144,
