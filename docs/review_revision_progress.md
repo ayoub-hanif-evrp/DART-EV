@@ -328,3 +328,53 @@ Step 7 — Execute the fair computational campaign and diagnose practical value.
 ### Next
 
 Step 8 — Independent physical validation of both site ranks and near-deadline decisions. STOPPED; awaiting researcher instruction.
+
+---
+
+## Step 8 — Independent physical validation of both site ranks and near-deadline decisions (R5, P1)
+
+- **Date:** 2026-12-04 (Africa/Casablanca)
+- **Status:** PASS (reserve-buffer comparator deferred by design)
+- **Resulting commits (local, not pushed):** Step 8 runner + sealed SUMO panel deposits + this docs checkpoint. Prior 144-route / 32-probe deposits untouched. No manuscript edits. No push.
+
+### Sealed plan (before outcomes)
+
+- Protocol `configs/physical_validation_step8.yaml` + lock `configs/physical_validation_step8.lock.json` (sealed `2026-12-04T17:44:26Z`).
+- Seeds **290001…290011** (6 paired draws), disjoint from fit/tune/holdout/release/diagnostic/fair-benchmark.
+- Scopes kept scientifically distinct: `rank1` (selected-witness timely prediction), `rank2` (same-initial-state alternative + exogenous first-site-removed), `rank1_deadline` (fixed-route deadline stress).
+- Preflight: one development control (`test-01-R`, seed 290001) before freeze.
+- Fit/motion: archived corrected fit (`tmp/final-release/fitted.json`); not refit.
+
+### Panel execution
+
+| Item | Result |
+|---|---|
+| Controls / probes | 12 matched controls; **36/36** sealed probes **valid** |
+| Rank site distinctness | **12/12** pairs distinct |
+| Rank1 arrival / margin MedAE | **29.5 s** / **31.1 Wh**; joint **8/0/4/0**; FP/(TP+FP)=**0** |
+| Rank2 arrival / margin MedAE | **63.0 s** / **53.4 Wh**; joint **4/4/4/0**; FP/(TP+FP)=**0.5** (reported) |
+| Deadline stress | predicted late **8/12**, actual late **6/12** (late class supported only under this stress) |
+| Raw readbacks | **36/36** independent |
+| Ablations | 216 predictor-only rows on sealed routes (no extra SUMO) |
+| Reserve buffer | **deferred** (no separate development calibration; test set not used to tune) |
+| Prior 2 false-feasible | retained / visible |
+
+### Evidence
+
+| Artifact | Role |
+|---|---|
+| `results/source/step8_physical/{forecasts,outcomes,cases,traces,ablations,raw_readback,summary,scientific_conclusion}.*` | Sealed plan, outcomes, metrics |
+| `results/verification/step8_physical_receipt.json` | Machine-readable receipt |
+| `tmp/step8-physical/` | Raw SUMO trees (git-ignored; archive in Step 9) |
+| `docs/physical_validation_step8.md` | Human protocol |
+
+### Limitations
+
+- Reserve-buffer advisory comparator not evaluated (deferred).
+- Rank-2 false-feasible rate is material on this small panel — a result, not permission to hide.
+- Zero network-wide safety claim; operational charger status unobserved.
+- Manuscript not updated.
+
+### Next
+
+Step 9 — Strengthen evidence accessibility, realism scope and reproducibility. STOPPED; awaiting researcher instruction.
