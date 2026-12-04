@@ -200,9 +200,19 @@ def package2_campaign():
     assert receipt["jobs_resource_limit"]==0
     assert receipt["mismatch_total"]==0
     assert receipt["timing_contract"]=="package1-corrected-v1"
-    life=receipt["lifecycle_designs"]["ratios_vs_index_topk"]["demand-driven"]
-    assert life["n"]==48 and life["wins_gt1"]==46 and life["median"]>1 and life["p90"]>1
-    assert receipt["verdict"]=="EXACT_METHOD_DEMONSTRATED_CONDITIONAL_BENEFIT"
+    ratios=receipt["lifecycle_designs"]["ratios_vs_index_topk"]
+    # Fresh-graph demand remains a strong secondary comparator.
+    life=ratios["demand-driven"]
+    assert life["n"]==48 and life["wins_gt1"]>=46 and life["median"]>1 and life["p90"]>1
+    # Primary equal-service comparator: demand on a maintained graph.
+    maintained=ratios["demand-maintained"]
+    assert maintained["n"]==48
+    design=receipt["lifecycle_designs"]["design_level_ratios_vs_index_topk"]["demand-maintained"]
+    assert design["n"]==16
+    assert receipt["lifecycle_designs"]["unique_designs"]==16
+    # Honest outcome: no clear lifecycle advantage once graph reuse is shared.
+    assert receipt["verdict"]=="EXACT_METHOD_NO_CLEAR_PERFORMANCE_ADVANTAGE"
+    assert maintained["median"]<=1 or maintained["p90"]<=1
     comp=receipt["compression"]["by_S_k2"]
     assert comp["3"]["label_reduction_median"]==0.0
     assert comp["100"]["label_reduction_median"]>0.7
@@ -212,6 +222,8 @@ def package2_campaign():
     assert receipt["superseded_step7_equal_service_ratios"]=="INVALID_AS_EQUAL_SERVICE_EVIDENCE"
     return {"package2_jobs_ok":receipt["jobs_ok"],
             "package2_demand_median":life["median"],
+            "package2_demand_maintained_median":maintained["median"],
+            "package2_design_maintained_median":design["median"],
             "package2_verdict":receipt["verdict"],
             "package2_S100_reduction":comp["100"]["label_reduction_median"]}
 
@@ -256,14 +268,17 @@ def validated_claims():
     assert len(payload["claims"])>=8
     ids={c["id"] for c in payload["claims"]}
     assert {"fair_lifecycle_vs_demand","historical_1_5x_goal","step8_rank2_false_feasible",
-            "package2_lifecycle_vs_demand","verdict","package3_rank2_same_soc",
+            "package2_lifecycle_vs_demand","package2_lifecycle_vs_demand_maintained",
+            "verdict","package3_rank2_same_soc",
             "package3_panel_complete"}<=ids
     by={c["id"]:c for c in payload["claims"]}
     assert by["fair_lifecycle_vs_demand"]["evidence_status"]=="INVALID_AS_EQUAL_SERVICE_EVIDENCE"
     assert by["fair_lifecycle_vs_rebuild"]["evidence_status"]=="INVALID_AS_EQUAL_SERVICE_EVIDENCE"
     assert by["historical_1_5x_goal"]["value"]==1.02
     assert by["package2_lifecycle_vs_demand"]["evidence_status"]=="ACTIVE"
-    assert by["verdict"]["value"]=="EXACT_METHOD_DEMONSTRATED_CONDITIONAL_BENEFIT"
+    assert by["verdict"]["value"]=="EXACT_METHOD_NO_CLEAR_PERFORMANCE_ADVANTAGE"
+    assert by["package2_lifecycle_vs_demand_maintained"]["value"]==0.9783
+    assert by["package2_lifecycle_vs_demand_maintained"]["uncertainty"]["designs"]==16
     assert by["package3_rank2_same_soc"]["value"]["reserve_fp"]==0
     assert by["package3_rank2_same_soc"]["value"]["arrival_medae_s"]==63.0
     assert by["package3_panel_complete"]["value"]["valid"]==56

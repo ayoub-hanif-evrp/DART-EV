@@ -32,11 +32,11 @@ from dart_ev.realism.expansion import IndexLimit
 from dart_ev.realism.menu_replay import generate_menu, price_menu
 from dart_ev.realism.models import Field
 from dart_ev.realism.online import (
-    CostView, OnlineFootprint, OnlineIndex, build_graph_only, graph_signature)
+    CostView, OnlineFootprint, OnlineGraphMaintainer, OnlineIndex, build_graph_only, graph_signature)
 from dart_ev.realism.release_study import inputs, prepared
 from dart_ev.realism.service_adapters import ExactAdapter, equivalent_thresholds, valid_topk
 from dart_ev.incremental.reference import full_direct
-from dart_ev.incremental.forward_search import ForwardModel
+from dart_ev.incremental.forward_search import DemandDrivenBackward, ForwardModel
 from dart_ev.incremental.units import ticks_to_wh
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -369,6 +369,99 @@ def _run_ondemand_lifecycle(footprint, phases, origins, budget, step, limits, k,
     }
 
 
+def _run_demand_maintained_lifecycle(footprint, phases, origins, budget, step, limits, k):
+    """Maintained-graph demand-driven lifecycle (no Index construction in baseline)."""
+    components = {
+        "forecast_preparation_ms": 0.0,
+        "graph_generation_ms": 0.0,
+        "id_mapping_ms": 0.0,
+        "mutation_ms": 0.0,
+        "solver_setup_or_repair_ms": 0.0,
+        "threshold_evaluation_ms": 0.0,
+        "witness_reconstruction_ms": 0.0,
+    }
+    rows = []
+    wall0 = perf_counter_ns()
+    label0, traffic0, field0 = phases[0]
+    started = perf_counter_ns()
+    active = OnlineGraphMaintainer(
+        footprint, field0, origins, budget, step, limits, traffic=traffic0)
+    cold_ms = _ms(started)
+    build = active.build
+    components["forecast_preparation_ms"] += build.get("static_field_ms", 0.0)
+    components["graph_generation_ms"] += build.get("expansion_ms", 0.0)
+    components["id_mapping_ms"] += build.get("identifiers_ms", 0.0)
+    components["mutation_ms"] += build.get("compile_ms", 0.0)
+    # One lazy DP solver for the maintained graph: shared memo across origins
+    # in a batch; DemandDrivenBackward clears rows only when graph.revision moves.
+    solver = DemandDrivenBackward(active.graph, k)
+    started_q = perf_counter_ns()
+    out = {}
+    for origin, source in active.sources.items():
+        out[origin] = [label.need_wh for label in solver.labels(source)]
+    q_ms = _ms(started_q)
+    components["threshold_evaluation_ms"] += q_ms
+    total = cold_ms + q_ms
+    service_only = q_ms
+    rows.append({
+        "phase": label0,
+        "traffic": traffic0,
+        "update_ms": 0.0,
+        "query_ms": q_ms,
+        "cold_build_ms": cold_ms,
+        "stats": None,
+        "states": len(active.graph.states),
+        "arcs": len(active.graph.arcs),
+        "changed_arcs": None,
+        "thresholds": out,
+        "index_constructed": False,
+        "memo_policy": "shared_batch_conservative_revision_invalidation",
+    })
+    for label, traffic, field in phases[1:]:
+        started = perf_counter_ns()
+        stats = active.update(field, traffic=traffic)
+        update_ms = _ms(started)
+        components["forecast_preparation_ms"] += stats.get("field_ms", 0.0)
+        components["graph_generation_ms"] += stats.get("discovery_ms", 0.0)
+        components["id_mapping_ms"] += stats.get("mapping_ms", 0.0)
+        components["mutation_ms"] += stats.get("mutation_ms", 0.0)
+        started_q = perf_counter_ns()
+        out = {}
+        for origin, source in active.sources.items():
+            out[origin] = [row.need_wh for row in solver.labels(source)]
+        q_ms = _ms(started_q)
+        components["threshold_evaluation_ms"] += q_ms
+        total += update_ms + q_ms
+        service_only += q_ms
+        rows.append({
+            "phase": label,
+            "traffic": traffic,
+            "update_ms": update_ms,
+            "query_ms": q_ms,
+            "cold_build_ms": 0.0,
+            "stats": stats,
+            "states": len(active.graph.states),
+            "arcs": len(active.graph.arcs),
+            "changed_arcs": stats.get("changed_arcs"),
+            "thresholds": out,
+            "index_constructed": False,
+            "memo_policy": "shared_batch_conservative_revision_invalidation",
+        })
+    enclosing = _ms(wall0)
+    residual = round(enclosing - total, 3)
+    return {
+        "method": "demand-maintained",
+        "rows": rows,
+        "lifecycle_total_ms": round(total, 3),
+        "service_only_ms": round(service_only, 3),
+        "enclosing_wall_ms": enclosing,
+        "residual_ms": residual,
+        "components_ms": {key: round(val, 3) for key, val in components.items()},
+        "final_signature": graph_signature(active.graph),
+        "memo_policy": "shared_batch_conservative_revision_invalidation",
+    }
+
+
 def lifecycle_cluster_job(ctx, cluster_id, origins, budget, step, k, repeat):
     """Independent equal-service lifecycles per method (timing defects A-D fixed)."""
     protocol = ctx["protocol"]
@@ -391,6 +484,8 @@ def lifecycle_cluster_job(ctx, cluster_id, origins, budget, step, k, repeat):
             footprint, phases, origins, budget, step, limits, k, rebuild=True)
         demand = _run_ondemand_lifecycle(
             footprint, phases, origins, budget, step, limits, k, "demand-driven")
+        demand_maintained = _run_demand_maintained_lifecycle(
+            footprint, phases, origins, budget, step, limits, k)
         forward = _run_ondemand_lifecycle(
             footprint, phases, origins, budget, step, limits, k, "forward")
     except IndexLimit as error:
@@ -403,6 +498,7 @@ def lifecycle_cluster_job(ctx, cluster_id, origins, budget, step, k, repeat):
                 repair["rows"][phase_i]["thresholds"][origin],
                 rebuild["rows"][phase_i]["thresholds"][origin],
                 demand["rows"][phase_i]["thresholds"][origin],
+                demand_maintained["rows"][phase_i]["thresholds"][origin],
                 forward["rows"][phase_i]["thresholds"][origin],
             ]
             if not all(v == vals[0] for v in vals):
@@ -428,12 +524,14 @@ def lifecycle_cluster_job(ctx, cluster_id, origins, budget, step, k, repeat):
         "index-topk": repair["lifecycle_total_ms"],
         "index-rebuild": rebuild["lifecycle_total_ms"],
         "demand-driven": demand["lifecycle_total_ms"],
+        "demand-maintained": demand_maintained["lifecycle_total_ms"],
         "forward": forward["lifecycle_total_ms"],
     }
     service_only = {
         "index-topk": repair["service_only_ms"],
         "index-rebuild": rebuild["service_only_ms"],
         "demand-driven": demand["service_only_ms"],
+        "demand-maintained": demand_maintained["service_only_ms"],
         "forward": forward["service_only_ms"],
     }
     return {
@@ -448,6 +546,8 @@ def lifecycle_cluster_job(ctx, cluster_id, origins, budget, step, k, repeat):
             "updates and query the same maintained Index instance (wrap_index). "
             "On-demand methods pay a fresh graph-only expand/compile + solver prep "
             "on every phase; they never share or impute index update cost. "
+            "Demand-maintained updates the graph in place and runs "
+            "DemandDrivenBackward directly without constructing any Index. "
             "Forward threshold-only uses witnesses=False. "
             "Ratio direction: baseline_elapsed / dart_ev_elapsed."
         ),
@@ -456,24 +556,28 @@ def lifecycle_cluster_job(ctx, cluster_id, origins, budget, step, k, repeat):
             "index-topk": repair["rows"],
             "index-rebuild": rebuild["rows"],
             "demand-driven": demand["rows"],
+            "demand-maintained": demand_maintained["rows"],
             "forward": forward["rows"],
         },
         "components_ms": {
             "index-topk": repair["components_ms"],
             "index-rebuild": rebuild["components_ms"],
             "demand-driven": demand["components_ms"],
+            "demand-maintained": demand_maintained["components_ms"],
             "forward": forward["components_ms"],
         },
         "enclosing_wall_ms": {
             "index-topk": repair["enclosing_wall_ms"],
             "index-rebuild": rebuild["enclosing_wall_ms"],
             "demand-driven": demand["enclosing_wall_ms"],
+            "demand-maintained": demand_maintained["enclosing_wall_ms"],
             "forward": forward["enclosing_wall_ms"],
         },
         "residual_ms": {
             "index-topk": repair["residual_ms"],
             "index-rebuild": rebuild["residual_ms"],
             "demand-driven": demand["residual_ms"],
+            "demand-maintained": demand_maintained["residual_ms"],
             "forward": forward["residual_ms"],
         },
         "lifecycle_total_ms": lifecycle,
@@ -880,32 +984,45 @@ def analyze(assembled=None):
             }
 
     # Break-even: within lifecycle clusters, cumulative query batches favoring index.
-    break_even = {"observed_crossing_vs_demand": False, "observed_crossing_vs_forward": False,
+    break_even = {
+                  "observed_crossing_vs_demand": False,
+                  "observed_crossing_vs_demand_maintained": False,
+                  "observed_crossing_vs_forward": False,
                   "note": "cluster totals only; per-query cumulative curves require denser cadence"}
     for row in life_rows:
         if row["lifecycle_total_ms"]["index-topk"] < row["lifecycle_total_ms"]["demand-driven"]:
             break_even["observed_crossing_vs_demand"] = True
+        if row["lifecycle_total_ms"]["index-topk"] < row["lifecycle_total_ms"]["demand-maintained"]:
+            break_even["observed_crossing_vs_demand_maintained"] = True
         if row["lifecycle_total_ms"]["index-topk"] < row["lifecycle_total_ms"]["forward"]:
             break_even["observed_crossing_vs_forward"] = True
 
-    # Scientific conclusion (honest). Primary comparator = demand-driven lifecycle.
+    # Scientific conclusion (honest). Primary comparator = demand-maintained lifecycle.
     # Rebuild is a secondary diagnostic (often near parity when cold build dominates).
     life_demand = life_summary["ratios_vs_index_topk"].get("demand-driven", {})
+    life_demand_maintained = life_summary["ratios_vs_index_topk"].get("demand-maintained", {})
     life_rebuild = life_summary["ratios_vs_index_topk"].get("index-rebuild", {})
     life_forward = life_summary["ratios_vs_index_topk"].get("forward", {})
     med_demand = life_demand.get("median")
+    med_demand_maintained = life_demand_maintained.get("median")
     med_rebuild = life_rebuild.get("median")
     med_forward = life_forward.get("median")
-    p90_demand = life_demand.get("p90")
+    p90_demand_maintained = life_demand_maintained.get("p90")
     if mismatches:
         verdict = "INCOMPLETE_VALIDATION"
         conclusion = "Unresolved exact-output mismatches stop a superiority claim."
-    elif med_demand is not None and med_demand > 1 and (p90_demand or 0) > 1:
+    elif (
+        med_demand_maintained is not None
+        and med_demand_maintained > 1
+        and (p90_demand_maintained or 0) > 1
+    ):
         verdict = "EXACT_METHOD_CONDITIONAL_BENEFIT"
         conclusion = (
             "On the sealed scenario clusters (shared historical-motion model), the maintained "
-            f"index's lifecycle total beat demand-driven (median ratio {med_demand}, "
-            f"p90 {p90_demand}, wins {life_demand.get('wins_gt1')}/{life_demand.get('n')}) "
+            f"index's lifecycle total beat demand-maintained (median ratio {med_demand_maintained}, "
+            f"p90 {p90_demand_maintained}, wins {life_demand_maintained.get('wins_gt1')}/"
+            f"{life_demand_maintained.get('n')}) "
+            f"and remained favorable vs independent demand-driven (median ratio {med_demand}) "
             f"and forward (median ratio {med_forward}) under identical threshold services. "
             f"Versus full rebuild the lifecycle total is near parity (median ratio {med_rebuild}; "
             f"{life_rebuild.get('wins_gt1')} wins / {life_rebuild.get('losses')} losses). "
@@ -913,10 +1030,10 @@ def analyze(assembled=None):
             "not a general real-time claim. Shared-graph query-only ratios are much larger "
             "and must not be mixed with lifecycle totals."
         )
-    elif med_demand is not None and med_demand <= 1:
+    elif med_demand_maintained is not None and med_demand_maintained <= 1:
         verdict = "EXACT_METHOD_NO_CLEAR_LIFECYCLE_ADVANTAGE"
         conclusion = (
-            f"No clear lifecycle advantage vs demand-driven (median ratio {med_demand}); "
+            f"No clear lifecycle advantage vs demand-maintained (median ratio {med_demand_maintained}); "
             "exactness holds but indexing does not establish superiority on this panel."
         )
     else:
@@ -924,10 +1041,10 @@ def analyze(assembled=None):
         conclusion = "Lifecycle evidence inconclusive or near parity; see ratios."
 
     # Refine verdict if p90 spans parity for the primary comparator.
-    if verdict == "EXACT_METHOD_CONDITIONAL_BENEFIT" and (p90_demand or 0) <= 1:
+    if verdict == "EXACT_METHOD_CONDITIONAL_BENEFIT" and (p90_demand_maintained or 0) <= 1:
         verdict = "EXACT_METHOD_NO_CLEAR_LIFECYCLE_ADVANTAGE"
         conclusion = (
-            f"Point median vs demand-driven is {med_demand}, but p90 spans parity; "
+            f"Point median vs demand-maintained is {med_demand_maintained}, but p90 spans parity; "
             "no success declared from an interval that includes equality."
         )
 

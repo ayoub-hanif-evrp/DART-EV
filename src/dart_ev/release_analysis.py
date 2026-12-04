@@ -248,8 +248,12 @@ def benchmark(design):
             continue
         if job.get("on_demand"):
             build = job["build"]
-            amortization.append(job["on_demand"] | {"draw":job["case"]["draw"],"setup_ms":sum(v for k,v in build.items()
-                        if k.endswith("_ms") and k!="labels_ms"),"labels_ms":build["labels_ms"]})
+            # Round summed floats so Python 3.11/3.12 agree on canonical JSON.
+            setup_ms = round(sum(v for k, v in build.items()
+                                 if k.endswith("_ms") and k != "labels_ms"), 6)
+            amortization.append(job["on_demand"] | {
+                "draw": job["case"]["draw"], "setup_ms": setup_ms,
+                "labels_ms": build["labels_ms"]})
         for row in job["phases"]:
             entry = row | {"method":job["method"],"draw":job["case"]["draw"],"repeat":job["repeat"],
                            "horizon_s":job["case"]["horizon"],"step_s":job["case"]["step"]}

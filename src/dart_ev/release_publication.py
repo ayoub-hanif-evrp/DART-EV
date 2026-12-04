@@ -157,12 +157,49 @@ def main_tables(s,root):
     state="Passed" if passed else "Missed" if stretch else "Not evaluated"
     fair_note=fair_campaign_note(s)
     package2_note=package2_campaign_note(s)
-    text(folder/"T03_computational_performance.md",table("Causal update performance",
+    body=table("Causal update performance",
          ["Change","Boundary","Pairs","Draws","DART-EV median / p90 (ms)","Full rebuild median / p90 (ms)",
           "Paired speed ratio [95% interval]","Rebuild faster"],
          data,f"{state} the 1.5-fold local end-to-end goal with lower endpoint above one. The historical 1.13-fold result "
               "used a separate offline workload. Online rows include each repeat’s field work. Upstream observation acquisition and input loading are excluded."
-              + fair_note + package2_note + ("" if (fair_note or package2_note) else decisive_note(s))))
+              + fair_note + ("" if (fair_note or package2_note) else decisive_note(s)))
+    package2=s.get("package2_campaign") or {}
+    if package2.get("lifecycle_designs"):
+        designs=package2["lifecycle_designs"]
+        run=designs["ratios_vs_index_topk"]
+        design=designs.get("design_level_ratios_vs_index_topk") or {}
+        order=["demand-maintained","demand-driven","forward","index-rebuild","index-allsite"]
+        labels={"demand-maintained":"Maintained demand (primary)",
+                "demand-driven":"Fresh-graph demand",
+                "forward":"Forward search",
+                "index-rebuild":"Full rebuild",
+                "index-allsite":"All-site maintain"}
+        life_rows=[]
+        for key in order:
+            if key not in run:
+                continue
+            r=run[key]
+            drow=design.get(key) or {}
+            life_rows.append((
+                labels[key],
+                n(r.get("median"),3), n(r.get("p90"),3),
+                f"{r.get('wins_gt1')}/{r.get('n')}",
+                n(drow.get("median"),3) if drow else "—",
+                f"{drow.get('wins_gt1')}/{drow.get('n')}" if drow else "—",
+            ))
+        body += "\n"+table(
+            "Package 2 equal-service lifecycle ratios (baseline / DART-EV)",
+            ["Comparator","Run median","Run p90","Run wins","Design median","Design wins"],
+            life_rows,
+            "Primary comparator is demand-driven search on a maintained graph. "
+            "Design-level = median of 3 repeats within each of 16 scenario designs, then across designs. "
+            "Repeats are process repeats, not independent traffic draws. "
+            f"Verdict `{package2.get('verdict')}`. "
+            "Compression and long-revision endpoints remain separately valuable.")
+        body += package2_note
+    elif package2_note:
+        body += package2_note
+    text(folder/"T03_computational_performance.md",body)
     observations={(r["budget_s"],r["step_s"],r["scope"]):r for r in s["horizons"]}
     def cells(b,step,scope):
         row=observations[b,step,scope]
@@ -223,22 +260,30 @@ def package2_campaign_note(s):
     package2=s.get("package2_campaign")
     if not package2:
         return ""
-    life=package2["lifecycle_designs"]["ratios_vs_index_topk"]
+    designs=package2["lifecycle_designs"]
+    life=designs["ratios_vs_index_topk"]
+    design=designs.get("design_level_ratios_vs_index_topk") or {}
+    dm=life.get("demand-maintained") or {}
+    dmd=design.get("demand-maintained") or dm
     d=life["demand-driven"]; r=life["index-rebuild"]; f=life["forward"]; a=life["index-allsite"]
     c=package2["compression"]["by_S_k2"]
     long=package2["long_revision"]["sparse_local_U1"]
     return (f" **Active confirmatory campaign (Package 2; timing contract package1-corrected-v1):** "
             f"{package2['jobs_ok']}/{package2['jobs_total']} ok, {package2['mismatch_total']} mismatches; "
-            f"scenario designs on a shared historical-motion model. Lifecycle medians vs maintained top-k — "
-            f"on-demand {d['median']:.3f} (p90 {d['p90']:.3f}, wins {d['wins_gt1']}/{d['n']}), "
-            f"forward {f['median']:.3f}, rebuild {r['median']:.3f} ({r['wins_gt1']}/{r['n']} wins), "
-            f"all-site {a['median']:.3f}. Compression at S=100 k=2: label reduction "
+            f"16 scenario designs × 3 repeats on a shared historical-motion model. "
+            f"Primary equal-service comparator is demand-driven on a maintained graph: "
+            f"design-level median {dmd.get('median', float('nan')):.3f} "
+            f"(wins {dmd.get('wins_gt1')}/{dmd.get('n')}); "
+            f"run-level median {dm.get('median', float('nan')):.3f} "
+            f"(wins {dm.get('wins_gt1')}/{dm.get('n')}). "
+            f"Secondary fresh-graph demand median {d['median']:.3f} (wins {d['wins_gt1']}/{d['n']}); "
+            f"forward {f['median']:.3f}; rebuild {r['median']:.3f}; all-site {a['median']:.3f}. "
+            f"Compression at S=100 k=2: label reduction "
             f"{c['100']['label_reduction_median']:.3f} with median S_x={c['100']['S_x_median_of_medians']:.0f} "
             f"(S=3 real approaches: reduction 0). Sparse 100-revision rebuild/repair ≈ "
             f"{long['ratio_rebuild_over_repair_median']:.2f}. Verdict {package2['verdict']}. "
-            "Ratios are run-level descriptive summaries over 16 scenario designs × 3 repeats; repeats are not "
-            "independent traffic draws. Ratio direction baseline/DART-EV. Conditional benefit; short-cluster rebuild "
-            "often faster.")
+            "Design-level numbers are the main computational claim; repeats are not independent traffic draws. "
+            "Ratio direction baseline/DART-EV.")
 
 
 def decisive_note(s):
@@ -393,7 +438,7 @@ def captions(s):
         ("main/F03_prediction_accuracy",f"Empirical error distributions for the earlier and corrected forecasts on the same 144 legal paths across 12 independent draws. The dashed line shows a separate sample of {k['valid']} new index-selected drives forecast at their actual search grid. The horizontal scale is linear up to 10 and logarithmic beyond."),
         ("main/F04_charging_access","Starting battery needed to reach the first and second distinct sites within 600 s. Compare recurring and restricted arms for the eight assigned origin–draw combinations. Lines join matched grids. Origins whose 2 s expansion exceeded its cap use the documented 5 s fallback."),
         ("main/F05_update_performance",
-         "Package 2 corrected equal-service campaign (ratio = baseline / DART-EV). Left: paired lifecycle totals on 48 scenario-design repeats versus on-demand backward, forward search, full rebuild and all-site maintenance (median with p90 whisker; dashed parity). Right: 100-revision update-only rebuild/repair ratios on four workloads. Step 7 fair-campaign speed claims remain invalid as equal-service evidence."),
+         "Package 2 corrected equal-service campaign (ratio = baseline / DART-EV). Left: design-level paired lifecycle medians across 16 scenario designs, with maintained demand as the primary comparator (median marker and p90 whisker; dashed parity at 1). Right: 100-revision update-only rebuild/repair ratios on four workloads. Fresh-graph demand remains a secondary comparator; Step 7 fair-campaign speed claims remain invalid as equal-service evidence."),
         ("main/F06_scalability",
          "Package 2 compression and origin scaling. Left: label reduction 1−L_topk/L_allsite at k=2 versus nominal site count S, with median effective reachable sites S_x (hypothetical geometry-only sites beyond Casablanca’s three approaches). Right: demand/index cold lifecycle ratios versus origin count at 300 s and 600 s / 5 s. Label reduction is not total-memory savings."),
         ("supplementary/S01_discretization","Clock padding and minimum-charge difference for 12 fixed development routes. Each dot is a route and each diamond is a median. The comparison propagates the forecast along the same path on a continuous clock."),

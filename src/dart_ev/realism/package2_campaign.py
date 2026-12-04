@@ -26,7 +26,7 @@ from dart_ev.realism.benchmark_design import (
     digest_origins, origin_request_sets, place_hypothetical_sites)
 from dart_ev.realism.expansion import IndexLimit
 from dart_ev.realism.fair_campaign import (
-    _revision_sequence, _run_index_lifecycle, _run_ondemand_lifecycle,
+    _revision_sequence, _run_demand_maintained_lifecycle, _run_index_lifecycle, _run_ondemand_lifecycle,
     make_field, topology_with_origins)
 from dart_ev.realism.models import Field
 from dart_ev.realism.online import OnlineFootprint, OnlineIndex, build_graph_only
@@ -266,6 +266,8 @@ def lifecycle_design_job(ctx, design_id, origins, budget, step, k, repeat):
         }
         demand = _run_ondemand_lifecycle(
             footprint, phases, origins, budget, step, limits, k, "demand-driven")
+        demand_maintained = _run_demand_maintained_lifecycle(
+            footprint, phases, origins, budget, step, limits, k)
         forward = _run_ondemand_lifecycle(
             footprint, phases, origins, budget, step, limits, k, "forward")
     except IndexLimit as error:
@@ -280,6 +282,7 @@ def lifecycle_design_job(ctx, design_id, origins, budget, step, k, repeat):
                 rebuild["rows"][phase_i]["thresholds"][origin],
                 allsite["rows"][phase_i]["thresholds"][origin],
                 demand["rows"][phase_i]["thresholds"][origin],
+                demand_maintained["rows"][phase_i]["thresholds"][origin],
                 forward["rows"][phase_i]["thresholds"][origin],
             ]
             if not all(v == vals[0] for v in vals):
@@ -290,12 +293,15 @@ def lifecycle_design_job(ctx, design_id, origins, budget, step, k, repeat):
         "index-rebuild": rebuild["lifecycle_total_ms"],
         "index-allsite": allsite["lifecycle_total_ms"],
         "demand-driven": demand["lifecycle_total_ms"],
+        "demand-maintained": demand_maintained["lifecycle_total_ms"],
         "forward": forward["lifecycle_total_ms"],
     }
     # Empirical break-even vs demand/rebuild from cumulative phase totals.
-    break_even = {"vs_demand": False, "vs_rebuild": False, "vs_allsite": False}
+    break_even = {"vs_demand": False, "vs_demand_maintained": False, "vs_rebuild": False, "vs_allsite": False}
     if lifecycle["index-topk"] < lifecycle["demand-driven"]:
         break_even["vs_demand"] = True
+    if lifecycle["index-topk"] < lifecycle["demand-maintained"]:
+        break_even["vs_demand_maintained"] = True
     if lifecycle["index-topk"] < lifecycle["index-rebuild"]:
         break_even["vs_rebuild"] = True
     if lifecycle["index-topk"] < lifecycle["index-allsite"]:
@@ -315,6 +321,7 @@ def lifecycle_design_job(ctx, design_id, origins, budget, step, k, repeat):
             "index-rebuild": rebuild["service_only_ms"],
             "index-allsite": allsite["service_only_ms"],
             "demand-driven": demand["service_only_ms"],
+            "demand-maintained": demand_maintained["service_only_ms"],
             "forward": forward["service_only_ms"],
         },
         "ratios_vs_index_topk": {
@@ -329,6 +336,8 @@ def lifecycle_design_job(ctx, design_id, origins, budget, step, k, repeat):
         "mismatches": mismatches,
         "peak_rss_mib": _peak_mib(),
         "boundary": "end_to_end_lifecycle",
+        "memo_policy": demand_maintained.get(
+            "memo_policy", "shared_batch_conservative_revision_invalidation"),
     }
 
 
@@ -575,9 +584,28 @@ def run_all():
     for i, (kind, params) in enumerate(jobs):
         path = job_path(i, kind)
         ctx["obs_i"] = params.get("design_id", i)
+        stale_resume = False
         if path.exists():
             payload = json.loads(path.read_text(encoding="utf-8"))
-            print(f"job {i + 1}/{len(jobs)} resume {kind} status={payload.get('status')}", flush=True)
+            if kind == "lifecycle_design":
+                totals = payload.get("lifecycle_total_ms") or {}
+                # Force refresh when the maintained comparator or memo policy is absent.
+                stale_resume = (
+                    "demand-maintained" not in totals
+                    or payload.get("memo_policy")
+                    != "shared_batch_conservative_revision_invalidation"
+                )
+            if stale_resume:
+                payload = run_one(kind, params, ctx)
+                payload["job_index"] = i
+                payload["kind_name"] = kind
+                payload["input_hashes"] = ctx["input_hashes"]
+                if "tag" in params:
+                    payload["tag"] = params["tag"]
+                path.write_bytes((json.dumps(payload) + "\n").encode("utf-8"))
+                print(f"job {i + 1}/{len(jobs)} rerun {kind} status={payload.get('status')}", flush=True)
+            else:
+                print(f"job {i + 1}/{len(jobs)} resume {kind} status={payload.get('status')}", flush=True)
         else:
             payload = run_one(kind, params, ctx)
             payload["job_index"] = i
@@ -639,7 +667,9 @@ def analyze(assembled=None):
     life_rows = [r for r in by.get("lifecycle_design", []) if r["status"] == "ok"]
     life_ratios = defaultdict(list)
     wins = defaultdict(int)
-    break_even = {"vs_demand": 0, "vs_rebuild": 0, "vs_allsite": 0, "n": len(life_rows)}
+    break_even = {
+        "vs_demand": 0, "vs_demand_maintained": 0, "vs_rebuild": 0, "vs_allsite": 0, "n": len(life_rows)
+    }
     for row in life_rows:
         for method, ratio in row["ratios_vs_index_topk"].items():
             life_ratios[method].append(ratio)
@@ -650,20 +680,43 @@ def analyze(assembled=None):
             else:
                 wins[f"{method}_tie"] += 1
         be = row.get("break_even_observed") or {}
-        for key in ("vs_demand", "vs_rebuild", "vs_allsite"):
+        for key in ("vs_demand", "vs_demand_maintained", "vs_rebuild", "vs_allsite"):
             if be.get(key):
                 break_even[key] += 1
 
-    def ratio_block(store):
+    # Design-level aggregation: median across 3 repeats within each of 16 designs,
+    # then summary across designs (repeats are not independent traffic draws).
+    design_groups = defaultdict(list)
+    for row in life_rows:
+        design_groups[row["design_id"]].append(row)
+    design_level_ratios = defaultdict(list)
+    design_wins = defaultdict(int)
+    for design_id, rows in sorted(design_groups.items()):
+        methods = sorted({m for r in rows for m in r["ratios_vs_index_topk"]})
+        for method in methods:
+            vals = [r["ratios_vs_index_topk"][method] for r in rows if method in r["ratios_vs_index_topk"]]
+            if not vals:
+                continue
+            med = _median(vals)
+            design_level_ratios[method].append(med)
+            if med > 1:
+                design_wins[method] += 1
+            elif med < 1:
+                design_wins[f"{method}_loss"] += 1
+            else:
+                design_wins[f"{method}_tie"] += 1
+
+    def ratio_block(store, wins_map=None):
+        wins_map = wins if wins_map is None else wins_map
         out = {}
         for m, v in store.items():
             out[m] = {
                 "median": _median(v),
                 "p90": None if not v else sorted(v)[min(len(v) - 1, int(0.9 * len(v)))],
                 "n": len(v),
-                "wins_gt1": wins[m],
-                "losses": wins[f"{m}_loss"],
-                "ties": wins[f"{m}_tie"],
+                "wins_gt1": wins_map[m],
+                "losses": wins_map[f"{m}_loss"],
+                "ties": wins_map[f"{m}_tie"],
             }
         return out
 
@@ -695,34 +748,42 @@ def analyze(assembled=None):
             "states_median": _median([r["states"] for r in subset]),
         }
 
-    # Honest verdict from corrected lifecycle panel (primary = demand-driven).
-    life_demand = ratio_block(life_ratios).get("demand-driven", {})
+    # Honest verdict from corrected lifecycle panel (primary = demand-maintained).
+    ratios = ratio_block(life_ratios)
+    life_demand = ratios.get("demand-driven", {})
+    life_demand_maintained = ratios.get("demand-maintained", {})
     med_demand = life_demand.get("median")
-    p90_demand = life_demand.get("p90")
+    med_demand_maintained = life_demand_maintained.get("median")
+    p90_demand_maintained = life_demand_maintained.get("p90")
     if mismatches:
         verdict = "VALIDATION_INCOMPLETE"
         conclusion = "Unresolved exact-output mismatches stop a performance claim."
-    elif med_demand is not None and med_demand > 1 and (p90_demand or 0) > 1:
+    elif (
+        med_demand_maintained is not None
+        and med_demand_maintained > 1
+        and (p90_demand_maintained or 0) > 1
+    ):
         verdict = "EXACT_METHOD_DEMONSTRATED_CONDITIONAL_BENEFIT"
         conclusion = (
-            f"Under package1-corrected timing, maintained top-k beat demand-driven on "
-            f"lifecycle totals (median ratio {med_demand}, p90 {p90_demand}, "
-            f"wins {life_demand.get('wins_gt1')}/{life_demand.get('n')}). "
+            f"Under package1-corrected timing, maintained top-k beat demand-maintained on "
+            f"lifecycle totals (median ratio {med_demand_maintained}, p90 {p90_demand_maintained}, "
+            f"wins {life_demand_maintained.get('wins_gt1')}/{life_demand_maintained.get('n')}). "
+            f"Against independent demand-driven rebuilds, median ratio is {med_demand}. "
             "Benefit is conditional on this scenario panel; not a general real-time claim."
         )
-    elif med_demand is not None and med_demand <= 1:
+    elif med_demand_maintained is not None and med_demand_maintained <= 1:
         verdict = "EXACT_METHOD_NO_CLEAR_PERFORMANCE_ADVANTAGE"
         conclusion = (
-            f"No clear lifecycle advantage vs demand-driven (median ratio {med_demand}) "
+            f"No clear lifecycle advantage vs demand-maintained (median ratio {med_demand_maintained}) "
             "under corrected equal-service accounting."
         )
     else:
         verdict = "VALIDATION_INCOMPLETE"
         conclusion = "Lifecycle evidence inconclusive."
-    if verdict == "EXACT_METHOD_DEMONSTRATED_CONDITIONAL_BENEFIT" and (p90_demand or 0) <= 1:
+    if verdict == "EXACT_METHOD_DEMONSTRATED_CONDITIONAL_BENEFIT" and (p90_demand_maintained or 0) <= 1:
         verdict = "EXACT_METHOD_NO_CLEAR_PERFORMANCE_ADVANTAGE"
         conclusion = (
-            f"Point median vs demand-driven is {med_demand}, but p90 spans parity; "
+            f"Point median vs demand-maintained is {med_demand_maintained}, but p90 spans parity; "
             "no success declared from an interval that includes equality."
         )
 
@@ -739,8 +800,15 @@ def analyze(assembled=None):
         "compression": compression,
         "lifecycle_designs": {
             "designs_ok": len(life_rows),
+            "unique_designs": len(design_groups),
             "traffic_independence": "scenario_on_shared_historical_model",
-            "ratios_vs_index_topk": ratio_block(life_ratios),
+            "aggregation": {
+                "run_level": "48 timed runs = 16 designs x 3 process repeats",
+                "design_level": "median of 3 repeats per design, then median/wins across 16 designs",
+            },
+            "ratios_vs_index_topk": ratios,
+            "design_level_ratios_vs_index_topk": ratio_block(
+                design_level_ratios, design_wins),
             "break_even_counts": break_even,
         },
         "long_revision": long_summary,

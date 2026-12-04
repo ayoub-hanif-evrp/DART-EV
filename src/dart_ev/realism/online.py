@@ -393,3 +393,196 @@ class OnlineIndex:
 
     def query(self):
         return queries(self.index,self.sources,self.view.field.units)
+
+
+class OnlineGraphMaintainer:
+    """Issue-specific reachable graph maintenance without Index construction.
+
+    Uses the same causal discovery/mapping/mutation pipeline as ``OnlineIndex``
+    but applies graph batches directly (no label rows, no index repair/rebuild).
+    """
+
+    def __init__(self, footprint, field, origins, budget, step, limits, *, traffic="historical"):
+        start = perf_counter_ns()
+        self.footprint, self.limits = footprint, limits
+        self.budget, self.step = budget, step
+        self.origins = {edge: ("start:" + edge, 0) for edge in sorted(origins)}
+        self.roots = set(self.origins.values())
+        self.view = CostView(footprint, field, step, budget, traffic)
+        self.grid = Grid(
+            field.issue,
+            field.issue + budget,
+            step,
+            round(field.vehicle["capacity_wh"] * field.units),
+            int(field.config["reserve_wh"] * field.units),
+        )
+        field_ms = millis(start)
+        start = perf_counter_ns()
+        states, arcs, terminals = self.view.expand(self.roots, limits)
+        expand_ms = millis(start)
+        start = perf_counter_ns()
+        keys = sorted(states, key=lambda state: (state[1], state[0]))
+        self.ids = {key: i for i, key in enumerate(keys)}
+        self.by_node = defaultdict(list)
+        for key in keys:
+            self.by_node[key[0]].append(key)
+        self.sources = {edge: self.ids[key] for edge, key in self.origins.items()}
+        id_ms = millis(start)
+        del states
+        start = perf_counter_ns()
+        self.graph = OnlineGraph(
+            self.grid,
+            keys,
+            (Arc(i, self.ids[a], self.ids[b], s) for i, a, b, s in arcs),
+            ((self.ids[key], site) for key, site in terminals),
+        )
+        compile_ms = millis(start)
+        del arcs
+        self.build = {
+            "static_field_ms": field_ms,
+            "expansion_ms": expand_ms,
+            "identifiers_ms": id_ms,
+            "compile_ms": compile_ms,
+            "cache_hits": self.view.hits,
+            "cache_misses": self.view.misses,
+            "states": len(keys),
+            "arcs": len(self.graph.arcs),
+        }
+
+    def _append(self, missing):
+        keys = sorted(missing, key=lambda state: (state[1], state[0]))
+        for i, key in enumerate(keys, len(self.graph.states)):
+            self.ids[key] = i
+            self.by_node[key[0]].append(key)
+        if keys:
+            self.graph.append_isolates(keys)
+
+    def _delta(self, view, changed):
+        graph = self.graph
+        delta, visited, new, deletes, terminals = defaultdict(int), set(), [], [], []
+        pending, scheduled, missing = [], set(), set()
+
+        def mark(key):
+            if key not in scheduled:
+                scheduled.add(key)
+                heappush(pending, (key[1], key[0]))
+
+        def incoming(key):
+            ident = self.ids.get(key)
+            return sum(graph.predecessors[ident].values()) if ident is not None else 0
+
+        for edge in changed:
+            for node in (edge, "start:" + edge):
+                for key in self.by_node.get(node, ()):
+                    if key in self.roots or incoming(key):
+                        mark(key)
+        while pending:
+            layer, node = heappop(pending)
+            key = node, layer
+            visited.add(key)
+            ident = self.ids.get(key)
+            count = incoming(key)
+            live = key in self.roots or count + delta[key] > 0
+            if live and ident is None:
+                missing.add(key)
+                enforce(self.limits, len(graph.states) + len(missing), len(graph.arcs))
+            if node.startswith("site:"):
+                if live != bool(count):
+                    terminals.append((key, int(node[5:]), live))
+                continue
+            prior = graph.outgoing[ident] if ident is not None else {}
+            updated = view.row(key) if live else {}
+            for arc_id, item in prior.items():
+                arc = item.arc
+                target = graph.states[arc.target]
+                replacement = updated.get(arc_id)
+                if replacement is None or replacement[0] != target:
+                    delta[target] -= 1
+                    mark(target)
+                if replacement is None:
+                    deletes.append(arc_id)
+            for arc_id, (target, samples) in updated.items():
+                old = prior.get(arc_id)
+                old_target = graph.states[old.arc.target] if old is not None else None
+                if old_target != target:
+                    delta[target] += 1
+                    mark(target)
+                if old_target != target or old.arc.samples != samples:
+                    new.append((arc_id, key, target, samples))
+        enforce(
+            self.limits,
+            len(graph.states) + len(missing),
+            len(graph.arcs) - len(deletes) + sum(i not in graph.arcs for i, *_ in new),
+        )
+        return missing, new, deletes, terminals, len(visited)
+
+    def _scan(self, view):
+        graph = self.graph
+        states, arcs, terminals = view.expand(self.roots, self.limits)
+        missing = states - self.ids.keys()
+        enforce(self.limits, len(graph.states) + len(missing), len(arcs))
+        seen = set()
+        new = []
+        for arc_id, key, target, samples in arcs:
+            seen.add(arc_id)
+            old = graph.arcs.get(arc_id)
+            if old is None or graph.states[old.arc.target] != target or old.arc.samples != samples:
+                new.append((arc_id, key, target, samples))
+        before = {(graph.states[i], site) for i, sites in enumerate(graph.terminals) for site in sites}
+        after = set(terminals)
+        flags = [(key, site, False) for key, site in before - after] + [
+            (key, site, True) for key, site in after - before
+        ]
+        return missing, new, list(graph.arcs.keys() - seen), flags, len(states)
+
+    def update(self, field, *, traffic="historical"):
+        graph = self.graph
+        if (
+            field.issue != self.grid.start_s
+            or round(field.vehicle["capacity_wh"] * field.units) != self.grid.capacity_wh
+            or int(field.config["reserve_wh"] * field.units) != self.grid.reserve_wh
+            or field.topology is not self.footprint.topology
+        ):
+            raise ValueError("new issue, battery or topology requires a new request")
+        start = perf_counter_ns()
+        view = CostView(self.footprint, field, self.step, self.budget, traffic)
+        affected = view.dependencies(self.view)
+        field_ms = millis(start)
+        start = perf_counter_ns()
+        missing, upsert, delete, flags, visited = (
+            self._delta(view, affected) if affected is not None else self._scan(view)
+        )
+        discovery_ms = millis(start)
+        start = perf_counter_ns()
+        self._append(missing)
+        batch = Batch(
+            tuple(Arc(i, self.ids[a], self.ids[b], s) for i, a, b, s in upsert),
+            tuple(sorted(delete)),
+            tuple(sorted((self.ids[key], site, on) for key, site, on in flags)),
+        )
+        mapping_ms = millis(start)
+        start = perf_counter_ns()
+        dirty, changed_arcs, changed_terminals = graph.apply(batch)
+        mutation_ms = millis(start)
+        self.view = view
+        return {
+            "field_ms": field_ms,
+            "discovery_ms": discovery_ms,
+            "mapping_ms": mapping_ms,
+            "mutation_ms": mutation_ms,
+            "changed_source_edges": None if affected is None else len(affected),
+            "changed_physical_movements": len(
+                {i // (view.layers + 1) for i, *_ in upsert}
+                | {i // (view.layers + 1) for i in delete}
+            ),
+            "scanned_states": visited,
+            "added_states": len(missing),
+            "states": len(graph.states),
+            "arcs": len(graph.arcs),
+            "cache_hits": view.hits,
+            "cache_misses": view.misses,
+            "mode": "local" if affected is not None else "scan",
+            "changed_arcs": changed_arcs,
+            "changed_terminals": changed_terminals,
+            "dirty_states": len(dirty),
+        }

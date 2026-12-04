@@ -67,5 +67,57 @@
         "path_relative_to_archives_root": "review-revision-step9/decisive-fresh-scratch.zip"
       }
     }
+  },
+  "final_consolidation_package3": {
+    "path_relative_to_archives_root": "final-consolidation-package3",
+    "archives_root_default": "%LOCALAPPDATA%/DART-EV-archives (or $DART_EV_ARCHIVES)",
+    "public_availability": "local-only; not uploaded; no DOI claimed",
+    "sealed_utc": "2026-12-04T23:39:03Z",
+    "zips": {
+      "obsolete-active-tree.zip": {
+        "bytes": 32373,
+        "sha256": "b8e91ce4da30274f5ced1bdddaaa1737d23771a56bef020a7f99a71097db014b",
+        "files": 8,
+        "uncompressed_bytes": 83276,
+        "note": "Superseded review docs and one-shot freeze/diagnostic scripts",
+        "source": "active tree before Package 3 removal",
+        "verified_members": 8,
+        "path_relative_to_archives_root": "final-consolidation-package3/obsolete-active-tree.zip",
+        "members": {
+          "docs/review_revision_progress.md": {
+            "bytes": 45405,
+            "sha256": "851a5e5a03521643381e4eeb1a5030cee583151e271a8e00cc7118d6c88d23fd"
+          },
+          "docs/review_action_matrix.md": {
+            "bytes": 8164,
+            "sha256": "67aa160690e4ce365e0439efe484619d8843fa02745981923ff6933104080c32"
+          },
+          "scripts/build_validated_claims.py": {
+            "bytes": 6965,
+            "sha256": "134caa83e8c98af4d485d5b7578f8c2894c481b58b05c4ad8c0db863392e59d3"
+          },
+          "scripts/freeze_package2_protocol.py": {
+            "bytes": 2605,
+            "sha256": "b5bfb9b593ed63a0bf771ecf72117fb0bdbcfb49d69f932d6d04854d67989549"
+          },
+          "scripts/freeze_benchmark_protocol.py": {
+            "bytes": 2094,
+            "sha256": "ab9e99a4ddca16a5d5cdc663adbba1e74ae14ed359f3d7ac151ea040baf47f76"
+          },
+          "scripts/benchmark_preflight.py": {
+            "bytes": 6937,
+            "sha256": "fb1eb77beb1877432d315cf472eb48a7c8a4af092ee2dc27707eedb8dc908349"
+          },
+          "scripts/menu_repricing_diagnostic.py": {
+            "bytes": 9724,
+            "sha256": "ae9c2abe6304da323df44945f2b5f24b4879349add76332e658f989e6a0158c4"
+          },
+          "ARCHIVE_MANIFEST.json": {
+            "bytes": 1382,
+            "sha256": "c1fa89ef36fa7a042faac20bbdae6a140b003988e2383c024c1ab37729355b85"
+          }
+        }
+      }
+    }
   }
 }

@@ -2,7 +2,7 @@
 
 DART-EV indexes the minimum starting battery charge for up to k distinct charging sites under a fixed arrival deadline. It keeps signed energy samples in order, enforces reserve along the path and reconstructs an exact witness for each retained site. Local forecast changes can add new reachable time states as well as change labels. The online graph discovers those states from the current forecast.
 
-[Research results](results/RESULTS.md) · [Manuscript PDF](paper/MANUSCRIPT.pdf) · [Final report](FINAL_REPORT.md) · [Reproduction](docs/reproducibility.md)
+[Research results](results/RESULTS.md) · [Final report](FINAL_REPORT.md) · [Reproduction](docs/reproducibility.md) · [Manuscript PDF](paper/MANUSCRIPT.pdf)
 
 ## Run the index
 

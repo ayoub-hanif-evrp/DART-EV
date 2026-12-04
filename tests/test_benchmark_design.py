@@ -76,7 +76,8 @@ def test_protocol_freeze_files_exist_and_agree():
     lock = (ROOT / "configs/review_benchmark.lock.json")
     smoke = (ROOT / "results/verification/benchmark_smoke.json")
     assert smoke.is_file()
-    # Lock is written by scripts/freeze_benchmark_protocol.py after the smoke receipt.
+    # Lock was sealed by the historical freeze_benchmark_protocol one-shot
+    # (archived under final-consolidation-package3/obsolete-active-tree.zip).
     if lock.is_file():
         import json
         data = json.loads(lock.read_text(encoding="utf-8"))

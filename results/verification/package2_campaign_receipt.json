@@ -63,45 +63,101 @@
  },
  "lifecycle_designs": {
   "designs_ok": 48,
+  "unique_designs": 16,
   "traffic_independence": "scenario_on_shared_historical_model",
+  "aggregation": {
+   "run_level": "48 timed runs = 16 designs x 3 process repeats",
+   "design_level": "median of 3 repeats per design, then median/wins across 16 designs"
+  },
   "ratios_vs_index_topk": {
    "index-rebuild": {
-    "median": 0.8598,
-    "p90": 1.2443,
+    "median": 0.90885,
+    "p90": 1.1419,
+    "n": 48,
+    "wins_gt1": 14,
+    "losses": 34,
+    "ties": 0
+   },
+   "index-allsite": {
+    "median": 0.83905,
+    "p90": 1.1902,
     "n": 48,
     "wins_gt1": 10,
     "losses": 38,
     "ties": 0
    },
-   "index-allsite": {
-    "median": 0.81185,
-    "p90": 1.0992,
-    "n": 48,
-    "wins_gt1": 7,
-    "losses": 41,
-    "ties": 0
-   },
    "demand-driven": {
-    "median": 1.7631000000000001,
-    "p90": 2.8679,
-    "n": 48,
-    "wins_gt1": 46,
-    "losses": 2,
-    "ties": 0
-   },
-   "forward": {
-    "median": 3.2713,
-    "p90": 7.5039,
+    "median": 1.6719,
+    "p90": 2.8286,
     "n": 48,
     "wins_gt1": 47,
     "losses": 1,
     "ties": 0
+   },
+   "demand-maintained": {
+    "median": 0.9783,
+    "p90": 1.4134,
+    "n": 48,
+    "wins_gt1": 23,
+    "losses": 25,
+    "ties": 0
+   },
+   "forward": {
+    "median": 3.4587,
+    "p90": 6.9478,
+    "n": 48,
+    "wins_gt1": 48,
+    "losses": 0,
+    "ties": 0
+   }
+  },
+  "design_level_ratios_vs_index_topk": {
+   "demand-driven": {
+    "median": 1.78435,
+    "p90": 2.8286,
+    "n": 16,
+    "wins_gt1": 16,
+    "losses": 0,
+    "ties": 0
+   },
+   "demand-maintained": {
+    "median": 0.9554,
+    "p90": 1.3616,
+    "n": 16,
+    "wins_gt1": 6,
+    "losses": 10,
+    "ties": 0
+   },
+   "forward": {
+    "median": 3.26345,
+    "p90": 6.7618,
+    "n": 16,
+    "wins_gt1": 16,
+    "losses": 0,
+    "ties": 0
+   },
+   "index-allsite": {
+    "median": 0.8784000000000001,
+    "p90": 1.04,
+    "n": 16,
+    "wins_gt1": 3,
+    "losses": 13,
+    "ties": 0
+   },
+   "index-rebuild": {
+    "median": 0.91275,
+    "p90": 1.04,
+    "n": 16,
+    "wins_gt1": 4,
+    "losses": 12,
+    "ties": 0
    }
   },
   "break_even_counts": {
-   "vs_demand": 46,
-   "vs_rebuild": 10,
-   "vs_allsite": 7,
+   "vs_demand": 47,
+   "vs_demand_maintained": 23,
+   "vs_rebuild": 14,
+   "vs_allsite": 10,
    "n": 48
   }
  },
@@ -116,9 +172,9 @@
   },
   "mixed_local_broad": {
    "n": 3,
-   "repair_update_ms_median": 32621.664,
-   "rebuild_update_ms_median": 36550.56,
-   "ratio_rebuild_over_repair_median": 1.0353,
+   "repair_update_ms_median": 36111.204,
+   "rebuild_update_ms_median": 34256.759,
+   "ratio_rebuild_over_repair_median": 0.9697,
    "nonempty_edits_median": 100,
    "threshold_mismatch_spots": 0
   },
@@ -177,15 +233,15 @@
   },
   "o64_b300_s5": {
    "n": 3,
-   "index_lifecycle_ms_median": 2897.086,
-   "demand_standalone_ms_median": 3222.372,
-   "ratio_demand_over_index_median": 1.1148810792408335,
+   "index_lifecycle_ms_median": 3007.995,
+   "demand_standalone_ms_median": 3177.544,
+   "ratio_demand_over_index_median": 1.0563661176298498,
    "states_median": 84391
   }
  },
  "historical_1_5x_goal": "missed (1.02 [0.85, 94.80]); retained separately",
  "superseded_step7_equal_service_ratios": "INVALID_AS_EQUAL_SERVICE_EVIDENCE",
  "ratio_direction": "baseline_elapsed / dart_ev_elapsed (larger favors DART-EV)",
- "verdict": "EXACT_METHOD_DEMONSTRATED_CONDITIONAL_BENEFIT",
- "conclusion": "Under package1-corrected timing, maintained top-k beat demand-driven on lifecycle totals (median ratio 1.7631000000000001, p90 2.8679, wins 46/48). Benefit is conditional on this scenario panel; not a general real-time claim."
+ "verdict": "EXACT_METHOD_NO_CLEAR_PERFORMANCE_ADVANTAGE",
+ "conclusion": "No clear lifecycle advantage vs demand-maintained (median ratio 0.9783) under corrected equal-service accounting."
 }

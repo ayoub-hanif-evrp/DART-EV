@@ -7,8 +7,9 @@ import pytest
 from dart_ev.incremental import Arc, Graph, Grid, Index
 from dart_ev.incremental.forward_search import ForwardModel
 from dart_ev.realism.models import Field
+from dart_ev.incremental.forward_search import DemandDrivenBackward
 from dart_ev.realism.online import (
-    OnlineFootprint, OnlineIndex, build_graph_only, graph_signature)
+    OnlineFootprint, OnlineGraphMaintainer, OnlineIndex, build_graph_only, graph_signature)
 from dart_ev.realism.release_study import active_locked
 from dart_ev.realism.service_adapters import ExactAdapter
 from test_realism import fixture
@@ -139,6 +140,60 @@ def test_graph_only_matches_online_index_after_empty_and_nonempty_edits():
     src_f = built_r["sources"]["a"]
     assert ([r["threshold_wh"] for r in maintained.rank_thresholds(src_m).thresholds]
             == [r["threshold_wh"] for r in fresh.rank_thresholds(src_f).thresholds])
+
+
+def test_E_demand_maintained_never_constructs_index():
+    top, cfg, ev, fit = fixture()
+    ev = dict(ev, capacity_wh=40)
+    footprint = OnlineFootprint(top)
+    phases = [
+        ("initial", "historical", Field(top, cfg, ev, fit, [], "rush", 0)),
+        ("restriction", "historical",
+         Field(top, cfg, ev, fit, [], "rush", 0,
+               {"edges": ["a"], "on": 0, "off": 8, "speed": 1.5})),
+        ("noop", "historical", Field(top, cfg, ev, fit, [], "rush", 0,
+               {"edges": ["a"], "on": 0, "off": 8, "speed": 1.5})),
+    ]
+    from dart_ev.realism.fair_campaign import _run_demand_maintained_lifecycle
+    with patch("dart_ev.realism.online.Index", side_effect=AssertionError("Index built")):
+        with patch.object(OnlineIndex, "__init__", side_effect=AssertionError("OnlineIndex")):
+            result = _run_demand_maintained_lifecycle(
+                footprint, phases, ["a"], 18, 1, CAPS, 2)
+    assert result["method"] == "demand-maintained"
+    assert all(row["index_constructed"] is False for row in result["rows"])
+    assert result["memo_policy"] == "shared_batch_conservative_revision_invalidation"
+
+
+def test_F_graph_maintainer_matches_fresh_graph_and_thresholds():
+    top, cfg, ev, fit = fixture()
+    ev = dict(ev, capacity_wh=40)
+    footprint = OnlineFootprint(top)
+    initial = Field(top, cfg, ev, fit, [], "rush", 0)
+    maintained = OnlineGraphMaintainer(footprint, initial, ["a"], 18, 1, CAPS)
+    fresh0 = build_graph_only(footprint, initial, ["a"], 18, 1, CAPS)
+    assert graph_signature(maintained.graph) == graph_signature(fresh0["graph"])
+
+    # Local restriction, then reopen/no-op of same field, then broad condition.
+    restricted = Field(top, cfg, ev, fit, [], "rush", 0,
+                       {"edges": ["a"], "on": 0, "off": 8, "speed": 1.5})
+    maintained.update(restricted, traffic="historical")
+    fresh_r = build_graph_only(footprint, restricted, ["a"], 18, 1, CAPS, traffic="historical")
+    assert graph_signature(maintained.graph) == graph_signature(fresh_r["graph"])
+
+    maintained.update(restricted, traffic="historical")  # no-op
+    assert graph_signature(maintained.graph) == graph_signature(fresh_r["graph"])
+
+    broad = Field(top, cfg, ev, fit, [], "rush", 0)
+    maintained.update(broad, traffic="historical")
+    fresh_b = build_graph_only(footprint, broad, ["a"], 18, 1, CAPS, traffic="historical")
+    assert graph_signature(maintained.graph) == graph_signature(fresh_b["graph"])
+
+    solver_m = DemandDrivenBackward(maintained.graph, 2)
+    solver_f = DemandDrivenBackward(fresh_b["graph"], 2)
+    src_m = maintained.sources["a"]
+    src_f = fresh_b["sources"]["a"]
+    assert ([lab.need_wh for lab in solver_m.labels(src_m)]
+            == [lab.need_wh for lab in solver_f.labels(src_f)])
 
 
 def test_release_active_lock_amendment_is_explicit_and_narrow():

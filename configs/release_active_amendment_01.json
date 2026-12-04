@@ -12,7 +12,7 @@
   "approved_changed_inputs": {
     "src/dart_ev/realism/online.py": {
       "old_sha256": "f367fb1fc4d6279177144e7833e937cea138f3e26232a9fe25fd86b93404ba83",
-      "new_sha256": "27f3f9eac0933b536dde9f9dc80d62401d994f37c10b5cf8bb1dc106eea336eb",
+      "new_sha256": "d4276bf613bc41befa3671eff7615cc7104dc1fe5b5469a34de6224a52b0efdc",
       "rationale": "Package 1 timing-contract fixes and equal-service benchmark boundary corrections; historical lock remains unchanged."
     },
     "src/dart_ev/realism/release_study.py": {

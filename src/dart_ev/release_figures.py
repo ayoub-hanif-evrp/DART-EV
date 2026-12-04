@@ -336,24 +336,27 @@ def decisive(folder,summary):
 
 
 def package2_lifecycle(folder,package2):
-    """F05 from Package 2 corrected equal-service campaign (ratio = baseline / DART-EV)."""
-    fig,axes=plt.subplots(1,2,figsize=(6.67,2.75),layout="constrained")
-    life=package2["lifecycle_designs"]["ratios_vs_index_topk"]
-    methods=[("demand-driven","On-demand backward",BLUE,"o"),
-             ("forward","Forward search",ORANGE,"s"),
-             ("index-rebuild","Full rebuild",TEAL,"^"),
-             ("index-allsite","All-site maintain","#7a6f9b","D")]
+    """F05: maintained-demand primary comparator + long-revision update ratios."""
+    fig,axes=plt.subplots(1,2,figsize=(6.67,2.85),layout="constrained")
+    designs=package2["lifecycle_designs"]
+    # Main panel uses design-level medians (16 designs); primary = demand-maintained.
+    life=designs.get("design_level_ratios_vs_index_topk") or designs["ratios_vs_index_topk"]
+    methods=[("demand-maintained","Maintained demand",BLUE,"o"),
+             ("demand-driven","Fresh-graph demand",ORANGE,"s"),
+             ("forward","Forward search",TEAL,"^"),
+             ("index-rebuild","Full rebuild","#7a6f9b","D")]
     ax=axes[0]
     xs=np.arange(len(methods))
     meds=[life[m]["median"] for m,_,_,_ in methods]
     p90s=[life[m]["p90"] for m,_,_,_ in methods]
     ax.axhline(1,color=SLATE,lw=.9,ls="--")
     for i,((method,label,color,marker),med,p90) in enumerate(zip(methods,meds,p90s)):
-        ax.scatter(i,med,color=color,marker=marker,s=40,zorder=4,label=label)
+        size=52 if method=="demand-maintained" else 38
+        ax.scatter(i,med,color=color,marker=marker,s=size,zorder=4,label=label)
         ax.vlines(i,min(med,p90),max(med,p90),color=color,lw=1.4)
     ax.set(xticks=xs,xticklabels=[m[1] for m in methods],ylabel="Paired lifecycle ratio",
-           ylim=(0.6,max(p90s)*1.12),xlabel="")
-    panel(ax,"a","Lifecycle totals (48 design repeats)")
+           ylim=(0.55,max(p90s)*1.12),xlabel="")
+    panel(ax,"a","Design-level lifecycle (16 designs)")
     horizontal_grid(ax)
     ax.tick_params(axis="x",labelrotation=18)
     ax=axes[1]
