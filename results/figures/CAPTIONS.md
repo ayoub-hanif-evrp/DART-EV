@@ -2,36 +2,36 @@
 
 ## F01 method
 
-A hypothetical road update changes the energy cost to site B. The terminal thresholds for sites A and B stay at the 2 Wh reserve. The two ancestor states recompute their distinct-site labels.
+Illustrative toy DAG: forward travel accumulates energy cost; backward labels store the minimum starting charge for distinct sites A and B under a 2 Wh terminal reserve. After the B-bound arc rises from +4 to +6 Wh, only dirty ancestors are repaired (O: 7,8→7,10 Wh; J: 5,6→5,8 Wh). Top-k keeps the k lowest distinct-site thresholds.
 
 ## F02 study area
 
-Casablanca study footprint in the pinned metric SUMO grid. The dashed boundary contains the legal passenger graph used for expansion. Markers show eight origins and three compatible street-access proxies. Orange marks the two speed-restriction corridors. Geometry source is Casablanca-SUMO v2.2 based on OpenStreetMap.
+Georeferenced Casablanca study map from Casablanca-SUMO v2.2 (OSM-derived, CC BY 4.0). Locator shows the verified city footprint and study bounding box; detail shows analyzed passenger roads, origins O1–O8, approach proxies S1–S3, and U1/U2 speed-restriction corridors with inset. Stations are street-approach proxies, not operational chargers.
 
-## F03 prediction accuracy
+## F03 compression
 
-Empirical error distributions for the earlier and corrected forecasts on the same 144 legal paths across 12 independent draws. The dashed line shows a separate sample of 16 new index-selected drives forecast at their actual search grid. The horizontal scale is linear up to 10 and logarithmic beyond.
+Measured top-k label reduction at k=2 versus nominal site count S (panel a), reaching 78.8% at S=100. Panel b compares median all-site versus top-k stored labels; at S=100 these are 1,139,494 versus 241,993. Effective reachable counts S_x are reported under the figure, not on a dual axis. Label reduction is not total RAM.
 
-## F04 charging access
+## F04 repeated revisions
 
-Starting battery needed to reach the first and second distinct sites within 600 s. Compare recurring and restricted arms for the eight assigned origin–draw combinations. Lines join matched grids. Origins whose 2 s expansion exceeded its cap use the documented 5 s fallback.
+Matched 100-revision workloads with equivalent threshold queries after every revision. Panel a: median full lifecycle seconds for DART-EV, compressed rebuild, and maintained demand. Panel b: per-repeat maintained-demand/DART-EV ratios (diamonds = medians). Aggregate maintained-demand lifecycle median 9.03×. Update-only ratios stay in the tables.
 
-## F05 update performance
+## F05 short lifecycle
 
-Package 2 corrected equal-service campaign (ratio = baseline / DART-EV). Left: design-level short-lifecycle medians across 16 scenario designs with maintained demand as the primary short-panel comparator. Right: 100-revision matched panel under amendment long-revision-demand-maintained-v1 — teal triangles are update-only rebuild/repair ratios; blue circles are full lifecycle maintained-demand/repair ratios with equivalent queries after every revision.
+Design-level paired lifecycle ratios for all 16 short-panel designs across five comparators. Primary maintained-demand median 0.955× with 6/16 wins. Parity at 1. Three repeats per design are not independent demand draws. Verdict `EXACT_METHOD_NO_CLEAR_PERFORMANCE_ADVANTAGE`.
 
-## F06 scalability
+## F06 physical validation
 
-Package 2 compression and origin scaling. Left: label reduction 1−L_topk/L_allsite at k=2 versus nominal site count S, with median effective reachable sites S_x (hypothetical geometry-only sites beyond Casablanca’s three approaches). Right: demand/index cold lifecycle ratios versus origin count at 300 s and 600 s / 5 s. Label reduction is not total-memory savings.
+Package 3 simulated validation. Panel a: arrival MedAE by scope (rank-1/rank-2 same-SOC 23 s / 63 s) with prior matched improvement inset. Panel b: predicted versus experienced reserve margin; shaded false-feasible quadrant. Rank-2 same-SOC is 16/16 TN (not a positive-recommendation result); near-reserve stress retains FP.
 
 ## S01 discretization
 
-Clock padding and minimum-charge difference for 12 fixed development routes. Each dot is a route and each diamond is a median. The comparison propagates the forecast along the same path on a continuous clock.
+Clock padding versus minimum-charge difference on fixed development routes (dots = routes; diamond = median), and eight-origin horizon builds with resource limits marked explicitly rather than as zeros.
 
-## S02 energy and trace
+## S02 charging access
 
-Measured net-electricity scale from 59 held-out VED traces from two Leafs and 144 earlier Casablanca SUMO probes. Diamonds indicate medians with interquartile spans. The right panel shows the first evaluable fresh selected route. Positive ticks consume and negative ticks regenerate electricity.
+Signed change in minimum starting charge (restricted − recurring) by origin for rank-1 and rank-2 under the same physical grid. Unchanged thresholds sit on zero; the largest absolute change is annotated by rule.
 
-## S03 reserve decisions
+## S03 validation diagnostics
 
-Forecast and experienced minimum reserves relative to the 5% boundary. The panels show the earlier 144 fixed routes and the 16 fresh selected routes. Hollow diamonds identify the fresh restriction arm. Crosses identify the two earlier reserve misses from one paired draw.
+Supplementary decision diagnostics: Package 3 reserve TP/FP/TN/FN stacks, and arrival MedAE across prior/corrected/fresh cohorts. External VED Leaf traces are plausibility only, not local validation.

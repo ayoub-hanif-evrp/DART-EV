@@ -310,11 +310,26 @@ def verify():
     tabs=ROOT/"results/tables"
     assert len(list((tabs/"main").glob("*.md")))==4 and len(list((tabs/"supplementary").glob("*.md")))==3
     captions=(ROOT/"results/figures/CAPTIONS.md").read_text(encoding="utf-8")
-    assert "Package 2 corrected equal-service" in captions
-    assert "Package 2 compression" in captions
+    assert "F03 compression" in captions or "label reduction" in captions.lower()
+    assert "100-revision" in captions
+    assert "maintained-demand" in captions.lower() or "Maintained demand" in captions
     results=(ROOT/"results/RESULTS.md").read_text(encoding="utf-8")
-    assert "Package 3 fresh same-SOC" in results
+    assert "Headline findings" in results
     assert "INVALID as equal-service evidence" in results or "INVALID as equal-service" in results
+    main_png={p.name for p in (fig/"main").glob("*.png")}
+    assert main_png=={
+        "F01_method.png","F02_study_area.png","F03_compression.png",
+        "F04_repeated_revisions.png","F05_short_lifecycle.png","F06_physical_validation.png",
+    }
+    supp_png={p.name for p in (fig/"supplementary").glob("*.png")}
+    assert supp_png=={
+        "S01_discretization.png","S02_charging_access.png","S03_validation_diagnostics.png",
+    }
+    main_tabs={p.name for p in (tabs/"main").glob("*.md")}
+    assert main_tabs=={
+        "T01_study_and_exactness.md","T02_compression.md",
+        "T03_computational_performance.md","T04_prediction_and_feasibility.md",
+    }
     manifest=load_manifest(ROOT)
     errors=verify_manifest(ROOT,manifest)
     assert not errors,errors[:3]

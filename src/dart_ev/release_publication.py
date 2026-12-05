@@ -78,92 +78,42 @@ def energy_scope(summary):
 
 def main_tables(s,root):
     folder=root/"tables/main"
-    text(folder/"T01_study_and_exactness.md",table("Study and exactness",["Item","Evidence"],energy_scope(s),
-         "The graph and charging street proxies come from the pinned Casablanca network. Demand and vehicle experience come from simulation."))
-    summary=metrics(s)
-    rows=[]
-    for cohort,item in summary:
-        c=item["classification"]["joint"]
-        arrival=item["errors"]["arrival_s"]
-        energy=item["errors"]["margin_wh"]
-        rows.append((cohort,f"{c['valid']}/{c['n']}",n(arrival["medae"],1),n(energy["medae"],1),
-                     f"{c['tp']} / {c['fp']} / {c['tn']} / {c['fn']}",
-                     f"{c['fp']}/{c['tp']+c['fp']}",f"{c['fn']}/{c['tn']+c['fn']}",pct(c["balanced_accuracy"])))
-    prior=s["prior_effect"]
-    effect=[]
-    for key,label in (("arrival_s","Arrival time"),("margin_wh","Reserve margin")):
-        item=prior[key]
-        effect.append(f"{label} improved {pct(item['relative_reduction'])}, with a 95% draw-cluster interval of "
-                      f"{pct(item['relative_reduction_ci'][0])} to {pct(item['relative_reduction_ci'][1])}.")
-    note=" ".join(effect)+(" The error columns show median absolute errors. Counts are true feasible, false feasible, true infeasible, false infeasible. The conditional rates use predicted "
-                          "positives and negatives, respectively. The two earlier false-feasible outcomes came from a single paired draw.")
-    step8=s.get("step8_physical") or {}
-    for scope_name,label in (("rank1","Step 8 rank 1"),("rank2","Step 8 rank 2"),
-                             ("rank1_deadline","Step 8 deadline stress")):
-        block=(step8.get("by_scope") or {}).get(scope_name)
-        if not block:
-            continue
-        c=block["classification"]["joint"]
-        arrival=block["errors"]["arrival_s"]
-        energy=block["errors"]["margin_wh"]
-        rows.append((label,f"{block['valid']}/{block['planned']}",n(arrival["medae"],1),n(energy["medae"],1),
-                     f"{c['tp']} / {c['fp']} / {c['tn']} / {c['fn']}",
-                     f"{c['fp']}/{c['tp']+c['fp']}" if (c['tp']+c['fp']) else "NA",
-                     f"{c['fn']}/{c['tn']+c['fn']}" if (c['tn']+c['fn']) else "NA",
-                     pct(c["balanced_accuracy"])))
-    if step8:
-        note += (" Step 8 sealed seeds 290001–290011: both ranks and near-deadline stress; "
-                 "rank-2 false feasible among predicted feasible is reported; late class under deadline stress only; "
-                 "reserve-buffer comparator deferred. Rank-1/rank-2 used distinct near-threshold charges, not same-SOC.")
-    package3=s.get("package3_physical") or {}
-    for scope_name,label in (("rank1_same_soc","Package 3 rank-1 same-SOC"),
-                             ("rank2_same_soc","Package 3 rank-2 same-SOC"),
-                             ("ordinary_common_soc_rank1","Package 3 ordinary R1"),
-                             ("ordinary_common_soc_rank2","Package 3 ordinary R2"),
-                             ("near_reserve_stress_rank1","Package 3 near-reserve R1"),
-                             ("near_reserve_stress_rank2","Package 3 near-reserve R2"),
-                             ("rank1_deadline","Package 3 deadline stress")):
-        block=(package3.get("by_scope") or {}).get(scope_name)
-        if not block:
-            continue
-        c=block["classification"]["joint"]
-        arrival=block["errors"]["arrival_s"]
-        energy=block["errors"]["margin_wh"]
-        rows.append((label,f"{block['valid']}/{block['planned']}",n(arrival["medae"],1),n(energy["medae"],1),
-                     f"{c['tp']} / {c['fp']} / {c['tn']} / {c['fn']}",
-                     f"{c['fp']}/{c['tp']+c['fp']}" if (c['tp']+c['fp']) else "NA",
-                     f"{c['fn']}/{c['tn']+c['fn']}" if (c['tn']+c['fn']) else "NA",
-                     pct(c["balanced_accuracy"])))
-    if package3:
-        note += (" Package 3 fresh panel (seeds 291001–291015; lock sealed before outcomes): "
-                 f"{package3.get('overall',{}).get('valid',0)}/{package3.get('overall',{}).get('planned',0)} valid; "
-                 f"same-SOC contract ok={package3.get('same_soc_contract_ok')}; "
-                 f"predictor retained ({(package3.get('predictor') or {}).get('method')}); "
-                 f"rank-2 same-SOC arrival MedAE {n((package3.get('by_scope') or {}).get('rank2_same_soc',{}).get('errors',{}).get('arrival_s',{}).get('medae'),1)} s, "
-                 f"reserve FP={package3.get('rank2_same_soc_reserve_fp')}; buffer deferred. Not on-road validation.")
-    text(folder/"T02_prediction_and_feasibility.md",table("Prediction and feasibility",
-         ["Cohort","Valid / planned","Median arrival error (s)","Median margin error (Wh)",
-          "Joint counts","False feasible","False infeasible","Balanced accuracy"],rows,note))
-    p=s["performance"]
-    data=[]
-    for row in p["ratios"]:
-        data.append((row["scope"],row["endpoint"],row["pairs"],row["clusters"],
-                     f"{n(row['repair_ms'],1)} / {n(row['repair_p90_ms'],1)}",
-                     f"{n(row['full_ms'],1)} / {n(row['full_p90_ms'],1)}",
-                     f"{n(row['ratio'],2)} [{interval((row['lo'],row['hi']),2)}]",
-                     f"{row['rebuild_wins']}/{row['pairs']}"))
-    stretch=next((r for r in p["ratios"] if r["scope"]=="Local" and r["endpoint"]=="Full pipeline"),None)
-    passed=stretch and stretch["ratio"]>=1.5 and stretch["lo"]>1
-    state="Passed" if passed else "Missed" if stretch else "Not evaluated"
-    fair_note=fair_campaign_note(s)
-    package2_note=package2_campaign_note(s)
-    body=table("Causal update performance",
-         ["Change","Boundary","Pairs","Draws","DART-EV median / p90 (ms)","Full rebuild median / p90 (ms)",
-          "Paired speed ratio [95% interval]","Rebuild faster"],
-         data,f"{state} the 1.5-fold local end-to-end goal with lower endpoint above one. The historical 1.13-fold result "
-              "used a separate offline workload. Online rows include each repeat’s field work. Upstream observation acquisition and input loading are excluded."
-              + fair_note + ("" if (fair_note or package2_note) else decisive_note(s)))
     package2=s.get("package2_campaign") or {}
+    package3=s.get("package3_physical") or {}
+    # T01 study design and exactness
+    scope=energy_scope(s)
+    if package2:
+        scope.append(("Package 2 exactness",
+                      f"{package2.get('jobs_ok')}/{package2.get('jobs_total')} jobs ok, "
+                      f"{package2.get('mismatch_total')} threshold mismatches"))
+        scope.append(("Short-panel designs","16 scenario designs × 3 repeats on a shared historical-motion model"))
+        scope.append(("Long-panel workloads","4 workload designs × 3 timing repeats (12/12), not 12 traffic scenarios"))
+    text(folder/"T01_study_and_exactness.md",table("Study design and exactness",["Item","Evidence"],scope,
+         "Road geometry and street-approach proxies are observational. Demand and vehicle experience are simulated. "
+         "Ratio direction throughout is baseline / DART-EV."))
+    # T02 compression
+    compression_rows=[]
+    if package2.get("compression"):
+        by=package2["compression"]["by_S_k2"]
+        for s_key in sorted(by,key=lambda x:int(x)):
+            row=by[s_key]
+            compression_rows.append((s_key,row["n"],n(100*row["label_reduction_median"],1)+"%",
+                                     n(row["S_x_median_of_medians"],0),n(row["Lk_median"]),
+                                     n(row["La_median"]),n(row["cold_topk_ms_median"]),
+                                     n(row["cold_allsite_ms_median"])))
+    text(folder/"T02_compression.md",table(
+        "Distinct-site label compression (k=2)",
+        ["Nominal S","n","Stored labels removed","Median effective S_x","Median L_topk","Median L_allsite",
+         "Cold top-k construction (ms)","Cold all-site construction (ms)"],
+        compression_rows,
+        "Label reduction is 1 − L_topk/L_allsite. Effective S_x is the median reachable distinct-site count, "
+        "not nominal S and not total RAM. Cold construction times are separate medians — do not read them as a "
+        "paired speedup. Hypothetical geometry-only sites beyond the three Casablanca approaches are not field chargers."))
+    # T03 matched computational comparisons
+    p=s["performance"]
+    stretch=next((r for r in p["ratios"] if r["scope"]=="Local" and r["endpoint"]=="Full pipeline"),None)
+    state="Passed" if (stretch and stretch["ratio"]>=1.5 and stretch["lo"]>1) else ("Missed" if stretch else "Not evaluated")
+    body=""
     if package2.get("lifecycle_designs"):
         designs=package2["lifecycle_designs"]
         run=designs["ratios_vs_index_topk"]
@@ -172,95 +122,107 @@ def main_tables(s,root):
         labels={"demand-maintained":"Maintained demand (primary)",
                 "demand-driven":"Fresh-graph demand",
                 "forward":"Forward search",
-                "index-rebuild":"Full rebuild",
+                "index-rebuild":"Compressed rebuild",
                 "index-allsite":"All-site maintain"}
         life_rows=[]
         for key in order:
             if key not in run:
                 continue
-            r=run[key]
-            drow=design.get(key) or {}
-            life_rows.append((
-                labels[key],
-                n(r.get("median"),3), n(r.get("p90"),3),
-                f"{r.get('wins_gt1')}/{r.get('n')}",
-                n(drow.get("median"),3) if drow else "—",
-                f"{drow.get('wins_gt1')}/{drow.get('n')}" if drow else "—",
-            ))
-        body += "\n"+table(
-            "Package 2 short equal-service lifecycle ratios (baseline / DART-EV)",
+            r=run[key]; drow=design.get(key) or {}
+            life_rows.append((labels[key], n(r.get("median"),3), n(r.get("p90"),3),
+                              f"{r.get('wins_gt1')}/{r.get('n')}",
+                              n(drow.get("median"),3) if drow else "—",
+                              f"{drow.get('wins_gt1')}/{drow.get('n')}" if drow else "—"))
+        body += table(
+            "Short equal-service lifecycle ratios (baseline / DART-EV)",
             ["Comparator","Run median","Run p90","Run wins","Design median","Design wins"],
             life_rows,
-            "Short-panel primary comparator is demand-driven search on a maintained graph. "
-            "Design-level = median of 3 repeats within each of 16 scenario designs, then across designs. "
-            f"Short-panel verdict `{package2.get('verdict')}`.")
+            "Primary short comparator is demand-driven search on a maintained graph. Design-level = median of 3 repeats "
+            f"within each of 16 designs, then across designs. Verdict `{package2.get('verdict')}`.")
         long=package2.get("long_revision") or {}
         if long:
             order=["sparse_local_U1","larger_exposed_U2","reopen_and_noop","mixed_local_broad"]
             labels={"sparse_local_U1":"Sparse local","larger_exposed_U2":"Larger exposed",
                     "reopen_and_noop":"Reopen / no-op","mixed_local_broad":"Mixed broad"}
-            long_rows=[]
+            abs_rows=[]; ratio_rows=[]
             for key in order:
                 row=long.get(key) or {}
+                life_ms=row.get("lifecycle_ms_median") or {}
                 life=(row.get("lifecycle_ratio_vs_index_topk_median") or {})
-                long_rows.append((
-                    labels[key],
-                    n(row.get("ratio_rebuild_over_repair_median"),2),
-                    n(row.get("ratio_demand_maintained_over_repair_update_only_median"),2),
-                    n(life.get("demand-maintained"),2),
-                    n(life.get("index-rebuild"),2),
-                    row.get("threshold_mismatch_spots"),
-                ))
+                abs_rows.append((labels[key],
+                                 n((life_ms.get("index-topk") or 0)/1000,3),
+                                 n((life_ms.get("index-rebuild") or 0)/1000,3),
+                                 n((life_ms.get("demand-maintained") or 0)/1000,3),
+                                 row.get("threshold_mismatch_spots")))
+                ratio_rows.append((labels[key],
+                                   n(life.get("demand-maintained"),2),
+                                   n(life.get("index-rebuild"),2),
+                                   n(row.get("ratio_rebuild_over_repair_median"),2),
+                                   n(row.get("ratio_demand_maintained_over_repair_update_only_median"),2)))
             body += "\n"+table(
-                "Package 2 100-revision matched panel (amendment long-revision-demand-maintained-v1)",
-                ["Workload","Rebuild/repair update-only","Demand-maintained/repair update-only",
-                 "Demand-maintained/repair full lifecycle","Rebuild/repair full lifecycle","Mismatches"],
-                long_rows,
-                "Each revision pays an equivalent threshold query batch. Update-only and full lifecycle "
-                "are distinct endpoints. Demand-maintained never constructs Index.")
-        body += package2_note
-    elif package2_note:
-        body += package2_note
+                "100-revision full lifecycle times (seconds; amendment long-revision-demand-maintained-v1)",
+                ["Workload","DART-EV","Compressed rebuild","Maintained demand","Mismatches"],
+                abs_rows,
+                "4 workload designs × 3 timing repeats (12/12). Each revision pays an equivalent threshold query batch "
+                "after cold start and every revision (101 batches). Fixed 300 s / 5 s request; conservative memo invalidation.")
+            body += "\n"+table(
+                "100-revision ratios (baseline / DART-EV)",
+                ["Workload","Maintained-demand / repair (full lifecycle)","Rebuild / repair (full lifecycle)",
+                 "Rebuild / repair (update-only)","Maintained-demand / repair (update-only)"],
+                ratio_rows,
+                "Update-only and full lifecycle are distinct endpoints and must not be mixed. "
+                "Demand-maintained never constructs Index.")
+        body += package2_campaign_note(s)
+    # Historical local goal (negative)
+    data=[]
+    for row in p["ratios"]:
+        data.append((row["scope"],row["endpoint"],row["pairs"],
+                     f"{n(row['repair_ms'],1)} / {n(row['repair_p90_ms'],1)}",
+                     f"{n(row['full_ms'],1)} / {n(row['full_p90_ms'],1)}",
+                     f"{n(row['ratio'],2)} [{interval((row['lo'],row['hi']),2)}]"))
+    body += "\n"+table(
+        "Historical local end-to-end repair vs rebuild",
+        ["Change","Boundary","Pairs","DART-EV median / p90 (ms)","Rebuild median / p90 (ms)","Paired ratio [95% interval]"],
+        data,
+        f"{state} the historical 1.5× local end-to-end goal with lower endpoint above one. "
+        "Step 7 sealed 1.239× / 2.119× lifecycle ratios remain INVALID as equal-service evidence."
+        + fair_campaign_note(s))
     text(folder/"T03_computational_performance.md",body)
-    observations={(r["budget_s"],r["step_s"],r["scope"]):r for r in s["horizons"]}
-    def cells(b,step,scope):
-        row=observations[b,step,scope]
-        label={"ok":"Complete","resource_limit":"Resource limit","failure":"Execution failure","timeout":"Timeout"}[row["status"]]
-        if row["status"]!="ok":
-            return f"{label} ({n(row.get('states'))} states)"
-        return f"{n(row['states'])} / {n(row['arcs'])} / {n(row['peak_mib'])}"
+    # T04 simulated prediction / feasibility
+    rows=[]
+    summary=metrics(s)
+    for cohort,item in summary:
+        c=item["classification"]["joint"]
+        arrival=item["errors"]["arrival_s"]; energy=item["errors"]["margin_wh"]
+        rows.append((cohort,f"{c['valid']}/{c['n']}",n(arrival["medae"],1),n(energy["medae"],1),
+                     f"{c['tp']} / {c['fp']} / {c['tn']} / {c['fn']}",
+                     f"{c['fp']}/{c['tp']+c['fp']}" if (c['tp']+c['fp']) else "NA"))
+    for scope_name,label in (("rank1_same_soc","Package 3 rank-1 same-SOC"),
+                             ("rank2_same_soc","Package 3 rank-2 same-SOC"),
+                             ("ordinary_common_soc_rank1","Package 3 ordinary R1"),
+                             ("ordinary_common_soc_rank2","Package 3 ordinary R2"),
+                             ("near_reserve_stress_rank1","Package 3 near-reserve R1"),
+                             ("near_reserve_stress_rank2","Package 3 near-reserve R2")):
+        block=(package3.get("by_scope") or {}).get(scope_name)
+        if not block:
+            continue
+        c=block["classification"]["joint"]; rc=block["classification"]["reserve"]
+        arrival=block["errors"]["arrival_s"]; energy=block["errors"]["margin_wh"]
+        rows.append((label,f"{block['valid']}/{block['planned']}",n(arrival["medae"],1),n(energy["medae"],1),
+                     f"{c['tp']} / {c['fp']} / {c['tn']} / {c['fn']}",
+                     f"{rc.get('fp',0)}/{rc.get('n',0)} reserve FP"))
+    note=("MedAE = median absolute error. Joint counts are true feasible / false feasible / true infeasible / false infeasible. "
+          "Package 3 rank-2 same-SOC reserve FP=0 among 16/16 true negatives means zero predicted-feasible cases — "
+          "this is not a safety result and does not demonstrate reliable positive recommendations. "
+          "Near-reserve stress retains false-feasible outcomes. Simulator scope only; not on-road validation.")
+    text(folder/"T04_prediction_and_feasibility.md",table(
+        "Simulated prediction and feasibility",
+        ["Cohort","Valid / planned","Arrival MedAE (s)","Margin MedAE (Wh)","Joint TP/FP/TN/FN","Feasibility note"],
+        rows,note))
     slots=list({(x["origin"],x["arm"]):x for x in s["thresholds"]}.values())
     access=[r for r in slots if r["status"]=="ok"]
     one=sum(bool(r["answers"]["sites"]) for r in access)
     two=sum(len(r["answers"]["sites"])>1 for r in access)
-    menu=s["menu"]
-    note=(f"Each complete cell shows states / arcs / peak MiB. Indexed validation attempts at the 600 s horizon yielded "
-          f"{one}/{len(slots)} first-site and {two}/{len(slots)} second-site witnesses. State/arc caps were 600,000 and 1,500,000. "
-          f"The same-grid menu comparison at assigned alternative battery levels gave {menu.get('menu_available',0)}/{menu['requests']} "
-          f"modeled feasible requests for the fixed menu and {menu.get('index_available',0)}/{menu['requests']} for the index. "
-          "Resource limits do not identify inaccessible destinations.")
-    package2=s.get("package2_campaign") or {}
-    compression_rows=[]
-    if package2.get("compression"):
-        by=package2["compression"]["by_S_k2"]
-        for s_key in sorted(by,key=lambda x:int(x)):
-            row=by[s_key]
-            compression_rows.append((s_key,row["n"],n(row["label_reduction_median"],3),
-                                     n(row["S_x_median_of_medians"],0),n(row["Lk_median"]),
-                                     n(row["La_median"]),n(row["cold_topk_ms_median"]),
-                                     n(row["cold_allsite_ms_median"])))
-        note += (" Package 2 compression (k=2; hypothetical sites beyond three real approaches): see second table. "
-                 "Label reduction is not a total-memory claim; median S_x stays far below nominal S.")
-    body=table("Practically available horizons",
-         ["Horizon (min)","Clock step (s)","One origin","Eight origins"],
-         [(b//60,step,cells(b,step,"one"),cells(b,step,"eight")) for b in (300,600,1200,1800) for step in (1,2,5)],note)
-    if compression_rows:
-        body += "\n"+table("Package 2 label compression at k=2",
-            ["Nominal S","n","Median label reduction","Median S_x","Median L_topk","Median L_allsite",
-             "Cold top-k (ms)","Cold all-site (ms)"],
-            compression_rows,
-            "Geometry-selected hypothetical sites are not field-validated chargers. Source: package2_campaign_receipt.json.")
-    text(folder/"T04_scalability_and_access.md",body)
     return span_status(stretch),one,two
 
 
@@ -453,20 +415,34 @@ def supplemental_tables(s,folder,fresh,timings):
 
 
 def captions(s):
-    k=s["fresh_metrics"]["index"]["classification"]["joint"]
-    done=sum(r["status"]=="ok" for r in s["horizons"])
+    package2=s.get("package2_campaign") or {}
+    by=(package2.get("compression") or {}).get("by_S_k2") or {}
+    red100=100*by.get("100",{}).get("label_reduction_median",0)
+    design=((package2.get("lifecycle_designs") or {}).get("design_level_ratios_vs_index_topk") or {}).get("demand-maintained") or {}
+    long=package2.get("long_revision_lifecycle_ratios_vs_index_topk") or {}
+    long_med=(long.get("demand-maintained") or {}).get("median")
+    package3=s.get("package3_physical") or {}
+    r1=((package3.get("by_scope") or {}).get("rank1_same_soc") or {}).get("errors",{}).get("arrival_s",{})
+    r2=((package3.get("by_scope") or {}).get("rank2_same_soc") or {}).get("errors",{}).get("arrival_s",{})
     return [
-        ("main/F01_method","A hypothetical road update changes the energy cost to site B. The terminal thresholds for sites A and B stay at the 2 Wh reserve. The two ancestor states recompute their distinct-site labels."),
-        ("main/F02_study_area","Casablanca study footprint in the pinned metric SUMO grid. The dashed boundary contains the legal passenger graph used for expansion. Markers show eight origins and three compatible street-access proxies. Orange marks the two speed-restriction corridors. Geometry source is Casablanca-SUMO v2.2 based on OpenStreetMap."),
-        ("main/F03_prediction_accuracy",f"Empirical error distributions for the earlier and corrected forecasts on the same 144 legal paths across 12 independent draws. The dashed line shows a separate sample of {k['valid']} new index-selected drives forecast at their actual search grid. The horizontal scale is linear up to 10 and logarithmic beyond."),
-        ("main/F04_charging_access","Starting battery needed to reach the first and second distinct sites within 600 s. Compare recurring and restricted arms for the eight assigned origin–draw combinations. Lines join matched grids. Origins whose 2 s expansion exceeded its cap use the documented 5 s fallback."),
-        ("main/F05_update_performance",
-         "Package 2 corrected equal-service campaign (ratio = baseline / DART-EV). Left: design-level short-lifecycle medians across 16 scenario designs with maintained demand as the primary short-panel comparator. Right: 100-revision matched panel under amendment long-revision-demand-maintained-v1 — teal triangles are update-only rebuild/repair ratios; blue circles are full lifecycle maintained-demand/repair ratios with equivalent queries after every revision."),
-        ("main/F06_scalability",
-         "Package 2 compression and origin scaling. Left: label reduction 1−L_topk/L_allsite at k=2 versus nominal site count S, with median effective reachable sites S_x (hypothetical geometry-only sites beyond Casablanca’s three approaches). Right: demand/index cold lifecycle ratios versus origin count at 300 s and 600 s / 5 s. Label reduction is not total-memory savings."),
-        ("supplementary/S01_discretization","Clock padding and minimum-charge difference for 12 fixed development routes. Each dot is a route and each diamond is a median. The comparison propagates the forecast along the same path on a continuous clock."),
-        ("supplementary/S02_energy_and_trace","Measured net-electricity scale from 59 held-out VED traces from two Leafs and 144 earlier Casablanca SUMO probes. Diamonds indicate medians with interquartile spans. The right panel shows the first evaluable fresh selected route. Positive ticks consume and negative ticks regenerate electricity."),
-        ("supplementary/S03_reserve_decisions",f"Forecast and experienced minimum reserves relative to the 5% boundary. The panels show the earlier 144 fixed routes and the {k['valid']} fresh selected routes. Hollow diamonds identify the fresh restriction arm. Crosses identify the two earlier reserve misses from one paired draw."),
+        ("main/F01_method",
+         "Illustrative toy DAG: forward travel accumulates energy cost; backward labels store the minimum starting charge for distinct sites A and B under a 2 Wh terminal reserve. After the B-bound arc rises from +4 to +6 Wh, only dirty ancestors are repaired (O: 7,8→7,10 Wh; J: 5,6→5,8 Wh). Top-k keeps the k lowest distinct-site thresholds."),
+        ("main/F02_study_area",
+         "Georeferenced Casablanca study map from Casablanca-SUMO v2.2 (OSM-derived, CC BY 4.0). Locator shows the verified city footprint and study bounding box; detail shows analyzed passenger roads, origins O1–O8, approach proxies S1–S3, and U1/U2 speed-restriction corridors with inset. Stations are street-approach proxies, not operational chargers."),
+        ("main/F03_compression",
+         f"Measured top-k label reduction at k=2 versus nominal site count S (panel a), reaching {red100:.1f}% at S=100. Panel b compares median all-site versus top-k stored labels; at S=100 these are 1,139,494 versus 241,993. Effective reachable counts S_x are reported under the figure, not on a dual axis. Label reduction is not total RAM."),
+        ("main/F04_repeated_revisions",
+         f"Matched 100-revision workloads with equivalent threshold queries after every revision. Panel a: median full lifecycle seconds for DART-EV, compressed rebuild, and maintained demand. Panel b: per-repeat maintained-demand/DART-EV ratios (diamonds = medians). Aggregate maintained-demand lifecycle median {n(long_med,2)}×. Update-only ratios stay in the tables."),
+        ("main/F05_short_lifecycle",
+         f"Design-level paired lifecycle ratios for all 16 short-panel designs across five comparators. Primary maintained-demand median {n(design.get('median'),3)}× with {design.get('wins_gt1')}/16 wins. Parity at 1. Three repeats per design are not independent demand draws. Verdict `{package2.get('verdict')}`."),
+        ("main/F06_physical_validation",
+         f"Package 3 simulated validation. Panel a: arrival MedAE by scope (rank-1/rank-2 same-SOC {n(r1.get('medae'),0)} s / {n(r2.get('medae'),0)} s) with prior matched improvement inset. Panel b: predicted versus experienced reserve margin; shaded false-feasible quadrant. Rank-2 same-SOC is 16/16 TN (not a positive-recommendation result); near-reserve stress retains FP."),
+        ("supplementary/S01_discretization",
+         "Clock padding versus minimum-charge difference on fixed development routes (dots = routes; diamond = median), and eight-origin horizon builds with resource limits marked explicitly rather than as zeros."),
+        ("supplementary/S02_charging_access",
+         "Signed change in minimum starting charge (restricted − recurring) by origin for rank-1 and rank-2 under the same physical grid. Unchanged thresholds sit on zero; the largest absolute change is annotated by rule."),
+        ("supplementary/S03_validation_diagnostics",
+         "Supplementary decision diagnostics: Package 3 reserve TP/FP/TN/FN stacks, and arrival MedAE across prior/corrected/fresh cohorts. External VED Leaf traces are plausibility only, not local validation."),
     ]
 
 
@@ -596,50 +572,70 @@ def package3_paragraph(s):
 
 
 def results_text(root,s,caption_rows,status,access):
-    e=s["fresh_metrics"]["index"]
-    c=e["classification"]["joint"]
+    package2=s.get("package2_campaign") or {}
+    package3=s.get("package3_physical") or {}
+    by=(package2.get("compression") or {}).get("by_S_k2") or {}
+    red=by.get("100",{}).get("label_reduction_median")
+    design=((package2.get("lifecycle_designs") or {}).get("design_level_ratios_vs_index_topk") or {}).get("demand-maintained") or {}
+    long_med=((package2.get("long_revision_lifecycle_ratios_vs_index_topk") or {}).get("demand-maintained") or {}).get("median")
+    r2=((package3.get("by_scope") or {}).get("rank2_same_soc") or {})
+    stress=((package3.get("by_scope") or {}).get("near_reserve_stress_rank2") or {}).get("classification",{}).get("reserve") or {}
     a,b=s["prior_effect"]["arrival_s"],s["prior_effect"]["margin_wh"]
-    work=s["performance"]
-    perf=next((r for r in work["ratios"] if r["scope"]=="Local" and r["endpoint"]=="Full pipeline"),None)
-    early=f"{n(a['old'],1)} to {n(a['corrected'])} s and {n(b['old'])} to {n(b['corrected'],1)} Wh"
-    selected=f"{n(e['errors']['arrival_s']['medae'],1)} s and {n(e['errors']['margin_wh']['medae'],1)} Wh"
-    runtime=(f"The new local end-to-end ratio was {n(perf['ratio'],2)}× "
-             f"[{interval((perf['lo'],perf['hi']),2)}] and {status} the 1.5× target." if perf else
-             "The local end-to-end target was not evaluated.")
-    campaign_par=fair_campaign_paragraph(s)
-    package2_par=package2_campaign_paragraph(s)
-    step8_par=step8_paragraph(s)
-    package3_par=package3_paragraph(s)
-    stale_note=("The manuscript under `paper/` is **not updated** by this revision campaign and may contain "
-                "stale unequal-service or pre–fair-campaign numbers; use this RESULTS file and "
-                "`results/source/validated_claims.json` as the authoritative evidence package.")
+    guides={
+        "main/F01_method":("What DART-EV computes",
+            "Shows exact distinct-site thresholds and causal repair on a toy DAG. It does not claim these Wh values are Casablanca measurements."),
+        "main/F02_study_area":("Where the study was run",
+            "Identifies Casablanca, the analyzed passenger footprint, origins, approach proxies and U1/U2 speed corridors. It does not imply the full city network was simulated."),
+        "main/F03_compression":("Does top-k reduce stored work?",
+            f"Reports measured label reduction up to {n(100*(red or 0),1)}% at S=100 with explicit label counts. It does not claim total RAM savings."),
+        "main/F04_repeated_revisions":("When does the index pay off?",
+            f"Full-lifecycle advantage under 100 localized revisions with repeated queries (aggregate maintained-demand median {n(long_med,2)}×). Update-only costs are not interchangeable with lifecycle totals."),
+        "main/F05_short_lifecycle":("Is DART-EV always faster?",
+            f"Honest short-panel result: maintained-demand design median {n(design.get('median'),3)}× ({design.get('wins_gt1')}/16). Negative primary comparison is intentional evidence."),
+        "main/F06_physical_validation":("How accurate are simulated thresholds?",
+            f"Package 3 arrival errors and reserve margins, plus prior matched improvement. Rank-2 same-SOC {r2.get('classification',{}).get('reserve',{}).get('tn')}/"
+            f"{r2.get('classification',{}).get('reserve',{}).get('n')} TN is not a positive safety result; stress FP={stress.get('fp')}/{stress.get('n')}."),
+    }
     doc=["# DART-EV results","",
-         "The mathematical index remains exact under the finite prediction model. Causal state discovery and repair "
-         "are supported by full row and witness checks. Independent SUMO replays establish the following application scope.","",
-         stale_note,"",
-         f"Matched earlier forecast errors fell from {early}. On {c['valid']} new selected drives, median absolute errors were "
-         f"{selected}. Joint counts were {c['tp']} true feasible, {c['fp']} false feasible, {c['tn']} true infeasible and "
-         f"{c['fn']} false infeasible. The fresh paths use their actual search resolution.",
-         "",runtime,
-         *(["",campaign_par] if campaign_par else []),
-         *(["",package2_par] if package2_par else []),
-         *(["",step8_par] if step8_par else []),
-         *(["",package3_par] if package3_par else []),
-         f"An eight-origin 600-second index fit at 5 s in the development probe. The 600-second selected-route panel yielded "
-         f"{access[0]} first-site and {access[1]} second-site witnesses. Longer horizon caps bound the application.",
-         "","## Figures",""]
+         "Authoritative scientific reading guide for the frozen method. Manuscript under `paper/` is researcher-owned and not updated here. "
+         "Reproduce numbers from `results/source/` and `results/source/validated_claims.json`.","",
+         "## Headline findings","",
+         f"1. **Exactness.** Package 2 completed {package2.get('jobs_ok')}/{package2.get('jobs_total')} jobs with "
+         f"{package2.get('mismatch_total')} threshold mismatches under corrected equal-service accounting.",
+         f"2. **Distinct-site compression.** At nominal S=100 and k=2, median label reduction {n(red,3)} "
+         f"({n(100*(red or 0),1)}%) with median effective reachable sites S_x="
+         f"{n(by.get('100',{}).get('S_x_median_of_medians'),0)}. S=3 shows 0% reduction.",
+         f"3. **Repeated revisions.** On 100-revision matched workloads with equivalent queries, full-lifecycle "
+         f"maintained-demand / DART-EV median {n(long_med,2)}× (12/12 timing repetitions across 4 workload designs).",
+         f"4. **Honest limits.** Short maintained-demand design median {n(design.get('median'),3)}× "
+         f"({design.get('wins_gt1')}/16) → `{package2.get('verdict')}`. "
+         f"Prior matched forecast MedAE improved {n(a['old'],1)}→{n(a['corrected'])} s and "
+         f"{n(b['old'])}→{n(b['corrected'],1)} Wh, but near-reserve stress still yields false-feasible cases. "
+         "Step 7 1.239×/2.119× remain INVALID as equal-service evidence. Historical 1.5× local goal remains missed.",
+         "","## Main figures",""]
     for path,caption in caption_rows:
-        if path.startswith("main/"):
-            doc.extend([f"![{caption}](figures/{path}.png)","",caption,""])
-    doc.extend(["## Tables",""])
-    doc += [f"- [{p.stem.replace('_',' ')}](tables/main/{p.name})" for p in sorted((root/"tables/main").glob("*.md"))]
-    doc.extend(["","## Supplementary evidence",""])
-    doc += [f"- [{p.split('/')[1].replace('_',' ')}](figures/{p}.png)" for p,_ in caption_rows if p.startswith("supplementary")]
-    doc += [f"- [{p.stem.replace('_',' ')}](tables/supplementary/{p.name})" for p in sorted((root/"tables/supplementary").glob("*.md"))]
-    doc.extend(["","[Complete captions](figures/CAPTIONS.md) · [Checked numeric sources](source/) · [Audit receipts](verification/)","",
-                "Road geometry is observational. Demand and EV outcomes are simulated. External OD estimates and measured Leaf trips "
-                "provide aggregate plausibility. Three street proxies establish modeled approach eligibility. "
-                "Station operations and local on-road battery behavior remain unmeasured.",""])
+        if not path.startswith("main/"):
+            continue
+        title,matter=guides.get(path,("Figure",""))
+        doc.extend([f"### {path.split('/')[1]} — {title}","",
+                    f"![{caption}](figures/{path}.png)","",
+                    caption,"",
+                    f"**Reading note.** {matter}","",])
+    doc.extend(["## Main tables",""])
+    for name in ("T01_study_and_exactness.md","T02_compression.md",
+                 "T03_computational_performance.md","T04_prediction_and_feasibility.md"):
+        doc.append(f"- [{name[:-3].replace('_',' ')}](tables/main/{name})")
+    doc.extend(["","## Supplementary figures and tables",""])
+    for path,caption in caption_rows:
+        if path.startswith("supplementary/"):
+            doc.append(f"- [{path.split('/')[1].replace('_',' ')}](figures/{path}.png) — {caption}")
+    for name in ("ST01_validation_details.md","ST02_discretization_and_ablation.md",
+                 "ST03_benchmark_details.md"):
+        doc.append(f"- [{name[:-3].replace('_',' ')}](tables/supplementary/{name})")
+    doc.extend(["","[Complete captions](figures/CAPTIONS.md) · [Checked numeric sources](source/) · "
+                "[Audit receipts](verification/) · [Final inventory](../docs/final_release_inventory.md)","",
+                "Road geometry is observational. Demand and EV outcomes are simulated. Three street proxies establish "
+                "modeled approach eligibility. Station operations and local on-road battery behavior remain unmeasured.",""])
     text(root/"RESULTS.md","\n".join(doc))
 
 
@@ -665,11 +661,14 @@ def reproduce():
     # Canonical-byte verification (dart_ev.release_integrity): text payloads
     # are LF-normalized before hashing, so a fresh LF checkout and a Windows
     # working tree whose generators emitted CRLF verify identically.
+    import shutil
     manifest=read(VERIFICATION/"release_manifest.json")
     errors=verify_manifest(Path("."),manifest)
     if errors:
         raise ValueError(f"package {errors[0]}")
     folder=Path("tmp/release-reproduction")
+    if folder.exists():
+        shutil.rmtree(folder)
     build(folder)
     regen=[path for path in folder.rglob("*") if path.is_file()]
     for path in regen:

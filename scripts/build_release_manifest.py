@@ -72,7 +72,6 @@ EXTRA = [
     "results/verification/archives.json",
     "results/source/validated_claims.json",
     "FINAL_REPORT.md",
-    "results/verification/visual_review_step10.json",
     "results/source/step8_physical/preflight.json",
     "results/source/step8_physical/forecasts.json",
     "results/source/step8_physical/outcomes.json",

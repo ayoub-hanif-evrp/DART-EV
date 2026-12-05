@@ -1,8 +1,8 @@
-"""Single deterministic PNG renderer for the final DART-EV release."""
+"""Deterministic PNG renderer for the final DART-EV presentation package."""
 
-import gzip
-import json
+from collections import defaultdict
 from statistics import median
+import json
 
 import matplotlib
 matplotlib.use("Agg")
@@ -10,535 +10,604 @@ from matplotlib import pyplot as plt
 from matplotlib.collections import LineCollection
 from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle
-from matplotlib.ticker import FuncFormatter
 import numpy as np
 
 from dart_ev.incremental.schema import read
-from dart_ev.realism.statistics import percentile
-from .release_analysis import PRIOR, SOURCE, csv_read
+from .release_analysis import PRIOR, SOURCE
 
-BLUE="#17658a"
-ORANGE="#b65024"
-SLATE="#5f6f7c"
-INK="#202d37"
-PALE="#dde3e8"
-TEAL="#327e77"
+BLUE = "#17658a"
+ORANGE = "#b65024"
+SLATE = "#5f6f7c"
+INK = "#202d37"
+PALE = "#dde3e8"
+TEAL = "#327e77"
+PURPLE = "#6b5b95"
+GOLD = "#a67c2a"
+RESERVE_WH = 1340.0
 
 
 def style():
     plt.rcParams.update({
-        "font.family":"DejaVu Sans","font.size":9,"axes.titlesize":9.5,"axes.labelsize":9,
-        "axes.edgecolor":"#a2aeb7","axes.labelcolor":INK,"text.color":INK,
-        "xtick.color":INK,"ytick.color":INK,"axes.spines.top":False,"axes.spines.right":False,
-        "scatter.marker":"o","legend.fontsize":8.3,"legend.frameon":False,"axes.linewidth":.65,
-        "savefig.facecolor":"white","figure.facecolor":"white",
+        "font.family": "DejaVu Sans", "font.size": 9, "axes.titlesize": 9.5, "axes.labelsize": 9,
+        "axes.edgecolor": "#a2aeb7", "axes.labelcolor": INK, "text.color": INK,
+        "xtick.color": INK, "ytick.color": INK, "axes.spines.top": False, "axes.spines.right": False,
+        "legend.fontsize": 8.0, "legend.frameon": False, "axes.linewidth": 0.65,
+        "savefig.facecolor": "white", "figure.facecolor": "white",
     })
 
 
-def save(folder,key,fig):
-    folder.mkdir(parents=True,exist_ok=True)
-    fig.savefig(folder/(key+".png"),dpi=450)
+def save(folder, key, fig):
+    folder.mkdir(parents=True, exist_ok=True)
+    fig.savefig(folder / (key + ".png"), dpi=450)
     plt.close(fig)
 
 
-def panel(ax,label,title):
-    ax.set_title(f"{label}  {title}",loc="left",fontweight="semibold",pad=8)
+def panel(ax, label, title):
+    ax.set_title(f"{label}  {title}", loc="left", fontweight="semibold", pad=8)
 
 
 def horizontal_grid(ax):
     ax.set_axisbelow(True)
-    ax.grid(True,axis="y",color="#e9edf0",linewidth=.6)
+    ax.grid(True, axis="y", color="#e9edf0", linewidth=0.6)
+
+
+def vertical_grid(ax):
+    ax.set_axisbelow(True)
+    ax.grid(True, axis="x", color="#e9edf0", linewidth=0.6)
+
+
+def _halo(ax, x, y, text, **kw):
+    ax.annotate(text, (x, y), path_effects=[],
+                bbox={"fc": "white", "ec": "none", "alpha": 0.88, "pad": 0.55}, **kw)
 
 
 def schematic(folder):
-    fig,axes=plt.subplots(1,2,figsize=(6.67,2.25),layout="constrained")
-    for n,ax in enumerate(axes):
-        ax.set(xlim=(-.32,2.39),ylim=(-.73,.81))
+    """F01 — what DART-EV computes and repairs (illustrative toy values)."""
+    fig, axes = plt.subplots(1, 2, figsize=(6.9, 2.55), layout="constrained")
+    capacity = "Capacity / reserve / deadline fixed in the finite model"
+    for n, ax in enumerate(axes):
+        ax.set(xlim=(-0.45, 2.55), ylim=(-0.95, 1.05))
         ax.axis("off")
-        panel(ax,chr(97+n),"Before revision" if n==0 else "After revision")
-        positions=[(0,0),(1,0),(2,.42),(2,-.42)]
-        for j,(a,b) in enumerate(((0,1),(1,2),(1,3))):
-            x,y=positions[a]
-            u,v=positions[b]
-            dirty=n==1 and j==2
-            ax.annotate("",xy=(u-.13,v),xytext=(x+.13,y),
-                        arrowprops={"arrowstyle":"->","color":ORANGE if dirty else SLATE,
-                                    "lw":1.5,"linestyle":"--" if dirty else "-"})
-            ax.text((x+u)/2,(y+v)/2+(.11 if j<2 else -.20),
-                    ("+2","+3","+6" if n else "+4")[j]+" Wh",
-                    color=ORANGE if dirty else INK,ha="center",fontsize=8.2)
-        for j,(x,y) in enumerate(positions):
-            color=ORANGE if n and j<2 else BLUE if j<2 else SLATE
-            ax.scatter(x,y,s=245,facecolors="white",edgecolors=color,zorder=4,linewidths=1.15)
-            ax.text(x,y,("O","J","A","B")[j],ha="center",va="center",weight="bold",color=color,zorder=5)
-        ax.text(0,-.31,"7, 10 Wh" if n else "7, 8 Wh",ha="center")
-        ax.text(1,-.37,"5, 8 Wh" if n else "5, 6 Wh",ha="center")
-        ax.text(2,.68,"2 Wh",ha="center")
-        ax.text(2,-.68,"2 Wh",ha="center")
-    save(folder,"F01_method",fig)
+        panel(ax, chr(97 + n), "Before revision" if n == 0 else "After local revision")
+        positions = [(0, 0), (1, 0), (2, 0.45), (2, -0.45)]
+        labels = ("O", "J", "A", "B")
+        costs = (("+2", "+3", "+4"), ("+2", "+3", "+6"))[n]
+        for j, (a, b) in enumerate(((0, 1), (1, 2), (1, 3))):
+            x, y = positions[a]
+            u, v = positions[b]
+            dirty = n == 1 and j == 2
+            ax.annotate("", xy=(u - 0.14, v), xytext=(x + 0.14, y),
+                        arrowprops={"arrowstyle": "->", "color": ORANGE if dirty else SLATE,
+                                    "lw": 1.55, "linestyle": "--" if dirty else "-"})
+            ax.text((x + u) / 2, (y + v) / 2 + (0.12 if j < 2 else -0.20),
+                    f"{costs[j]} Wh", color=ORANGE if dirty else INK, ha="center", fontsize=8.1)
+        for j, (x, y) in enumerate(positions):
+            color = ORANGE if n and j < 2 else BLUE if j < 2 else SLATE
+            ax.scatter(x, y, s=250, facecolors="white", edgecolors=color, zorder=4, linewidths=1.2)
+            ax.text(x, y, labels[j], ha="center", va="center", weight="bold", color=color, zorder=5)
+        # Forward travel note
+        ax.text(0.5, 0.72, "travel →", color=SLATE, fontsize=7.5, ha="center")
+        # Backward threshold labels under nodes
+        ax.text(0, -0.38, "labels A,B\n7, 8 Wh" if n == 0 else "labels A,B\n7, 10 Wh",
+                ha="center", fontsize=7.8, color=ORANGE if n else INK)
+        ax.text(1, -0.42, "5, 6 Wh" if n == 0 else "5, 8 Wh", ha="center", fontsize=7.8,
+                color=ORANGE if n else INK)
+        ax.text(2, 0.72, "site A\n2 Wh", ha="center", fontsize=7.6)
+        ax.text(2, -0.78, "site B\n2 Wh", ha="center", fontsize=7.6)
+        if n == 0:
+            ax.text(1.15, 1.0, "threshold ←", color=SLATE, fontsize=7.5, ha="left")
+        else:
+            ax.text(0.05, 0.95, "changed arc; ancestors repaired", color=ORANGE, fontsize=7.4)
+    # Top-k note as a compact third-site illustration under the figure via fig text
+    fig.text(0.5, 0.02,
+             f"{capacity}. Top-k keeps the k lowest distinct-site thresholds (here k=2); a third candidate is discarded.",
+             ha="center", fontsize=7.6, color=SLATE)
+    save(folder, "F01_method", fig)
 
 
 def study_area(folder):
-    data=read(PRIOR/"network_display.json")
-    fig,ax=plt.subplots(figsize=(4.9,5.1),layout="constrained")
-    shapes={edge:np.asarray(x) for edge,x in data["shapes"].items()}
-    ax.add_collection(LineCollection(list(shapes.values()),colors="#c6d0d8",linewidths=.30,zorder=1))
-    x0,y0,x1,y1=data["bounds"]
-    ax.add_patch(Rectangle((x0,y0),x1-x0,y1-y0,fill=False,edgecolor="#a4b0bb",
-                           linewidth=.7,linestyle=(0,(2,3)),zorder=0))
-    for number,item in enumerate(data["corridors"].values()):
-        ax.add_collection(LineCollection([shapes[e] for e in item["edges"]],
-                                         colors=ORANGE,linewidths=2.2,linestyles="-" if number==0 else "--",zorder=4))
-    for i,edge in enumerate(data["origins"],1):
-        x,y=shapes[edge][0]
-        dx,align=(5,"left") if x<(x0+x1)/2 else (-5,"right")
-        dy=4
-        if i in (5,8):
-            dx,dy,align=(5,-10,"left")
-        ax.scatter(x,y,c=BLUE,s=24,edgecolor="white",lw=.5,zorder=5)
-        ax.annotate(f"O{i}",(x,y),xytext=(dx,dy),textcoords="offset points",ha=align,fontsize=8,color=BLUE,zorder=7)
-    for i,item in enumerate(data["stations"],1):
-        x,y=item["xy"]
-        ax.scatter(x,y,marker="^",s=43,c=INK,edgecolor="white",lw=.5,zorder=5)
-        offsets=(5,4) if i==2 else (5,-7)
-        ax.annotate(f"Site {i}",(x,y),xytext=offsets,textcoords="offset points",ha="left",fontsize=8,zorder=7,
-                    bbox={"fc":"white","ec":"none","alpha":.85,"pad":.6})
-    ax.plot([x0+140,x0+1140],[y0+175,y0+175],color=INK,lw=1.35)
-    ax.text(x0+640,y0+240,"1 km",ha="center",fontsize=8)
-    ax.annotate("N",xy=(x1-210,y1-125),xytext=(x1-210,y1-620),ha="center",va="top",weight="semibold",
-                arrowprops={"arrowstyle":"-|>","lw":.9,"color":INK})
-    ax.set(xlim=(x0-95,x1+240),ylim=(y0-90,y1+100),aspect="equal")
+    """F02 — georeferenced Casablanca study map from pinned lon/lat deposit."""
+    geo = read(PRIOR / "study_map_lonlat.json")
+    shapes = {e: np.asarray(p) for e, p in geo["shapes_lonlat"].items()}
+    segs = [p for p in shapes.values() if len(p) >= 2]
+    b = geo["bounds_lonlat"]
+    city = geo["projection"]["city_origBoundary"]
+
+    fig = plt.figure(figsize=(6.9, 5.35), layout="constrained")
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.05, 2.35], wspace=0.08)
+    ax_loc = fig.add_subplot(gs[0, 0])
+    ax = fig.add_subplot(gs[0, 1])
+
+    # Locator: verified SUMO city footprint + study box (no invented coastline)
+    ax_loc.add_patch(Rectangle((city[0], city[1]), city[2] - city[0], city[3] - city[1],
+                               facecolor="#f2f4f6", edgecolor=SLATE, lw=0.9, zorder=1))
+    ax_loc.add_patch(Rectangle((b[0], b[1]), b[2] - b[0], b[3] - b[1],
+                               facecolor="#d7e6ef", edgecolor=BLUE, lw=1.4, zorder=2))
+    ax_loc.scatter([-7.589], [33.573], c=ORANGE, s=18, zorder=3)
+    ax_loc.text(-7.575, 33.590, "Casablanca", ha="left", fontsize=8, color=INK)
+    ax_loc.text(-7.600, 33.525, "Morocco", ha="center", fontsize=8.5, weight="semibold")
+    ax_loc.text(city[0] - 0.004, 0.5 * (city[1] + city[3]), "Atlantic",
+                ha="right", va="center", fontsize=7.2, color=SLATE, rotation=90)
+    ax_loc.text(0.5 * (b[0] + b[2]), b[3] + 0.003, "study footprint",
+                ha="center", fontsize=7.0, color=BLUE)
+    ax_loc.set_xlim(city[0] - 0.01, city[2] + 0.01)
+    ax_loc.set_ylim(city[1] - 0.008, city[3] + 0.01)
+    ax_loc.set_aspect("equal")
+    ax_loc.set_xlabel("Longitude")
+    ax_loc.set_ylabel("Latitude")
+    panel(ax_loc, "a", "Locator")
+    ax_loc.tick_params(labelsize=7.2)
+
+    # Detail network
+    ax.add_collection(LineCollection(segs, colors="#c5ced6", linewidths=0.28, zorder=1))
+    ax.add_patch(Rectangle((b[0], b[1]), b[2] - b[0], b[3] - b[1], fill=False,
+                           edgecolor="#9aa7b2", lw=0.8, linestyle=(0, (2, 2)), zorder=2))
+    styles = {"U1": (ORANGE, "-", 2.35), "U2": (GOLD, "--", 2.35)}
+    for key, item in geo["corridors"].items():
+        color, ls, lw = styles[key]
+        ax.add_collection(LineCollection([np.asarray(p) for p in item["polylines"]],
+                                         colors=color, linewidths=lw, linestyles=ls, zorder=4))
+        mid = np.asarray(item["polylines"][0][len(item["polylines"][0]) // 2])
+        _halo(ax, mid[0], mid[1], key, textcoords="offset points",
+              xytext=(6, 4), fontsize=8, color=color, weight="semibold", ha="left")
+    for o in geo["origins"]:
+        x, y = o["lonlat"]
+        ax.scatter(x, y, c=BLUE, s=22, edgecolor="white", lw=0.45, zorder=5)
+        _halo(ax, x, y, o["id"], textcoords="offset points", xytext=(4, 3),
+              fontsize=7.4, color=BLUE, ha="left")
+    station_offsets = {"S1": (6, 6), "S2": (5, -9), "S3": (-18, -8)}
+    for st in geo["stations"]:
+        x, y = st["lonlat"]
+        ax.scatter(x, y, marker="^", s=48, c=INK, edgecolor="white", lw=0.45, zorder=6)
+        dx, dy = station_offsets.get(st["id"], (5, -8))
+        _halo(ax, x, y, st["id"], textcoords="offset points", xytext=(dx, dy),
+              fontsize=7.6, color=INK, ha="left", weight="semibold")
+
+    # Scale bar ~1 km at mid-latitude
+    mid_lat = 0.5 * (b[1] + b[3])
+    km_lon = 1.0 / (111.0 * np.cos(np.radians(mid_lat)))
+    x_s = b[0] + 0.0025
+    y_s = b[1] + 0.0035
+    ax.plot([x_s, x_s + km_lon], [y_s, y_s], color=INK, lw=1.5)
+    ax.text(x_s + 0.5 * km_lon, y_s + 0.0012, "1 km", ha="center", fontsize=7.5)
+    # North arrow
+    ax.annotate("N", xy=(b[2] - 0.003, b[3] - 0.004), xytext=(b[2] - 0.003, b[3] - 0.014),
+                ha="center", va="top", weight="semibold", fontsize=8,
+                arrowprops={"arrowstyle": "-|>", "lw": 0.9, "color": INK})
+
+    # Corridor zoom inset
+    u1 = np.vstack([np.asarray(p) for p in geo["corridors"]["U1"]["polylines"]])
+    u2 = np.vstack([np.asarray(p) for p in geo["corridors"]["U2"]["polylines"]])
+    both = np.vstack([u1, u2])
+    pad = 0.0018
+    axins = ax.inset_axes([0.58, 0.02, 0.40, 0.28])
+    axins.add_collection(LineCollection(segs, colors="#d5dce3", linewidths=0.2, zorder=1))
+    axins.add_collection(LineCollection([np.asarray(p) for p in geo["corridors"]["U1"]["polylines"]],
+                                        colors=ORANGE, linewidths=2.0, zorder=3))
+    axins.add_collection(LineCollection([np.asarray(p) for p in geo["corridors"]["U2"]["polylines"]],
+                                        colors=GOLD, linewidths=2.0, linestyles="--", zorder=3))
+    axins.set_xlim(both[:, 0].min() - pad, both[:, 0].max() + pad)
+    axins.set_ylim(both[:, 1].min() - pad, both[:, 1].max() + pad)
+    axins.set_aspect("equal")
+    axins.set_xticks([]); axins.set_yticks([])
+    axins.set_title("U1 / U2 speed corridors", fontsize=7.0, pad=2)
+    ax.indicate_inset_zoom(axins, edgecolor=SLATE)
+
+    ax.set_xlim(b[0] - 0.0015, b[2] + 0.004)
+    ax.set_ylim(b[1] - 0.0015, b[3] + 0.002)
+    ax.set_aspect("equal")
     ax.axis("off")
-    handles=[Line2D([],[],marker="o",linestyle="none",color=BLUE,label="Origin",ms=5),
-             Line2D([],[],marker="^",linestyle="none",color=INK,label="Charging access",ms=6),
-             Line2D([],[],color=ORANGE,label="Speed restriction",lw=1.8)]
-    fig.legend(handles=handles,loc="outside lower center",ncol=3,handlelength=1.5)
-    save(folder,"F02_study_area",fig)
+    panel(ax, "b", "Study network")
 
-
-def prediction(folder,prior,fresh):
-    fig,axes=plt.subplots(1,2,figsize=(6.67,2.65),layout="constrained")
-    groups=[
-        ([r for r in prior if r["method"]=="old"],"Previous forecast",SLATE,":"),
-        ([r for r in prior if r["method"]=="historical_motion"],"Corrected forecast",BLUE,"-"),
-        ([r for r in fresh if r["scope"]=="index" and r["status"]=="valid"],"New selected paths",ORANGE,"--"),
+    handles = [
+        Line2D([], [], marker="o", linestyle="none", color=BLUE, label="Origin O1–O8", ms=5),
+        Line2D([], [], marker="^", linestyle="none", color=INK, label="Approach proxy S1–S3", ms=6),
+        Line2D([], [], color=ORANGE, label="U1 speed restriction", lw=2),
+        Line2D([], [], color=GOLD, linestyle="--", label="U2 speed restriction", lw=2),
+        Line2D([], [], color="#9aa7b2", linestyle=(0, (2, 2)), label="Study bounding box", lw=1),
     ]
-    for i,(ax,key,name,unit) in enumerate(zip(axes,("arrival_s","margin_wh"),("Arrival","Reserve margin"),("s","Wh"))):
-        for rows,label,color,pattern in groups:
-            values=sorted(abs(r["error_"+key]) for r in rows)
-            if values:
-                ax.step([0]+values,[0]+[100*(j+1)/len(values) for j in range(len(values))],where="post",
-                        color=color,linestyle=pattern,label=label,lw=1.6)
-        ax.set(xlabel=f"Absolute error ({unit})",ylim=(0,103),xlim=(0,None))
-        ax.set_xscale("symlog",linthresh=10)
-        ticks=[v for v in (0,10,30,100,300,1000,3000) if v<=ax.get_xlim()[1]]
-        ax.set_xticks(ticks,[str(t) for t in ticks])
-        if i==0:
-            ax.set_ylabel("Probe share (%)")
-        panel(ax,chr(97+i),name)
-        horizontal_grid(ax)
-    fig.legend(*axes[0].get_legend_handles_labels(),loc="outside lower center",ncol=3)
-    save(folder,"F03_prediction_accuracy",fig)
+    fig.legend(handles=handles, loc="outside lower center", ncol=3, handlelength=1.8)
+    fig.text(0.5, 0.01,
+             "Casablanca-SUMO v2.2 / OSM-derived (CC BY 4.0). S1 Afriquia Panoramique, S2 Marina Shopping, "
+             "S3 Massira Corner are street-approach proxies, not operational chargers. "
+             "Dashed box is the metric bounding extent of the analyzed passenger graph, not a city boundary.",
+             ha="center", fontsize=6.8, color=SLATE)
+    save(folder, "F02_study_area", fig)
 
 
-def access(folder,indexes):
-    geo=read(PRIOR/"network_display.json")
-    names={origin:f"O{i}" for i,origin in enumerate(geo["origins"],1)}
-    arms={}
+def compression(folder, package2):
+    """F03 — top-k label reduction and construction work."""
+    by = package2["compression"]["by_S_k2"]
+    Ss = sorted(int(s) for s in by)
+    red = [100.0 * by[str(s)]["label_reduction_median"] for s in Ss]
+    Lk = [by[str(s)]["Lk_median"] for s in Ss]
+    La = [by[str(s)]["La_median"] for s in Ss]
+    fig, axes = plt.subplots(1, 2, figsize=(6.9, 2.85), layout="constrained")
+
+    ax = axes[0]
+    bars = ax.bar([str(s) for s in Ss], red, color=BLUE, width=0.72, zorder=3)
+    for bar, val in zip(bars, red):
+        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 1.5,
+                f"{val:.1f}%", ha="center", va="bottom", fontsize=7.8)
+    ax.set(ylim=(0, 100), ylabel="Stored labels removed (%)", xlabel="Nominal site count S (k = 2)")
+    panel(ax, "a", "Measured label reduction")
+    horizontal_grid(ax)
+
+    ax = axes[1]
+    x = np.arange(len(Ss))
+    w = 0.38
+    ax.bar(x - w / 2, La, width=w, color=PALE, edgecolor=SLATE, label="All-site labels", zorder=3)
+    ax.bar(x + w / 2, Lk, width=w, color=BLUE, label="Top-k labels", zorder=3)
+    ax.set_xticks(x, [str(s) for s in Ss])
+    ax.set(ylabel="Median stored labels", xlabel="Nominal site count S (k = 2)")
+    # Emphasize S=100
+    i100 = Ss.index(100)
+    ax.annotate(f"{int(La[i100]):,}\nvs\n{int(Lk[i100]):,}",
+                xy=(i100, La[i100]), xytext=(i100 - 0.9, La[i100] * 0.72),
+                fontsize=7.4, color=INK,
+                arrowprops={"arrowstyle": "->", "color": SLATE, "lw": 0.8})
+    panel(ax, "b", "Median label counts")
+    horizontal_grid(ax)
+    ax.legend(loc="upper left")
+    fig.supxlabel("Effective reachable counts S_x at these S: "
+                  + ", ".join(f"{s}→{int(by[str(s)]['S_x_median_of_medians'])}" for s in Ss),
+                  fontsize=7.4, color=SLATE, y=-0.02)
+    save(folder, "F03_compression", fig)
+
+
+def repeated_revisions(folder, package2, rows):
+    """F04 — when repeated revisions + queries make the index pay off."""
+    long = package2["long_revision"]
+    order = [("sparse_local_U1", "Sparse local"),
+             ("larger_exposed_U2", "Larger exposed"),
+             ("reopen_and_noop", "Reopen / no-op"),
+             ("mixed_local_broad", "Mixed broad")]
+    fig, axes = plt.subplots(1, 2, figsize=(6.9, 3.15), layout="constrained",
+                             gridspec_kw={"width_ratios": [1.35, 1.0]})
+
+    ax = axes[0]
+    y = np.arange(len(order))
+    h = 0.24
+    dart = [long[k]["lifecycle_ms_median"]["index-topk"] / 1000 for k, _ in order]
+    rebuild = [long[k]["lifecycle_ms_median"]["index-rebuild"] / 1000 for k, _ in order]
+    demand = [long[k]["lifecycle_ms_median"]["demand-maintained"] / 1000 for k, _ in order]
+    ratios = [long[k]["lifecycle_ratio_vs_index_topk_median"]["demand-maintained"] for k, _ in order]
+    ax.barh(y + h, demand, height=h, color=ORANGE, label="Maintained demand", zorder=3)
+    ax.barh(y, rebuild, height=h, color=PURPLE, label="Compressed rebuild", zorder=3)
+    ax.barh(y - h, dart, height=h, color=BLUE, label="DART-EV repair", zorder=3)
+    for yi, r, d in zip(y, ratios, demand):
+        ax.text(d + 0.25, yi + h, f"{r:.2f}×", va="center", fontsize=7.6, color=ORANGE)
+    ax.set_yticks(y, [lab for _, lab in order])
+    ax.set_xlabel("Median full lifecycle time (s)")
+    ax.set_xlim(0, max(demand) * 1.18)
+    panel(ax, "a", "100-revision full lifecycle")
+    vertical_grid(ax)
+    ax.legend(loc="lower right", fontsize=7.5)
+
+    ax = axes[1]
+    long_rows = [r for r in rows if r.get("kind_name") == "long_revision"]
+    ax.axvline(1, color=SLATE, lw=0.9, ls="--", label="Parity")
+    colors = {"sparse_local_U1": BLUE, "larger_exposed_U2": TEAL,
+              "reopen_and_noop": PURPLE, "mixed_local_broad": ORANGE}
+    for i, (key, lab) in enumerate(order):
+        vals = [r["ratios_vs_index_topk_lifecycle"]["demand-maintained"]
+                for r in long_rows if r["workload_id"] == key]
+        ax.scatter(vals, [i] * len(vals), color=colors[key], s=28, alpha=0.85, zorder=3)
+        ax.scatter([median(vals)], [i], color=colors[key], s=70, marker="D", zorder=4,
+                   edgecolor="white", lw=0.6)
+    ax.set_yticks(range(len(order)), [lab for _, lab in order])
+    ax.set_xlabel("Maintained-demand / DART-EV lifecycle ratio")
+    panel(ax, "b", "Paired ratios (3 repeats)")
+    vertical_grid(ax)
+    ax.set_xlim(0, max(12.5, max(ratios) * 1.15))
+    fig.supxlabel("Same service: 100 revisions, 4 origins, threshold batch after cold start and every revision; "
+                  "fixed 300 s / 5 s request; conservative memo invalidation. Ratio = baseline / DART-EV.",
+                  fontsize=6.9, color=SLATE)
+    save(folder, "F04_repeated_revisions", fig)
+
+
+def short_lifecycle(folder, package2, rows):
+    """F05 — honest short-panel comparison including negative primary result."""
+    methods = [("demand-maintained", "Maintained demand", BLUE, "o"),
+               ("demand-driven", "Fresh-graph demand", ORANGE, "s"),
+               ("forward", "Forward search", TEAL, "^"),
+               ("index-rebuild", "Compressed rebuild", PURPLE, "D"),
+               ("index-allsite", "All-site maintain", GOLD, "P")]
+    life = [r for r in rows if r.get("kind_name") == "lifecycle_design" and r.get("status") == "ok"]
+    # Design-level: median of 3 repeats within design_id
+    design_vals = {m: [] for m, *_ in methods}
+    by_design = defaultdict(list)
+    for r in life:
+        by_design[r["design_id"]].append(r)
+    for design_id, group in sorted(by_design.items()):
+        for m, *_ in methods:
+            design_vals[m].append(median(g["ratios_vs_index_topk"][m] for g in group))
+    design_stats = package2["lifecycle_designs"]["design_level_ratios_vs_index_topk"]
+
+    fig, ax = plt.subplots(figsize=(6.9, 3.05), layout="constrained")
+    ax.axvline(1.0, color=SLATE, lw=1.0, ls="--", zorder=1)
+    ax.text(1.02, len(methods) - 0.35, "parity", color=SLATE, fontsize=7.5, rotation=90, va="top")
+    y = np.arange(len(methods))
+    for i, (m, lab, color, marker) in enumerate(methods):
+        vals = design_vals[m]
+        ax.scatter(vals, [i] * len(vals), color=color, marker=marker, s=26, alpha=0.75, zorder=3)
+        med = design_stats[m]["median"]
+        ax.scatter([med], [i], color=color, marker=marker, s=90, zorder=4, edgecolor="white", lw=0.7)
+        wins = design_stats[m]["wins_gt1"]
+        n_d = design_stats[m]["n"]
+        ax.text(max(vals) * 1.02 if max(vals) > 1 else med + 0.08, i,
+                f"median {med:.3f}×  ({wins}/{n_d})", va="center", fontsize=7.5, color=color)
+    ax.set_yticks(y, [lab for _, lab, *_ in methods])
+    ax.set_xlabel("Design-level paired lifecycle ratio (baseline / DART-EV)")
+    # Use log if forward stretches
+    xmax = max(max(design_vals[m]) for m, *_ in methods)
+    if xmax > 4:
+        ax.set_xscale("log")
+        ax.set_xlim(0.45, xmax * 1.35)
+        ax.set_xlabel("Design-level paired lifecycle ratio (baseline / DART-EV, log scale)")
+    else:
+        ax.set_xlim(0.5, xmax * 1.35)
+    panel(ax, "a", "Short equal-service panel (16 scenario designs)")
+    vertical_grid(ax)
+    primary = design_stats["demand-maintained"]["median"]
+    fig.text(0.5, 0.02,
+             f"Primary comparator (maintained demand) design median {primary:.3f}×; "
+             f"{design_stats['demand-maintained']['wins_gt1']}/16 designs favor DART-EV. "
+             "Each design median aggregates 3 repeats on a shared historical-motion model — not independent demand draws. "
+             f"Verdict: {package2.get('verdict')}.",
+             ha="center", fontsize=6.9, color=SLATE)
+    save(folder, "F05_short_lifecycle", fig)
+
+
+def physical_validation(folder, science):
+    """F06 — simulated threshold accuracy and reserve feasibility limits."""
+    package3 = science["package3_physical"]
+    prior = science["prior_effect"]
+    forecasts = {p["id"]: p for p in read(SOURCE / "package3_physical/forecasts.json")["evidence"]["predictions"]}
+    outcomes = [r for r in read(SOURCE / "package3_physical/outcomes.json")["results"] if r.get("status") == "valid"]
+
+    fig, axes = plt.subplots(1, 2, figsize=(6.9, 3.05), layout="constrained")
+
+    # Panel a: arrival MedAE by scope
+    ax = axes[0]
+    scopes = [
+        ("rank1_same_soc", "Rank-1\nsame-SOC", BLUE),
+        ("rank2_same_soc", "Rank-2\nsame-SOC", ORANGE),
+        ("ordinary_common_soc_rank1", "Ordinary\nR1", TEAL),
+        ("ordinary_common_soc_rank2", "Ordinary\nR2", PURPLE),
+        ("near_reserve_stress_rank2", "Near-reserve\nstress R2", GOLD),
+    ]
+    xs, vals, colors = [], [], []
+    for i, (key, lab, color) in enumerate(scopes):
+        block = (package3.get("by_scope") or {}).get(key)
+        if not block:
+            continue
+        xs.append(lab)
+        vals.append(block["errors"]["arrival_s"]["medae"])
+        colors.append(color)
+    bars = ax.bar(range(len(vals)), vals, color=colors, zorder=3)
+    for bar, val in zip(bars, vals):
+        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 1.2,
+                f"{val:.0f} s", ha="center", fontsize=7.6)
+    ax.set_xticks(range(len(xs)), xs, fontsize=7.2)
+    ax.set_ylabel("Arrival MedAE (s)")
+    ax.set_ylim(0, max(vals) * 1.25)
+    panel(ax, "a", "Package 3 arrival error")
+    horizontal_grid(ax)
+    ax.text(0.98, 0.98,
+            f"Prior matched MedAE\n{prior['arrival_s']['old']:.1f}→{prior['arrival_s']['corrected']:.0f} s\n"
+            f"{prior['margin_wh']['old']:.0f}→{prior['margin_wh']['corrected']:.1f} Wh",
+            transform=ax.transAxes, ha="right", va="top", fontsize=6.8, color=SLATE,
+            bbox={"fc": "white", "ec": PALE, "pad": 0.4})
+
+    # Panel b: predicted vs experienced reserve margin
+    ax = axes[1]
+    groups = [
+        ("rank1_same_soc", "Same-SOC R1", BLUE, "o"),
+        ("rank2_same_soc", "Same-SOC R2", ORANGE, "s"),
+        ("near_reserve_stress_rank2", "Stress R2", GOLD, "^"),
+    ]
+    for scope, lab, color, marker in groups:
+        pts = []
+        for row in outcomes:
+            if row.get("scope") != scope:
+                continue
+            pred = forecasts[row["id"]]
+            pred_m = pred["min_wh"] - RESERVE_WH
+            exp_m = row["physical"]["minimum_wh"] - RESERVE_WH
+            pts.append((pred_m, exp_m))
+        if not pts:
+            continue
+        xs, ys = zip(*pts)
+        ax.scatter(xs, ys, color=color, marker=marker, s=32, label=lab, zorder=3, alpha=0.9)
+    lim = 220
+    ax.plot([-lim, lim], [-lim, lim], color=SLATE, lw=0.8, ls=":")
+    ax.axhline(0, color=SLATE, lw=0.7)
+    ax.axvline(0, color=SLATE, lw=0.7)
+    ax.add_patch(Rectangle((0, -lim), lim, lim, facecolor="#f7e6e0", edgecolor="none", alpha=0.55, zorder=0))
+    ax.text(lim * 0.55, -lim * 0.72, "false feasible\nquadrant", ha="center", fontsize=7.0, color=ORANGE)
+    r2 = package3["by_scope"]["rank2_same_soc"]["classification"]["reserve"]
+    stress = package3["by_scope"]["near_reserve_stress_rank2"]["classification"]["reserve"]
+    ax.set(xlim=(-lim, lim), ylim=(-lim, lim),
+           xlabel="Predicted reserve margin (Wh)", ylabel="Experienced reserve margin (Wh)")
+    panel(ax, "b", "Reserve feasibility")
+    ax.legend(loc="upper left", fontsize=7.2)
+    ax.text(0.98, 0.02,
+            f"R2 same-SOC: {r2['tn']}/{r2['n']} TN (0 predicted feasible)\n"
+            f"Stress R2 reserve FP: {stress['fp']}/{stress['n']}",
+            transform=ax.transAxes, ha="right", va="bottom", fontsize=6.8, color=SLATE,
+            bbox={"fc": "white", "ec": PALE, "pad": 0.35})
+    fig.supxlabel("Simulator scope only. All-TN same-SOC rank-2 is not evidence of reliable positive recommendations.",
+                  fontsize=6.9, color=SLATE)
+    save(folder, "F06_physical_validation", fig)
+
+
+def grids(folder, science):
+    """S01 — discretization and resource limits."""
+    fig, axes = plt.subplots(1, 2, figsize=(6.9, 2.75), layout="constrained")
+    g = science["grids"]
+    ax = axes[0]
+    for row in g:
+        ax.scatter(row["padding_s"], row["threshold_difference_wh"], color=BLUE, s=22, alpha=0.75, zorder=3)
+    if g:
+        ax.scatter([median(r["padding_s"] for r in g)],
+                   [median(r["threshold_difference_wh"] for r in g)],
+                   color=ORANGE, marker="D", s=55, zorder=4, label="Median")
+    ax.set(xlabel="Clock padding (s)", ylabel="Min-charge difference (Wh)")
+    panel(ax, "a", "Grid vs continuous clock")
+    horizontal_grid(ax)
+    ax.legend(loc="best", fontsize=7.5)
+
+    ax = axes[1]
+    observations = {(r["budget_s"], r["step_s"], r["scope"]): r for r in science["horizons"]}
+    xs, ys, colors, markers = [], [], [], []
+    for (b, step, scope), row in observations.items():
+        if scope != "eight":
+            continue
+        xs.append(b / 60)
+        if row["status"] == "ok":
+            ys.append(row["peak_mib"])
+            colors.append(BLUE)
+            markers.append("o")
+        else:
+            ys.append(0)
+            colors.append(ORANGE)
+            markers.append("x")
+    for x, y, c, m in zip(xs, ys, colors, markers):
+        ax.scatter(x, y if m == "o" else 5, color=c, marker=m, s=40, zorder=3)
+    ax.set(xlabel="Horizon (min)", ylabel="Peak memory (MiB)")
+    panel(ax, "b", "Eight-origin builds")
+    horizontal_grid(ax)
+    ax.legend(handles=[Line2D([], [], marker="o", color=BLUE, ls="", label="Complete"),
+                       Line2D([], [], marker="x", color=ORANGE, ls="", label="Resource limit")],
+              loc="best", fontsize=7.5)
+    save(folder, "S01_discretization", fig)
+
+
+def charging_access(folder, indexes):
+    """S02 — signed accessibility change under restriction (same-grid pairs)."""
+    geo = read(PRIOR / "network_display.json")
+    names = {origin: f"O{i}" for i, origin in enumerate(geo["origins"], 1)}
+    # Pair baseline arm R with a corridor restriction (U1 preferred, else U2) at same origin+condition.
+    by = {}
     for row in indexes:
-        arms[row["origin"],row["arm"]]=row
-    fig,axes=plt.subplots(1,2,figsize=(6.67,2.95),sharey=True,layout="constrained")
-    finite = [v/268 for row in arms.values() if row["status"]=="ok" for v in row["answers"]["threshold_wh"]]
-    xmin=min(finite or [5.0])-.22
-    xmax=max(finite or [6.0])+.40
-    for k,ax in enumerate(axes):
-        for i,origin in enumerate(names):
-            good=[]
-            for (p,arm),row in arms.items():
-                if p!=origin:
-                    continue
-                y=i+(-.13 if arm=="R" else .13)
-                color=BLUE if arm=="R" else ORANGE
-                if row["status"]=="ok" and len(row["answers"]["threshold_wh"])>k:
-                    value=row["answers"]["threshold_wh"][k]/268
-                    ax.scatter(value,y,color=color,marker="o" if arm=="R" else "D",s=16,zorder=4)
-                    good.append((value,y,row["grid_s"]))
-                else:
-                    ax.text(.99,y,"Limit" if row["status"]!="ok" else "Absent",
-                            transform=ax.get_yaxis_transform(),ha="right",va="center",fontsize=7.1,color=color)
-            if len(good)==2 and good[0][2]==good[1][2]:
-                ax.plot([a[0] for a in good],[a[1] for a in good],color="#a5b1b9",lw=.85,zorder=2)
-        ax.set(xlim=(xmin,xmax+.25),yticks=range(len(names)),yticklabels=list(names.values()),
-               xlabel="Minimum starting charge (%)",ylim=(len(names)-.5,-.5))
-        panel(ax,chr(97+k),("First distinct site","Second distinct site")[k])
+        by.setdefault((row["origin"], row["condition"]), {})[row["arm"]] = row
+    pairs = []
+    for (origin, condition), arms in by.items():
+        base = arms.get("R")
+        alt = arms.get("U1") or arms.get("U2")
+        if not base or not alt:
+            continue
+        if base.get("status") != "ok" or alt.get("status") != "ok":
+            continue
+        thr_a = base["answers"].get("threshold_wh") or []
+        thr_b = alt["answers"].get("threshold_wh") or []
+        pairs.append((origin, condition, thr_a, thr_b, alt["arm"]))
+    fig, axes = plt.subplots(1, 2, figsize=(6.9, 2.95), sharey=True, layout="constrained")
+    changes = []
+    for i, rank in enumerate((0, 1)):
+        ax = axes[i]
+        xs, deltas, labels = [], [], []
+        for j, (origin, condition, thr_a, thr_b, corridor) in enumerate(pairs):
+            if len(thr_a) <= rank or len(thr_b) <= rank:
+                continue
+            da, db = thr_a[rank], thr_b[rank]
+            delta = db - da
+            xs.append(j + 1)
+            deltas.append(delta)
+            labels.append(f"{names.get(origin, '?')}")
+            changes.append((abs(delta), names.get(origin, "?"), rank + 1, da, db, delta, corridor, condition))
+            ax.scatter([j + 1], [delta], color=BLUE if i == 0 else ORANGE, s=36, zorder=3)
+            if delta == 0:
+                ax.scatter([j + 1], [0], facecolors="none", edgecolors=SLATE, s=55, zorder=4)
+            else:
+                ax.text(j + 1, delta + (4 if delta > 0 else -4), names.get(origin, "?"),
+                        ha="center", va="bottom" if delta > 0 else "top", fontsize=7.2)
+        ax.axhline(0, color=SLATE, lw=0.8)
+        ax.set(xlabel="Matched origin–condition pairs")
+        panel(ax, chr(97 + i), f"Rank-{i + 1} Δ threshold (Wh)")
         horizontal_grid(ax)
-    fig.legend(handles=[Line2D([],[],color=BLUE,marker="o",ls="",label="Recurring"),
-                        Line2D([],[],color=ORANGE,marker="D",ls="",label="Speed restriction")],
-               loc="outside lower center",ncol=2)
-    save(folder,"F04_charging_access",fig)
+    axes[0].set_ylabel("Restricted − baseline R (Wh)")
+    if changes:
+        changes.sort(reverse=True)
+        _, lab, rank, da, db, delta, corridor, condition = changes[0]
+        fig.supxlabel(
+            f"Largest |Δ| by rule: {lab} rank-{rank} under {corridor}/{condition}: "
+            f"{da:.0f}→{db:.0f} Wh (Δ={delta:+.0f}). Unchanged pairs sit on zero.",
+            fontsize=6.9, color=SLATE)
+    save(folder, "S02_charging_access", fig)
 
 
-def speed(folder,ratios):
-    fig,ax=plt.subplots(figsize=(6.67,2.75),layout="constrained")
-    values=[]
-    for row in ratios:
-        scope,endpoint=row["scope"],row["endpoint"]
-        estimate=row["ratio"]
-        if estimate is None:
+def validation_diagnostics(folder, science, prior_rows, fresh_rows):
+    """S03 — reserve/deadline decision diagnostics across cohorts."""
+    fig, axes = plt.subplots(1, 2, figsize=(6.9, 2.85), layout="constrained")
+
+    # Left: Package 3 reserve confusion counts
+    ax = axes[0]
+    package3 = science.get("package3_physical") or {}
+    labels, tps, fps, tns, fns = [], [], [], [], []
+    for key, lab in (("rank1_same_soc", "R1 same-SOC"),
+                     ("rank2_same_soc", "R2 same-SOC"),
+                     ("near_reserve_stress_rank2", "Stress R2")):
+        block = (package3.get("by_scope") or {}).get(key)
+        if not block:
             continue
-        y=(0 if scope=="Local" else 1)+(-.14 if endpoint=="Full pipeline" else .14)
-        color=BLUE if endpoint=="Full pipeline" else ORANGE
-        ax.errorbar(estimate,y,xerr=[[estimate-row["lo"]],[row["hi"]-estimate]],fmt="o" if color==BLUE else "s",
-                    ms=5,color=color,capsize=2.8,lw=1.25)
-        values.extend((row["lo"],row["hi"]))
-    ax.axvline(1,color=SLATE,lw=.9,ls="--")
-    ax.set(xscale="log",yticks=[0,1],yticklabels=["Local changes","Broad changes"],
-           ylim=(1.52,-.52),xlabel="Full rebuild time / DART-EV time")
-    if values:
-        ax.set_xlim(min(.9,min(values)*.92),max(1.60,max(values)*1.10))
-        ticks=[q for q in (.5,.75,1,2,5,10,20,50,100,500,1000) if ax.get_xlim()[0]<=q<=ax.get_xlim()[1]]
-        ax.set_xticks(ticks,[f"{q:g}" for q in ticks])
+        c = block["classification"]["reserve"]
+        labels.append(lab)
+        tps.append(c.get("tp", 0)); fps.append(c.get("fp", 0))
+        tns.append(c.get("tn", 0)); fns.append(c.get("fn", 0))
+    x = np.arange(len(labels))
+    ax.bar(x, tps, color=BLUE, label="TP", width=0.6)
+    ax.bar(x, fps, bottom=tps, color=ORANGE, label="FP", width=0.6)
+    bottom = np.array(tps) + np.array(fps)
+    ax.bar(x, tns, bottom=bottom, color=TEAL, label="TN", width=0.6)
+    bottom = bottom + np.array(tns)
+    ax.bar(x, fns, bottom=bottom, color=SLATE, label="FN", width=0.6)
+    ax.set_xticks(x, labels, fontsize=7.5)
+    ax.set_ylabel("Cases")
+    panel(ax, "a", "Reserve decisions (Package 3)")
+    ax.legend(ncol=4, loc="upper center", fontsize=7.0, bbox_to_anchor=(0.5, 1.02))
+
+    # Right: prior vs corrected arrival MedAE bars + fresh selected
+    ax = axes[1]
+    names = ["Prior old", "Prior corrected", "Fresh selected"]
+    vals = [
+        science["prior_effect"]["arrival_s"]["old"],
+        science["prior_effect"]["arrival_s"]["corrected"],
+        science["fresh_metrics"]["index"]["errors"]["arrival_s"]["medae"],
+    ]
+    cols = [SLATE, BLUE, ORANGE]
+    bars = ax.bar(names, vals, color=cols, zorder=3)
+    for bar, val in zip(bars, vals):
+        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 2, f"{val:.1f} s",
+                ha="center", fontsize=7.6)
+    ax.set_ylabel("Arrival MedAE (s)")
+    panel(ax, "b", "Forecast cohorts")
     horizontal_grid(ax)
-    fig.legend(handles=[Line2D([],[],color=BLUE,marker="o",label="Full pipeline"),
-                        Line2D([],[],color=ORANGE,marker="s",label="After patch discovery")],
-               loc="outside lower center",ncol=2)
-    save(folder,"F05_update_performance",fig)
+    fig.supxlabel("VED Leaf net-electricity traces remain external plausibility only — not local Casablanca validation.",
+                  fontsize=6.9, color=SLATE)
+    save(folder, "S03_validation_diagnostics", fig)
 
 
-def scaling(folder,rows):
-    fig,axes=plt.subplots(1,2,figsize=(6.67,2.70),layout="constrained")
-    good=[r for r in rows if r["status"]=="ok"]
-    for i,(ax,quantity,title,unit) in enumerate(zip(axes,("elapsed_ms","peak_mib"),("Cold build","Peak memory"),("s","MiB"))):
-        for n,step in enumerate((1,2,5)):
-            for scope in ("one","eight"):
-                selected=[r for r in good if r["step_s"]==step and r["scope"]==scope]
-                factor=1000 if i==0 else 1
-                color=(BLUE,ORANGE,TEAL)[n]
-                fill=(color,"white","#a0c4bf")[n]
-                ax.scatter([r["states"]/1000 for r in selected],[r[quantity]/factor for r in selected],
-                           facecolors=fill,marker="o" if scope=="one" else "^",
-                           edgecolors=color,lw=.8,s=37,zorder=4)
-        ax.set(xscale="log",yscale="log",xlabel="Time states (thousands)",ylabel=f"{title} ({unit})")
-        ticks=[v for v in (20,50,100,200,500) if ax.get_xlim()[0]<=v<=ax.get_xlim()[1]]
-        ax.set_xticks(ticks,[str(v) for v in ticks])
-        levels=(.2,.5,1,2,5,10) if i==0 else (100,200,500,1000)
-        ax.set_yticks([v for v in levels if ax.get_ylim()[0]<=v<=ax.get_ylim()[1]])
-        ax.yaxis.set_major_formatter(FuncFormatter(lambda value,_:f"{value:g}"))
-        panel(ax,chr(97+i),title)
-        horizontal_grid(ax)
-    handles=[Line2D([],[],color=c,markerfacecolor=f,marker="o",ls="",label=f"{j} s grid")
-             for j,c,f in zip((1,2,5),(BLUE,ORANGE,TEAL),(BLUE,"white","#a0c4bf"))]
-    handles+=[Line2D([],[],color=SLATE,marker=m,ls="",label=p) for m,p in (("o","One origin"),("^","Eight origins"))]
-    fig.legend(handles=handles,loc="outside lower center",ncol=5)
-    save(folder,"F06_scalability",fig)
+def _package2_rows():
+    return read(SOURCE / "package2_campaign/rows.json")["records"]
 
 
-def grids(folder,science):
-    fig,axes=plt.subplots(1,2,figsize=(6.67,2.55),layout="constrained")
-    for i,(ax,key,title,ylabel) in enumerate(zip(axes,("padding_s","threshold_difference_wh"),
-          ("Clock padding","Threshold displacement"),("Cumulative padding (s)","Difference (Wh)"))):
-        for step in (1,2,5):
-            values=[r[key] for r in science["grids"] if r["step_s"]==step]
-            ax.scatter(np.full(len(values),step),values,color=BLUE,alpha=.34,s=16)
-            if values:
-                ax.plot(step,median(values),"D",color=ORANGE,ms=5,zorder=5)
-        ax.set(xticks=[1,2,5],xlabel="Clock step (s)",ylabel=ylabel,xlim=(.6,5.4))
-        ax.axhline(0,color=SLATE,lw=.6)
-        panel(ax,chr(97+i),title)
-        horizontal_grid(ax)
-    save(folder,"S01_discretization",fig)
-
-
-def energy(folder,prior,fresh):
-    fig,axes=plt.subplots(1,2,figsize=(6.67,2.8),layout="constrained")
-    ground=[r["actual_net_wh"]/float(r["metres"])*1000 for r in prior if r["method"]=="historical_motion"]
-    leaf=[float(r["net_wh_per_km"]) for r in csv_read(PRIOR/"measured_ev.csv")]
-    data=[ground,leaf]
-    for i,(group,c) in enumerate(zip(data,(BLUE,SLATE))):
-        axes[0].scatter(group,[i+((j%13)-6)/55 for j in range(len(group))],s=10,c=c,alpha=.35)
-        axes[0].errorbar(median(group),i,
-                        xerr=[[median(group)-percentile(group,.25)],[percentile(group,.75)-median(group)]],
-                        color=c,fmt="D",ms=5,capsize=4,linewidth=1.7)
-    axes[0].set(yticks=[0,1],yticklabels=["Casablanca SUMO","Measured Leafs"],
-                xlabel="Net electricity (Wh/km)",ylim=(1.45,-.45))
-    panel(axes[0],"a","Energy scale")
-    samples=json.loads(gzip.decompress((SOURCE/"release_traces.json.gz").read_bytes()))
-    representative=next((r for r in fresh if r["scope"]=="index" and r["id"] in samples),None)
-    if representative:
-        traces=samples[representative["id"]]
-        times=np.array([x[0]-traces[0][0] for x in traces])
-        ticks=np.array([x[5] for x in traces])
-        axes[1].fill_between(times,0,np.maximum(0,ticks),step="post",color=ORANGE,linewidth=0)
-        axes[1].fill_between(times,0,np.minimum(0,ticks),step="post",color=BLUE,linewidth=0)
-    axes[1].axhline(0,color=SLATE,lw=.7)
-    axes[1].set(xlabel="Time since insertion (s)",ylabel="Signed electricity (Wh per s)")
-    panel(axes[1],"b","Selected drive")
-    horizontal_grid(axes[1])
-    save(folder,"S02_energy_and_trace",fig)
-
-
-def feasibility(folder,prior,fresh):
-    fig,axes=plt.subplots(1,2,figsize=(6.67,2.8),layout="constrained")
-    for i,(ax,name) in enumerate(zip(axes,("Earlier held-out routes","New selected routes"))):
-        rows=([r for r in prior if r["method"]=="historical_motion"] if not i else
-              [r for r in fresh if r["scope"]=="index" and r["status"]=="valid"])
-        lo=min([r[k] for r in rows for k in ("actual_margin_wh","pred_margin_wh")]+[-1.0])
-        hi=max([r[k] for r in rows for k in ("actual_margin_wh","pred_margin_wh")]+[1.0])
-        limits=(lo-.06*(hi-lo),hi+.06*(hi-lo))
-        misses=[r for r in rows if r["pred_reserve"] and not r["actual_reserve"]]
-        ax.axvline(0,color="#a4b0ba",lw=.75)
-        ax.axhline(0,color="#a4b0ba",lw=.75)
-        ax.plot(limits,limits,":",color=SLATE,lw=.75)
-        recurring=[r for r in rows if not i or r["arm"]=="R"]
-        restricted=[r for r in rows if i and r["arm"]!="R"]
-        ax.scatter([r["pred_margin_wh"] for r in recurring],[r["actual_margin_wh"] for r in recurring],
-                   c=BLUE,s=13 if not i else 20,alpha=.55)
-        ax.scatter([r["pred_margin_wh"] for r in restricted],[r["actual_margin_wh"] for r in restricted],
-                   facecolors="none",edgecolors=BLUE,marker="D",s=22,linewidths=.85)
-        ax.scatter([r["pred_margin_wh"] for r in misses],[r["actual_margin_wh"] for r in misses],
-                   c=ORANGE,marker="x",s=32)
-        ax.set(xlim=limits,ylim=limits,xlabel="Forecast reserve margin (Wh)")
-        panel(ax,chr(97+i),name)
-    axes[0].set_ylabel("Experienced reserve margin (Wh)")
-    save(folder,"S03_reserve_decisions",fig)
-
-
-def decisive(folder,summary):
-    fig,axes=plt.subplots(1,2,figsize=(6.67,2.75),layout="constrained")
-    part2=summary["part2"]
-    rest={c["origins"]:c for c in part2["cumulative"]["restriction"]}
-    init={c["origins"]:c for c in part2["cumulative"]["initial"]}
-    xs=[1,4,8]
-    ax=axes[0]
-    for key,label,color,marker in (("index_total_ms","Maintained index",BLUE,"o"),
-                                   ("forward_total_ms","Search from every origin",ORANGE,"s"),
-                                   ("demand_total_ms","Backward search on demand",TEAL,"^")):
-        ax.plot(xs,[rest[x][key] for x in xs],color=color,marker=marker,lw=1.5,label=label)
-        ax.plot(xs,[init[x][key] for x in xs],color=color,marker=marker,lw=.8,ls=":",alpha=.65)
-    ax.set(xscale="log",yscale="log",xticks=xs,xticklabels=[str(x) for x in xs],
-           xlabel="Distinct origins answered",ylabel="Total time (ms)")
-    ax.get_xaxis().set_major_formatter(FuncFormatter(lambda v,_:f"{v:g}"))
-    panel(ax,"a","Answer every origin (after an update)")
-    horizontal_grid(ax)
-    ax=axes[1]
-    seqs=summary["part1"]["sequences"]
-    xs2=[s["per_method"]["full-rebuild"]["total_ms_median"] for s in seqs.values()]
-    ys2=[s["per_method"]["index-repair"]["total_ms_median"] for s in seqs.values()]
-    ax.scatter(xs2,ys2,color=BLUE,s=30,zorder=4)
-    lo=min(min(xs2),min(ys2))*.7; hi=max(max(xs2),max(ys2))*1.4
-    ax.plot([lo,hi],[lo,hi],color=SLATE,lw=.9,ls="--")
-    ax.set(xscale="log",yscale="log",xlim=(lo,hi),ylim=(lo,hi),
-           xlabel="Rebuild everything (ms per sequence)",ylabel="Repair the index (ms per sequence)")
-    panel(ax,"b","Update cost in eight sequences")
-    horizontal_grid(ax)
-    fig.legend(*axes[0].get_legend_handles_labels(),loc="outside lower center",ncol=3)
-    save(folder,"F05_update_performance",fig)
-
-
-def package2_lifecycle(folder,package2):
-    """F05: maintained-demand primary comparator + long-revision update ratios."""
-    fig,axes=plt.subplots(1,2,figsize=(6.67,2.85),layout="constrained")
-    designs=package2["lifecycle_designs"]
-    # Main panel uses design-level medians (16 designs); primary = demand-maintained.
-    life=designs.get("design_level_ratios_vs_index_topk") or designs["ratios_vs_index_topk"]
-    methods=[("demand-maintained","Maintained demand",BLUE,"o"),
-             ("demand-driven","Fresh-graph demand",ORANGE,"s"),
-             ("forward","Forward search",TEAL,"^"),
-             ("index-rebuild","Full rebuild","#7a6f9b","D")]
-    ax=axes[0]
-    xs=np.arange(len(methods))
-    meds=[life[m]["median"] for m,_,_,_ in methods]
-    p90s=[life[m]["p90"] for m,_,_,_ in methods]
-    ax.axhline(1,color=SLATE,lw=.9,ls="--")
-    for i,((method,label,color,marker),med,p90) in enumerate(zip(methods,meds,p90s)):
-        size=52 if method=="demand-maintained" else 38
-        ax.scatter(i,med,color=color,marker=marker,s=size,zorder=4,label=label)
-        ax.vlines(i,min(med,p90),max(med,p90),color=color,lw=1.4)
-    ax.set(xticks=xs,xticklabels=[m[1] for m in methods],ylabel="Paired lifecycle ratio",
-           ylim=(0.55,max(p90s)*1.12),xlabel="")
-    panel(ax,"a","Design-level lifecycle (16 designs)")
-    horizontal_grid(ax)
-    ax.tick_params(axis="x",labelrotation=18)
-    ax=axes[1]
-    long=package2["long_revision"]
-    order=[("sparse_local_U1","Sparse local"),
-           ("larger_exposed_U2","Larger exposed"),
-           ("reopen_and_noop","Reopen / no-op"),
-           ("mixed_local_broad","Mixed broad")]
-    xs2=np.arange(len(order))
-    rebuild_u=[long[k]["ratio_rebuild_over_repair_median"] for k,_ in order]
-    demand_life=[(long[k].get("lifecycle_ratio_vs_index_topk_median") or {}).get("demand-maintained")
-                 for k,_ in order]
-    ax.axhline(1,color=SLATE,lw=.9,ls="--")
-    for i,(ru,dl) in enumerate(zip(rebuild_u,demand_life)):
-        ax.scatter(i-0.12,ru,color=TEAL,marker="^",s=40,zorder=4)
-        if dl is not None:
-            ax.scatter(i+0.12,dl,color=BLUE,marker="o",s=42,zorder=4)
-    ymax=max([v for v in rebuild_u+demand_life if v is not None])*1.12
-    ax.set(xticks=xs2,xticklabels=[lab for _,lab in order],
-           ylabel="Paired ratio vs repair",
-           ylim=(0.7,ymax),xlabel="")
-    panel(ax,"b","100-revision matched costs")
-    horizontal_grid(ax)
-    ax.tick_params(axis="x",labelrotation=18)
-    fig.legend(handles=[Line2D([],[],color=c,marker=m,ls="",label=lab)
-                        for _,lab,c,m in methods]+[
-                        Line2D([],[],color=TEAL,marker="^",ls="",label="Rebuild / repair (update-only)"),
-                        Line2D([],[],color=BLUE,marker="o",ls="",
-                               label="Maintained demand / repair (full lifecycle)")],
-               loc="outside lower center",ncol=3)
-    save(folder,"F05_update_performance",fig)
-
-
-def package2_compression(folder,package2):
-    """F06: label compression vs nominal S and origin-scaling lifecycle ratios."""
-    fig,axes=plt.subplots(1,2,figsize=(6.67,2.70),layout="constrained")
-    by=package2["compression"]["by_S_k2"]
-    ax=axes[0]
-    Ss=sorted(int(s) for s in by)
-    red=[by[str(s)]["label_reduction_median"] for s in Ss]
-    sx=[by[str(s)]["S_x_median_of_medians"] for s in Ss]
-    ax.plot(Ss,red,color=BLUE,marker="o",lw=1.5,label="Label reduction")
-    ax2=ax.twinx()
-    ax2.plot(Ss,sx,color=ORANGE,marker="s",lw=1.2,ls="--",label="Effective S_x")
-    ax.set(xscale="log",xlabel="Nominal site count S",ylabel="1 − L_topk / L_allsite",
-           xticks=Ss,xticklabels=[str(s) for s in Ss],ylim=(-0.05,1.05))
-    ax2.set_ylabel("Median reachable sites S_x")
-    panel(ax,"a","Compression at k=2")
-    horizontal_grid(ax)
-    ax=axes[1]
-    origin=package2["origin_scaling"]
-    keys=sorted(origin,key=lambda k:(int(k.split("_")[0][1:]),int(k.split("_")[1][1:])))
-    for key in keys:
-        row=origin[key]
-        parts=key.split("_")
-        origins=int(parts[0][1:])
-        budget=int(parts[1][1:])
-        ratio=row["ratio_demand_over_index_median"]
-        color=BLUE if budget==300 else ORANGE
-        ax.scatter(origins,ratio,color=color,marker="o" if budget==300 else "^",s=40,zorder=4)
-    ax.axhline(1,color=SLATE,lw=.9,ls="--")
-    ax.set(xscale="log",xlabel="Origins",ylabel="Demand / index lifecycle ratio",
-           xticks=[1,8,16,32,64],xticklabels=["1","8","16","32","64"])
-    panel(ax,"b","Cold origin scaling")
-    horizontal_grid(ax)
-    fig.legend(handles=[Line2D([],[],color=BLUE,marker="o",ls="",label="300 s / 5 s"),
-                        Line2D([],[],color=ORANGE,marker="^",ls="",label="600 s / 5 s"),
-                        Line2D([],[],color=BLUE,marker="o",ls="-",label="Label reduction"),
-                        Line2D([],[],color=ORANGE,marker="s",ls="--",label="Effective S_x")],
-               loc="outside lower center",ncol=4)
-    save(folder,"F06_scalability",fig)
-
-
-def fair_lifecycle(folder,fair):
-    """Legacy F05 from Step 7 fair campaign (superseded for equal-service claims)."""
-    fig,axes=plt.subplots(1,2,figsize=(6.67,2.75),layout="constrained")
-    life=fair["lifecycle_clusters"]["ratios_vs_index_topk"]
-    methods=[("demand-driven","On-demand backward",BLUE,"o"),
-             ("forward","Forward search",ORANGE,"s"),
-             ("index-rebuild","Full rebuild",TEAL,"^")]
-    ax=axes[0]
-    xs=np.arange(len(methods))
-    meds=[life[m]["median"] for m,_,_,_ in methods]
-    p90s=[life[m]["p90"] for m,_,_,_ in methods]
-    ax.axhline(1,color=SLATE,lw=.9,ls="--")
-    for i,((method,label,color,marker),med,p90) in enumerate(zip(methods,meds,p90s)):
-        ax.scatter(i,med,color=color,marker=marker,s=40,zorder=4,label=label)
-        ax.vlines(i,min(med,p90),max(med,p90),color=color,lw=1.4)
-    ax.set(xticks=xs,xticklabels=[m[1] for m in methods],ylabel="Paired lifecycle ratio",
-           ylim=(0.8,max(p90s)*1.15),xlabel="")
-    panel(ax,"a","Lifecycle totals (24 scenario clusters)")
-    horizontal_grid(ax)
-    ax.tick_params(axis="x",labelrotation=12)
-    ax=axes[1]
-    service=fair["lifecycle_clusters"]["service_only_ratios_vs_index_topk"]
-    for i,(method,label,color,marker) in enumerate(methods):
-        med=service[method]["median"]
-        shown=min(med,50)
-        ax.scatter(i,shown,color=color,marker=marker,s=40,zorder=4)
-        if med>50:
-            ax.text(i,48,f"~{med:.0f}×",ha="center",va="top",fontsize=7,color=color)
-    ax.axhline(1,color=SLATE,lw=.9,ls="--")
-    ax.set(xticks=xs,xticklabels=[m[1] for m in methods],ylabel="Service-only ratio (capped view)",
-           ylim=(0,55),xlabel="")
-    panel(ax,"b","Query service only (not a lifecycle claim)")
-    horizontal_grid(ax)
-    ax.tick_params(axis="x",labelrotation=12)
-    fig.legend(handles=[Line2D([],[],color=c,marker=m,ls="",label=lab)
-                        for _,lab,c,m in methods],
-               loc="outside lower center",ncol=3)
-    save(folder,"F05_update_performance",fig)
-
-
-def fair_scaling(folder,fair):
-    """Legacy F06 from Step 7 cold-origin scaling."""
-    fig,axes=plt.subplots(1,2,figsize=(6.67,2.70),layout="constrained")
-    cold=fair.get("cold_scaling") or {}
-    ax=axes[0]
-    for key,row in sorted(cold.items()):
-        parts=key.split("_")
-        origins=int(parts[0][1:])
-        budget=int(parts[1][1:])
-        step=int(parts[2][1:])
-        if row.get("build_ms_median") is None:
-            continue
-        color=BLUE if budget==300 else ORANGE
-        marker="o" if step==5 else "s"
-        ax.scatter(origins,row["build_ms_median"]/1000,color=color,marker=marker,s=36,zorder=4)
-    for cap in fair.get("resource_limit_jobs") or []:
-        ax.scatter(cap.get("origins") or 1,30,color=SLATE,marker="x",s=42,zorder=5)
-    ax.set(xscale="log",yscale="log",xlabel="Origins",ylabel="Cold build (s)",
-           xticks=[1,2,4,8,16,32,64],xticklabels=["1","2","4","8","16","32","64"])
-    panel(ax,"a","Cold construction")
-    horizontal_grid(ax)
-    ax=axes[1]
-    for key,row in sorted(cold.items()):
-        parts=key.split("_")
-        origins=int(parts[0][1:])
-        budget=int(parts[1][1:])
-        if budget!=300 or "s5" not in key:
-            continue
-        services=row.get("services") or {}
-        dart=(services.get("index-topk") or {}).get("cold_query_total_ms")
-        demand=(services.get("demand-driven") or {}).get("cold_query_total_ms")
-        if dart is None or demand is None:
-            continue
-        ax.scatter(origins,demand,color=ORANGE,marker="s",s=30,zorder=3)
-        ax.scatter(origins,dart,color=BLUE,marker="o",s=30,zorder=4)
-    ax.set(xscale="log",yscale="log",xlabel="Origins",ylabel="Cold query total (ms)",
-           xticks=[1,2,4,8,16,32,64],xticklabels=["1","2","4","8","16","32","64"])
-    panel(ax,"b","Shared-graph cold queries @ 300 s / 5 s")
-    horizontal_grid(ax)
-    fig.legend(handles=[Line2D([],[],color=BLUE,marker="o",ls="",label="Maintained index"),
-                        Line2D([],[],color=ORANGE,marker="s",ls="",label="On-demand / 600 s build"),
-                        Line2D([],[],color=SLATE,marker="x",ls="",label="Resource limit")],
-               loc="outside lower center",ncol=3)
-    save(folder,"F06_scalability",fig)
-
-
-def render(folder,science,prior,fresh):
+def render(folder, science, prior, fresh):
     style()
-    main,supp=folder/"main",folder/"supplementary"
+    main, supp = folder / "main", folder / "supplementary"
+    package2 = science.get("package2_campaign") or {}
+    rows = _package2_rows() if package2 else []
     schematic(main)
     study_area(main)
-    prediction(main,prior,fresh)
-    access(main,science["thresholds"])
-    package2=science.get("package2_campaign")
-    fair=science.get("fair_campaign")
-    if package2 and package2.get("lifecycle_designs"):
-        package2_lifecycle(main,package2)
-    elif fair and fair.get("lifecycle_clusters"):
-        fair_lifecycle(main,fair)
-    elif science.get("decisive"):
-        decisive(main,science["decisive"])
-    else:
-        speed(main,science["performance"]["ratios"])
-    if package2 and package2.get("compression"):
-        package2_compression(main,package2)
-    elif fair and fair.get("cold_scaling"):
-        fair_scaling(main,fair)
-    else:
-        scaling(main,science["horizons"])
-    grids(supp,science)
-    energy(supp,prior,fresh)
-    feasibility(supp,prior,fresh)
+    if package2.get("compression"):
+        compression(main, package2)
+    if package2.get("long_revision"):
+        repeated_revisions(main, package2, rows)
+    if package2.get("lifecycle_designs"):
+        short_lifecycle(main, package2, rows)
+    if science.get("package3_physical"):
+        physical_validation(main, science)
+    grids(supp, science)
+    charging_access(supp, science["thresholds"])
+    validation_diagnostics(supp, science, prior, fresh)

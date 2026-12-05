@@ -1,64 +1,80 @@
 # DART-EV results
 
-The mathematical index remains exact under the finite prediction model. Causal state discovery and repair are supported by full row and witness checks. Independent SUMO replays establish the following application scope.
+Authoritative scientific reading guide for the frozen method. Manuscript under `paper/` is researcher-owned and not updated here. Reproduce numbers from `results/source/` and `results/source/validated_claims.json`.
 
-The manuscript under `paper/` is **not updated** by this revision campaign and may contain stale unequal-service or pre–fair-campaign numbers; use this RESULTS file and `results/source/validated_claims.json` as the authoritative evidence package.
+## Headline findings
 
-Matched earlier forecast errors fell from 248.5 to 30 s and 815 to 51.6 Wh. On 16 new selected drives, median absolute errors were 26.0 s and 51.0 Wh. Joint counts were 8 true feasible, 0 false feasible, 8 true infeasible and 0 false infeasible. The fresh paths use their actual search resolution.
+1. **Exactness.** Package 2 completed 114/114 jobs with 0 threshold mismatches under corrected equal-service accounting.
+2. **Distinct-site compression.** At nominal S=100 and k=2, median label reduction 0.788 (78.8%) with median effective reachable sites S_x=6. S=3 shows 0% reduction.
+3. **Repeated revisions.** On 100-revision matched workloads with equivalent queries, full-lifecycle maintained-demand / DART-EV median 9.03× (12/12 timing repetitions across 4 workload designs).
+4. **Honest limits.** Short maintained-demand design median 0.955× (6/16) → `EXACT_METHOD_NO_CLEAR_PERFORMANCE_ADVANTAGE`. Prior matched forecast MedAE improved 248.5→30 s and 815→51.6 Wh, but near-reserve stress still yields false-feasible cases. Step 7 1.239×/2.119× remain INVALID as equal-service evidence. Historical 1.5× local goal remains missed.
 
-The new local end-to-end ratio was 1.02× [0.85–94.80] and missed the 1.5× target.
+## Main figures
 
-Historical sealed fair campaign (108 jobs, 105 ok, 3 resource_limit, 0 mismatches): lifecycle medians on-demand 1.239, forward 2.119, rebuild 1.000. **Package 1 amendment:** the 1.239× / 2.119× lifecycle ratios are **INVALID as equal-service evidence** (timing defects A–D; `docs/timing_contract_correction.md`). Historical 1.5× goal remains missed. Unequal-service headlines are not confirmatory.
+### F01_method — What DART-EV computes
 
-**Active confirmatory campaign (Package 2; timing contract package1-corrected-v1):** 114/114 ok, 0 mismatches; 16 short scenario designs × 3 repeats on a shared historical-motion model. Short-panel maintained-demand design median 0.955 (wins 6/16); run median 0.978. Fresh-graph demand 1.672; forward 3.459; rebuild 0.909; all-site 0.839. Compression at S=100 k=2: label reduction 0.788 (median S_x=6; S=3 reduction 0). Amendment long-revision-demand-maintained-v1: sparse update-only rebuild/repair 5.70; 100-revision full lifecycle maintained-demand/repair median 9.03 (wins 12/12). Short-panel verdict EXACT_METHOD_NO_CLEAR_PERFORMANCE_ADVANTAGE. Long localized revisions with repeated queries favor the index; short panels do not. Ratio direction baseline/DART-EV.
+![Illustrative toy DAG: forward travel accumulates energy cost; backward labels store the minimum starting charge for distinct sites A and B under a 2 Wh terminal reserve. After the B-bound arc rises from +4 to +6 Wh, only dirty ancestors are repaired (O: 7,8→7,10 Wh; J: 5,6→5,8 Wh). Top-k keeps the k lowest distinct-site thresholds.](figures/main/F01_method.png)
 
-Step 8 sealed both-rank / near-deadline panel (36/36 valid; paired seeds 290001–290011): rank-1 arrival/margin MedAE 29.5 s / 31.1 Wh (joint 8/0/4/0); rank-2 MedAE 63.0 s / 53.4 Wh (joint 4/4/4/0; false feasible among predicted feasible 0.5). Deadline stress: 8 predicted late, 6 actual late. Reserve-buffer comparator deferred. Manuscript not updated.
+Illustrative toy DAG: forward travel accumulates energy cost; backward labels store the minimum starting charge for distinct sites A and B under a 2 Wh terminal reserve. After the B-bound arc rises from +4 to +6 Wh, only dirty ancestors are repaired (O: 7,8→7,10 Wh; J: 5,6→5,8 Wh). Top-k keeps the k lowest distinct-site thresholds.
 
-Package 3 fresh same-SOC physical panel (56/56 valid; seeds 291001–291015; lock 2026-12-04T21:21:30Z; predictor historical_motion retained): rank-1 same-SOC arrival/margin MedAE 23.0 s / 45.5 Wh (joint 8/0/8/0); rank-2 same-SOC MedAE 63.0 s / 84.3 Wh (joint 0/0/16/0; reserve FP=0). Near-reserve stress rank-2 reserve FP=2/4. Simulator scope only; no field/safety claim. Step 8 deposits unchanged.
-An eight-origin 600-second index fit at 5 s in the development probe. The 600-second selected-route panel yielded 16 first-site and 16 second-site witnesses. Longer horizon caps bound the application.
+**Reading note.** Shows exact distinct-site thresholds and causal repair on a toy DAG. It does not claim these Wh values are Casablanca measurements.
 
-## Figures
+### F02_study_area — Where the study was run
 
-![A hypothetical road update changes the energy cost to site B. The terminal thresholds for sites A and B stay at the 2 Wh reserve. The two ancestor states recompute their distinct-site labels.](figures/main/F01_method.png)
+![Georeferenced Casablanca study map from Casablanca-SUMO v2.2 (OSM-derived, CC BY 4.0). Locator shows the verified city footprint and study bounding box; detail shows analyzed passenger roads, origins O1–O8, approach proxies S1–S3, and U1/U2 speed-restriction corridors with inset. Stations are street-approach proxies, not operational chargers.](figures/main/F02_study_area.png)
 
-A hypothetical road update changes the energy cost to site B. The terminal thresholds for sites A and B stay at the 2 Wh reserve. The two ancestor states recompute their distinct-site labels.
+Georeferenced Casablanca study map from Casablanca-SUMO v2.2 (OSM-derived, CC BY 4.0). Locator shows the verified city footprint and study bounding box; detail shows analyzed passenger roads, origins O1–O8, approach proxies S1–S3, and U1/U2 speed-restriction corridors with inset. Stations are street-approach proxies, not operational chargers.
 
-![Casablanca study footprint in the pinned metric SUMO grid. The dashed boundary contains the legal passenger graph used for expansion. Markers show eight origins and three compatible street-access proxies. Orange marks the two speed-restriction corridors. Geometry source is Casablanca-SUMO v2.2 based on OpenStreetMap.](figures/main/F02_study_area.png)
+**Reading note.** Identifies Casablanca, the analyzed passenger footprint, origins, approach proxies and U1/U2 speed corridors. It does not imply the full city network was simulated.
 
-Casablanca study footprint in the pinned metric SUMO grid. The dashed boundary contains the legal passenger graph used for expansion. Markers show eight origins and three compatible street-access proxies. Orange marks the two speed-restriction corridors. Geometry source is Casablanca-SUMO v2.2 based on OpenStreetMap.
+### F03_compression — Does top-k reduce stored work?
 
-![Empirical error distributions for the earlier and corrected forecasts on the same 144 legal paths across 12 independent draws. The dashed line shows a separate sample of 16 new index-selected drives forecast at their actual search grid. The horizontal scale is linear up to 10 and logarithmic beyond.](figures/main/F03_prediction_accuracy.png)
+![Measured top-k label reduction at k=2 versus nominal site count S (panel a), reaching 78.8% at S=100. Panel b compares median all-site versus top-k stored labels; at S=100 these are 1,139,494 versus 241,993. Effective reachable counts S_x are reported under the figure, not on a dual axis. Label reduction is not total RAM.](figures/main/F03_compression.png)
 
-Empirical error distributions for the earlier and corrected forecasts on the same 144 legal paths across 12 independent draws. The dashed line shows a separate sample of 16 new index-selected drives forecast at their actual search grid. The horizontal scale is linear up to 10 and logarithmic beyond.
+Measured top-k label reduction at k=2 versus nominal site count S (panel a), reaching 78.8% at S=100. Panel b compares median all-site versus top-k stored labels; at S=100 these are 1,139,494 versus 241,993. Effective reachable counts S_x are reported under the figure, not on a dual axis. Label reduction is not total RAM.
 
-![Starting battery needed to reach the first and second distinct sites within 600 s. Compare recurring and restricted arms for the eight assigned origin–draw combinations. Lines join matched grids. Origins whose 2 s expansion exceeded its cap use the documented 5 s fallback.](figures/main/F04_charging_access.png)
+**Reading note.** Reports measured label reduction up to 78.8% at S=100 with explicit label counts. It does not claim total RAM savings.
 
-Starting battery needed to reach the first and second distinct sites within 600 s. Compare recurring and restricted arms for the eight assigned origin–draw combinations. Lines join matched grids. Origins whose 2 s expansion exceeded its cap use the documented 5 s fallback.
+### F04_repeated_revisions — When does the index pay off?
 
-![Package 2 corrected equal-service campaign (ratio = baseline / DART-EV). Left: design-level short-lifecycle medians across 16 scenario designs with maintained demand as the primary short-panel comparator. Right: 100-revision matched panel under amendment long-revision-demand-maintained-v1 — teal triangles are update-only rebuild/repair ratios; blue circles are full lifecycle maintained-demand/repair ratios with equivalent queries after every revision.](figures/main/F05_update_performance.png)
+![Matched 100-revision workloads with equivalent threshold queries after every revision. Panel a: median full lifecycle seconds for DART-EV, compressed rebuild, and maintained demand. Panel b: per-repeat maintained-demand/DART-EV ratios (diamonds = medians). Aggregate maintained-demand lifecycle median 9.03×. Update-only ratios stay in the tables.](figures/main/F04_repeated_revisions.png)
 
-Package 2 corrected equal-service campaign (ratio = baseline / DART-EV). Left: design-level short-lifecycle medians across 16 scenario designs with maintained demand as the primary short-panel comparator. Right: 100-revision matched panel under amendment long-revision-demand-maintained-v1 — teal triangles are update-only rebuild/repair ratios; blue circles are full lifecycle maintained-demand/repair ratios with equivalent queries after every revision.
+Matched 100-revision workloads with equivalent threshold queries after every revision. Panel a: median full lifecycle seconds for DART-EV, compressed rebuild, and maintained demand. Panel b: per-repeat maintained-demand/DART-EV ratios (diamonds = medians). Aggregate maintained-demand lifecycle median 9.03×. Update-only ratios stay in the tables.
 
-![Package 2 compression and origin scaling. Left: label reduction 1−L_topk/L_allsite at k=2 versus nominal site count S, with median effective reachable sites S_x (hypothetical geometry-only sites beyond Casablanca’s three approaches). Right: demand/index cold lifecycle ratios versus origin count at 300 s and 600 s / 5 s. Label reduction is not total-memory savings.](figures/main/F06_scalability.png)
+**Reading note.** Full-lifecycle advantage under 100 localized revisions with repeated queries (aggregate maintained-demand median 9.03×). Update-only costs are not interchangeable with lifecycle totals.
 
-Package 2 compression and origin scaling. Left: label reduction 1−L_topk/L_allsite at k=2 versus nominal site count S, with median effective reachable sites S_x (hypothetical geometry-only sites beyond Casablanca’s three approaches). Right: demand/index cold lifecycle ratios versus origin count at 300 s and 600 s / 5 s. Label reduction is not total-memory savings.
+### F05_short_lifecycle — Is DART-EV always faster?
 
-## Tables
+![Design-level paired lifecycle ratios for all 16 short-panel designs across five comparators. Primary maintained-demand median 0.955× with 6/16 wins. Parity at 1. Three repeats per design are not independent demand draws. Verdict `EXACT_METHOD_NO_CLEAR_PERFORMANCE_ADVANTAGE`.](figures/main/F05_short_lifecycle.png)
+
+Design-level paired lifecycle ratios for all 16 short-panel designs across five comparators. Primary maintained-demand median 0.955× with 6/16 wins. Parity at 1. Three repeats per design are not independent demand draws. Verdict `EXACT_METHOD_NO_CLEAR_PERFORMANCE_ADVANTAGE`.
+
+**Reading note.** Honest short-panel result: maintained-demand design median 0.955× (6/16). Negative primary comparison is intentional evidence.
+
+### F06_physical_validation — How accurate are simulated thresholds?
+
+![Package 3 simulated validation. Panel a: arrival MedAE by scope (rank-1/rank-2 same-SOC 23 s / 63 s) with prior matched improvement inset. Panel b: predicted versus experienced reserve margin; shaded false-feasible quadrant. Rank-2 same-SOC is 16/16 TN (not a positive-recommendation result); near-reserve stress retains FP.](figures/main/F06_physical_validation.png)
+
+Package 3 simulated validation. Panel a: arrival MedAE by scope (rank-1/rank-2 same-SOC 23 s / 63 s) with prior matched improvement inset. Panel b: predicted versus experienced reserve margin; shaded false-feasible quadrant. Rank-2 same-SOC is 16/16 TN (not a positive-recommendation result); near-reserve stress retains FP.
+
+**Reading note.** Package 3 arrival errors and reserve margins, plus prior matched improvement. Rank-2 same-SOC 16/16 TN is not a positive safety result; stress FP=2/4.
+
+## Main tables
 
 - [T01 study and exactness](tables/main/T01_study_and_exactness.md)
-- [T02 prediction and feasibility](tables/main/T02_prediction_and_feasibility.md)
+- [T02 compression](tables/main/T02_compression.md)
 - [T03 computational performance](tables/main/T03_computational_performance.md)
-- [T04 scalability and access](tables/main/T04_scalability_and_access.md)
+- [T04 prediction and feasibility](tables/main/T04_prediction_and_feasibility.md)
 
-## Supplementary evidence
+## Supplementary figures and tables
 
-- [S01 discretization](figures/supplementary/S01_discretization.png)
-- [S02 energy and trace](figures/supplementary/S02_energy_and_trace.png)
-- [S03 reserve decisions](figures/supplementary/S03_reserve_decisions.png)
+- [S01 discretization](figures/supplementary/S01_discretization.png) — Clock padding versus minimum-charge difference on fixed development routes (dots = routes; diamond = median), and eight-origin horizon builds with resource limits marked explicitly rather than as zeros.
+- [S02 charging access](figures/supplementary/S02_charging_access.png) — Signed change in minimum starting charge (restricted − recurring) by origin for rank-1 and rank-2 under the same physical grid. Unchanged thresholds sit on zero; the largest absolute change is annotated by rule.
+- [S03 validation diagnostics](figures/supplementary/S03_validation_diagnostics.png) — Supplementary decision diagnostics: Package 3 reserve TP/FP/TN/FN stacks, and arrival MedAE across prior/corrected/fresh cohorts. External VED Leaf traces are plausibility only, not local validation.
 - [ST01 validation details](tables/supplementary/ST01_validation_details.md)
 - [ST02 discretization and ablation](tables/supplementary/ST02_discretization_and_ablation.md)
 - [ST03 benchmark details](tables/supplementary/ST03_benchmark_details.md)
 
-[Complete captions](figures/CAPTIONS.md) · [Checked numeric sources](source/) · [Audit receipts](verification/)
+[Complete captions](figures/CAPTIONS.md) · [Checked numeric sources](source/) · [Audit receipts](verification/) · [Final inventory](../docs/final_release_inventory.md)
 
-Road geometry is observational. Demand and EV outcomes are simulated. External OD estimates and measured Leaf trips provide aggregate plausibility. Three street proxies establish modeled approach eligibility. Station operations and local on-road battery behavior remain unmeasured.
+Road geometry is observational. Demand and EV outcomes are simulated. Three street proxies establish modeled approach eligibility. Station operations and local on-road battery behavior remain unmeasured.

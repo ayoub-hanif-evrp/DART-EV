@@ -7,6 +7,58 @@
     "sha256": "a1df5c541f371f02e5a7fb0f73eb374957b696bc1a6b725b1cb8df984a9643c6",
     "verified_corrected_artifacts": 68
   },
+  "final_consolidation_package3": {
+    "archives_root_default": "%LOCALAPPDATA%/DART-EV-archives (or $DART_EV_ARCHIVES)",
+    "path_relative_to_archives_root": "final-consolidation-package3",
+    "public_availability": "local-only; not uploaded; no DOI claimed",
+    "sealed_utc": "2026-12-04T23:39:03Z",
+    "zips": {
+      "obsolete-active-tree.zip": {
+        "bytes": 32373,
+        "files": 8,
+        "members": {
+          "ARCHIVE_MANIFEST.json": {
+            "bytes": 1382,
+            "sha256": "c1fa89ef36fa7a042faac20bbdae6a140b003988e2383c024c1ab37729355b85"
+          },
+          "docs/review_action_matrix.md": {
+            "bytes": 8164,
+            "sha256": "67aa160690e4ce365e0439efe484619d8843fa02745981923ff6933104080c32"
+          },
+          "docs/review_revision_progress.md": {
+            "bytes": 45405,
+            "sha256": "851a5e5a03521643381e4eeb1a5030cee583151e271a8e00cc7118d6c88d23fd"
+          },
+          "scripts/benchmark_preflight.py": {
+            "bytes": 6937,
+            "sha256": "fb1eb77beb1877432d315cf472eb48a7c8a4af092ee2dc27707eedb8dc908349"
+          },
+          "scripts/build_validated_claims.py": {
+            "bytes": 6965,
+            "sha256": "134caa83e8c98af4d485d5b7578f8c2894c481b58b05c4ad8c0db863392e59d3"
+          },
+          "scripts/freeze_benchmark_protocol.py": {
+            "bytes": 2094,
+            "sha256": "ab9e99a4ddca16a5d5cdc663adbba1e74ae14ed359f3d7ac151ea040baf47f76"
+          },
+          "scripts/freeze_package2_protocol.py": {
+            "bytes": 2605,
+            "sha256": "b5bfb9b593ed63a0bf771ecf72117fb0bdbcfb49d69f932d6d04854d67989549"
+          },
+          "scripts/menu_repricing_diagnostic.py": {
+            "bytes": 9724,
+            "sha256": "ae9c2abe6304da323df44945f2b5f24b4879349add76332e658f989e6a0158c4"
+          }
+        },
+        "note": "Superseded review docs and one-shot freeze/diagnostic scripts",
+        "path_relative_to_archives_root": "final-consolidation-package3/obsolete-active-tree.zip",
+        "sha256": "b8e91ce4da30274f5ced1bdddaaa1737d23771a56bef020a7f99a71097db014b",
+        "source": "active tree before Package 3 removal",
+        "uncompressed_bytes": 83276,
+        "verified_members": 8
+      }
+    }
+  },
   "local_raw_zip": {
     "bytes": 129654288,
     "sha256": "8b00670205d1f6a37af4366951bffe8e383fd13a6d0f56ff82669f2a134b5b51",
@@ -20,103 +72,81 @@
     "uncompressed_bytes": 130747380
   },
   "path_relative_to_localappdata": "DART-EV-archives/pre-final-release-bd3f78e",
-  "prior_external_raw_verified_files": 2873,
-  "review_revision_step9": {
-    "path_relative_to_archives_root": "review-revision-step9",
+  "presentation_final_cleanup": {
     "archives_root_default": "%LOCALAPPDATA%/DART-EV-archives (or $DART_EV_ARCHIVES)",
+    "path_relative_to_archives_root": "presentation-final-cleanup",
     "public_availability": "local-only; not uploaded; no DOI claimed",
+    "sealed_utc": "2026-12-05T22:50:17Z",
     "zips": {
-      "menu-diagnostic-raw.zip": {
-        "bytes": 14351541,
-        "sha256": "3f1969a1b6afe79af00ee19ea9c68ad1a4b7e1624d4af152954a11400fbb16d4",
-        "files": 128,
-        "uncompressed_bytes": 26210478,
-        "note": "Step 5 SUMO diagnostic raw trees (4 controls + 8 probes)",
-        "source": "tmp/menu-diagnostic",
-        "verified_members": 128,
-        "path_relative_to_archives_root": "review-revision-step9/menu-diagnostic-raw.zip"
-      },
-      "step8-physical-raw.zip": {
-        "bytes": 87668029,
-        "sha256": "93366cfcc1f045c4364d21a086678dc0d2e1c4576603511aaf532b8892fa1bc1",
-        "files": 519,
-        "uncompressed_bytes": 119266392,
-        "note": "Step 8 both-rank/deadline panel raw trees (12 controls + 36 probes)",
-        "source": "tmp/step8-physical",
-        "verified_members": 519,
-        "path_relative_to_archives_root": "review-revision-step9/step8-physical-raw.zip"
-      },
-      "fair-campaign-scratch.zip": {
-        "bytes": 178602,
-        "sha256": "7ede701bb40b984d8c76651c648dd1c612d7fa14cb3e8095d5864b4def41a173",
-        "files": 108,
-        "uncompressed_bytes": 754563,
-        "note": "Step 7 per-job JSON checkpoints (compact deposit already in results/)",
-        "source": "tmp/fair_campaign",
-        "verified_members": 108,
-        "path_relative_to_archives_root": "review-revision-step9/fair-campaign-scratch.zip"
-      },
-      "decisive-fresh-scratch.zip": {
-        "bytes": 150102,
-        "sha256": "369483fc2bc836de299c0f017ffcb9a208fecf50a7c8db4186f68da6520822c2",
-        "files": 120,
-        "uncompressed_bytes": 585812,
-        "note": "Fresh-process worker checkpoints (compact deposit already in results/)",
-        "source": "tmp/decisive_fresh",
-        "verified_members": 120,
-        "path_relative_to_archives_root": "review-revision-step9/decisive-fresh-scratch.zip"
+      "obsolete-active-tree.zip": {
+        "bytes": 6290,
+        "members": {
+          "ARCHIVE_MANIFEST.json": {
+            "bytes": 753,
+            "sha256": "41a678c5524e47c6307b3fd61dc73f15f0bb7165c1aee5409ea8f788ee93948d"
+          },
+          "results/verification/visual_review.json": {
+            "bytes": 2282,
+            "sha256": "650a3e036613566ee8028e66324f984b498587f18d2528826c446f63343c5de0"
+          },
+          "results/verification/visual_review_step10.json": {
+            "bytes": 628,
+            "sha256": "aedbfe814cdf09e932cc460708618ec0d53ffc4daade7e29729edfb2dc9164a3"
+          },
+          "src/dart_ev/incremental/plots.py": {
+            "bytes": 10198,
+            "sha256": "3f7bbe7450925680abfb7c93db938dd839c300d1ff1f48efa46c307fdf99a46b"
+          }
+        },
+        "sha256": "dfd2497d785ef06c5d48b55a8bc661ceb15d95bbd1e3a3f4baac4f97fda13510"
       }
     }
   },
-  "final_consolidation_package3": {
-    "path_relative_to_archives_root": "final-consolidation-package3",
+  "prior_external_raw_verified_files": 2873,
+  "review_revision_step9": {
     "archives_root_default": "%LOCALAPPDATA%/DART-EV-archives (or $DART_EV_ARCHIVES)",
+    "path_relative_to_archives_root": "review-revision-step9",
     "public_availability": "local-only; not uploaded; no DOI claimed",
-    "sealed_utc": "2026-12-04T23:39:03Z",
     "zips": {
-      "obsolete-active-tree.zip": {
-        "bytes": 32373,
-        "sha256": "b8e91ce4da30274f5ced1bdddaaa1737d23771a56bef020a7f99a71097db014b",
-        "files": 8,
-        "uncompressed_bytes": 83276,
-        "note": "Superseded review docs and one-shot freeze/diagnostic scripts",
-        "source": "active tree before Package 3 removal",
-        "verified_members": 8,
-        "path_relative_to_archives_root": "final-consolidation-package3/obsolete-active-tree.zip",
-        "members": {
-          "docs/review_revision_progress.md": {
-            "bytes": 45405,
-            "sha256": "851a5e5a03521643381e4eeb1a5030cee583151e271a8e00cc7118d6c88d23fd"
-          },
-          "docs/review_action_matrix.md": {
-            "bytes": 8164,
-            "sha256": "67aa160690e4ce365e0439efe484619d8843fa02745981923ff6933104080c32"
-          },
-          "scripts/build_validated_claims.py": {
-            "bytes": 6965,
-            "sha256": "134caa83e8c98af4d485d5b7578f8c2894c481b58b05c4ad8c0db863392e59d3"
-          },
-          "scripts/freeze_package2_protocol.py": {
-            "bytes": 2605,
-            "sha256": "b5bfb9b593ed63a0bf771ecf72117fb0bdbcfb49d69f932d6d04854d67989549"
-          },
-          "scripts/freeze_benchmark_protocol.py": {
-            "bytes": 2094,
-            "sha256": "ab9e99a4ddca16a5d5cdc663adbba1e74ae14ed359f3d7ac151ea040baf47f76"
-          },
-          "scripts/benchmark_preflight.py": {
-            "bytes": 6937,
-            "sha256": "fb1eb77beb1877432d315cf472eb48a7c8a4af092ee2dc27707eedb8dc908349"
-          },
-          "scripts/menu_repricing_diagnostic.py": {
-            "bytes": 9724,
-            "sha256": "ae9c2abe6304da323df44945f2b5f24b4879349add76332e658f989e6a0158c4"
-          },
-          "ARCHIVE_MANIFEST.json": {
-            "bytes": 1382,
-            "sha256": "c1fa89ef36fa7a042faac20bbdae6a140b003988e2383c024c1ab37729355b85"
-          }
-        }
+      "decisive-fresh-scratch.zip": {
+        "bytes": 150102,
+        "files": 120,
+        "note": "Fresh-process worker checkpoints (compact deposit already in results/)",
+        "path_relative_to_archives_root": "review-revision-step9/decisive-fresh-scratch.zip",
+        "sha256": "369483fc2bc836de299c0f017ffcb9a208fecf50a7c8db4186f68da6520822c2",
+        "source": "tmp/decisive_fresh",
+        "uncompressed_bytes": 585812,
+        "verified_members": 120
+      },
+      "fair-campaign-scratch.zip": {
+        "bytes": 178602,
+        "files": 108,
+        "note": "Step 7 per-job JSON checkpoints (compact deposit already in results/)",
+        "path_relative_to_archives_root": "review-revision-step9/fair-campaign-scratch.zip",
+        "sha256": "7ede701bb40b984d8c76651c648dd1c612d7fa14cb3e8095d5864b4def41a173",
+        "source": "tmp/fair_campaign",
+        "uncompressed_bytes": 754563,
+        "verified_members": 108
+      },
+      "menu-diagnostic-raw.zip": {
+        "bytes": 14351541,
+        "files": 128,
+        "note": "Step 5 SUMO diagnostic raw trees (4 controls + 8 probes)",
+        "path_relative_to_archives_root": "review-revision-step9/menu-diagnostic-raw.zip",
+        "sha256": "3f1969a1b6afe79af00ee19ea9c68ad1a4b7e1624d4af152954a11400fbb16d4",
+        "source": "tmp/menu-diagnostic",
+        "uncompressed_bytes": 26210478,
+        "verified_members": 128
+      },
+      "step8-physical-raw.zip": {
+        "bytes": 87668029,
+        "files": 519,
+        "note": "Step 8 both-rank/deadline panel raw trees (12 controls + 36 probes)",
+        "path_relative_to_archives_root": "review-revision-step9/step8-physical-raw.zip",
+        "sha256": "93366cfcc1f045c4364d21a086678dc0d2e1c4576603511aaf532b8892fa1bc1",
+        "source": "tmp/step8-physical",
+        "uncompressed_bytes": 119266392,
+        "verified_members": 519
       }
     }
   }

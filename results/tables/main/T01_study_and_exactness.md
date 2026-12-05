@@ -1,4 +1,4 @@
-# Study and exactness
+# Study design and exactness
 
 | Item | Evidence |
 | --- | --- |
@@ -13,5 +13,8 @@
 | Exact repair | 2,200 original mixed batches and 96 new construction/field comparisons |
 | Online full references | 1,331,940 state rows checked against a direct all-site recurrence |
 | New raw simulator audit | 32 independent reads of matched prefixes, route identity and charge |
+| Package 2 exactness | 114/114 jobs ok, 0 threshold mismatches |
+| Short-panel designs | 16 scenario designs × 3 repeats on a shared historical-motion model |
+| Long-panel workloads | 4 workload designs × 3 timing repeats (12/12), not 12 traffic scenarios |
 
-The graph and charging street proxies come from the pinned Casablanca network. Demand and vehicle experience come from simulation.
+Road geometry and street-approach proxies are observational. Demand and vehicle experience are simulated. Ratio direction throughout is baseline / DART-EV.

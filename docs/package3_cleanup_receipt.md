@@ -70,3 +70,7 @@ Untracked scratch cleanup: **683,209** bytes.
 ## Final closure note (research-final-v1)
 
 No additional obsolete active-tree removals were required after Package 3. Closure added only the matched long-revision maintained-demand amendment evidence, refreshed figures/tables/docs, and the final release inventory. Historical compact deposits and negative findings remain in the active evidence tree for reproducibility.
+
+## Presentation cleanup note
+
+Superseded visual-review receipts were archived under `%LOCALAPPDATA%/DART-EV-archives/presentation-final-cleanup/` before removal. `src/dart_ev/incremental/plots.py` remains because it is pinned by `configs/release.lock.json`. Figure/table filenames were remapped in the release manifest; method and experimental outcomes were unchanged.
