@@ -188,14 +188,36 @@ def main_tables(s,root):
                 f"{drow.get('wins_gt1')}/{drow.get('n')}" if drow else "—",
             ))
         body += "\n"+table(
-            "Package 2 equal-service lifecycle ratios (baseline / DART-EV)",
+            "Package 2 short equal-service lifecycle ratios (baseline / DART-EV)",
             ["Comparator","Run median","Run p90","Run wins","Design median","Design wins"],
             life_rows,
-            "Primary comparator is demand-driven search on a maintained graph. "
+            "Short-panel primary comparator is demand-driven search on a maintained graph. "
             "Design-level = median of 3 repeats within each of 16 scenario designs, then across designs. "
-            "Repeats are process repeats, not independent traffic draws. "
-            f"Verdict `{package2.get('verdict')}`. "
-            "Compression and long-revision endpoints remain separately valuable.")
+            f"Short-panel verdict `{package2.get('verdict')}`.")
+        long=package2.get("long_revision") or {}
+        if long:
+            order=["sparse_local_U1","larger_exposed_U2","reopen_and_noop","mixed_local_broad"]
+            labels={"sparse_local_U1":"Sparse local","larger_exposed_U2":"Larger exposed",
+                    "reopen_and_noop":"Reopen / no-op","mixed_local_broad":"Mixed broad"}
+            long_rows=[]
+            for key in order:
+                row=long.get(key) or {}
+                life=(row.get("lifecycle_ratio_vs_index_topk_median") or {})
+                long_rows.append((
+                    labels[key],
+                    n(row.get("ratio_rebuild_over_repair_median"),2),
+                    n(row.get("ratio_demand_maintained_over_repair_update_only_median"),2),
+                    n(life.get("demand-maintained"),2),
+                    n(life.get("index-rebuild"),2),
+                    row.get("threshold_mismatch_spots"),
+                ))
+            body += "\n"+table(
+                "Package 2 100-revision matched panel (amendment long-revision-demand-maintained-v1)",
+                ["Workload","Rebuild/repair update-only","Demand-maintained/repair update-only",
+                 "Demand-maintained/repair full lifecycle","Rebuild/repair full lifecycle","Mismatches"],
+                long_rows,
+                "Each revision pays an equivalent threshold query batch. Update-only and full lifecycle "
+                "are distinct endpoints. Demand-maintained never constructs Index.")
         body += package2_note
     elif package2_note:
         body += package2_note
@@ -268,21 +290,22 @@ def package2_campaign_note(s):
     d=life["demand-driven"]; r=life["index-rebuild"]; f=life["forward"]; a=life["index-allsite"]
     c=package2["compression"]["by_S_k2"]
     long=package2["long_revision"]["sparse_local_U1"]
+    long_life=(package2.get("long_revision_lifecycle_ratios_vs_index_topk") or {}).get("demand-maintained") or {}
     return (f" **Active confirmatory campaign (Package 2; timing contract package1-corrected-v1):** "
             f"{package2['jobs_ok']}/{package2['jobs_total']} ok, {package2['mismatch_total']} mismatches; "
-            f"16 scenario designs × 3 repeats on a shared historical-motion model. "
-            f"Primary equal-service comparator is demand-driven on a maintained graph: "
-            f"design-level median {dmd.get('median', float('nan')):.3f} "
-            f"(wins {dmd.get('wins_gt1')}/{dmd.get('n')}); "
-            f"run-level median {dm.get('median', float('nan')):.3f} "
-            f"(wins {dm.get('wins_gt1')}/{dm.get('n')}). "
-            f"Secondary fresh-graph demand median {d['median']:.3f} (wins {d['wins_gt1']}/{d['n']}); "
-            f"forward {f['median']:.3f}; rebuild {r['median']:.3f}; all-site {a['median']:.3f}. "
-            f"Compression at S=100 k=2: label reduction "
-            f"{c['100']['label_reduction_median']:.3f} with median S_x={c['100']['S_x_median_of_medians']:.0f} "
-            f"(S=3 real approaches: reduction 0). Sparse 100-revision rebuild/repair ≈ "
-            f"{long['ratio_rebuild_over_repair_median']:.2f}. Verdict {package2['verdict']}. "
-            "Design-level numbers are the main computational claim; repeats are not independent traffic draws. "
+            f"16 short scenario designs × 3 repeats on a shared historical-motion model. "
+            f"Short-panel maintained-demand design median {dmd.get('median', float('nan')):.3f} "
+            f"(wins {dmd.get('wins_gt1')}/{dmd.get('n')}); run median {dm.get('median', float('nan')):.3f}. "
+            f"Fresh-graph demand {d['median']:.3f}; forward {f['median']:.3f}; rebuild {r['median']:.3f}; "
+            f"all-site {a['median']:.3f}. Compression at S=100 k=2: label reduction "
+            f"{c['100']['label_reduction_median']:.3f} (median S_x={c['100']['S_x_median_of_medians']:.0f}; "
+            f"S=3 reduction 0). Amendment long-revision-demand-maintained-v1: sparse update-only "
+            f"rebuild/repair {long['ratio_rebuild_over_repair_median']:.2f}; "
+            f"100-revision full lifecycle maintained-demand/repair median "
+            f"{long_life.get('median', float('nan')):.2f} "
+            f"(wins {long_life.get('wins_gt1')}/{long_life.get('n')}). "
+            f"Short-panel verdict {package2['verdict']}. "
+            "Long localized revisions with repeated queries favor the index; short panels do not. "
             "Ratio direction baseline/DART-EV.")
 
 
@@ -438,7 +461,7 @@ def captions(s):
         ("main/F03_prediction_accuracy",f"Empirical error distributions for the earlier and corrected forecasts on the same 144 legal paths across 12 independent draws. The dashed line shows a separate sample of {k['valid']} new index-selected drives forecast at their actual search grid. The horizontal scale is linear up to 10 and logarithmic beyond."),
         ("main/F04_charging_access","Starting battery needed to reach the first and second distinct sites within 600 s. Compare recurring and restricted arms for the eight assigned origin–draw combinations. Lines join matched grids. Origins whose 2 s expansion exceeded its cap use the documented 5 s fallback."),
         ("main/F05_update_performance",
-         "Package 2 corrected equal-service campaign (ratio = baseline / DART-EV). Left: design-level paired lifecycle medians across 16 scenario designs, with maintained demand as the primary comparator (median marker and p90 whisker; dashed parity at 1). Right: 100-revision update-only rebuild/repair ratios on four workloads. Fresh-graph demand remains a secondary comparator; Step 7 fair-campaign speed claims remain invalid as equal-service evidence."),
+         "Package 2 corrected equal-service campaign (ratio = baseline / DART-EV). Left: design-level short-lifecycle medians across 16 scenario designs with maintained demand as the primary short-panel comparator. Right: 100-revision matched panel under amendment long-revision-demand-maintained-v1 — teal triangles are update-only rebuild/repair ratios; blue circles are full lifecycle maintained-demand/repair ratios with equivalent queries after every revision."),
         ("main/F06_scalability",
          "Package 2 compression and origin scaling. Left: label reduction 1−L_topk/L_allsite at k=2 versus nominal site count S, with median effective reachable sites S_x (hypothetical geometry-only sites beyond Casablanca’s three approaches). Right: demand/index cold lifecycle ratios versus origin count at 300 s and 600 s / 5 s. Label reduction is not total-memory savings."),
         ("supplementary/S01_discretization","Clock padding and minimum-charge difference for 12 fixed development routes. Each dot is a route and each diamond is a median. The comparison propagates the forecast along the same path on a continuous clock."),

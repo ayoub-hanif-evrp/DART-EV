@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "package2_measurement_amendment",
+  "id": "long-revision-demand-maintained-v1",
+  "sealed_utc": "2026-12-05T00:30:00Z",
+  "parent_protocol": "configs/package2_corrected_campaign.yaml",
+  "parent_lock": "configs/package2_corrected_campaign.lock.json",
+  "scope": {
+    "jobs": "long_revision only (4 workloads x 3 repeats)",
+    "methods_added": ["demand-maintained"],
+    "methods_retained": ["index-topk repair", "index-rebuild"],
+    "query_policy": "threshold-only batch after cold start and after every revision",
+    "unchanged": "topology, origins, clock grid, horizon, k, revision sequences, fields"
+  },
+  "rationale": "Close the missing matched graph-maintaining demand baseline on the existing 100-revision panel with equivalent queries and full lifecycle costs. No new networks or parameter scans.",
+  "accept_negative_results": true
+}

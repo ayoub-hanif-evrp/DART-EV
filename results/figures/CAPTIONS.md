@@ -18,7 +18,7 @@ Starting battery needed to reach the first and second distinct sites within 600 
 
 ## F05 update performance
 
-Package 2 corrected equal-service campaign (ratio = baseline / DART-EV). Left: design-level paired lifecycle medians across 16 scenario designs, with maintained demand as the primary comparator (median marker and p90 whisker; dashed parity at 1). Right: 100-revision update-only rebuild/repair ratios on four workloads. Fresh-graph demand remains a secondary comparator; Step 7 fair-campaign speed claims remain invalid as equal-service evidence.
+Package 2 corrected equal-service campaign (ratio = baseline / DART-EV). Left: design-level short-lifecycle medians across 16 scenario designs with maintained demand as the primary short-panel comparator. Right: 100-revision matched panel under amendment long-revision-demand-maintained-v1 — teal triangles are update-only rebuild/repair ratios; blue circles are full lifecycle maintained-demand/repair ratios with equivalent queries after every revision.
 
 ## F06 scalability
 

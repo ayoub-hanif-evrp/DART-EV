@@ -366,18 +366,27 @@ def package2_lifecycle(folder,package2):
            ("reopen_and_noop","Reopen / no-op"),
            ("mixed_local_broad","Mixed broad")]
     xs2=np.arange(len(order))
-    vals=[long[k]["ratio_rebuild_over_repair_median"] for k,_ in order]
+    rebuild_u=[long[k]["ratio_rebuild_over_repair_median"] for k,_ in order]
+    demand_life=[(long[k].get("lifecycle_ratio_vs_index_topk_median") or {}).get("demand-maintained")
+                 for k,_ in order]
     ax.axhline(1,color=SLATE,lw=.9,ls="--")
-    for i,((key,label),val) in enumerate(zip(order,vals)):
-        ax.scatter(i,val,color=BLUE if val>=2 else ORANGE,marker="o",s=42,zorder=4)
-    ax.set(xticks=xs2,xticklabels=[lab for _,lab in order],ylabel="Rebuild / repair (update-only)",
-           ylim=(0.8,max(vals)*1.15),xlabel="")
-    panel(ax,"b","100-revision update cost")
+    for i,(ru,dl) in enumerate(zip(rebuild_u,demand_life)):
+        ax.scatter(i-0.12,ru,color=TEAL,marker="^",s=40,zorder=4)
+        if dl is not None:
+            ax.scatter(i+0.12,dl,color=BLUE,marker="o",s=42,zorder=4)
+    ymax=max([v for v in rebuild_u+demand_life if v is not None])*1.12
+    ax.set(xticks=xs2,xticklabels=[lab for _,lab in order],
+           ylabel="Paired ratio vs repair",
+           ylim=(0.7,ymax),xlabel="")
+    panel(ax,"b","100-revision matched costs")
     horizontal_grid(ax)
     ax.tick_params(axis="x",labelrotation=18)
     fig.legend(handles=[Line2D([],[],color=c,marker=m,ls="",label=lab)
-                        for _,lab,c,m in methods],
-               loc="outside lower center",ncol=4)
+                        for _,lab,c,m in methods]+[
+                        Line2D([],[],color=TEAL,marker="^",ls="",label="Rebuild / repair (update-only)"),
+                        Line2D([],[],color=BLUE,marker="o",ls="",
+                               label="Maintained demand / repair (full lifecycle)")],
+               loc="outside lower center",ncol=3)
     save(folder,"F05_update_performance",fig)
 
 

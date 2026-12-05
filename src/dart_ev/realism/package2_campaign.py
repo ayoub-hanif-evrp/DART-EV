@@ -19,6 +19,7 @@ from time import perf_counter_ns
 import yaml
 
 from dart_ev.incremental.benchmark import _memory
+from dart_ev.incremental.forward_search import DemandDrivenBackward
 from dart_ev.incremental.index import Index
 from dart_ev.incremental.schema import read
 from dart_ev.realism.benchmark_boundaries import paired_ratio
@@ -26,10 +27,10 @@ from dart_ev.realism.benchmark_design import (
     digest_origins, origin_request_sets, place_hypothetical_sites)
 from dart_ev.realism.expansion import IndexLimit
 from dart_ev.realism.fair_campaign import (
-    _revision_sequence, _run_demand_maintained_lifecycle, _run_index_lifecycle, _run_ondemand_lifecycle,
-    make_field, topology_with_origins)
+    _query_maintained, _revision_sequence, _run_demand_maintained_lifecycle,
+    _run_index_lifecycle, _run_ondemand_lifecycle, make_field, topology_with_origins)
 from dart_ev.realism.models import Field
-from dart_ev.realism.online import OnlineFootprint, OnlineIndex, build_graph_only
+from dart_ev.realism.online import OnlineFootprint, OnlineGraphMaintainer, OnlineIndex, build_graph_only
 from dart_ev.realism.release_study import inputs, prepared
 from dart_ev.realism.service_adapters import ExactAdapter, equivalent_thresholds
 
@@ -242,7 +243,6 @@ def lifecycle_design_job(ctx, design_id, origins, budget, step, k, repeat):
         all_total = all_cold
         all_service = 0.0
         all_rows = []
-        from dart_ev.realism.fair_campaign import _query_maintained
         q_out, q_ms, _ = _query_maintained(all_active.index, all_active.sources, "index-allsite", k)
         all_total += q_ms
         all_service += q_ms
@@ -342,6 +342,12 @@ def lifecycle_design_job(ctx, design_id, origins, budget, step, k, repeat):
 
 
 def long_revision_job(ctx, workload_id, pattern, origins, budget, step, k, revisions, repeat):
+    """100-revision matched comparison: repair, rebuild, demand-maintained.
+
+    Amendment long-revision-demand-maintained-v1: each revision pays its own
+    graph/index update and an equivalent threshold-only query batch. Update-only
+    and full update+query lifecycle totals are reported separately.
+    """
     S = ctx["protocol"]["long_revision_panel"]["S"]
     base_topo, placement = _site_topology(
         ctx, S, ctx["protocol"]["hypothetical_sites"]["placement_seeds"][0])
@@ -392,16 +398,44 @@ def long_revision_job(ctx, workload_id, pattern, origins, budget, step, k, revis
         raise ValueError(pattern)
 
     try:
+        started = perf_counter_ns()
         repair_idx = OnlineIndex(footprint, field0, origins, budget, step, limits, k=k)
+        repair_cold = _ms(started)
+        started = perf_counter_ns()
         rebuild_idx = OnlineIndex(footprint, field0, origins, budget, step, limits, k=k)
+        rebuild_cold = _ms(started)
+        started = perf_counter_ns()
+        demand_graph = OnlineGraphMaintainer(
+            footprint, field0, origins, budget, step, limits, traffic="historical")
+        demand_cold = _ms(started)
     except IndexLimit as error:
         return {"status": "resource_limit", "job": "long_revision",
                 "workload_id": workload_id, "states": error.states, "arcs": error.arcs}
-    repair_ms = rebuild_ms = 0.0
+
+    demand_solver = DemandDrivenBackward(demand_graph.graph, k)
+    repair_update = rebuild_update = demand_update = 0.0
+    repair_query = rebuild_query = demand_query = 0.0
     states = []
     nonempty = 0
-    mismatches = 0
+    mismatches = []
     per_rev = []
+
+    # Initial equivalent query batch (cold service).
+    out_r, q_r, _ = _query_maintained(repair_idx.index, repair_idx.sources, "index-topk", k)
+    out_b, q_b, _ = _query_maintained(rebuild_idx.index, rebuild_idx.sources, "index-rebuild", k)
+    started = perf_counter_ns()
+    out_d = {
+        origin: [lab.need_wh for lab in demand_solver.labels(source)]
+        for origin, source in demand_graph.sources.items()
+    }
+    q_d = _ms(started)
+    repair_query += q_r
+    rebuild_query += q_b
+    demand_query += q_d
+    for origin in out_r:
+        if not (out_r[origin] == out_b[origin] == out_d[origin]):
+            mismatches.append({"phase": "cold", "origin": origin})
+
     for i in range(revisions):
         field = field_for(i)
         started = perf_counter_ns()
@@ -410,40 +444,92 @@ def long_revision_job(ctx, workload_id, pattern, origins, budget, step, k, revis
         started = perf_counter_ns()
         st_b = rebuild_idx.update(field, traffic="historical", rebuild=True)
         b_ms = _ms(started)
-        repair_ms += r_ms
-        rebuild_ms += b_ms
+        started = perf_counter_ns()
+        st_d = demand_graph.update(field, traffic="historical")
+        d_ms = _ms(started)
+        repair_update += r_ms
+        rebuild_update += b_ms
+        demand_update += d_ms
         if (st_r.get("changed_arcs") or 0) > 0:
             nonempty += 1
         states.append(len(repair_idx.index.graph.states))
-        if i % 10 == 9:
-            source = next(iter(repair_idx.sources.values()))
-            a = [r.need_wh for r in repair_idx.index.labels(source)]
-            b = [r.need_wh for r in rebuild_idx.index.labels(source)]
-            if a != b:
-                mismatches += 1
-        per_rev.append({"i": i, "repair_ms": r_ms, "rebuild_ms": b_ms,
-                        "changed_arcs": st_r.get("changed_arcs"),
-                        "states": states[-1]})
-    # Full lifecycle with one query batch after all updates (update-only vs whole).
-    from dart_ev.realism.fair_campaign import _query_maintained
-    _, q_repair, _ = _query_maintained(repair_idx.index, repair_idx.sources, "index-topk", k)
-    _, q_rebuild, _ = _query_maintained(rebuild_idx.index, rebuild_idx.sources, "index-rebuild", k)
+
+        out_r, q_r, _ = _query_maintained(repair_idx.index, repair_idx.sources, "index-topk", k)
+        out_b, q_b, _ = _query_maintained(rebuild_idx.index, rebuild_idx.sources, "index-rebuild", k)
+        started = perf_counter_ns()
+        out_d = {
+            origin: [lab.need_wh for lab in demand_solver.labels(source)]
+            for origin, source in demand_graph.sources.items()
+        }
+        q_d = _ms(started)
+        repair_query += q_r
+        rebuild_query += q_b
+        demand_query += q_d
+        for origin in out_r:
+            if not (out_r[origin] == out_b[origin] == out_d[origin]):
+                mismatches.append({"phase": i, "origin": origin})
+        if i % 10 == 0 or i + 1 == revisions:
+            per_rev.append({
+                "i": i,
+                "repair_update_ms": r_ms, "rebuild_update_ms": b_ms, "demand_update_ms": d_ms,
+                "repair_query_ms": q_r, "rebuild_query_ms": q_b, "demand_query_ms": q_d,
+                "changed_arcs": st_r.get("changed_arcs"),
+                "demand_changed_arcs": st_d.get("changed_arcs"),
+                "states": states[-1],
+            })
+
+    repair_life = repair_cold + repair_update + repair_query
+    rebuild_life = rebuild_cold + rebuild_update + rebuild_query
+    demand_life = demand_cold + demand_update + demand_query
     return {
         "status": "ok", "job": "long_revision", "workload_id": workload_id,
         "pattern": pattern, "repeat": repeat, "revisions": revisions,
         "origins": len(origins), "budget_s": budget, "step_s": step, "k": k, "S": S,
         "placement": placement,
-        "repair_total_update_ms": round(repair_ms, 3),
-        "rebuild_total_update_ms": round(rebuild_ms, 3),
-        "ratio_rebuild_over_repair_update_only": round(paired_ratio(rebuild_ms, repair_ms), 4),
-        "repair_lifecycle_with_final_query_ms": round(repair_ms + q_repair, 3),
-        "rebuild_lifecycle_with_final_query_ms": round(rebuild_ms + q_rebuild, 3),
+        "amendment": "long-revision-demand-maintained-v1",
+        "query_policy": "threshold_batch_after_cold_and_every_revision",
+        "memo_policy": "shared_batch_conservative_revision_invalidation",
+        # Historical update-only endpoints retained.
+        "repair_total_update_ms": round(repair_update, 3),
+        "rebuild_total_update_ms": round(rebuild_update, 3),
+        "demand_maintained_total_update_ms": round(demand_update, 3),
+        "ratio_rebuild_over_repair_update_only": round(
+            paired_ratio(rebuild_update, repair_update), 4),
+        "ratio_demand_maintained_over_repair_update_only": round(
+            paired_ratio(demand_update, repair_update), 4),
+        # Full lifecycle with equivalent queries.
+        "cold_ms": {
+            "index-topk": repair_cold, "index-rebuild": rebuild_cold,
+            "demand-maintained": demand_cold,
+        },
+        "query_total_ms": {
+            "index-topk": round(repair_query, 3),
+            "index-rebuild": round(rebuild_query, 3),
+            "demand-maintained": round(demand_query, 3),
+        },
+        "lifecycle_total_ms": {
+            "index-topk": round(repair_life, 3),
+            "index-rebuild": round(rebuild_life, 3),
+            "demand-maintained": round(demand_life, 3),
+        },
+        "ratios_vs_index_topk_lifecycle": {
+            "index-rebuild": round(paired_ratio(rebuild_life, repair_life), 4),
+            "demand-maintained": round(paired_ratio(demand_life, repair_life), 4),
+        },
+        "repair_lifecycle_with_final_query_ms": round(repair_life, 3),
+        "rebuild_lifecycle_with_final_query_ms": round(rebuild_life, 3),
+        "demand_maintained_lifecycle_ms": round(demand_life, 3),
         "nonempty_edits": nonempty,
         "states_first": states[0], "states_last": states[-1], "states_max": max(states),
-        "threshold_mismatch_spots": mismatches,
-        "per_revision_sample": per_rev[::10],
+        "threshold_mismatch_spots": len(mismatches),
+        "mismatches": mismatches[:20],
+        "per_revision_sample": per_rev,
         "peak_rss_mib": _peak_mib(),
         "boundary": "end_to_end_lifecycle",
+        "accounting_note": (
+            "Independent cold starts. Each revision pays actual update cost plus one "
+            "threshold-only query batch for every method. Demand-maintained never builds Index."
+        ),
     }
 
 
@@ -463,7 +549,6 @@ def origin_scaling_job(ctx, origins, budget, step, k, repeat):
                 "origins": len(origins), "budget_s": budget, "step_s": step,
                 "states": error.states, "arcs": error.arcs, "elapsed_ms": _ms(started)}
     cold_ms = _ms(started)
-    from dart_ev.realism.fair_campaign import _query_maintained
     _, q_ms, _ = _query_maintained(repair.index, repair.sources, "index-topk", k)
     started = perf_counter_ns()
     built = build_graph_only(footprint, field, origins, budget, step, limits)
@@ -595,6 +680,11 @@ def run_all():
                     or payload.get("memo_policy")
                     != "shared_batch_conservative_revision_invalidation"
                 )
+            elif kind == "long_revision":
+                stale_resume = (
+                    payload.get("amendment") != "long-revision-demand-maintained-v1"
+                    or "demand-maintained" not in (payload.get("lifecycle_total_ms") or {})
+                )
             if stale_resume:
                 payload = run_one(kind, params, ctx)
                 payload["job_index"] = i
@@ -722,17 +812,44 @@ def analyze(assembled=None):
 
     long_rows = [r for r in by.get("long_revision", []) if r["status"] == "ok"]
     long_summary = {}
+    long_life_ratios = defaultdict(list)
     for wid in sorted({r["workload_id"] for r in long_rows}):
         subset = [r for r in long_rows if r["workload_id"] == wid]
         long_summary[wid] = {
             "n": len(subset),
             "repair_update_ms_median": _median([r["repair_total_update_ms"] for r in subset]),
             "rebuild_update_ms_median": _median([r["rebuild_total_update_ms"] for r in subset]),
+            "demand_maintained_update_ms_median": _median([
+                r.get("demand_maintained_total_update_ms") for r in subset
+                if r.get("demand_maintained_total_update_ms") is not None]),
             "ratio_rebuild_over_repair_median": _median(
                 [r["ratio_rebuild_over_repair_update_only"] for r in subset]),
+            "ratio_demand_maintained_over_repair_update_only_median": _median([
+                r.get("ratio_demand_maintained_over_repair_update_only") for r in subset
+                if r.get("ratio_demand_maintained_over_repair_update_only") is not None]),
+            "lifecycle_ms_median": {
+                "index-topk": _median([
+                    (r.get("lifecycle_total_ms") or {}).get("index-topk") for r in subset]),
+                "index-rebuild": _median([
+                    (r.get("lifecycle_total_ms") or {}).get("index-rebuild") for r in subset]),
+                "demand-maintained": _median([
+                    (r.get("lifecycle_total_ms") or {}).get("demand-maintained") for r in subset]),
+            },
+            "lifecycle_ratio_vs_index_topk_median": {
+                "index-rebuild": _median([
+                    (r.get("ratios_vs_index_topk_lifecycle") or {}).get("index-rebuild")
+                    for r in subset]),
+                "demand-maintained": _median([
+                    (r.get("ratios_vs_index_topk_lifecycle") or {}).get("demand-maintained")
+                    for r in subset]),
+            },
             "nonempty_edits_median": _median([r["nonempty_edits"] for r in subset]),
             "threshold_mismatch_spots": sum(r["threshold_mismatch_spots"] for r in subset),
+            "amendment": subset[0].get("amendment"),
         }
+        for r in subset:
+            for method, ratio in (r.get("ratios_vs_index_topk_lifecycle") or {}).items():
+                long_life_ratios[method].append(ratio)
 
     scale_rows = [r for r in by.get("origin_scaling", []) if r["status"] == "ok"]
     scaling = {}
@@ -812,6 +929,16 @@ def analyze(assembled=None):
             "break_even_counts": break_even,
         },
         "long_revision": long_summary,
+        "long_revision_lifecycle_ratios_vs_index_topk": {
+            m: {
+                "median": _median(v),
+                "p90": None if not v else sorted(v)[min(len(v) - 1, int(0.9 * len(v)))],
+                "n": len(v),
+                "wins_gt1": sum(1 for x in v if x > 1),
+                "losses": sum(1 for x in v if x < 1),
+            }
+            for m, v in long_life_ratios.items()
+        },
         "origin_scaling": scaling,
         "historical_1_5x_goal": "missed (1.02 [0.85, 94.80]); retained separately",
         "superseded_step7_equal_service_ratios": "INVALID_AS_EQUAL_SERVICE_EVIDENCE",
@@ -822,10 +949,18 @@ def analyze(assembled=None):
     RECEIPT.write_bytes((json.dumps(receipt, indent=1) + "\n").encode("utf-8"))
     (OUT_DIR / "summary.json").write_bytes((json.dumps(receipt, indent=1) + "\n").encode("utf-8"))
     conclusion_md = OUT_DIR / "scientific_conclusion.md"
+    long_dm = (receipt.get("long_revision_lifecycle_ratios_vs_index_topk") or {}).get(
+        "demand-maintained") or {}
     conclusion_md.write_text(
         f"# Package 2 scientific conclusion\n\n"
-        f"**Verdict:** `{verdict}`\n\n"
+        f"**Short-panel verdict:** `{verdict}`\n\n"
         f"{conclusion}\n\n"
+        f"**Long-revision amendment** `long-revision-demand-maintained-v1`: "
+        f"full lifecycle maintained-demand/repair median "
+        f"{long_dm.get('median')} "
+        f"(wins {long_dm.get('wins_gt1')}/{long_dm.get('n')}) with equivalent queries "
+        f"after every revision. Update-only rebuild/repair remains separately valuable "
+        f"on localized workloads.\n\n"
         f"Timing contract: package1-corrected-v1. "
         f"Step 7 1.239×/2.119× remain invalid as equal-service evidence. "
         f"Historical 1.5× goal miss retained. "

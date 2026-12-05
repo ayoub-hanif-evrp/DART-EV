@@ -66,3 +66,7 @@ Untracked scratch cleanup: **683,209** bytes.
 - `pytest -q`
 - Python 3.11 compact reproduce
 - Authorized push + public CI 4/4 for the pushed SHA
+
+## Final closure note (research-final-v1)
+
+No additional obsolete active-tree removals were required after Package 3. Closure added only the matched long-revision maintained-demand amendment evidence, refreshed figures/tables/docs, and the final release inventory. Historical compact deposits and negative findings remain in the active evidence tree for reproducibility.

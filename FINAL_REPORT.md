@@ -1,41 +1,40 @@
 # DART-EV final report
 
-This file is the concise release pointer. The authoritative scientific package is:
+Authoritative evidence package:
 
 - `results/RESULTS.md`
 - `results/source/validated_claims.json`
 - `results/verification/release_manifest.json`
-- `scripts/verify_final_release.py` output
+- `scripts/verify_final_release.py`
 
-## Verdict and scope
+## Method
 
-- **Primary verdict:** `EXACT_METHOD_NO_CLEAR_PERFORMANCE_ADVANTAGE`
-- **Primary comparator:** demand-driven search on a **maintained** graph (`demand-maintained`)
-- **Physical-model status:** validation completed on simulator panels; **not** an on-road safety claim
-- **Method status:** unchanged finite exact method (deterministic signed-energy model + exact top-k distinct-site index + causal incremental maintenance)
-- **Manuscript:** researcher-owned, intentionally untouched
+Unchanged finite exact method: deterministic signed-energy time-expanded graph, exact top-k distinct-site threshold index, and causal incremental maintenance under fixed-request forecast revisions.
 
-## Key active evidence
+## Definitive findings
 
-- Package 2 corrected equal-service campaign: 114/114 jobs ok, 0 threshold mismatches
-- Lifecycle vs maintained demand (baseline / DART-EV):
-  - run-level median **0.978** (23 wins / 25 losses, n=48)
-  - design-level median **0.955** (6/16 designs, n=16)
-- Fresh-graph demand remains slower (run median **1.672**, secondary comparator only)
-- Compression at nominal S=100, k=2: label reduction **0.788** with median effective reachable S_x=6 (S=3 real approaches: 0)
-- Long sparse local update-only rebuild/repair median **5.06×**
-- Package 3 fresh same-SOC panel: 56/56 valid; rank-2 same-SOC MedAE 63.0 s; reserve FP=0 in same-SOC rank-2 cohort; near-reserve stress still shows rank-2 FP (2/4)
+1. **Exactness.** Package 2 campaign 114/114 completed jobs with **0** threshold mismatches under corrected equal-service accounting, including the maintained-demand baseline.
+2. **Compression.** At nominal S=100 and k=2, median label reduction **0.788** (78.8%) with median effective reachable sites S_x=6. S=3 real approaches show **0** reduction. Label reduction is not total RAM.
+3. **Short lifecycle vs maintained demand.** Design-level median ratio **0.955** (6/16 wins); run-level **0.978** (23/48). Short-panel verdict: `EXACT_METHOD_NO_CLEAR_PERFORMANCE_ADVANTAGE`.
+4. **Long localized revisions.** Under amendment `long-revision-demand-maintained-v1` (equivalent queries after every revision):
+   - sparse update-only rebuild/repair median **5.70×**
+   - full lifecycle maintained-demand/repair median **9.03×** (12/12 wins)
+   - graph-only demand updates can be cheaper than index repair; repeated queries make the index advantageous
+5. **Physical prediction limits.** Package 3 same-SOC rank-2: MedAE 63 s, reserve FP=0 (16/16 TN — no positive second-site feasibility evidence). Near-reserve stress still shows FP. Simulator scope only; not on-road validation.
+6. **Historical invalidations retained.** Step 7 1.239×/2.119× remain `INVALID_AS_EQUAL_SERVICE_EVIDENCE`. Missed 1.5× local end-to-end goal retained (1.02 [0.85, 94.80]).
 
-## Historical and limitations
+## Manuscript
 
-- Historical Step 7 equal-service ratios 1.239x / 2.119x are preserved but marked **INVALID_AS_EQUAL_SERVICE_EVIDENCE**
-- Historical 1.5x local end-to-end target remains missed (1.02 [0.85, 94.80])
-- Results are scenario-panel based on one Casablanca network with simulated demand/battery trajectories and three street-approach proxies
-- Resource-cap failures at longer horizons remain explicit failures to complete, not accessibility evidence
+Researcher-owned under `paper/`. Not modified by this release.
 
-## Reproducibility
+## Reproduction
 
-- Compact reproduction/verification commands: see `docs/reproducibility.md`
-- Local archives and restoration index: see `docs/archives.md` and `results/verification/archives.json`
-- Local Python 3.11 and 3.12 compact reproduce both pass after float-sum stabilization of `setup_ms`
-- Public CI status depends on authorized push of the current SHA
+```sh
+python -m pip install -c requirements.lock.txt -e ".[dev,publication]"
+dart-ev demo
+dart-ev reproduce
+python scripts/verify_final_release.py
+python -m pytest
+```
+
+See `docs/reproducibility.md` and `docs/archives.md`.

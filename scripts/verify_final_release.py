@@ -219,11 +219,15 @@ def package2_campaign():
     assert comp["100"]["S_x_median_of_medians"]==6.0
     long=receipt["long_revision"]["sparse_local_U1"]
     assert long["ratio_rebuild_over_repair_median"]>3
+    assert long.get("amendment")=="long-revision-demand-maintained-v1"
+    long_life=receipt["long_revision_lifecycle_ratios_vs_index_topk"]["demand-maintained"]
+    assert long_life["n"]==12 and long_life["median"]>1 and long_life["wins_gt1"]==12
     assert receipt["superseded_step7_equal_service_ratios"]=="INVALID_AS_EQUAL_SERVICE_EVIDENCE"
     return {"package2_jobs_ok":receipt["jobs_ok"],
             "package2_demand_median":life["median"],
             "package2_demand_maintained_median":maintained["median"],
             "package2_design_maintained_median":design["median"],
+            "package2_long_demand_maintained_lifecycle_median":long_life["median"],
             "package2_verdict":receipt["verdict"],
             "package2_S100_reduction":comp["100"]["label_reduction_median"]}
 
@@ -269,6 +273,7 @@ def validated_claims():
     ids={c["id"] for c in payload["claims"]}
     assert {"fair_lifecycle_vs_demand","historical_1_5x_goal","step8_rank2_false_feasible",
             "package2_lifecycle_vs_demand","package2_lifecycle_vs_demand_maintained",
+            "package2_long_lifecycle_vs_demand_maintained",
             "verdict","package3_rank2_same_soc",
             "package3_panel_complete"}<=ids
     by={c["id"]:c for c in payload["claims"]}
@@ -279,6 +284,8 @@ def validated_claims():
     assert by["verdict"]["value"]=="EXACT_METHOD_NO_CLEAR_PERFORMANCE_ADVANTAGE"
     assert by["package2_lifecycle_vs_demand_maintained"]["value"]==0.9783
     assert by["package2_lifecycle_vs_demand_maintained"]["uncertainty"]["designs"]==16
+    assert by["package2_long_lifecycle_vs_demand_maintained"]["value"]==9.03235
+    assert by["package2_long_sparse_repair"]["value"]==5.6984
     assert by["package3_rank2_same_soc"]["value"]["reserve_fp"]==0
     assert by["package3_rank2_same_soc"]["value"]["arrival_medae_s"]==63.0
     assert by["package3_panel_complete"]["value"]["valid"]==56
