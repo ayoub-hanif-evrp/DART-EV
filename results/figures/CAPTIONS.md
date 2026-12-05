@@ -2,36 +2,36 @@
 
 ## F01 method
 
-Illustrative toy DAG: forward travel accumulates energy cost; backward labels store the minimum starting charge for distinct sites A and B under a 2 Wh terminal reserve. After the B-bound arc rises from +4 to +6 Wh, only dirty ancestors are repaired (O: 7,8→7,10 Wh; J: 5,6→5,8 Wh). Top-k keeps the k lowest distinct-site thresholds.
+Toy example of exact repair. Travel costs add forward; each node stores the minimum starting charge to reach charging sites A and B (2 Wh reserve). After the arc to B rises from +4 to +6 Wh, only the affected ancestors are updated (Start 7&8→7&10 Wh).
 
 ## F02 study area
 
-Georeferenced Casablanca study map from Casablanca-SUMO v2.2 (OSM-derived, CC BY 4.0). Locator shows the verified city footprint and study bounding box; detail shows analyzed passenger roads, origins O1–O8, approach proxies S1–S3, and U1/U2 speed-restriction corridors with inset. Stations are street-approach proxies, not operational chargers.
+Casablanca study area from Casablanca-SUMO v2.2 (OpenStreetMap-derived). Blue markers are trip starts; triangles are street approaches to three listed charging locations (not operating chargers). Orange/gold lines are temporary speed limits U1 and U2.
 
 ## F03 compression
 
-Measured top-k label reduction at k=2 versus nominal site count S (panel a), reaching 78.8% at S=100. Panel b compares median all-site versus top-k stored labels; at S=100 these are 1,139,494 versus 241,993. Effective reachable counts S_x are reported under the figure, not on a dual axis. Label reduction is not total RAM.
+Keeping only the two cheapest distinct charging sites removes up to 78.8% of stored labels at 100 sites (panel a). Panel b compares all-site storage with top-2 storage; at 100 sites the medians are 1,139,494 versus 241,993 labels. This is label storage, not total computer memory.
 
 ## F04 repeated revisions
 
-Matched 100-revision workloads with equivalent threshold queries after every revision. Panel a: median full lifecycle seconds for DART-EV, compressed rebuild, and maintained demand. Panel b: per-repeat maintained-demand/DART-EV ratios (diamonds = medians). Aggregate maintained-demand lifecycle median 9.03×. Update-only ratios stay in the tables.
+One hundred matched traffic updates with the same queries after every update. Panel a shows total seconds for search without an index, full rebuild, and DART-EV. Numbers mark how many times slower search is than DART-EV. Panel b shows the three repeats (diamonds = medians). Overall search/DART-EV median 9.03×.
 
 ## F05 short lifecycle
 
-Design-level paired lifecycle ratios for all 16 short-panel designs across five comparators. Primary maintained-demand median 0.955× with 6/16 wins. Parity at 1. Three repeats per design are not independent demand draws. Verdict `EXACT_METHOD_NO_CLEAR_PERFORMANCE_ADVANTAGE`.
+Sixteen short scenarios. Points are scenario designs; large markers are medians. Values above 1 mean the other method is slower than DART-EV. Against search on an already-updated graph the median is 0.955 (6/16 favour DART-EV) — no clear short-panel win.
 
 ## F06 physical validation
 
-Package 3 simulated validation. Panel a: arrival MedAE by scope (rank-1/rank-2 same-SOC 23 s / 63 s) with prior matched improvement inset. Panel b: predicted versus experienced reserve margin; shaded false-feasible quadrant. Rank-2 same-SOC is 16/16 TN (not a positive-recommendation result); near-reserve stress retains FP.
+Simulator checks only. Panel a: median arrival-time error for first/second site options (23 s / 63 s on the matched same-charge panel). Panel b: predicted versus actual spare battery; the shaded corner is wrongly predicted as feasible. Near-empty cases still produce wrong yes decisions.
 
 ## S01 discretization
 
-Clock padding versus minimum-charge difference on fixed development routes (dots = routes; diamond = median), and eight-origin horizon builds with resource limits marked explicitly rather than as zeros.
+Effect of time-step rounding on charge thresholds, and peak memory for eight trip starts. Crosses mark builds that hit the memory limit.
 
 ## S02 charging access
 
-Signed change in minimum starting charge (restricted − recurring) by origin for rank-1 and rank-2 under the same physical grid. Unchanged thresholds sit on zero; the largest absolute change is annotated by rule.
+Change in required starting charge after a speed restriction (restricted minus baseline). Points on zero are unchanged.
 
 ## S03 validation diagnostics
 
-Supplementary decision diagnostics: Package 3 reserve TP/FP/TN/FN stacks, and arrival MedAE across prior/corrected/fresh cohorts. External VED Leaf traces are plausibility only, not local validation.
+Reserve yes/no decisions for first site, second site and near-empty stress, plus arrival-time error for old, corrected and new forecast cohorts.

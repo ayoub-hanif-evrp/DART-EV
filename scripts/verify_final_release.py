@@ -310,9 +310,9 @@ def verify():
     tabs=ROOT/"results/tables"
     assert len(list((tabs/"main").glob("*.md")))==4 and len(list((tabs/"supplementary").glob("*.md")))==3
     captions=(ROOT/"results/figures/CAPTIONS.md").read_text(encoding="utf-8")
-    assert "F03 compression" in captions or "label reduction" in captions.lower()
-    assert "100-revision" in captions
-    assert "maintained-demand" in captions.lower() or "Maintained demand" in captions
+    assert "F03 compression" in captions or "labels removed" in captions.lower() or "Space saved" in captions or "1,139,494" in captions
+    assert "One hundred" in captions or "100" in captions
+    assert "DART-EV" in captions
     results=(ROOT/"results/RESULTS.md").read_text(encoding="utf-8")
     assert "Headline findings" in results
     assert "INVALID as equal-service evidence" in results or "INVALID as equal-service" in results
