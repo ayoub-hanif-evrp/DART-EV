@@ -2,8 +2,8 @@
 
 ## Release identity
 
-- Tag: `research-final-v1` (created at closure)
-- Scientific commit intended for tagging: recorded in git after push
+- Tag: `research-final-v1` (authoritative tip SHA is the annotated tag target)
+- Evidence commit: `7c74b1f23147c6741358d8abf80874c1f58b38b3` (matched long-revision maintained-demand panel and publication refresh)
 - Manuscript under `paper/`: untouched
 
 ## Active results set
