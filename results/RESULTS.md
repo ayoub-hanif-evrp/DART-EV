@@ -1,80 +1,57 @@
 # DART-EV results
 
-Authoritative scientific reading guide for the frozen method. Manuscript under `paper/` is researcher-owned and not updated here. Reproduce numbers from `results/source/` and `results/source/validated_claims.json`.
+DART-EV maintains, for every state of a time-expanded road graph, the minimum starting charge needed to reach the k best distinct charging sites, and repairs these thresholds after network revisions. All numbers below are recomputed from the deposited records in `results/source/`. The manuscript under `paper/` is not changed here.
 
-## Headline findings
+## 1. Study setting and correctness
 
-1. **Exactness.** Package 2 completed 114/114 jobs with 0 threshold mismatches under corrected equal-service accounting.
-2. **Distinct-site compression.** At nominal S=100 and k=2, median label reduction 0.788 (78.8%) with median effective reachable sites S_x=6. S=3 shows 0% reduction.
-3. **Repeated revisions.** On 100-revision matched workloads with equivalent queries, full-lifecycle maintained-demand / DART-EV median 9.03× (12/12 timing repetitions across 4 workload designs).
-4. **Honest limits.** Short maintained-demand design median 0.955× (6/16) → `EXACT_METHOD_NO_CLEAR_PERFORMANCE_ADVANTAGE`. Prior matched forecast MedAE improved 248.5→30 s and 815→51.6 Wh, but near-reserve stress still yields false-feasible cases. Step 7 1.239×/2.119× remain INVALID as equal-service evidence. Historical 1.5× local goal remains missed.
+![Figure 1](figures/main/F01_study_area.png)
 
-## Main figures
+*Figure 1.* Study area in Casablanca, Morocco, drawn in WGS 84 / UTM zone 29N metres with latitude and longitude ticks. Dark blue-grey lines are the 6,268 analysed road links; light grey lines are surrounding roads by OpenStreetMap class. Circles mark the 8 trip origins, green squares the 3 charging approach proxies (street approaches to listed charging locations; charger operation is not observed), and the red and purple lines the speed-restriction corridors U1 (296 m) and U2 (164 m). Roads: Casablanca-SUMO v2.2 (CC BY 4.0); coastline © OpenStreetMap contributors (ODbL).
 
-### F01_method — What DART-EV computes
+The study covers 6,268 road links and 16,203 legal turns in central Casablanca, with 8 trip origins, 3 charging approach proxies and two speed-restriction corridors. The vehicle has a 26.8 kWh battery and must keep a 5% reserve (1.34 kWh). Demand and vehicle outcomes are simulated. All compared methods returned identical thresholds: the confirmatory campaign completed 114/114 jobs with 0 threshold mismatches, and the correctness receipt (`results/verification/correctness_receipt.json`) reports 0 mismatches across 60 randomized graphs and 40 online revisions.
 
-![Toy example of exact repair. Travel costs add forward; each node stores the minimum starting charge to reach charging sites A and B (2 Wh reserve). After the arc to B rises from +4 to +6 Wh, only the affected ancestors are updated (Start 7&8→7&10 Wh).](figures/main/F01_method.png)
+## 2. Charging accessibility
 
-Toy example of exact repair. Travel costs add forward; each node stores the minimum starting charge to reach charging sites A and B (2 Wh reserve). After the arc to B rises from +4 to +6 Wh, only the affected ancestors are updated (Start 7&8→7&10 Wh).
+![Figure 2](figures/main/F02_charging_accessibility.png)
 
-**Reading note.** Shows exact distinct-site thresholds and causal repair on a toy DAG. It does not claim these Wh values are Casablanca measurements.
+*Figure 2.* Minimum starting charge needed to reach the first and second distinct charging options from each origin within a 600 s deadline while keeping the 1.34 kWh arrival reserve (baseline network; one simulated traffic draw per origin, normal traffic for O1, O3, O5, O7 and rush hour otherwise). Thresholds use a 2 s time step for O1, O2, O7, O8; for O3, O4, O5, O6 the 2 s build exceeded the 600,000-state cap and a 5 s step was used. Restricting U1 or U2 changed only the first option of O1 (+31.9 Wh) and the second option of O4 (+26.5 Wh); all values are listed in Supplementary Table 1.
 
-### F02_study_area — Where the study was run
+Within the 600 s deadline every origin can reach two distinct charging options. The first option needs 1.49–1.75 kWh at departure and the second 1.76–2.05 kWh; the gap between them ranges from 0.10 to 0.52 kWh. Speed restrictions changed only 2 of 16 thresholds, by at most 31.9 Wh ([Supplementary Table 1](tables/supplementary/ST01_charging_thresholds.md)).
 
-![Casablanca study area from Casablanca-SUMO v2.2 (OpenStreetMap-derived). Blue markers are trip starts; triangles are street approaches to three listed charging locations (not operating chargers). Orange/gold lines are temporary speed limits U1 and U2.](figures/main/F02_study_area.png)
+## 3. Compression efficiency
 
-Casablanca study area from Casablanca-SUMO v2.2 (OpenStreetMap-derived). Blue markers are trip starts; triangles are street approaches to three listed charging locations (not operating chargers). Orange/gold lines are temporary speed limits U1 and U2.
+![Figure 3](figures/main/F03_compression.png)
 
-**Reading note.** Identifies Casablanca, the analyzed passenger footprint, origins, approach proxies and U1/U2 speed corridors. It does not imply the full city network was simulated.
+*Figure 3.* Share of stored labels removed when each graph state keeps only its two best distinct charging sites (k = 2) instead of all reachable sites: 0% at S = 3 rising to 78.8% at S = 100. Medians over 6–9 profiles per site count on a shared graph (8 origins, 300 s horizon, 5 s time step). S = 3 uses only the three real charging approach proxies; larger S adds hypothetical geometry-only sites. This is a label count, not computer memory.
 
-### F03_compression — Does top-k reduce stored work?
+With only the three real proxies (S = 3) the median number of reachable sites is 1 and keeping the two best sites removes no labels. As hypothetical sites are added, the share removed rises to 78.8% at S = 100 (1.14 million versus 242 thousand labels; [Table 1](tables/main/T01_compression.md)). These are label counts, not memory measurements.
 
-![Keeping only the two cheapest distinct charging sites removes up to 78.8% of stored labels at 100 sites (panel a). Panel b compares all-site storage with top-2 storage; at 100 sites the medians are 1,139,494 versus 241,993 labels. This is label storage, not total computer memory.](figures/main/F03_compression.png)
+## 4. Computational performance
 
-Keeping only the two cheapest distinct charging sites removes up to 78.8% of stored labels at 100 sites (panel a). Panel b compares all-site storage with top-2 storage; at 100 sites the medians are 1,139,494 versus 241,993 labels. This is label storage, not total computer memory.
+![Figure 4](figures/main/F04_computational_performance.png)
 
-**Reading note.** Reports measured label reduction up to 78.8% at S=100 with explicit label counts. It does not claim total RAM savings.
+*Figure 4.* Total time for a cold start plus 100 network revisions in four workloads (median of 3 repeats). After the cold start and after every revision, each method answers the same threshold query batch for 4 origins (101 batches; 300 s horizon, 5 s time step, 3 real sites). The right-hand column gives the DART-EV speedup over maintained-graph search as the median of the 3 paired per-repeat ratios. Update-only timings are excluded. No threshold mismatches occurred.
 
-### F04_repeated_revisions — When does the index pay off?
+Over 100 localized revisions with a query batch after each, DART-EV was 8.16–10.40× faster than maintained-graph search and 3.26–4.14× faster than a full rebuild. When network-wide changes are mixed in, the advantage shrinks to 1.49× and 1.29× ([Table 2](tables/main/T02_repeated_revision_performance.md)).
 
-![One hundred matched traffic updates with the same queries after every update. Panel a shows total seconds for search without an index, full rebuild, and DART-EV. Numbers mark how many times slower search is than DART-EV. Panel b shows the three repeats (diamonds = medians). Overall search/DART-EV median 9.03×.](figures/main/F04_repeated_revisions.png)
+In 16 short workloads DART-EV shows no clear advantage over maintained-graph search (median ratio 0.955×, faster in 6/16 designs), full rebuild (0.913×) or an all-site index (0.878×). It is faster than fresh-graph search (1.784×) and forward search (3.263×) in all 16 designs ([Table 3](tables/main/T03_short_workload_comparison.md)). The index pays off when many revisions and queries share one maintained structure.
 
-One hundred matched traffic updates with the same queries after every update. Panel a shows total seconds for search without an index, full rebuild, and DART-EV. Numbers mark how many times slower search is than DART-EV. Panel b shows the three repeats (diamonds = medians). Overall search/DART-EV median 9.03×.
+## 5. Simulated physical validation
 
-**Reading note.** Full-lifecycle advantage under 100 localized revisions with repeated queries (aggregate maintained-demand median 9.03×). Update-only costs are not interchangeable with lifecycle totals.
+![Figure 5](figures/main/F05_feasibility_validation.png)
 
-### F05_short_lifecycle — Is DART-EV always faster?
+*Figure 5.* Feasibility decisions in 56 simulated SUMO trips that were not used to fit the forecast. A trip is feasible if it reaches the charging approach before its deadline with at least the 1.34 kWh reserve. In the first two cohorts the starting charge is set 80 Wh above or below the first alternative's threshold and the second alternative is tested at the same charge. Ordinary charge and near-reserve stress start 500 Wh and 80 Wh above the larger of the two thresholds. Deadline stress sets the deadline 12 s before or after the predicted arrival. The 16 all-negative second-alternative cases are correct but do not establish reliable positive second-site recommendations.
 
-![Sixteen short scenarios. Points are scenario designs; large markers are medians. Values above 1 mean the other method is slower than DART-EV. Against search on an already-updated graph the median is 0.955 (6/16 favour DART-EV) — no clear short-panel win.](figures/main/F05_short_lifecycle.png)
+Across 56 simulated trips the forecast gave 2 incorrectly feasible and 4 incorrectly infeasible decisions. Median arrival-time error was 23 s for the first alternative and 63 s for the second. The incorrectly feasible decisions were second-alternative trips under near-reserve stress (2 of 4); the incorrectly infeasible decisions came from the deadline-stress cohort (4 of 8), where trips predicted to be late arrived in time. The 16 second-alternative trips at the first alternative's charge were all correctly predicted infeasible, which does not demonstrate reliable positive second-site recommendations ([Table 4](tables/main/T04_physical_validation.md)).
 
-Sixteen short scenarios. Points are scenario designs; large markers are medians. Values above 1 mean the other method is slower than DART-EV. Against search on an already-updated graph the median is 0.955 (6/16 favour DART-EV) — no clear short-panel win.
+## 6. Limitations
 
-**Reading note.** Honest short-panel result: maintained-demand design median 0.955× (6/16). Negative primary comparison is intentional evidence.
+- All demand, traffic and battery outcomes are simulated in SUMO; no on-road or charger-operation data were collected.
+- The three charging sites are street approach proxies for listed locations. Sites beyond S = 3 are hypothetical.
+- Thresholds at 600 s for O3–O6 use a 5 s time step because the 2 s build exceeded the 600,000-state cap; longer horizons hit the cap at every tested step ([Supplementary Table 2](tables/supplementary/ST02_discretization_and_resource_caps.md)).
+- Near-reserve stress still produced incorrectly feasible second-alternative decisions, and an earlier 36-trip panel recorded 4 more; a reserve buffer was not calibrated ([Supplementary Table 3](tables/supplementary/ST03_validation_details.md)).
+- DART-EV is not faster on short workloads (Section 4). The earlier 1.239× and 2.119× lifecycle ratios are INVALID as equal-service evidence, and the historical 1.5× local end-to-end goal was missed (`docs/timing_contract_correction.md`, `results/source/validated_claims.json`).
 
-### F06_physical_validation — How accurate are simulated thresholds?
+---
 
-![Simulator checks only. Panel a: median arrival-time error for first/second site options (23 s / 63 s on the matched same-charge panel). Panel b: predicted versus actual spare battery; the shaded corner is wrongly predicted as feasible. Near-empty cases still produce wrong yes decisions.](figures/main/F06_physical_validation.png)
-
-Simulator checks only. Panel a: median arrival-time error for first/second site options (23 s / 63 s on the matched same-charge panel). Panel b: predicted versus actual spare battery; the shaded corner is wrongly predicted as feasible. Near-empty cases still produce wrong yes decisions.
-
-**Reading note.** Package 3 arrival errors and reserve margins, plus prior matched improvement. Rank-2 same-SOC 16/16 TN is not a positive safety result; stress FP=2/4.
-
-## Main tables
-
-- [T01 study and exactness](tables/main/T01_study_and_exactness.md)
-- [T02 compression](tables/main/T02_compression.md)
-- [T03 computational performance](tables/main/T03_computational_performance.md)
-- [T04 prediction and feasibility](tables/main/T04_prediction_and_feasibility.md)
-
-## Supplementary figures and tables
-
-- [S01 discretization](figures/supplementary/S01_discretization.png) — Effect of time-step rounding on charge thresholds, and peak memory for eight trip starts. Crosses mark builds that hit the memory limit.
-- [S02 charging access](figures/supplementary/S02_charging_access.png) — Change in required starting charge after a speed restriction (restricted minus baseline). Points on zero are unchanged.
-- [S03 validation diagnostics](figures/supplementary/S03_validation_diagnostics.png) — Reserve yes/no decisions for first site, second site and near-empty stress, plus arrival-time error for old, corrected and new forecast cohorts.
-- [ST01 validation details](tables/supplementary/ST01_validation_details.md)
-- [ST02 discretization and ablation](tables/supplementary/ST02_discretization_and_ablation.md)
-- [ST03 benchmark details](tables/supplementary/ST03_benchmark_details.md)
-
-[Complete captions](figures/CAPTIONS.md) · [Checked numeric sources](source/) · [Audit receipts](verification/) · [Final inventory](../docs/final_release_inventory.md)
-
-Road geometry is observational. Demand and EV outcomes are simulated. Three street proxies establish modeled approach eligibility. Station operations and local on-road battery behavior remain unmeasured.
+Figure captions: [CAPTIONS.md](figures/CAPTIONS.md). Numeric sources: [results/source](source/). Audit receipts: [results/verification](verification/). Inventory: [docs/final_release_inventory.md](../docs/final_release_inventory.md).

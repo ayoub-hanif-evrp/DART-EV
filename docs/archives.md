@@ -40,12 +40,12 @@ python scripts/restore_local_archives.py extract step8-physical-raw.zip tmp/rest
 
 The other archives checked at this task's start remain under `%LOCALAPPDATA%/DART-EV-archives/`. Earlier correction inputs and raw outputs are held in `realism-correction-31218479fe16` (runtime fit archive for release / Step 8). Public-source licenses and the local trace restrictions remain applicable. [Prior archive receipt](../results/source/prior/raw_archive_receipt.json) · [Source provenance](data_provenance.md) · [Replication bundle index](../results/verification/replication_bundle.json)
 
-## Final-consolidation Package 3 obsolete active-tree ZIP
+## Obsolete active-tree ZIPs
 
-Before removing superseded review ledgers and sealed one-shot freeze/diagnostic scripts from the active tree, they were archived under `%LOCALAPPDATA%/DART-EV-archives/final-consolidation-package3/obsolete-active-tree.zip` (or `$DART_EV_ARCHIVES/...`). Member checksums are recorded in `results/verification/archives.json` under `final_consolidation_package3`.
+Superseded active-tree files were archived before removal into `obsolete-active-tree.zip` under three folders of the archives root: `final-consolidation-package3`, `presentation-final-cleanup` and `final-simplification`. Each ZIP carries an `ARCHIVE_MANIFEST.json`, and member checksums are recorded in `results/verification/archives.json` under the matching block. See the [cleanup receipt](cleanup_receipt.md) for the file lists.
 
 ```powershell
-python scripts/archive_final_consolidation_obsolete.py   # recreate/update local ZIP + receipt
+python scripts/archive_obsolete.py NAME "REASON" PATH [PATH ...]   # archive, verify, record, then remove
 # restore one archived path:
 python -c "import zipfile,pathlib,os; root=pathlib.Path(os.environ.get('DART_EV_ARCHIVES', pathlib.Path(os.environ['LOCALAPPDATA'])/'DART-EV-archives')); z=zipfile.ZipFile(root/'final-consolidation-package3'/'obsolete-active-tree.zip'); print(z.read('docs/review_revision_progress.md')[:80])"
 ```

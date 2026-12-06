@@ -87,7 +87,40 @@ EXTRA = [
     "configs/review_benchmark.lock.json",
     "configs/menu_protocol.yaml",
     "results/source/menu_diagnostic.json",
+    "results/source/prior/study_area_map.json",
+    "results/source/prior/osm_coastline_casablanca.json",
+    "results/figures/main/F01_study_area.png",
+    "results/figures/main/F02_charging_accessibility.png",
+    "results/figures/main/F03_compression.png",
+    "results/figures/main/F04_computational_performance.png",
+    "results/figures/main/F05_feasibility_validation.png",
+    "results/tables/main/T01_compression.md",
+    "results/tables/main/T02_repeated_revision_performance.md",
+    "results/tables/main/T03_short_workload_comparison.md",
+    "results/tables/main/T04_physical_validation.md",
+    "results/tables/supplementary/ST01_charging_thresholds.md",
+    "results/tables/supplementary/ST02_discretization_and_resource_caps.md",
+    "results/tables/supplementary/ST03_validation_details.md",
 ]
+# Deliberately removed deposits (archived: docs/cleanup_receipt.md).
+RETIRED = {
+    "results/source/prior/study_map_lonlat.json",
+    "results/figures/main/F01_method.png",
+    "results/figures/main/F02_study_area.png",
+    "results/figures/main/F04_repeated_revisions.png",
+    "results/figures/main/F05_short_lifecycle.png",
+    "results/figures/main/F06_physical_validation.png",
+    "results/figures/supplementary/S01_discretization.png",
+    "results/figures/supplementary/S02_charging_access.png",
+    "results/figures/supplementary/S03_validation_diagnostics.png",
+    "results/tables/main/T01_study_and_exactness.md",
+    "results/tables/main/T02_compression.md",
+    "results/tables/main/T03_computational_performance.md",
+    "results/tables/main/T04_prediction_and_feasibility.md",
+    "results/tables/supplementary/ST01_validation_details.md",
+    "results/tables/supplementary/ST02_discretization_and_ablation.md",
+    "results/tables/supplementary/ST03_benchmark_details.md",
+}
 
 
 def build_entries(root, covered):
@@ -107,7 +140,7 @@ def build_entries(root, covered):
 
 def main():
     previous = json.loads(MANIFEST.read_text(encoding="utf-8"))["files"]
-    covered = sorted(set(previous) | set(EXTRA))
+    covered = sorted((set(previous) | set(EXTRA)) - RETIRED)
     refreshed = build_entries(ROOT, covered)
     payload = {"policy": POLICY, "count": len(refreshed), "files": refreshed}
     MANIFEST.write_bytes(

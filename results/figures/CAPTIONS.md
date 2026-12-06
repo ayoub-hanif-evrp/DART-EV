@@ -1,37 +1,21 @@
 # Figure captions
 
-## F01 method
+## Figure 1. Study area
 
-Toy example of exact repair. Travel costs add forward; each node stores the minimum starting charge to reach charging sites A and B (2 Wh reserve). After the arc to B rises from +4 to +6 Wh, only the affected ancestors are updated (Start 7&8→7&10 Wh).
+Study area in Casablanca, Morocco, drawn in WGS 84 / UTM zone 29N metres with latitude and longitude ticks. Dark blue-grey lines are the 6,268 analysed road links; light grey lines are surrounding roads by OpenStreetMap class. Circles mark the 8 trip origins, green squares the 3 charging approach proxies (street approaches to listed charging locations; charger operation is not observed), and the red and purple lines the speed-restriction corridors U1 (296 m) and U2 (164 m). Roads: Casablanca-SUMO v2.2 (CC BY 4.0); coastline © OpenStreetMap contributors (ODbL).
 
-## F02 study area
+## Figure 2. Charging accessibility
 
-Casablanca study area from Casablanca-SUMO v2.2 (OpenStreetMap-derived). Blue markers are trip starts; triangles are street approaches to three listed charging locations (not operating chargers). Orange/gold lines are temporary speed limits U1 and U2.
+Minimum starting charge needed to reach the first and second distinct charging options from each origin within a 600 s deadline while keeping the 1.34 kWh arrival reserve (baseline network; one simulated traffic draw per origin, normal traffic for O1, O3, O5, O7 and rush hour otherwise). Thresholds use a 2 s time step for O1, O2, O7, O8; for O3, O4, O5, O6 the 2 s build exceeded the 600,000-state cap and a 5 s step was used. Restricting U1 or U2 changed only the first option of O1 (+31.9 Wh) and the second option of O4 (+26.5 Wh); all values are listed in Supplementary Table 1.
 
-## F03 compression
+## Figure 3. Compression
 
-Keeping only the two cheapest distinct charging sites removes up to 78.8% of stored labels at 100 sites (panel a). Panel b compares all-site storage with top-2 storage; at 100 sites the medians are 1,139,494 versus 241,993 labels. This is label storage, not total computer memory.
+Share of stored labels removed when each graph state keeps only its two best distinct charging sites (k = 2) instead of all reachable sites: 0% at S = 3 rising to 78.8% at S = 100. Medians over 6–9 profiles per site count on a shared graph (8 origins, 300 s horizon, 5 s time step). S = 3 uses only the three real charging approach proxies; larger S adds hypothetical geometry-only sites. This is a label count, not computer memory.
 
-## F04 repeated revisions
+## Figure 4. Computational performance
 
-One hundred matched traffic updates with the same queries after every update. Panel a shows total seconds for search without an index, full rebuild, and DART-EV. Numbers mark how many times slower search is than DART-EV. Panel b shows the three repeats (diamonds = medians). Overall search/DART-EV median 9.03×.
+Total time for a cold start plus 100 network revisions in four workloads (median of 3 repeats). After the cold start and after every revision, each method answers the same threshold query batch for 4 origins (101 batches; 300 s horizon, 5 s time step, 3 real sites). The right-hand column gives the DART-EV speedup over maintained-graph search as the median of the 3 paired per-repeat ratios. Update-only timings are excluded. No threshold mismatches occurred.
 
-## F05 short lifecycle
+## Figure 5. Feasibility validation
 
-Sixteen short scenarios. Points are scenario designs; large markers are medians. Values above 1 mean the other method is slower than DART-EV. Against search on an already-updated graph the median is 0.955 (6/16 favour DART-EV) — no clear short-panel win.
-
-## F06 physical validation
-
-Simulator checks only. Panel a: median arrival-time error for first/second site options (23 s / 63 s on the matched same-charge panel). Panel b: predicted versus actual spare battery; the shaded corner is wrongly predicted as feasible. Near-empty cases still produce wrong yes decisions.
-
-## S01 discretization
-
-Effect of time-step rounding on charge thresholds, and peak memory for eight trip starts. Crosses mark builds that hit the memory limit.
-
-## S02 charging access
-
-Change in required starting charge after a speed restriction (restricted minus baseline). Points on zero are unchanged.
-
-## S03 validation diagnostics
-
-Reserve yes/no decisions for first site, second site and near-empty stress, plus arrival-time error for old, corrected and new forecast cohorts.
+Feasibility decisions in 56 simulated SUMO trips that were not used to fit the forecast. A trip is feasible if it reaches the charging approach before its deadline with at least the 1.34 kWh reserve. In the first two cohorts the starting charge is set 80 Wh above or below the first alternative's threshold and the second alternative is tested at the same charge. Ordinary charge and near-reserve stress start 500 Wh and 80 Wh above the larger of the two thresholds. Deadline stress sets the deadline 12 s before or after the predicted arrival. The 16 all-negative second-alternative cases are correct but do not establish reliable positive second-site recommendations.

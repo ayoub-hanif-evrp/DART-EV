@@ -1,24 +1,27 @@
 {
   "schema": 1,
   "kind": "clean_checkout_receipt",
-  "sealed_utc": "2026-12-04T23:40:00Z",
+  "sealed_utc": "2026-12-06T21:45:00Z",
+  "checkout": "git clone --no-hardlinks of the final-simplification commit into %TEMP%, PYTHONPATH=src",
   "commands": [
-    "python -m dart_ev.release_publication build",
-    "python scripts/build_release_manifest.py",
     "python -m dart_ev.release_publication reproduce",
     "python scripts/verify_final_release.py",
     "python -m pytest -q",
-    ".venv311/Scripts/python.exe -m dart_ev.release_publication reproduce"
+    "python -m dart_ev.cli demo",
+    ".venv311/Scripts/python.exe -m dart_ev.release_publication reproduce",
+    ".venv311/Scripts/python.exe scripts/verify_final_release.py"
   ],
   "results": {
-    "python_312_reproduce": "PASS",
+    "python_312_reproduce": "PASS (112 deposit checksums, 18 regenerated artifacts)",
     "python_311_reproduce": "PASS",
-    "verify_final_release": "PASS",
-    "pytest": "PASS (one skip)"
+    "verify_final_release": "PASS (5 figures, 7 tables) on 3.12 and 3.11",
+    "pytest": "PASS (one skip)",
+    "demo": "PASS",
+    "working_tree_after_run": "clean"
   },
   "notes": [
-    "Manuscript under paper/ untouched",
-    "Obsolete review docs/scripts archived before removal (final_consolidation_package3)",
-    "Public CI pending authorized push of this SHA"
+    "Manuscript under paper/ not modified",
+    "Compact reproduction needs no network access and no pyproj; the study-area deposit is pre-built",
+    "Superseded files archived before removal (final_simplification)"
   ]
 }

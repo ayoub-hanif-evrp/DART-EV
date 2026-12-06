@@ -6,11 +6,13 @@ DART-EV indexes the minimum starting battery charge for up to *k* distinct charg
 
 ## Scientific status
 
-- Exact distinct-site thresholds under the finite prediction model (Package 2: 114/114, 0 mismatches)
-- **78.8%** measured top-k label reduction at 100 hypothetical sites (k=2; median effective S_x=6)
-- Incremental repair advantages on long localized revisions with repeated queries (full-lifecycle maintained-demand median **9.03×**)
-- Short equal-service panels show **no clear lifecycle advantage** versus demand-driven search on a maintained graph (design median **0.955×**)
-- Physical SUMO validation is simulator-scoped; near-reserve prediction remains a limitation
+- Exact distinct-site thresholds under the finite prediction model (114/114 campaign jobs, 0 threshold mismatches)
+- Keeping the two best distinct sites removes **0%** of stored labels with the 3 real sites and **78.8%** at 100 sites (mostly hypothetical)
+- Over 100 localized revisions with repeated queries DART-EV is **8.16–10.40×** faster than maintained-graph search (**1.49×** when network-wide changes are mixed in)
+- Short workloads show **no clear advantage** over maintained-graph search (design median **0.955×**, 6/16)
+- Simulated SUMO validation: 2 incorrectly feasible decisions (second alternative, near-reserve stress) and 4 incorrectly infeasible (deadline stress) in 56 trips
+
+The [results guide](results/RESULTS.md) presents five figures and four tables: study area, charging accessibility, label compression, computational performance and simulated feasibility.
 
 ## Install and reproduce
 
@@ -43,3 +45,4 @@ Casablanca demand and battery observations are simulated on a legal passenger fo
 
 - `research-final-v1` — immutable scientific evidence freeze
 - `presentation-final-v1` — presentation redesign and repository cleanup (method and outcomes unchanged)
+- `results-final-v1` — final five-figure, four-table results package (method and outcomes unchanged)

@@ -305,31 +305,38 @@ def verify():
     for field,value in expected.items():
         assert value==provided[field] and rf"\newcommand{{\{field}}}{{{value}}}" in definitions, field
     fig=ROOT/"results/figures"
-    assert all(p.suffix in {".png",".md"} for p in fig.rglob("*") if p.is_file())
-    assert len(list((fig/"main").glob("*.png")))==6 and len(list((fig/"supplementary").glob("*.png")))==3
+    figures={p.relative_to(fig).as_posix() for p in fig.rglob("*") if p.is_file()}
+    assert figures=={
+        "CAPTIONS.md","main/F01_study_area.png","main/F02_charging_accessibility.png",
+        "main/F03_compression.png","main/F04_computational_performance.png",
+        "main/F05_feasibility_validation.png",
+    },figures
     tabs=ROOT/"results/tables"
-    assert len(list((tabs/"main").glob("*.md")))==4 and len(list((tabs/"supplementary").glob("*.md")))==3
+    tables={p.relative_to(tabs).as_posix() for p in tabs.rglob("*") if p.is_file()}
+    assert tables=={
+        "main/T01_compression.md","main/T02_repeated_revision_performance.md",
+        "main/T03_short_workload_comparison.md","main/T04_physical_validation.md",
+        "supplementary/ST01_charging_thresholds.md",
+        "supplementary/ST02_discretization_and_resource_caps.md",
+        "supplementary/ST03_validation_details.md",
+    },tables
     captions=(ROOT/"results/figures/CAPTIONS.md").read_text(encoding="utf-8")
-    assert "F03 compression" in captions or "labels removed" in captions.lower() or "Space saved" in captions or "1,139,494" in captions
-    assert "One hundred" in captions or "100" in captions
-    assert "DART-EV" in captions
+    assert captions.count("\n## Figure ")==5 and "F01_method" not in captions
+    for phrase in ("600 s deadline","78.8%","101 batches","paired per-repeat ratios",
+                   "do not establish reliable positive second-site","© OpenStreetMap contributors"):
+        assert phrase in captions,phrase
     results=(ROOT/"results/RESULTS.md").read_text(encoding="utf-8")
-    assert "Headline findings" in results
-    assert "INVALID as equal-service evidence" in results or "INVALID as equal-service" in results
-    main_png={p.name for p in (fig/"main").glob("*.png")}
-    assert main_png=={
-        "F01_method.png","F02_study_area.png","F03_compression.png",
-        "F04_repeated_revisions.png","F05_short_lifecycle.png","F06_physical_validation.png",
-    }
-    supp_png={p.name for p in (fig/"supplementary").glob("*.png")}
-    assert supp_png=={
-        "S01_discretization.png","S02_charging_access.png","S03_validation_diagnostics.png",
-    }
-    main_tabs={p.name for p in (tabs/"main").glob("*.md")}
-    assert main_tabs=={
-        "T01_study_and_exactness.md","T02_compression.md",
-        "T03_computational_performance.md","T04_prediction_and_feasibility.md",
-    }
+    headings=[line for line in results.splitlines() if line.startswith("## ")]
+    assert headings==["## 1. Study setting and correctness","## 2. Charging accessibility",
+                      "## 3. Compression efficiency","## 4. Computational performance",
+                      "## 5. Simulated physical validation","## 6. Limitations"],headings
+    assert "INVALID as equal-service evidence" in results
+    performance=(tabs/"main/T02_repeated_revision_performance.md").read_text(encoding="utf-8")
+    assert all(f"{v}×" in performance for v in ("9.70","10.40","8.16","1.49"))
+    short=(tabs/"main/T03_short_workload_comparison.md").read_text(encoding="utf-8")
+    assert all(v in short for v in ("0.955× | 6/16","1.784× | 16/16","3.263× | 16/16","0.913× | 4/16","0.878× | 3/16"))
+    compression=(tabs/"main/T01_compression.md").read_text(encoding="utf-8")
+    assert all(f"| {v}% |" in compression for v in ("0.0","14.8","38.0","63.6","78.8"))
     manifest=load_manifest(ROOT)
     errors=verify_manifest(ROOT,manifest)
     assert not errors,errors[:3]
@@ -339,7 +346,7 @@ def verify():
            | package3_physical() | validated_claims())
     print(json.dumps({"independent_manuscript_values":len(expected),
                       "checksummed_files":len(manifest["files"]),
-                      "figures":9,"tables":7,"fixed_matched_routes":144,
+                      "figures":5,"tables":7,"fixed_matched_routes":144,
                       "new_selected_routes":expected["NewValid"],
                       "timed_workers":expected["BenchmarkJobs"]} | extra,sort_keys=True))
 

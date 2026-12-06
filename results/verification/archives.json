@@ -149,5 +149,129 @@
         "verified_members": 519
       }
     }
+  },
+  "final_simplification": {
+    "path_relative_to_archives_root": "final-simplification",
+    "archives_root_default": "%LOCALAPPDATA%/DART-EV-archives (or $DART_EV_ARCHIVES)",
+    "public_availability": "local-only; not uploaded; no DOI claimed",
+    "sealed_utc": "2026-12-06T21:27:48Z",
+    "source_head": "b962dab9681f97ef1d8381a6ecc9f968f832904f",
+    "reason": "Superseded presentation set (6+3 figures, old tables), method-figure source, rectangle-locator map deposit and builder, development prompts, outdated progress ledger, superseded visual review and cleanup receipts, and one-shot archive scripts; replaced by five main figures, four main tables and a metric study-area deposit.",
+    "zips": {
+      "obsolete-active-tree.zip": {
+        "bytes": 2341604,
+        "sha256": "ce52a62e1231cdb11d89736b3e5a6cdd046a55e9a3ed1c2685874b704e5f7cb4",
+        "files": 26,
+        "uncompressed_bytes": 3112491,
+        "verified_members": 26,
+        "path_relative_to_archives_root": "final-simplification/obsolete-active-tree.zip",
+        "members": {
+          "prompts/DART_EV_FINAL_CONSOLIDATION.md": {
+            "bytes": 28901,
+            "sha256": "104e1a16d4a01f5dc79273874cb88c69288b8fa8a9cb13925f91a871cdb436b3"
+          },
+          "prompts/DART_EV_FINAL_RESULTS_AND_CLEANUP.md": {
+            "bytes": 17735,
+            "sha256": "ed82c01291bf279df12e3516228a69acbb8e1b05bdb9e83d199ccab9b6e0e57d"
+          },
+          "docs/final_fix_progress.md": {
+            "bytes": 810,
+            "sha256": "4af8104820a9ee61502187e963ab2d9cecfdf2b749c1cb21f55aae1ae7bdc407"
+          },
+          "docs/package2_figure_visual_review.md": {
+            "bytes": 2633,
+            "sha256": "11435e06464624da13bcaab2468847f8687c59f4642be891f439f186c69eed26"
+          },
+          "docs/presentation_cleanup_receipt.md": {
+            "bytes": 1169,
+            "sha256": "27b26ff833b0774d995be26856683153a5a39eb7d65116f0f664b76e6ff8c099"
+          },
+          "docs/package3_cleanup_receipt.md": {
+            "bytes": 4279,
+            "sha256": "89604bcee15dc72eb0b2b32eff298bebf6758d412ba7ab67b1a69b5786d37548"
+          },
+          "scripts/_build_study_map_lonlat.py": {
+            "bytes": 3548,
+            "sha256": "e6d907096c29384bc29a3e3250a14995bf08f298b688a4e90f0d59318f76d2e6"
+          },
+          "results/source/prior/study_map_lonlat.json": {
+            "bytes": 927482,
+            "sha256": "fabd554452cdea7d0364ae5557c491afb13d2dc43dcdef35de778fd9bc00681f"
+          },
+          "scripts/archive_presentation_obsolete.py": {
+            "bytes": 3388,
+            "sha256": "e8d2fe61c901cf3c16e6f46d97f120cb16b4b9d5c71847b7622dd9a92f22580d"
+          },
+          "scripts/archive_final_consolidation_obsolete.py": {
+            "bytes": 4112,
+            "sha256": "0aa472bc7f015a8f728f83b1eba0d115031a50455252a366f65466a2d57fe6e4"
+          },
+          "results/figures/main/F01_method.png": {
+            "bytes": 134480,
+            "sha256": "f00842f5e6f84250851a49641245f35b615f92e2adb3caf2fe17b4b42bd14ea6"
+          },
+          "results/figures/main/F02_study_area.png": {
+            "bytes": 875742,
+            "sha256": "e148bf6c3a5b00835082244e89361461ae67128a4f48a3675421746d03a5985a"
+          },
+          "results/figures/main/F04_repeated_revisions.png": {
+            "bytes": 219525,
+            "sha256": "e74869d5b5fe297645f3da6f7ffc0fff8fd6f3b941502198728561b205a4a5c0"
+          },
+          "results/figures/main/F05_short_lifecycle.png": {
+            "bytes": 159536,
+            "sha256": "334c580652b16ef9b9d9276c78064a703068488c57c233a618357e8c6ca66bd6"
+          },
+          "results/figures/main/F06_physical_validation.png": {
+            "bytes": 229672,
+            "sha256": "ec21a56e4327be592720c2388d99f7c7782e610c8c0ddf6b024d0f470ff1fb45"
+          },
+          "results/figures/supplementary/S01_discretization.png": {
+            "bytes": 184830,
+            "sha256": "468f2e3bbaebaccff1ea1b9d876ebbe04e080ce3164eb7aa81b5a7919bd750ec"
+          },
+          "results/figures/supplementary/S02_charging_access.png": {
+            "bytes": 119072,
+            "sha256": "cdaf5b46bb0b060a4ef6ef6012636853abf84f3a766d35b736515e9f0fd1c1ac"
+          },
+          "results/figures/supplementary/S03_validation_diagnostics.png": {
+            "bytes": 177762,
+            "sha256": "c58aed80ed6deaa2c0ede86f7494d1ae9f16c6e62065c7e8ee659dbfc7a3b29c"
+          },
+          "results/tables/main/T01_study_and_exactness.md": {
+            "bytes": 1295,
+            "sha256": "e9da7390d8d2ab88ef5e2ca30b18c84e53dd0e3aa61c60aea6593fe0b979eb8c"
+          },
+          "results/tables/main/T02_compression.md": {
+            "bytes": 852,
+            "sha256": "80fe3a14a06e732b598168791c8184d7967f7837d6d6713cdcde9752e89486da"
+          },
+          "results/tables/main/T03_computational_performance.md": {
+            "bytes": 3750,
+            "sha256": "397dc2932ea1be23e5cba9d8ac36a114ccfe29809e932829227d1bbe51ef6f38"
+          },
+          "results/tables/main/T04_prediction_and_feasibility.md": {
+            "bytes": 1376,
+            "sha256": "0f92606a479ba6c6ac972e822ef8fcccfdbcc21afcca58f20c2e06e2c0d529cb"
+          },
+          "results/tables/supplementary/ST01_validation_details.md": {
+            "bytes": 1365,
+            "sha256": "3c9fd83ef22dc5da1976c87b26022eb88cfd5053abb3d31b3201d9a73354a6e0"
+          },
+          "results/tables/supplementary/ST02_discretization_and_ablation.md": {
+            "bytes": 912,
+            "sha256": "0546d3a23630ec041ec59719752ed1a788688725049839ec1801cdf4d4d4f07b"
+          },
+          "results/tables/supplementary/ST03_benchmark_details.md": {
+            "bytes": 3580,
+            "sha256": "4aa845383c2de89743d900824ee6a7183944b2a884d5a8d7eb453e2f9d5d798d"
+          },
+          "ARCHIVE_MANIFEST.json": {
+            "bytes": 4685,
+            "sha256": "25999d4e6249d2ba4a5bfe1590a8f423a31ba03fde7fe7fe27fc704671de6007"
+          }
+        }
+      }
+    }
   }
 }
