@@ -1,5 +1,24 @@
 # Step log
 
+## 2026-12-12 — STEP 04
+
+**Status:** `PASS`
+
+### Actions
+
+1. Implemented `SelectiveDemandCache` (`src/dart_ev/comparators/selective_demand.py`): dependency-tracked demand rows; observe_apply invalidation; conservative clear on unobserved revision / state-list growth; no Index rows.
+2. Implemented `BoundedSnapshotCache` (`snapshot_cache.py`): full semantic digest + LRU entry budget; no future-revision prefill.
+3. Implemented smoke harness (`harness.py`) with methods: index-topk/rebuild/allsite, demand-driven, forward, selective-demand, snapshot-cache; shared `graph.apply`; Index repair without double mutation; validation vs `full_direct` outside timers; seeded method shuffle.
+4. Documented A* scope in `docs/research_v2/BASELINE_HARNESS.md`: `ForwardModel` is the matched label-setting comparator.
+5. Tests: `test_selective_demand.py`, `test_snapshot_cache.py`, `test_baseline_harness.py` (16 passed).
+6. Archive verify; ledger update; local commit.
+
+### Not started
+
+STEP 05 (static certification proofs). No large campaign.
+
+---
+
 ## 2026-12-12 — STEP 03
 
 **Status:** `PASS`

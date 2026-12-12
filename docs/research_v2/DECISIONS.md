@@ -79,3 +79,16 @@
 - **Decision:** Record a research-gap **hypothesis** only; ICDE 2026 remains ABSTRACT_ONLY; no first-ever claim.
 - **Rationale:** Incomplete full-text coverage and prompt red lines.
 - **Reversibility:** Upgrade claims only after fuller audit + evidence.
+
+## D04-1 — ForwardModel as label-setting baseline (no unmatched A*)
+
+- **Decision:** Do not add a classic single-destination A* as an equivalent-service baseline; use `ForwardModel` for query-oriented exact label-setting.
+- **Alternatives:** Force an A* wrapper that internally becomes ForwardModel/full_direct.
+- **Rationale:** A* to one charger does not provide multi-site `rank_thresholds` without becoming an existing exact method.
+- **Reversibility:** High if a matched multi-label A* is later designed.
+
+## D04-2 — Shared-graph Index repair without double `apply`
+
+- **Decision:** Smoke harness applies each `Batch` once, then mirrors Index repair from the dirty seed; `index-rebuild` reconstructs `Index`.
+- **Rationale:** `Index.apply` mutates the graph; multi-method shared-graph smoke cannot call it per method.
+- **Reversibility:** Per-method graph clones in later campaigns if isolation is required.

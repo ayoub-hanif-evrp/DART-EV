@@ -54,6 +54,7 @@ A witness at reported threshold `τ` for site `s` must:
 | `reference.full_direct` | Direct reverse DP per site | Uses `reverse_steps`, not compiled Inverse / Index |
 | `Index` (topk / all-site) | Optimized exact engine under test | Not an oracle for itself |
 | `DemandDrivenBackward` / `ForwardModel` | Exact service comparators | May share energy algebra; checked against oracles |
+| `SelectiveDemandCache` / `BoundedSnapshotCache` | Fair baselines (STEP 04) | Must match reference values; no Index-row reuse; see `BASELINE_HARNESS.md` |
 
 ## Environment pins (observed at STEP 02)
 

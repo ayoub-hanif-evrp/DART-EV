@@ -4,7 +4,7 @@
 
 | Gate | Step | Status | Evidence |
 |---|---|---|---|
-| Archive integrity and provenance | 00 | `PASS` | Re-verified after Steps 01–02; manifest SHA unchanged |
+| Archive integrity and provenance | 00 | `PASS` | Re-verified through Step 04; manifest SHA unchanged |
 | Mixed horizons separated in corrected consumers | 01A | `PASS` | v2 panels + regression tests |
 | Origin-scaling timing confirmed/fixed or rejected | 01B | `PASS` (historical timings `REQUIRES_RERUN`) | Defect confirmed; harness fixed; no fabricated timings |
 | Multi-k evidence with transparent denominators | 01C | `PASS` | `multi_k_analysis.json`; per-state identity not verifiable |
@@ -12,8 +12,8 @@
 | Reproducible corrected outputs under v2 | 01 | `PASS` | `python -m dart_ev.baseline_corrected`; v2 manifest PASS |
 | Independent oracle / regression | 02 | `PASS` | Path+forward+direct agreement; 124 passed / 1 skipped locally |
 | Problem contract + literature | 03 | `PASS` | `PROBLEM_CONTRACT.md` + `LITERATURE_MATRIX.md`; ICDE full text blocked |
-| Fair baselines harness | 04 | `NOT_STARTED` | Eligible after 03 |
-| G1 static certification proofs | 05 | `NOT_STARTED` | Eligible after 03 (either order vs 04) |
+| Fair baselines harness | 04 | `PASS` | Selective + snapshot + smoke harness; A* scoped to ForwardModel |
+| G1 static certification proofs | 05 | `NOT_STARTED` | Next after 04 |
 | G2 static pilot go/no-go | 09 | `NOT_STARTED` | — |
 | G3a dynamic certificates | 10 | `NOT_STARTED` | — |
 | G3/G4 dynamic pilot | 11 | `NOT_STARTED` | — |
@@ -30,6 +30,8 @@
 | Loss of machine-local raw archives | High for full SUMO rerun | Unchanged; external inventory from Step 00 |
 | Accidental overwrite of historical deposits | High | Step 01 wrote only under `results/v2/` |
 | Full pytest / reproduce / CI not re-run in Step 01 | Low–medium | Targeted tests pass; full gate deferred or optional |
+| Unmatched A* cited as fair baseline | Medium | `BASELINE_HARNESS.md` + D04-1; ForwardModel only |
+| Selective cache stale after unobserved OnlineGraph growth | Medium | Structure guard clears; callers must `observe_apply` |
 
 ## Overall STEP 01 acceptance
 

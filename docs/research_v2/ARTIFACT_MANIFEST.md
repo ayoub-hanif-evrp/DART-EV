@@ -136,6 +136,20 @@ Locked historical `forward_oracle.py` was **not** modified (release lock preserv
 
 No sealed `results/source/**` or archive members modified.
 
+### STEP 04 baselines / harness
+
+| Path | Role |
+|---|---|
+| `docs/research_v2/BASELINE_HARNESS.md` | `dart-ev-baseline-harness-v1` method + cost contract |
+| `src/dart_ev/comparators/selective_demand.py` | Selectively invalidated demand cache |
+| `src/dart_ev/comparators/snapshot_cache.py` | Bounded semantic snapshot cache |
+| `src/dart_ev/comparators/harness.py` | Matched-service smoke lifecycle |
+| `tests/test_selective_demand.py` | 04A adversarial / mixed-edit tests |
+| `tests/test_snapshot_cache.py` | 04B digest / LRU / no-prefill tests |
+| `tests/test_baseline_harness.py` | 04C smoke + accounting tests |
+
+No sealed `results/source/**` or archive members modified; no large campaign.
+
 ## `tmp/` scratch (gitignored)
 
 Local directories observed: `decisive_fresh`, `fair_campaign`, `final-release`, `menu-diagnostic`, `package2_campaign`, `package3-physical`, `step8-physical`. **Not** copied into `archive/`. Compact deposits and external ZIPs are the durable evidence; treat `tmp/` as disposable unless the researcher confirms a sole raw copy.

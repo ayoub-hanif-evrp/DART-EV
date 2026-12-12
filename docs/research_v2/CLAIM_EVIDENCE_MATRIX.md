@@ -25,3 +25,5 @@ Status values: `HISTORICAL`, `HISTORICAL_MIXED_HORIZON`, `CORRECTED_V2`, `PROPOS
 | Reference service contract v1 | `SUPPORTED` | `docs/research_v2/SERVICE_CONTRACT.md` | Baseline for later certified services; not continuous-time |
 | Formal problem contract v1 (Services A/B/C on finite `G*`) | `SUPPORTED` (specification) | `docs/research_v2/PROBLEM_CONTRACT.md` | Spec only; certified solver not implemented |
 | Literature-substantiated novelty / first-ever claim | `NOT_EVALUATED` / rejected as claim | `LITERATURE_MATRIX.md` | Gap is **hypothesis**; ICDE 2026 ABSTRACT_ONLY |
+| Selective demand + snapshot baselines match exact reference on smoke fixtures | `SUPPORTED` (smoke) | `comparators/`, `test_selective_demand.py`, `test_snapshot_cache.py`, `test_baseline_harness.py` | Tiny fixtures only; not a campaign speedup claim |
+| Fair harness cost schema + equivalent-service method set | `SUPPORTED` (specification + smoke) | `BASELINE_HARNESS.md`, `harness.py` | Large lifecycle campaign deferred; A* not separately implemented |
