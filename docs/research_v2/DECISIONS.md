@@ -92,3 +92,16 @@
 - **Decision:** Smoke harness applies each `Batch` once, then mirrors Index repair from the dirty seed; `index-rebuild` reconstructs `Index`.
 - **Rationale:** `Index.apply` mutates the graph; multi-method shared-graph smoke cannot call it per method.
 - **Reversibility:** Per-method graph clones in later campaigns if isolation is required.
+
+## D05-1 — Fine lazy materialization only (no certified coarse quotients in v1)
+
+- **Decision:** Gate G1 accepts `dart-ev-cert-static-proof-v1` for lazy fine-frontier bounds; coarse-time / cyclic block abstractions are out of certified scope until a separate proof.
+- **Alternatives:** Attempt coarse envelopes immediately.
+- **Rationale:** Counterexamples C1/C9 show coarse graphs can be better or worse and can introduce cycles; master prompt requires narrowing if coverage unproved.
+- **Reversibility:** New proof id + problem contract bump if coarse certification is later proved.
+
+## D05-2 — Minimal safe frontier defaults to all-site optimistic `r`
+
+- **Decision:** Default lower frontier virtual labels: every inventory site at requirement `r`, merged by site; Prop. F2 `grid_geometry` exclusions optional and must match fine clock.
+- **Rationale:** Admissible and simple; avoids false unreachability from omitted sites.
+- **Reversibility:** Enable F2 tightenings behind explicit tests.

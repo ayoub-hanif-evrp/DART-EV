@@ -150,6 +150,14 @@ No sealed `results/source/**` or archive members modified.
 
 No sealed `results/source/**` or archive members modified; no large campaign.
 
+### STEP 05 static certification proofs
+
+| Path | Role |
+|---|---|
+| `proofs/certification_static.md` | `dart-ev-cert-static-proof-v1` Gate G1 draft (bounds, frontier, refinement, T1, C1–C9, test plan) |
+
+No solver implementation in Step 05; no sealed deposits modified.
+
 ## `tmp/` scratch (gitignored)
 
 Local directories observed: `decisive_fresh`, `fair_campaign`, `final-release`, `menu-diagnostic`, `package2_campaign`, `package3-physical`, `step8-physical`. **Not** copied into `archive/`. Compact deposits and external ZIPs are the durable evidence; treat `tmp/` as disposable unless the researcher confirms a sole raw copy.

@@ -1,5 +1,22 @@
 # Step log
 
+## 2026-12-12 — STEP 05
+
+**Status:** `PASS` (Gate G1)
+
+### Actions
+
+1. Wrote `proofs/certification_static.md` (`dart-ev-cert-static-proof-v1`): assumptions A1–A8/W1; order-statistic sandwich O1–O2; Services A/B/C criteria; frontier lower/upper F1; optional `grid_geometry` exclusion F2; refinement/termination R1–R2; truncation theorem T1; counterexamples C1–C9 with expected values; proof→test plan; G1 checklist.
+2. Design narrowing: certify via **lazy fine-grid materialization** only; coarse-time quotients explicitly out of v1 (C1/C9).
+3. Linked site-set separation from `PROBLEM_CONTRACT.md` to the proof §1.3.
+4. No solver code in this step; archive verify; ledger; local commit.
+
+### Not started
+
+STEP 06 (minimal certified lazy fine-grid solver).
+
+---
+
 ## 2026-12-12 — STEP 04
 
 **Status:** `PASS`

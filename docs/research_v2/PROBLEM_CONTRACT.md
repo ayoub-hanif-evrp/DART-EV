@@ -94,7 +94,7 @@ For each required finite rank `j`, maintain `L_{(j)} ≤ R_{(j)} ≤ U_{(j)}` wi
 - finite `U` witnessed by a legal fine path with independently evaluated starting resource (or a validated feasible upper bound with that distinction stated);
 - if `U_{(j)}−L_{(j)} ≤ ε` and `U_{(j)}<∞`, rank `j` is **ε-certified**.
 
-**Do not** claim unique site identities or per-site `ε` guarantees from rank intervals alone. Site-set certificates require an explicit separation condition (deferred to Step 05 proofs).
+**Do not** claim unique site identities or per-site `ε` guarantees from rank intervals alone. Site-set certificates use the separation condition in `proofs/certification_static.md` §1.3.
 
 Status: `TOLERANCE_MET` | `UNRESOLVED` | `RESOURCE_LIMIT` | `CERTIFIED_UNREACHABLE` (when `L_{(j)}=∞`).
 

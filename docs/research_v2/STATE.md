@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Last completed step | **04** — Equivalent-service baselines and fair harness |
+| Last completed step | **05** — Static certification proof draft (Gate G1) |
 | Last completed status | `PASS` |
-| Next eligible step | **05** |
+| Next eligible step | **06** |
 | Next step status | `NOT_STARTED` |
 | Branch | `research/v2-step01-reporting-corrections` |
 | HEAD (local research) | see `git log -1` |
@@ -14,6 +14,7 @@
 | Service contract | `docs/research_v2/SERVICE_CONTRACT.md` (`dart-ev-reference-service-v1`) |
 | Problem contract | `docs/research_v2/PROBLEM_CONTRACT.md` (`dart-ev-cert-problem-v1`) |
 | Baseline harness | `docs/research_v2/BASELINE_HARNESS.md` (`dart-ev-baseline-harness-v1`) |
+| Static proof | `proofs/certification_static.md` (`dart-ev-cert-static-proof-v1`) |
 | Literature matrix | `docs/research_v2/LITERATURE_MATRIX.md` |
 | Release tags preserved | `research-final-v1`, `presentation-final-v1`, `results-final-v1` |
 
@@ -26,16 +27,17 @@
 | 02 | `PASS` | Path oracle + service contract |
 | 03 | `PASS` | Literature matrix + problem contract v1 |
 | 04 | `PASS` | Selective demand, snapshot cache, smoke harness |
-| 05–16 | `NOT_STARTED` | Next: static certification proofs (05) |
+| 05 | `PASS` | Fine lazy frontier proofs; coarse quotients out of v1 |
+| 06–16 | `NOT_STARTED` | Next: minimal certified lazy fine-grid solver |
 
 ## Blockers / disclosures
 
 - ICDE 2026 Zhang et al. full text: `ABSTRACT_ONLY` this audit.
 - Novelty gap is a **hypothesis**, not a priority claim.
 - Origin-scaling demand timings still `REQUIRES_RERUN` (Step 01).
-- Classic single-destination A* scoped out of matched `rank_thresholds` service; `ForwardModel` is the query-oriented label-setting baseline.
+- Classic single-destination A* scoped out of matched `rank_thresholds` (Step 04).
+- Coarse-time certified relaxation **blocked** until a separate coverage proof (Step 05 G1 narrowing).
 
 ## User decisions
 
 - Finish each step completely before stopping (incl. local commit of step deliverables).
-- “logical next” after 03 → STEP 04 (numbered next; baselines before proofs).

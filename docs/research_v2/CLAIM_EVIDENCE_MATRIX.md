@@ -27,3 +27,5 @@ Status values: `HISTORICAL`, `HISTORICAL_MIXED_HORIZON`, `CORRECTED_V2`, `PROPOS
 | Literature-substantiated novelty / first-ever claim | `NOT_EVALUATED` / rejected as claim | `LITERATURE_MATRIX.md` | Gap is **hypothesis**; ICDE 2026 ABSTRACT_ONLY |
 | Selective demand + snapshot baselines match exact reference on smoke fixtures | `SUPPORTED` (smoke) | `comparators/`, `test_selective_demand.py`, `test_snapshot_cache.py`, `test_baseline_harness.py` | Tiny fixtures only; not a campaign speedup claim |
 | Fair harness cost schema + equivalent-service method set | `SUPPORTED` (specification + smoke) | `BASELINE_HARNESS.md`, `harness.py` | Large lifecycle campaign deferred; A* not separately implemented |
+| Sound fine lazy two-sided bounds + refinement (Gate G1 draft) | `SUPPORTED` (proof draft) | `proofs/certification_static.md` | Draft not machine-checked; coarse quotients explicitly unsupported in v1 |
+| Certified coarse-time relaxation of fine `G*` | `NOT_EVALUATED` / out of v1 | C1, C9 in proof catalogue | Blocked pending separate coverage proof |
