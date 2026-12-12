@@ -29,3 +29,5 @@ Status values: `HISTORICAL`, `HISTORICAL_MIXED_HORIZON`, `CORRECTED_V2`, `PROPOS
 | Fair harness cost schema + equivalent-service method set | `SUPPORTED` (specification + smoke) | `BASELINE_HARNESS.md`, `harness.py` | Large lifecycle campaign deferred; A* not separately implemented |
 | Sound fine lazy two-sided bounds + refinement (Gate G1 draft) | `SUPPORTED` (proof draft) | `proofs/certification_static.md` | Draft not machine-checked; coarse quotients explicitly unsupported in v1 |
 | Certified coarse-time relaxation of fine `G*` | `NOT_EVALUATED` / out of v1 | C1, C9 in proof catalogue | Blocked pending separate coverage proof |
+| Minimal lazy certified solver matches fine reference on tiny DAGs | `SUPPORTED` (unit/random) | `src/dart_ev/certified/`, `tests/test_certified_solver.py` | Graph-backed `G*`; not a network campaign |
+| Capped certified queries never claim unreachability | `SUPPORTED` | `test_certified_solver` / `test_cert_counterexamples` C8 | — |

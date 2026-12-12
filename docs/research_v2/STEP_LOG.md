@@ -1,5 +1,22 @@
 # Step log
 
+## 2026-12-12 — STEP 06
+
+**Status:** `PASS`
+
+### Actions
+
+1. Implemented `src/dart_ev/certified/`: contracts, GraphReferenceModel, MaterializedSubgraph, frontier lowers, witness uppers, rank certificates, refinement loop, `solve` API.
+2. Modes: exact / tolerance / known_charge with expansion and time budgets; honest `RESOURCE_LIMIT` / `UNRESOLVED`.
+3. Tests vs `full_direct` / forward / path oracles; intermediate `L≤R*≤U` sandwiches; monotonic fresh bounds; C2/C8 guards; 40 random tiny DAGs.
+4. No empty placeholders for Steps 07/08/10; no coarse quotients; archive verify; ledger; commit.
+
+### Not started
+
+STEP 07 (resource envelopes / tighter abstractions).
+
+---
+
 ## 2026-12-12 — STEP 05
 
 **Status:** `PASS` (Gate G1)

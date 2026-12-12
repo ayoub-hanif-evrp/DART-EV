@@ -158,6 +158,23 @@ No sealed `results/source/**` or archive members modified; no large campaign.
 
 No solver implementation in Step 05; no sealed deposits modified.
 
+### STEP 06 certified solver
+
+| Path | Role |
+|---|---|
+| `src/dart_ev/certified/contracts.py` | Request / result / status types |
+| `src/dart_ev/certified/reference_model.py` | Lazy successor/terminal interface |
+| `src/dart_ev/certified/lazy_expansion.py` | Materialized `H` bookkeeping |
+| `src/dart_ev/certified/frontier_bounds.py` | Optimistic lower bounds |
+| `src/dart_ev/certified/witness_bounds.py` | Real upper bounds + replay |
+| `src/dart_ev/certified/rank_certificates.py` | Exact / tolerance / known-charge |
+| `src/dart_ev/certified/refinement.py` | Deterministic refinement loop |
+| `src/dart_ev/certified/solver.py` | Public `solve` |
+| `tests/test_certified_solver.py` | Oracle + sandwich + budget tests |
+| `tests/test_cert_counterexamples.py` | C2 / C8 guards |
+
+No sealed `results/source/**` or archive members modified; no large campaign.
+
 ## `tmp/` scratch (gitignored)
 
 Local directories observed: `decisive_fresh`, `fair_campaign`, `final-release`, `menu-diagnostic`, `package2_campaign`, `package3-physical`, `step8-physical`. **Not** copied into `archive/`. Compact deposits and external ZIPs are the durable evidence; treat `tmp/` as disposable unless the researcher confirms a sole raw copy.

@@ -105,3 +105,10 @@
 - **Decision:** Default lower frontier virtual labels: every inventory site at requirement `r`, merged by site; Prop. F2 `grid_geometry` exclusions optional and must match fine clock.
 - **Rationale:** Admissible and simple; avoids false unreachability from omitted sites.
 - **Reversibility:** Enable F2 tightenings behind explicit tests.
+
+## D06-1 — Graph-backed reference with lazy H (rebuild bounds each iteration)
+
+- **Decision:** STEP 06 `GraphReferenceModel` wraps existing `Graph` as `G*`; materialize `H` by expansion; rebuild lower/upper rows each iteration with extended-order nesting.
+- **Alternatives:** Online movement generation only; incremental bound repair.
+- **Rationale:** Matches Gate G1 fine-lazy design on tractable fixtures; keeps proof obligations simple.
+- **Reversibility:** Later adapters can generate successors without a prebuilt Graph.
