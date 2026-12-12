@@ -1,0 +1,55 @@
+# Design decisions
+
+## D00-1 — Archive location and ID
+
+- **Decision:** Create root-level `archive/dart-ev-v1/8ab156a/` (short commit of HEAD).
+- **Alternatives:** Reuse git tags named `archive/*` only; ZIP-only freeze; overwrite an older freeze.
+- **Rationale:** Prompt requires a root `archive/` directory with a noncolliding versioned subdirectory. No prior root `archive/` existed. Git tags `archive/pre-final-release` etc. remain untouched historical pointers, not a substitute for a hashed file tree.
+- **Reversibility:** High — directory can remain unused; do not delete without user authorization.
+
+## D00-2 — What is copied vs documented external
+
+- **Decision:** Full local copy of accessible compact scientific trees (`results/`, `configs/`, `docs/`, `paper/`, selected root docs). Machine-local `%LOCALAPPDATA%/DART-EV-archives` inventoried with path/size/hash where hashed; **not** copied into the repo archive.
+- **Alternatives:** Copy all raw ZIPs (~20+ GiB) into `archive/`; symlink to local archives.
+- **Rationale:** Prompt forbids pretending unavailable/huge raw archives were copied; forbids symlinks as the only archive of mutable evidence; warns about redistributability. Compact deposits already encode published numbers.
+- **Reversibility:** External inventory can be rehashed anytime via `reproduction/local_archives_inventory.json` regeneration (would be a new freeze ID).
+
+## D00-3 — Dirty-tree handling
+
+- **Decision:** Snapshot untracked `prompts/DART_EV_Cursor_Master_Implementation_Prompt.md` under `dirty_untracked/` and record dirty porcelain status in `reproduction/provenance.json`.
+- **Alternatives:** Ignore untracked files; force-add to git during freeze.
+- **Rationale:** Prompt requires documenting dirty/untracked scientific material without rewriting history or forcing commits.
+- **Reversibility:** High.
+
+## D00-4 — Hash policy for this freeze
+
+- **Decision:** SHA-256 over **raw file bytes** for archive members (streaming). Distinct from the release deposit policy in `results/verification/release_manifest.json` (canonical LF-normalized text).
+- **Alternatives:** Reuse canonical release hashing for all members.
+- **Rationale:** Byte-identical copy verification against live originals is the Step 00 gate; text-normalization is a publication CI concern already covered by the sealed release manifest inside the copied `results/verification/`.
+- **Reversibility:** Documented; future freezes can dual-hash if needed.
+
+## D00-5 — Do not relocate live results yet
+
+- **Decision:** Keep live `results/` paths usable; create empty `results/v2/` for future corrected outputs; do not move/delete originals.
+- **Rationale:** Explicit Step 00 requirement; migration needs later authorization after dependency mapping.
+- **Reversibility:** N/A (non-action).
+
+## D01-1 — Keep legacy mixed compression for historical reproduce
+
+- **Decision:** Introduce `compression_stats(..., budget_s=)` as the corrected API and retain `compression_stats_legacy_mixed` for sealed-summary equality and historical T01/F03 regeneration.
+- **Alternatives:** Change historical reproduce outputs in place; rewrite sealed `summary.json`.
+- **Rationale:** Prompt forbids mutating sealed historical artifacts; compact reproduce must still match the immutable receipt.
+- **Reversibility:** High.
+
+## D01-2 — Origin-scaling demand timings REQUIRES_RERUN
+
+- **Decision:** Fix the harness double-count for future runs; do **not** invent corrected historical demand timings; mark deposited demand_* fields `REQUIRES_RERUN`.
+- **Alternatives:** Approximate by subtracting a guessed prep; relaunch origin-scaling without authorization.
+- **Rationale:** Compact deposits lack separate prep/query components; prompt forbids fabricating timings and unauthorized campaigns.
+- **Reversibility:** Rerun can replace v2 timing tables later under a new campaign ID.
+
+## D01-3 — Research branch checkpoint
+
+- **Decision:** Land Step 00+01 work on `research/v2-step01-reporting-corrections`; local commit as checkpoint; no push.
+- **Rationale:** User-authorized checkpoint on a dedicated branch without publishing.
+- **Reversibility:** Branch can be discarded or merged later by the user.

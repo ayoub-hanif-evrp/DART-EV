@@ -1,0 +1,278 @@
+{
+  "schema": 1,
+  "kind": "validated_claims",
+  "manuscript_updated": false,
+  "ratio_direction": "baseline_elapsed / dart_ev_elapsed (larger favors DART-EV)",
+  "timing_amendment": "results/verification/fair_campaign_timing_amendment.json",
+  "package2_receipt": "results/verification/package2_campaign_receipt.json",
+  "claims": [
+    {
+      "id": "units_wh_export",
+      "statement": "Decisive exports use physical Wh with ticks_per_wh=10",
+      "value": 10,
+      "unit": "ticks_per_wh",
+      "cohort": "decisive Wh migration",
+      "comparison": "original ticks vs *_wh exports",
+      "source": "results/verification/unit_correction.json",
+      "source_sha256": "fa423ca4f75c5cf7b08735ff47d7cc953fbf105497d2158ee2a99c2ad0401531",
+      "scope": "R1 corrected; originals byte-identical"
+    },
+    {
+      "id": "historical_1_5x_goal",
+      "statement": "Local full-pipeline paired ratio missed the frozen 1.5\u00d7 goal",
+      "value": 1.02,
+      "unit": "ratio baseline/DART-EV interval retained separately",
+      "uncertainty": "[0.85, 94.80]",
+      "cohort": "historical local online clusters",
+      "comparison": "full rebuild / DART-EV",
+      "source": "results/source/prior/ratios.csv",
+      "scope": "negative endpoint retained; not buried"
+    },
+    {
+      "id": "fair_lifecycle_vs_demand",
+      "statement": "Sealed lifecycle totals beat demand-driven on 24 scenario clusters",
+      "value": 1.238852523963578,
+      "unit": "paired ratio baseline/DART-EV",
+      "uncertainty": {
+        "p90": 1.3603896365631367,
+        "wins": 24,
+        "n": 24
+      },
+      "cohort": "fair campaign lifecycle_cluster",
+      "comparison": "demand-driven / index-topk",
+      "numerator": "demand-driven lifecycle_total_ms",
+      "denominator": "index-topk lifecycle_total_ms",
+      "source": "results/verification/fair_campaign_receipt.json",
+      "source_sha256": "16420bd747ead28dcfc19357218730232b304ee0ec1fa2c5ad6636a04285af6e",
+      "scope": "scenario_on_shared_historical_model",
+      "evidence_status": "INVALID_AS_EQUAL_SERVICE_EVIDENCE",
+      "amendment": "package1-corrected-v1"
+    },
+    {
+      "id": "fair_lifecycle_vs_rebuild",
+      "statement": "Lifecycle totals near parity versus full rebuild",
+      "value": 1.000242344342373,
+      "unit": "paired ratio",
+      "uncertainty": {
+        "wins": 13,
+        "losses": 11,
+        "n": 24
+      },
+      "cohort": "fair campaign lifecycle_cluster",
+      "comparison": "index-rebuild / index-topk",
+      "source": "results/verification/fair_campaign_receipt.json",
+      "source_sha256": "16420bd747ead28dcfc19357218730232b304ee0ec1fa2c5ad6636a04285af6e",
+      "scope": "historical measurement under defective shared cold-build accounting",
+      "evidence_status": "INVALID_AS_EQUAL_SERVICE_EVIDENCE",
+      "amendment": "package1-corrected-v1"
+    },
+    {
+      "id": "fair_resource_limits",
+      "statement": "Expected long-horizon builds hit resource limits",
+      "value": 3,
+      "unit": "jobs",
+      "numerator": 3,
+      "denominator": 108,
+      "cohort": "fair campaign",
+      "comparison": "resource_limit vs unreachable",
+      "source": "results/verification/fair_campaign_receipt.json",
+      "scope": "caps are failures to complete, not inaccessible sites"
+    },
+    {
+      "id": "step8_rank1_errors",
+      "statement": "Step 8 rank-1 selected witnesses MedAE",
+      "value": {
+        "arrival_s": 29.5,
+        "margin_wh": 31.104111999999986
+      },
+      "unit": "s and Wh",
+      "cohort": "step8 rank1",
+      "numerator": 12,
+      "denominator": 12,
+      "comparison": "predicted vs SUMO experienced",
+      "source": "results/verification/step8_physical_receipt.json",
+      "source_sha256": "d718863492039082f443166f2485b987686d25141efd77b227411d30c2705fad",
+      "scope": "paired demand draws; timely by indexed horizon construction"
+    },
+    {
+      "id": "step8_rank2_false_feasible",
+      "statement": "Step 8 rank-2 false feasible among predicted feasible",
+      "value": 0.5,
+      "unit": "rate FP/(TP+FP)",
+      "numerator": 4,
+      "denominator": 8,
+      "cohort": "step8 rank2",
+      "comparison": "joint feasibility",
+      "source": "results/verification/step8_physical_receipt.json",
+      "scope": "reported; not hidden; same initial state alternatives"
+    },
+    {
+      "id": "step8_deadline_late_class",
+      "statement": "Near-deadline stress produces actual late arrivals",
+      "value": 6,
+      "unit": "probes",
+      "numerator": 6,
+      "denominator": 12,
+      "cohort": "step8 rank1_deadline",
+      "comparison": "actual_time vs stressed budget",
+      "source": "results/verification/step8_physical_receipt.json",
+      "scope": "separate question from indexed timely prediction"
+    },
+    {
+      "id": "package2_lifecycle_vs_demand",
+      "statement": "Fresh-graph demand-driven remains slower than maintained top-k on corrected lifecycles",
+      "value": 1.6719,
+      "unit": "paired ratio baseline/DART-EV",
+      "uncertainty": {
+        "p90": 2.8286,
+        "wins": 47,
+        "losses": 1,
+        "n": 48
+      },
+      "cohort": "package2 lifecycle_design",
+      "aggregation_level": "run-level (48 = 16 designs x3 repeats); secondary comparator (rebuilds graph each revision)",
+      "comparison": "demand-driven / index-topk",
+      "source": "results/verification/package2_campaign_receipt.json",
+      "source_sha256": "c8ab8883c45194b5ce80bde41775726cab3cea296064fd5ff8b44a1604ff9d1a",
+      "scope": "package1-corrected-v1; scenario_on_shared_historical_model; does not isolate index value from graph reuse",
+      "evidence_status": "ACTIVE"
+    },
+    {
+      "id": "package2_lifecycle_vs_demand_maintained",
+      "statement": "Graph-maintaining demand-driven is the primary equal-service comparator and shows no clear lifecycle advantage for indexing",
+      "value": 0.9783,
+      "unit": "paired ratio baseline/DART-EV",
+      "uncertainty": {
+        "p90": 1.4134,
+        "wins": 23,
+        "losses": 25,
+        "n": 48,
+        "design_median": 0.9554,
+        "design_wins": 6,
+        "design_losses": 10,
+        "designs": 16
+      },
+      "cohort": "package2 lifecycle_design",
+      "aggregation_level": "run-level and design-level (median of 3 repeats per design, then across 16 designs)",
+      "comparison": "demand-maintained / index-topk",
+      "source": "results/verification/package2_campaign_receipt.json",
+      "source_sha256": "c8ab8883c45194b5ce80bde41775726cab3cea296064fd5ff8b44a1604ff9d1a",
+      "scope": "package1-corrected-v1; shared historical scenario panel; memo shared across origins with conservative revision invalidation",
+      "evidence_status": "ACTIVE"
+    },
+    {
+      "id": "package2_compression_S100_k2",
+      "statement": "Label reduction at nominal S=100 k=2 with median effective S_x=6",
+      "value": 0.7876315,
+      "unit": "1 - L_topk/L_allsite",
+      "uncertainty": {
+        "S_x_median": 6.0,
+        "n": 6
+      },
+      "cohort": "package2 compression_profile",
+      "aggregation_level": "matched scenario runs",
+      "comparison": "index-topk labels / index-allsite labels",
+      "source": "results/verification/package2_campaign_receipt.json",
+      "source_sha256": "c8ab8883c45194b5ce80bde41775726cab3cea296064fd5ff8b44a1604ff9d1a",
+      "scope": "hypothetical geometry-only sites; not total-memory savings",
+      "evidence_status": "ACTIVE"
+    },
+    {
+      "id": "package2_long_sparse_repair",
+      "statement": "100-revision sparse local update-only rebuild/repair ratio under long-revision-demand-maintained-v1",
+      "value": 5.6984,
+      "unit": "paired ratio rebuild/repair",
+      "cohort": "package2 long_revision sparse_local_U1",
+      "aggregation_level": "workload-level median over 3 repeats",
+      "comparison": "index-rebuild updates / index-topk repairs",
+      "source": "results/verification/package2_campaign_receipt.json",
+      "source_sha256": "c8ab8883c45194b5ce80bde41775726cab3cea296064fd5ff8b44a1604ff9d1a",
+      "scope": "update-only endpoint; mixed broad near parity; remeasured with per-revision queries also recorded",
+      "evidence_status": "ACTIVE"
+    },
+    {
+      "id": "package2_long_lifecycle_vs_demand_maintained",
+      "statement": "100-revision full lifecycle with equivalent queries favors maintained top-k over demand-maintained",
+      "value": 9.03235,
+      "unit": "paired ratio baseline/DART-EV",
+      "uncertainty": {
+        "p90": 10.4008,
+        "wins": 12,
+        "losses": 0,
+        "n": 12
+      },
+      "cohort": "package2 long_revision all workloads",
+      "aggregation_level": "12 timed runs = 4 workloads x 3 repeats",
+      "comparison": "demand-maintained lifecycle / index-topk lifecycle",
+      "source": "results/verification/package2_campaign_receipt.json",
+      "source_sha256": "c8ab8883c45194b5ce80bde41775726cab3cea296064fd5ff8b44a1604ff9d1a",
+      "scope": "amendment long-revision-demand-maintained-v1; query after cold and every revision; no Index in baseline",
+      "evidence_status": "ACTIVE"
+    },
+    {
+      "id": "verdict",
+      "statement": "Short-panel verdict remains no clear advantage vs maintained demand; long localized revisions with repeated queries favor the index",
+      "value": "EXACT_METHOD_NO_CLEAR_PERFORMANCE_ADVANTAGE",
+      "unit": "categorical",
+      "cohort": "package2 short lifecycle vs demand-maintained; long panel reported separately",
+      "aggregation_level": "campaign-level categorical conclusion from matched panels",
+      "comparison": "exact method practical value by regime",
+      "source": "results/verification/package2_campaign_receipt.json",
+      "source_sha256": "c8ab8883c45194b5ce80bde41775726cab3cea296064fd5ff8b44a1604ff9d1a",
+      "scope": "short panel near parity; long panel conditional benefit under repeated queries; compression separately valuable; no field safety claim",
+      "evidence_status": "ACTIVE",
+      "supersedes": "EXACT_METHOD_DEMONSTRATED_CONDITIONAL_BENEFIT under fresh-graph demand primary"
+    },
+    {
+      "id": "package3_rank2_same_soc",
+      "statement": "Package 3 same-SOC rank-2 arrival MedAE and reserve FP under retained historical_motion",
+      "value": {
+        "arrival_medae_s": 63.0,
+        "reserve_fp": 0,
+        "valid": 16
+      },
+      "unit": "s and count",
+      "cohort": "package3 rank2_same_soc",
+      "aggregation_level": "cohort-level (16 paired same-SOC probes)",
+      "comparison": "predicted vs SUMO experienced at common SOC",
+      "source": "results/verification/package3_physical_receipt.json",
+      "source_sha256": "9e7eea0e82e934e8b8e49cf0fe3b03b2e78ee9b7a067c3d69c6c98ac3ddbd3e1",
+      "scope": "fresh holdout seeds 291001-291015; predictor unchanged; not on-road validation",
+      "evidence_status": "ACTIVE"
+    },
+    {
+      "id": "package3_predictor_selection",
+      "statement": "No evidence-supported predictor change; reserve buffer deferred",
+      "value": {
+        "method": "historical_motion",
+        "change": "none",
+        "reserve_buffer": "deferred"
+      },
+      "unit": "categorical",
+      "cohort": "package3 model selection",
+      "aggregation_level": "model-selection decision from sealed-route diagnostics",
+      "comparison": "ablations vs Step 8 sealed routes",
+      "source": "results/source/package3_physical/diagnosis_step8_rank2.md",
+      "scope": "mathematical method unchanged; buffer not tuned on holdout",
+      "evidence_status": "ACTIVE"
+    },
+    {
+      "id": "package3_panel_complete",
+      "statement": "Package 3 fresh physical panel completed with independent raw readback",
+      "value": {
+        "planned": 56,
+        "valid": 56,
+        "raw_readbacks": 56,
+        "same_soc_contract_ok": true
+      },
+      "unit": "counts",
+      "cohort": "package3 overall",
+      "aggregation_level": "panel-level planned-vs-valid accounting",
+      "comparison": "planned vs completed",
+      "source": "results/verification/package3_physical_receipt.json",
+      "source_sha256": "9e7eea0e82e934e8b8e49cf0fe3b03b2e78ee9b7a067c3d69c6c98ac3ddbd3e1",
+      "scope": "Casablanca geometry observed; demand/battery simulated; approach proxies; charger queue unknown",
+      "evidence_status": "ACTIVE"
+    }
+  ]
+}

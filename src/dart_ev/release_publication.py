@@ -9,7 +9,7 @@ from dart_ev.incremental.schema import read, write
 from dart_ev.release_integrity import files_equal, verify_manifest
 from dart_ev.realism.statistics import percentile
 from .release_analysis import PRIOR, SOURCE, VERIFICATION, analyze, raw_audit
-from .release_figures import (COHORTS, WORKLOADS, compression_stats, design_stats, feasibility_counts,
+from .release_figures import (COHORTS, WORKLOADS, compression_stats_legacy_mixed, design_stats, feasibility_counts,
                               long_revision_stats, package2_rows, render, threshold_table)
 
 
@@ -81,7 +81,8 @@ def restriction_changes(rows):
 def check_against_summary(s,rows):
     """Record-level statistics must equal the sealed campaign summary."""
     package2=s["package2_campaign"]
-    comp=compression_stats(rows)
+    # Historical seal used mixed-horizon compression aggregation (Step 01 defect).
+    comp=compression_stats_legacy_mixed(rows)
     for S,row in comp.items():
         sealed=package2["compression"]["by_S_k2"][str(S)]
         assert abs(row["reduction"]-sealed["label_reduction_median"])<1e-9 and row["n"]==sealed["n"]
@@ -103,7 +104,8 @@ def main_tables(s,root):
     folder=root/"tables/main"
     rows=package2_rows()
     check_against_summary(s,rows)
-    comp=compression_stats(rows)
+    # Historical T01 retained for compact reproduce; corrected panel is results/v2/.
+    comp=compression_stats_legacy_mixed(rows)
     text(folder/MAIN_TABLES[0],table(
         "Table 1. Label compression when each state keeps its two best distinct sites (k = 2)",
         ["Charging sites (S)","Site set","Profiles","Median reachable sites","Labels, all sites (thousands)",
@@ -226,7 +228,7 @@ def captions(s):
     fine=[r["origin"] for r in rows if r["grid_s"]==2]
     coarse=[r["origin"] for r in rows if r["grid_s"]==5]
     normal=[r["origin"] for r in rows if r["condition"]=="normal"]
-    comp=compression_stats(package2_rows())
+    comp=compression_stats_legacy_mixed(package2_rows())
     profiles=sorted({r["n"] for r in comp.values()})
     lengths=[round(v["length_m"]) for v in geo["corridors"].values()]
     return [
@@ -328,7 +330,7 @@ def results_text(root,s,caption_rows):
     rows=package2_rows()
     geo=read(PRIOR/"network_display.json")
     package2=s["package2_campaign"]
-    comp=compression_stats(rows)
+    comp=compression_stats_legacy_mixed(rows)
     long=long_revision_stats(rows)
     design=design_stats(rows)
     feas=feasibility_counts()

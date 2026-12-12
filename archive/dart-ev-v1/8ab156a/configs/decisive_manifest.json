@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "purpose": "Decisive final evaluation: when does maintaining an exact charging-accessibility index pay off versus strong exact on-demand search?",
+  "frozen_before": "Any decisive-panel timing or outcome in this campaign. Development evidence used for sizing: prior release tables T03/ST03 (discovery-dominated broad updates, 1.02x local ratio), one development amortization graph (ST03). Held-out 144-route and 32-probe physical cohorts are untouched and not tuned on.",
+  "panel": {
+    "part1_update_workload": {
+      "sequences": 8,
+      "sequence_design": "draws 0..7; condition alternates normal/rush_hour; issue alternates 900/1500 s; corridor alternates U1/U2; origins are rotating pairs from the eight frozen topology origins",
+      "horizon_s": 300,
+      "step_s": 5,
+      "k": 2,
+      "updates": [
+        "restriction (scheduled corridor event, issue+15 to issue+horizon-15)",
+        "reopening (event removed)",
+        "recent observations (archived tuning-draw control movements tune-01..tune-04, cycling)",
+        "empty control (identical field resubmitted)"
+      ],
+      "methods": ["index-repair", "index-adaptive (work budget 5000 recomputed states, frozen here)", "full-rebuild"],
+      "repeats": 3,
+      "repeat_semantics": "in-process serial repeats of the full sequence in fresh OnlineIndex instances; method order rotated deterministically by (sequence, repeat). This is a declared deviation from the prior fresh-process benchmark, whose results remain the fresh-process evidence.",
+      "primary_endpoint": "per-sequence median total solver-service time (index update handling plus all origin queries) summed over the four updates, paired ratio of each method against the fastest other exact method in the same sequence; index methods share identical field/discovery work, which is recorded separately",
+      "correctness": "repair/adaptive/rebuild label-row digests must agree exactly in every phase; one witness per sequence-phase independently replayed"
+    },
+    "part2_origin_scaling": {
+      "sequence": "draw 0 design from part 1 (normal, issue 900, corridor U1)",
+      "origin_sets": "nested sets of 1, 4 and 8 distinct origins, sorted by the footprint optimistic station bound (pre-outcome geometry only)",
+      "phases": ["initial", "restriction"],
+      "methods": ["index (cold build plus threshold queries)", "forward exact (ForwardModel build plus rank binary-search thresholds and known-charge)", "demand-driven backward (fresh memoized rows per revision)"],
+      "batteries_fraction_of_capacity": [0.06, 0.08, 0.10, 0.15, 0.20],
+      "endpoint": "actually executed nested batches: cumulative service time versus number of distinct origins; break-even where index cumulative time first stays below forward cumulative time; per-origin threshold agreement (values, per-site exactness, witness replay) is mandatory"
+    },
+    "part3_menu": {
+      "sequence": "same as part 2, phases initial and restriction",
+      "menu": "up to 2 earliest-arrival paths per site per origin (arc-disjoint iterations), generated on the initial graph (static) and regenerated per phase (refreshed); generation time counted; paths priced exactly by reverse sample composition",
+      "endpoint": "first- and second-site threshold gaps in Wh and percent of capacity, menu versus exact coverage at the frozen batteries, fraction of requests where feasibility classification changes"
+    }
+  },
+  "resource_limits": "release.yaml limits (600000 states, 1500000 arcs); worker-level failures recorded as rows, never silently dropped",
+  "analysis": "sequence-level paired medians with percentile intervals over the 8 sequences (descriptive, small cluster count); repeats are not independent scenarios; all failures and empty-update controls remain in the primary denominator; conditional nonempty/exposed subset reported secondarily",
+  "no_changes_after_freeze": "workload, methods, budget, batteries, origin sets and endpoints above are fixed for the confirmatory run; any deviation is reported in FINAL_REPORT.md"
+}

@@ -1,0 +1,48 @@
+{
+  "count": 10,
+  "files": {
+    "results/v2/README.md": {
+      "bytes": 547,
+      "sha256": "8ae38b0cfd247744e20b4501c205dbc2ad40a59d8f29ba3518bf692b3802ef3a"
+    },
+    "results/v2/baseline_corrected/REPORT.md": {
+      "bytes": 2532,
+      "sha256": "ec77193a47950daf1856c688d743bd25f420de370a4cd8305fe4f0e6ab9f5911"
+    },
+    "results/v2/baseline_corrected/T01_compression_300s.md": {
+      "bytes": 566,
+      "sha256": "af92dfbb9f7ebf4665749425fcc0b36595cf1dca2365e420789a106cac78af0c"
+    },
+    "results/v2/baseline_corrected/compression_300s.json": {
+      "bytes": 6555,
+      "sha256": "d6fa427af33c1ccd50f45ac36c604602616d0260c11effa86f91f4fc187fdb41"
+    },
+    "results/v2/baseline_corrected/compression_600s.json": {
+      "bytes": 2232,
+      "sha256": "c1690de89dd283cd88e2291bde435d2e3748b1ed2d92f42cf16e11322b35dfb3"
+    },
+    "results/v2/baseline_corrected/manuscript_correction_register.json": {
+      "bytes": 2286,
+      "sha256": "f8864168f1680328e179e527c852c7518710ca2e94688b9a005d66b0ab771929"
+    },
+    "results/v2/baseline_corrected/multi_k_analysis.json": {
+      "bytes": 8455,
+      "sha256": "7fbfba3a8ff9d8ac6693c4ae6be2c9ce13d419aed430889054e3c994c04f2212"
+    },
+    "results/v2/baseline_corrected/old_versus_corrected.json": {
+      "bytes": 2692,
+      "sha256": "82172dea9310a7fa061304d3f5be3735d65dc3afc647f26296dcf02a7098b674"
+    },
+    "results/v2/baseline_corrected/origin_scaling_audit.json": {
+      "bytes": 6656,
+      "sha256": "113d5b668679123b817ab0f36948c50f1ce1284132a88255e8ece939cf4fedbb"
+    },
+    "results/v2/baseline_corrected/summary.json": {
+      "bytes": 34354,
+      "sha256": "547e646d1207b3240d42fefc296dc15fcc95f78d91a1b0d3183e2c0dce9751e8"
+    }
+  },
+  "kind": "v2_outputs_manifest",
+  "policy": "SHA-256 over raw file bytes",
+  "sealed_utc": "2026-12-12T23:18:36Z"
+}

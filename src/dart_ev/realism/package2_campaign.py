@@ -549,26 +549,54 @@ def origin_scaling_job(ctx, origins, budget, step, k, repeat):
                 "origins": len(origins), "budget_s": budget, "step_s": step,
                 "states": error.states, "arcs": error.arcs, "elapsed_ms": _ms(started)}
     cold_ms = _ms(started)
-    _, q_ms, _ = _query_maintained(repair.index, repair.sources, "index-topk", k)
+    index_thresholds, q_ms, _ = _query_maintained(repair.index, repair.sources, "index-topk", k)
     started = perf_counter_ns()
     built = build_graph_only(footprint, field, origins, budget, step, limits)
     graph_ms = _ms(started)
-    started = perf_counter_ns()
+    # ExactAdapter.__init__ records preparation in ``_prep_ms``. Wall time from
+    # construction through queries already includes that preparation; do NOT add
+    # ``_prep_ms`` again (historical double-count defect; sealed timings REQUIRES_RERUN).
     demand = ExactAdapter("demand-driven", built["graph"], k)
-    for source in built["sources"].values():
-        demand.rank_thresholds(source, witnesses=False)
-    demand_ms = _ms(started) + demand._prep_ms
+    prep_ms = demand._prep_ms
+    started_q = perf_counter_ns()
+    demand_thresholds = {}
+    for origin, source in built["sources"].items():
+        demand_thresholds[origin] = [
+            row["threshold_wh"] for row in demand.rank_thresholds(source, witnesses=False).thresholds]
+    query_ms = _ms(started_q)
+    demand_prep_query_ms = prep_ms + query_ms
+    comparisons = 0
+    mismatches = []
+    for origin, index_vals in index_thresholds.items():
+        if origin not in demand_thresholds:
+            mismatches.append({"origin": origin, "reason": "missing_demand_origin"})
+            continue
+        comparisons += 1
+        demand_vals = demand_thresholds[origin]
+        if list(index_vals) != list(demand_vals):
+            mismatches.append({
+                "origin": origin, "index_topk": list(index_vals), "demand_driven": list(demand_vals)})
     return {
         "status": "ok", "job": "origin_scaling", "repeat": repeat,
         "origins": len(origins), "budget_s": budget, "step_s": step, "k": k, "S": S,
         "placement": placement, "origins_digest": digest_origins(origins),
         "index_topk_cold_ms": cold_ms, "index_topk_query_ms": q_ms,
         "index_topk_lifecycle_ms": round(cold_ms + q_ms, 3),
-        "demand_graph_only_ms": graph_ms, "demand_prep_query_ms": round(demand_ms, 3),
-        "demand_standalone_ms": round(graph_ms + demand_ms, 3),
+        "demand_graph_only_ms": graph_ms,
+        "demand_prep_ms": round(prep_ms, 3),
+        "demand_query_ms": round(query_ms, 3),
+        "demand_prep_query_ms": round(demand_prep_query_ms, 3),
+        "demand_standalone_ms": round(graph_ms + demand_prep_query_ms, 3),
+        "threshold_comparisons_executed": comparisons,
+        "threshold_mismatch_spots": len(mismatches),
+        "mismatches": mismatches,
         "states": len(repair.index.graph.states), "arcs": len(repair.index.graph.arcs),
         "labels": label_stats(repair.index), "peak_rss_mib": _peak_mib(),
         "boundary": "end_to_end_lifecycle",
+        "timing_note": (
+            "demand_prep_query_ms = ExactAdapter prep + query wall; prep is not added twice. "
+            "Historical deposited demand_* timings before this fix are REQUIRES_RERUN."
+        ),
     }
 
 
@@ -734,9 +762,19 @@ def analyze(assembled=None):
     caps = [row for row in records if row.get("status") == "resource_limit"]
     oks = [row for row in records if row.get("status") == "ok"]
 
-    # Compression summary: label reduction vs S at k=2, placement A (first seed).
+    # Compression summary: label reduction vs S at k=2, separated by horizon.
+    # Historical sealed summary.json mixed horizons; that file is immutable.
+    # New analyses must use by_budget_s (and results/v2/baseline_corrected/).
     comp_rows = [r for r in by.get("compression_profile", []) if r["status"] == "ok"]
-    compression = {"by_S_k2": {}, "placements": sorted({r["placement"]["placement_seed"] for r in comp_rows})}
+    compression = {
+        "by_S_k2": {},  # legacy mixed key retained for structural compatibility
+        "by_budget_s": {},
+        "placements": sorted({r["placement"]["placement_seed"] for r in comp_rows}),
+        "aggregation_note": (
+            "by_budget_s is the corrected single-horizon aggregation. by_S_k2 remains "
+            "the historical mixed-horizon view only for comparison with the sealed receipt."
+        ),
+    }
     for S in sorted({r["S"] for r in comp_rows}):
         subset = [r for r in comp_rows if r["S"] == S and "2" in (r.get("by_k") or {})]
         if not subset:
@@ -752,7 +790,31 @@ def analyze(assembled=None):
             "La_median": _median([r["by_k"]["2"]["labels"]["index-allsite"]["total_labels"] for r in subset]),
             "cold_topk_ms_median": _median([r["by_k"]["2"]["cold_label_ms"]["index-topk"] for r in subset]),
             "cold_allsite_ms_median": _median([r["by_k"]["2"]["cold_label_ms"]["index-allsite"] for r in subset]),
+            "aggregation": "legacy_mixed_horizons",
         }
+    for budget in sorted({r["budget_s"] for r in comp_rows}):
+        block = {}
+        for S in sorted({r["S"] for r in comp_rows if r["budget_s"] == budget}):
+            subset = [r for r in comp_rows
+                      if r["budget_s"] == budget and r["S"] == S and "2" in (r.get("by_k") or {})]
+            if not subset:
+                continue
+            reds = [r["by_k"]["2"]["label_reduction_1_minus_Lk_over_La"] for r in subset
+                    if r["by_k"]["2"]["label_reduction_1_minus_Lk_over_La"] is not None]
+            sx = [r["by_k"]["2"]["labels"]["index-allsite"]["S_x"]["median"] for r in subset]
+            block[str(S)] = {
+                "n": len(subset),
+                "placements": len({r["placement"]["placement_seed"] for r in subset}),
+                "repeats": sorted({r.get("repeat") for r in subset}),
+                "label_reduction_median": _median(reds),
+                "S_x_median_of_medians": _median(sx),
+                "Lk_median": _median([r["by_k"]["2"]["labels"]["index-topk"]["total_labels"] for r in subset]),
+                "La_median": _median([r["by_k"]["2"]["labels"]["index-allsite"]["total_labels"] for r in subset]),
+                "cold_topk_ms_median": _median([r["by_k"]["2"]["cold_label_ms"]["index-topk"] for r in subset]),
+                "cold_allsite_ms_median": _median([r["by_k"]["2"]["cold_label_ms"]["index-allsite"] for r in subset]),
+                "aggregation": "single_horizon",
+            }
+        compression["by_budget_s"][str(budget)] = block
 
     life_rows = [r for r in by.get("lifecycle_design", []) if r["status"] == "ok"]
     life_ratios = defaultdict(list)

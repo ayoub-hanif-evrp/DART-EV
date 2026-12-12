@@ -1,0 +1,11 @@
+# Figure visual review
+
+Each PNG in `results/figures/main/` was opened at full resolution after the final build. All figures use white backgrounds, linear axes, horizontal tick labels and one legend placed outside the data. They use one colour per method (DART-EV blue, full rebuild violet, maintained-graph search orange) and contain no campaign identifiers. Displayed values are recomputed from deposited records and asserted equal to the sealed summaries during `python -m dart_ev.release_publication build`.
+
+| Figure | Question | Observations plotted | Checks |
+| --- | --- | --- | --- |
+| F01 study area | Where was the study run? | 6,268 analysed links, 17,279 context roads, OpenStreetMap coastline, 8 origins, 3 proxies, U1 and U2 | WGS 84 / UTM 29N metres with equal aspect (no stretching). Latitude and longitude ticks computed exactly at the frame edges. The 1 km scale bar has a scale factor of 0.9998 at the map centre. The north arrow is rotated by the −0.76° grid convergence. No inset; labels and leader lines do not overlap; attribution is inside the frame. |
+| F02 charging accessibility | How much starting charge reaches the first and second options? | 16 baseline thresholds (8 origins × 2 options) | All points inside 1.3–2.15 kWh. The reserve line is at 1.34 kWh. Restriction differences are in Supplementary Table 1, not in the figure. |
+| F03 compression | How many stored labels does keeping two sites remove? | 5 site counts | Axis 0–100%. Direct labels read 0.0, 14.8, 38.0, 63.6 and 78.8%. The S = 3 bar (real proxies only, 0%) is drawn as a baseline mark in a distinct colour. |
+| F04 computational performance | How long do 100 revisions take for each method? | 12 bars (4 workloads × 3 methods) | Common linear axis 0–36 s. Every bar carries its value. Paired speedups read 9.70×, 10.40×, 8.16× and 1.49× in a separate column. No update-only timings and no repeat scatter. |
+| F05 feasibility validation | How often is the simulated feasibility decision wrong? | 56 trips in 7 cohorts | Counts sum to the cohort sizes shown in the labels (16, 16, 4, 4, 4, 4, 8). The axis is 0–16, so no cohort is clipped. Segment counts are printed. There is no scatter, so the earlier ±210 Wh clipping of 11 of 16 second-alternative points no longer applies. |

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools==75.6.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dart-ev"
+version = "0.1.0"
+description = "Exact incremental deadline and battery feasibility for distinct charging sites"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "PyYAML==6.0.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.3"]
+publication = ["matplotlib==3.9.2"]
+data = ["openpyxl==3.1.5"]
+
+[project.scripts]
+dart-ev = "dart_ev.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
+markers = [
+  "integration: tests requiring downloaded data or SUMO execution",
+]

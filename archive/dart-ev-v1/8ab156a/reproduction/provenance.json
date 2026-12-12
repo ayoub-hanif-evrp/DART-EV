@@ -1,0 +1,55 @@
+{
+  "dirty_untracked_files": [
+    "prompts/DART_EV_Cursor_Master_Implementation_Prompt.md"
+  ],
+  "environment": {
+    "dart_ev_version": "0.1.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python_executable": "C:\\Users\\AYOUB\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "sumo_version_observed": "Eclipse SUMO sumo 1.28.0",
+    "sumolib_importable": true
+  },
+  "exclusions": [
+    "No recursive copy of archive/",
+    "No .venv / caches / tmp/",
+    "No secrets (.env, credentials, keys)",
+    "Machine-local DART-EV-archives not copied into repo archive/",
+    "Git LFS: no tracked LFS objects observed at freeze (git lfs ls-files empty)"
+  ],
+  "git_branch": "main",
+  "git_commit": "8ab156a180bcd98397c2d96d2edf62d9b972ae92",
+  "git_commit_short": "8ab156a",
+  "git_dirty": true,
+  "git_status_porcelain": "?? prompts/\n?? scripts/freeze_dart_ev_v1_archive.py\n?? scripts/verify_dart_ev_v1_archive.py",
+  "git_tags_at_freeze": [
+    "archive/baseline-b0569f3",
+    "archive/pre-final-release",
+    "archive/pre-incremental-routing",
+    "archive/pre-realism-correction",
+    "archive/review-baseline-f28118d",
+    "presentation-final-v1",
+    "research-final-v1",
+    "results-final-v1"
+  ],
+  "release_tags_of_interest": {
+    "presentation-final-v1": "9c2566af1a0dd5109252dc0641cd96f7e5876107",
+    "research-final-v1": "96ba88572e4dc7bb9212a466484685a9a03d0001",
+    "results-final-v1": "8ab156a180bcd98397c2d96d2edf62d9b972ae92"
+  },
+  "reproduction_entrypoints": [
+    "python -m pip install -c requirements.lock.txt -e \".[dev,publication,data]\"",
+    "python -m pytest",
+    "dart-ev demo",
+    "dart-ev reproduce",
+    "python scripts/verify_final_release.py",
+    "python scripts/restore_local_archives.py verify"
+  ],
+  "restore_procedure": [
+    "Checkout git commit documented in provenance.json",
+    "Overlay or compare archive/<tree> files against working tree using manifest.json SHA-256",
+    "Machine-local raw archives: see local_archives_inventory.json and docs/archives.md"
+  ],
+  "sealed_utc": "2026-12-12T23:03:44Z",
+  "working_tree_note": "HEAD commit is recoverable via git. Archive copies historical relative paths from the working tree at freeze time. Untracked scientific files are under dirty_untracked/."
+}

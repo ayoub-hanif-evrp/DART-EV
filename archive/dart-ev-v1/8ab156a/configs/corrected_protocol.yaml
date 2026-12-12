@@ -1,0 +1,156 @@
+schema: 1
+baseline: 4f7779b3505c8fd471e4f6d546d878de08b48e40
+generation:
+  buffer_m: 600
+  issue_s:
+  - 900
+  - 1500
+  anchor_fractions:
+  - - 0.24
+    - 0.1
+  - - 0.68
+    - 0.14
+  - - 0.25
+    - 0.33
+  - - 0.75
+    - 0.38
+  - - 0.25
+    - 0.56
+  - - 0.72
+    - 0.61
+  - - 0.27
+    - 0.83
+  - - 0.65
+    - 0.89
+  demand_jitter_s: 40
+  fit_seeds:
+  - 283001
+  - 283003
+  - 283005
+  - 283007
+  - 283009
+  - 283011
+  - 283013
+  - 283015
+  tune_seeds:
+  - 284001
+  - 284003
+  - 284005
+  - 284007
+  test_seeds:
+  - 285001
+  - 285003
+  - 285005
+  - 285007
+  - 285009
+  - 285011
+  - 285013
+  - 285015
+  - 285017
+  - 285019
+  - 285021
+  - 285023
+  fit_probes_per_draw: 2
+  tune_probes_per_draw: 3
+  fixed_probes_per_arm: 6
+  followup_s: 420
+  worker_count: 4
+  max_replay_seconds: 420
+  min_free_bytes: 5368709120
+models:
+  bin_s: 300
+  lag_s: 60
+  recent_window_s: 300
+  recent_horizon_s: 300
+  minimum_support: 4
+  prior_strength: 6
+  energy_ticks_per_wh: 10
+  distance_wh_per_m: 0.14
+  route_resolution_s: 2
+  deadline_s:
+  - 600
+  - 1200
+  - 1800
+  reserve_wh: 1340
+  grid_seconds:
+  - 10
+  - 5
+  - 2
+  - 1
+  resolution_rule:
+    p90_padding_s: 65
+    max_index_states: 400000
+    max_index_arcs: 1100000
+    max_peak_mib: 2400
+acceptance:
+  medae_arrival_s: 60
+  medae_margin_wh: 268
+  relative_reduction: 0.5
+  minimum_fixed_coverage: 0.9
+  peak_false_feasible_delta: 0.05
+  bootstrap_seed: 287001
+  bootstrap_reps: 4000
+active_method: historical_motion
+fixed_grid_s: 1
+access_grid_s: 2
+access_budget_s: 300
+trace_case: test-01-R-00
+selected_draws:
+- test-01
+- test-04
+- test-07
+- test-10
+access_draws:
+- test-01
+- test-04
+- test-07
+- test-10
+development_selection:
+  recent_motion:
+    arrival_medae_s: 23.5
+    margin_medae_wh: 32.12156749999997
+    weighted: 0.5115232618159202
+  historical_motion:
+    arrival_medae_s: 19.0
+    margin_medae_wh: 20.14599499999997
+    weighted: 0.3918382898009949
+benchmark:
+  repetitions: 5
+  per_worker_s: 150
+  synthetic_cases:
+  - grid-small
+  - grid-k2
+  - grid-k8
+  - irregular-small
+  - irregular-medium
+  realistic_cases:
+  - id: normal-early
+    condition: normal
+    draw: tune-01
+    issue_s: 900
+    corridor: U1
+    origin_offset: 0
+    remaining_s: 240
+    step_s: 2
+    k: 2
+    seed: 784001
+  - id: rush-late
+    condition: rush_hour
+    draw: tune-02
+    issue_s: 1500
+    corridor: U2
+    origin_offset: 1
+    remaining_s: 240
+    step_s: 2
+    k: 2
+    seed: 784002
+  - id: normal-fine
+    condition: normal
+    draw: tune-03
+    issue_s: 1500
+    corridor: U2
+    origin_offset: 0
+    remaining_s: 180
+    step_s: 1
+    k: 1
+    seed: 784003

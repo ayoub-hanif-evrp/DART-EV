@@ -1,0 +1,23 @@
+{
+  "archive_root": "archive/dart-ev-v1/8ab156a",
+  "copied_verified": 142,
+  "dirty_untracked": [
+    {
+      "archive_path": "dirty_untracked/prompts/DART_EV_Cursor_Master_Implementation_Prompt.md",
+      "bytes": 88525,
+      "git_tracked": false,
+      "origin": "dirty_untracked_working_tree",
+      "original_path": "prompts/DART_EV_Cursor_Master_Implementation_Prompt.md",
+      "sha256": "2841741a50b95bdf565595ff211f38897a9bfbc8fa7a489f888e2d9db52dc583",
+      "status": "COPIED_VERIFIED"
+    }
+  ],
+  "file_count": 146,
+  "generated": 4,
+  "git_commit": "8ab156a180bcd98397c2d96d2edf62d9b972ae92",
+  "local_archives_folder_count": 9,
+  "local_archives_status": "PRESENT_EXTERNAL",
+  "manifest_bytes": 55130,
+  "manifest_sha256": "f19127d8dd57d58264efd8a7d2bf5604deeb88fce25816532df986a3a0000164",
+  "sealed_utc": "2026-12-12T23:03:44Z"
+}

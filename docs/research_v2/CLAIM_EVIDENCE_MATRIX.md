@@ -1,0 +1,23 @@
+# Claim / evidence matrix (research v2)
+
+Status values: `HISTORICAL`, `HISTORICAL_MIXED_HORIZON`, `CORRECTED_V2`, `PROPOSED`, `SUPPORTED`, `INVALIDATED`, `REQUIRES_RERUN`, `NOT_EVALUATED`, `NOT_VERIFIABLE_FROM_DEPOSIT`.
+
+| Claim (abbreviated) | Status | Evidence locus | Limitations |
+|---|---|---|---|
+| Exact distinct-site thresholds; 114/114 jobs completed; 0 mismatches in executed comparisons | `HISTORICAL` / clarified | package2 rows/summary; Step 01 wording note | Origin-scaling completed without recorded equality comparisons |
+| Top-2 label reduction ≈78.8% at S=100 | `CORRECTED_V2` (unchanged numerically) | `results/v2/baseline_corrected/compression_300s.json` | 300 s panel; hypothetical sites; not RAM |
+| Top-2 reduction at S=25 ≈38.0% (historical T01/F03) | `HISTORICAL_MIXED_HORIZON` | sealed summary n=9, reduction 0.379991 | Mixed 300+600 rows; **do not use for new claims** |
+| Top-2 reduction at S=25, 300 s ≈37.97% | `CORRECTED_V2` | v2 compression_300s | 6 rows / 2 placements × 3 repeats |
+| Top-2 reduction at S=25, 600 s ≈78.70% | `CORRECTED_V2` | v2 compression_600s | Sensitivity; 3 timing repeats / 1 placement |
+| Top-2 reduction at S=3, 300 s = 0% | `CORRECTED_V2` | v2 compression_300s | — |
+| Top-2 reduction at S=3, 600 s ≈0.0135% | `CORRECTED_V2` | v2 compression_600s | — |
+| Long revision paired speedups ≈9.70×/10.40×/8.16×/1.49× | `HISTORICAL` | package2 long-revision; F04/T02 | Unchanged in Step 01 |
+| Short workloads design-median 0.955× (6/16) | `HISTORICAL` | package2 lifecycle; T03 | Negative result preserved |
+| Invalidated unequal-service 1.239× / 2.119× | `INVALIDATED` | historical only | Must not enter v2 claims |
+| Origin-scaling demand / standalone timings | `REQUIRES_RERUN` | `origin_scaling_audit.json` | Prep double-count in historical harness |
+| Origin-scaling index-topk timings | `HISTORICAL` / usable | same deposit | Not on the double-count path |
+| Multi-k label reductions for k∈{1,2,3,5,10,25} | `CORRECTED_V2` (extracted) | `multi_k_analysis.json` | Sparse coverage by S/horizon; not a new experiment |
+| `L_k = Σ_x min(k,S_x)` identity | `NOT_VERIFIABLE_FROM_DEPOSIT` | label_stats summaries only | Row-level `1-Lk/La` identity verified |
+| Physical validation 56 trips; 2 FP / 4 FN | `HISTORICAL` | package3; T04/F05 | Unchanged |
+| DART-EV-Cert certified adaptive expansion | `PROPOSED` | master prompt | Not implemented |
+| Manuscript figure paths F01_method / F02_study_area / … | `HISTORICAL` / stale | `manuscript_correction_register.json` | Quarantined; not rewritten |

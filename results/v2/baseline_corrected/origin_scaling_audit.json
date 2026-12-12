@@ -1,0 +1,205 @@
+{
+  "cells": [
+    {
+      "budget_s": 300,
+      "demand_prep_query_ms_deposited": 50.667,
+      "demand_standalone_ms_deposited": 341.784,
+      "demand_timing_status": "REQUIRES_RERUN",
+      "index_topk_lifecycle_ms": 428.114,
+      "origins": 1,
+      "repeat": 0,
+      "step_s": 5
+    },
+    {
+      "budget_s": 300,
+      "demand_prep_query_ms_deposited": 45.305,
+      "demand_standalone_ms_deposited": 356.803,
+      "demand_timing_status": "REQUIRES_RERUN",
+      "index_topk_lifecycle_ms": 456.348,
+      "origins": 1,
+      "repeat": 1,
+      "step_s": 5
+    },
+    {
+      "budget_s": 300,
+      "demand_prep_query_ms_deposited": 41.816,
+      "demand_standalone_ms_deposited": 298.41,
+      "demand_timing_status": "REQUIRES_RERUN",
+      "index_topk_lifecycle_ms": 542.696,
+      "origins": 1,
+      "repeat": 2,
+      "step_s": 5
+    },
+    {
+      "budget_s": 300,
+      "demand_prep_query_ms_deposited": 345.364,
+      "demand_standalone_ms_deposited": 909.092,
+      "demand_timing_status": "REQUIRES_RERUN",
+      "index_topk_lifecycle_ms": 1050.892,
+      "origins": 8,
+      "repeat": 0,
+      "step_s": 5
+    },
+    {
+      "budget_s": 300,
+      "demand_prep_query_ms_deposited": 342.052,
+      "demand_standalone_ms_deposited": 893.883,
+      "demand_timing_status": "REQUIRES_RERUN",
+      "index_topk_lifecycle_ms": 1177.011,
+      "origins": 8,
+      "repeat": 1,
+      "step_s": 5
+    },
+    {
+      "budget_s": 300,
+      "demand_prep_query_ms_deposited": 341.234,
+      "demand_standalone_ms_deposited": 949.226,
+      "demand_timing_status": "REQUIRES_RERUN",
+      "index_topk_lifecycle_ms": 1174.254,
+      "origins": 8,
+      "repeat": 2,
+      "step_s": 5
+    },
+    {
+      "budget_s": 300,
+      "demand_prep_query_ms_deposited": 814.06,
+      "demand_standalone_ms_deposited": 2542.607,
+      "demand_timing_status": "REQUIRES_RERUN",
+      "index_topk_lifecycle_ms": 2536.686,
+      "origins": 32,
+      "repeat": 0,
+      "step_s": 5
+    },
+    {
+      "budget_s": 300,
+      "demand_prep_query_ms_deposited": 856.005,
+      "demand_standalone_ms_deposited": 2576.003,
+      "demand_timing_status": "REQUIRES_RERUN",
+      "index_topk_lifecycle_ms": 2424.839,
+      "origins": 32,
+      "repeat": 1,
+      "step_s": 5
+    },
+    {
+      "budget_s": 300,
+      "demand_prep_query_ms_deposited": 839.894,
+      "demand_standalone_ms_deposited": 2585.989,
+      "demand_timing_status": "REQUIRES_RERUN",
+      "index_topk_lifecycle_ms": 2532.035,
+      "origins": 32,
+      "repeat": 2,
+      "step_s": 5
+    },
+    {
+      "budget_s": 300,
+      "demand_prep_query_ms_deposited": 890.246,
+      "demand_standalone_ms_deposited": 3222.372,
+      "demand_timing_status": "REQUIRES_RERUN",
+      "index_topk_lifecycle_ms": 2890.328,
+      "origins": 64,
+      "repeat": 0,
+      "step_s": 5
+    },
+    {
+      "budget_s": 300,
+      "demand_prep_query_ms_deposited": 1233.529,
+      "demand_standalone_ms_deposited": 3177.544,
+      "demand_timing_status": "REQUIRES_RERUN",
+      "index_topk_lifecycle_ms": 3007.995,
+      "origins": 64,
+      "repeat": 1,
+      "step_s": 5
+    },
+    {
+      "budget_s": 300,
+      "demand_prep_query_ms_deposited": 853.957,
+      "demand_standalone_ms_deposited": 2921.963,
+      "demand_timing_status": "REQUIRES_RERUN",
+      "index_topk_lifecycle_ms": 3243.826,
+      "origins": 64,
+      "repeat": 2,
+      "step_s": 5
+    },
+    {
+      "budget_s": 600,
+      "demand_prep_query_ms_deposited": 4013.195,
+      "demand_standalone_ms_deposited": 13752.248,
+      "demand_timing_status": "REQUIRES_RERUN",
+      "index_topk_lifecycle_ms": 12889.369,
+      "origins": 8,
+      "repeat": 0,
+      "step_s": 5
+    },
+    {
+      "budget_s": 600,
+      "demand_prep_query_ms_deposited": 4242.84,
+      "demand_standalone_ms_deposited": 13137.153,
+      "demand_timing_status": "REQUIRES_RERUN",
+      "index_topk_lifecycle_ms": 13039.509,
+      "origins": 8,
+      "repeat": 1,
+      "step_s": 5
+    },
+    {
+      "budget_s": 600,
+      "demand_prep_query_ms_deposited": 4697.114,
+      "demand_standalone_ms_deposited": 14182.151,
+      "demand_timing_status": "REQUIRES_RERUN",
+      "index_topk_lifecycle_ms": 11614.403,
+      "origins": 8,
+      "repeat": 2,
+      "step_s": 5
+    },
+    {
+      "budget_s": 600,
+      "demand_prep_query_ms_deposited": 6536.693,
+      "demand_standalone_ms_deposited": 16828.653,
+      "demand_timing_status": "REQUIRES_RERUN",
+      "index_topk_lifecycle_ms": 13966.245,
+      "origins": 16,
+      "repeat": 0,
+      "step_s": 5
+    },
+    {
+      "budget_s": 600,
+      "demand_prep_query_ms_deposited": 5810.187,
+      "demand_standalone_ms_deposited": 15455.729,
+      "demand_timing_status": "REQUIRES_RERUN",
+      "index_topk_lifecycle_ms": 14539.928,
+      "origins": 16,
+      "repeat": 1,
+      "step_s": 5
+    },
+    {
+      "budget_s": 600,
+      "demand_prep_query_ms_deposited": 5815.812,
+      "demand_standalone_ms_deposited": 16216.836,
+      "demand_timing_status": "REQUIRES_RERUN",
+      "index_topk_lifecycle_ms": 14471.419,
+      "origins": 16,
+      "repeat": 2,
+      "step_s": 5
+    }
+  ],
+  "demand_timing_defect": "origin_scaling_job previously set demand_prep_query_ms = wall(prep+query) + _prep_ms, double-counting ExactAdapter preparation. Deposited demand_prep_query_ms / demand_standalone_ms cannot be corrected from compact records (no separate prep/query components were stored).",
+  "demand_timing_status": "REQUIRES_RERUN",
+  "index_topk_note": "index_topk_cold_ms / query / lifecycle do not use the demand prep double-count path.",
+  "index_topk_timings_status": "USABLE",
+  "jobs_ok": 18,
+  "jobs_resource_limit": 0,
+  "jobs_total": 18,
+  "rerun_protocol": {
+    "authorization_required": true,
+    "command": "python -m dart_ev.realism.package2_campaign run  # origin_scaling jobs only if subset tooling added",
+    "expected_new_fields": [
+      "demand_prep_ms",
+      "demand_query_ms",
+      "threshold_comparisons_executed",
+      "threshold_mismatch_spots",
+      "mismatches"
+    ],
+    "scope": "origin_scaling panel cells only; do not relaunch full 114-job campaign without approval"
+  },
+  "threshold_comparisons_executed_in_deposit": 0,
+  "threshold_comparisons_note": "Historical origin_scaling rows contain no threshold_comparisons_executed field. Jobs completed, but equality comparisons were not recorded. Future runs after the STEP 01 harness fix record comparisons and mismatches."
+}

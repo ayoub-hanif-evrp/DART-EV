@@ -1,0 +1,15 @@
+{
+ "corpus": "verification.randomized seeds 14000-15099, updates=2",
+ "counters": {
+  "graphs": 1100,
+  "batches": 2200,
+  "revisions": 3300,
+  "states": 20895,
+  "rank_checks": 20895,
+  "known_checks": 47121,
+  "demand_checks": 20895,
+  "menu_checks": 20895
+ },
+ "mismatches": [],
+ "mismatch_total": 0
+}

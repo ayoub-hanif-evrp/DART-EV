@@ -1,0 +1,1066 @@
+{
+  "compression_300s": {
+    "budget_s": 300,
+    "by_S": {
+      "10": {
+        "La_median": 100544.5,
+        "Lk_median": 85582.5,
+        "S_x_median_of_medians": 1.0,
+        "broad_repair_ms_median": 1595.491,
+        "cold_allsite_ms_median": 370.015,
+        "cold_topk_ms_median": 335.999,
+        "hypothetical_sites": 7,
+        "label_reduction_median_of_placement_medians": 0.14756950000000002,
+        "label_reduction_median_over_rows": 0.14756950000000002,
+        "local_repair_ms_median": 7.448,
+        "n_placements": 2,
+        "n_rows": 6,
+        "per_state_Lk_identity_note": "Compact deposits store S_x summary stats only, not per-state histograms; L_k = sum_x min(k, S_x) cannot be recomputed from the deposit.",
+        "per_state_Lk_identity_verifiable_from_deposit": false,
+        "placements": [
+          {
+            "La_median": 95031,
+            "Lk_median": 83157,
+            "n_repeats": 3,
+            "placement_seed": 2026120401,
+            "reduction_median_over_repeats": 0.124949
+          },
+          {
+            "La_median": 106058,
+            "Lk_median": 88008,
+            "n_repeats": 3,
+            "placement_seed": 2026120402,
+            "reduction_median_over_repeats": 0.17019
+          }
+        ],
+        "reduction_equals_1_minus_Lk_over_La_all_rows": true,
+        "repeats": [
+          0,
+          1,
+          2
+        ]
+      },
+      "100": {
+        "La_median": 1139494.0,
+        "Lk_median": 241993.0,
+        "S_x_median_of_medians": 6.0,
+        "broad_repair_ms_median": 3316.92,
+        "cold_allsite_ms_median": 2482.7610000000004,
+        "cold_topk_ms_median": 993.2090000000001,
+        "hypothetical_sites": 97,
+        "label_reduction_median_of_placement_medians": 0.7876315,
+        "label_reduction_median_over_rows": 0.7876315,
+        "local_repair_ms_median": 6.5365,
+        "n_placements": 2,
+        "n_rows": 6,
+        "per_state_Lk_identity_note": "Compact deposits store S_x summary stats only, not per-state histograms; L_k = sum_x min(k, S_x) cannot be recomputed from the deposit.",
+        "per_state_Lk_identity_verifiable_from_deposit": false,
+        "placements": [
+          {
+            "La_median": 1141126,
+            "Lk_median": 242494,
+            "n_repeats": 3,
+            "placement_seed": 2026120401,
+            "reduction_median_over_repeats": 0.787496
+          },
+          {
+            "La_median": 1137862,
+            "Lk_median": 241492,
+            "n_repeats": 3,
+            "placement_seed": 2026120402,
+            "reduction_median_over_repeats": 0.787767
+          }
+        ],
+        "reduction_equals_1_minus_Lk_over_La_all_rows": true,
+        "repeats": [
+          0,
+          1,
+          2
+        ]
+      },
+      "25": {
+        "La_median": 254457.0,
+        "Lk_median": 157835.0,
+        "S_x_median_of_medians": 2.0,
+        "broad_repair_ms_median": 2080.3575,
+        "cold_allsite_ms_median": 767.2525,
+        "cold_topk_ms_median": 670.77,
+        "hypothetical_sites": 22,
+        "label_reduction_median_of_placement_medians": 0.3797185,
+        "label_reduction_median_over_rows": 0.3797185,
+        "local_repair_ms_median": 4.6205,
+        "n_placements": 2,
+        "n_rows": 6,
+        "per_state_Lk_identity_note": "Compact deposits store S_x summary stats only, not per-state histograms; L_k = sum_x min(k, S_x) cannot be recomputed from the deposit.",
+        "per_state_Lk_identity_verifiable_from_deposit": false,
+        "placements": [
+          {
+            "La_median": 254379,
+            "Lk_median": 157856,
+            "n_repeats": 3,
+            "placement_seed": 2026120401,
+            "reduction_median_over_repeats": 0.379446
+          },
+          {
+            "La_median": 254535,
+            "Lk_median": 157814,
+            "n_repeats": 3,
+            "placement_seed": 2026120402,
+            "reduction_median_over_repeats": 0.379991
+          }
+        ],
+        "reduction_equals_1_minus_Lk_over_La_all_rows": true,
+        "repeats": [
+          0,
+          1,
+          2
+        ]
+      },
+      "3": {
+        "La_median": 23384.0,
+        "Lk_median": 23384.0,
+        "S_x_median_of_medians": 1.0,
+        "broad_repair_ms_median": 481.674,
+        "cold_allsite_ms_median": 63.1095,
+        "cold_topk_ms_median": 96.689,
+        "hypothetical_sites": 0,
+        "label_reduction_median_of_placement_medians": 0.0,
+        "label_reduction_median_over_rows": 0.0,
+        "local_repair_ms_median": 4.904,
+        "n_placements": 2,
+        "n_rows": 6,
+        "per_state_Lk_identity_note": "Compact deposits store S_x summary stats only, not per-state histograms; L_k = sum_x min(k, S_x) cannot be recomputed from the deposit.",
+        "per_state_Lk_identity_verifiable_from_deposit": false,
+        "placements": [
+          {
+            "La_median": 23384,
+            "Lk_median": 23384,
+            "n_repeats": 3,
+            "placement_seed": 2026120401,
+            "reduction_median_over_repeats": 0.0
+          },
+          {
+            "La_median": 23384,
+            "Lk_median": 23384,
+            "n_repeats": 3,
+            "placement_seed": 2026120402,
+            "reduction_median_over_repeats": 0.0
+          }
+        ],
+        "reduction_equals_1_minus_Lk_over_La_all_rows": true,
+        "repeats": [
+          0,
+          1,
+          2
+        ]
+      },
+      "50": {
+        "La_median": 563926.0,
+        "Lk_median": 205469.5,
+        "S_x_median_of_medians": 4.0,
+        "broad_repair_ms_median": 2928.626,
+        "cold_allsite_ms_median": 1559.4769999999999,
+        "cold_topk_ms_median": 947.7565,
+        "hypothetical_sites": 47,
+        "label_reduction_median_of_placement_medians": 0.6356445,
+        "label_reduction_median_over_rows": 0.6356445,
+        "local_repair_ms_median": 6.3025,
+        "n_placements": 2,
+        "n_rows": 6,
+        "per_state_Lk_identity_note": "Compact deposits store S_x summary stats only, not per-state histograms; L_k = sum_x min(k, S_x) cannot be recomputed from the deposit.",
+        "per_state_Lk_identity_verifiable_from_deposit": false,
+        "placements": [
+          {
+            "La_median": 563930,
+            "Lk_median": 206320,
+            "n_repeats": 3,
+            "placement_seed": 2026120401,
+            "reduction_median_over_repeats": 0.634139
+          },
+          {
+            "La_median": 563922,
+            "Lk_median": 204619,
+            "n_repeats": 3,
+            "placement_seed": 2026120402,
+            "reduction_median_over_repeats": 0.63715
+          }
+        ],
+        "reduction_equals_1_minus_Lk_over_La_all_rows": true,
+        "repeats": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "k": 2,
+    "row_count": 30
+  },
+  "compression_600s": {
+    "budget_s": 600,
+    "by_S": {
+      "25": {
+        "La_median": 4057236,
+        "Lk_median": 864247,
+        "S_x_median_of_medians": 9,
+        "broad_repair_ms_median": 11182.95,
+        "cold_allsite_ms_median": 10310.528,
+        "cold_topk_ms_median": 3743.683,
+        "hypothetical_sites": 22,
+        "label_reduction_median_of_placement_medians": 0.786986,
+        "label_reduction_median_over_rows": 0.786986,
+        "local_repair_ms_median": 31.678,
+        "n_placements": 1,
+        "n_rows": 3,
+        "per_state_Lk_identity_note": "Compact deposits store S_x summary stats only, not per-state histograms; L_k = sum_x min(k, S_x) cannot be recomputed from the deposit.",
+        "per_state_Lk_identity_verifiable_from_deposit": false,
+        "placements": [
+          {
+            "La_median": 4057236,
+            "Lk_median": 864247,
+            "n_repeats": 3,
+            "placement_seed": 2026120401,
+            "reduction_median_over_repeats": 0.786986
+          }
+        ],
+        "reduction_equals_1_minus_Lk_over_La_all_rows": true,
+        "repeats": [
+          0,
+          1,
+          2
+        ]
+      },
+      "3": {
+        "La_median": 436468,
+        "Lk_median": 436409,
+        "S_x_median_of_medians": 1,
+        "broad_repair_ms_median": 9738.695,
+        "cold_allsite_ms_median": 1853.668,
+        "cold_topk_ms_median": 2024.956,
+        "hypothetical_sites": 0,
+        "label_reduction_median_of_placement_medians": 0.000135,
+        "label_reduction_median_over_rows": 0.000135,
+        "local_repair_ms_median": 41.093,
+        "n_placements": 1,
+        "n_rows": 3,
+        "per_state_Lk_identity_note": "Compact deposits store S_x summary stats only, not per-state histograms; L_k = sum_x min(k, S_x) cannot be recomputed from the deposit.",
+        "per_state_Lk_identity_verifiable_from_deposit": false,
+        "placements": [
+          {
+            "La_median": 436468,
+            "Lk_median": 436409,
+            "n_repeats": 3,
+            "placement_seed": 2026120401,
+            "reduction_median_over_repeats": 0.000135
+          }
+        ],
+        "reduction_equals_1_minus_Lk_over_La_all_rows": true,
+        "repeats": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "k": 2,
+    "row_count": 6
+  },
+  "compression_stats_helper_300s": {
+    "10": {
+      "aggregation": "single_horizon",
+      "all_labels": 100544.5,
+      "budget_s": 300,
+      "hypothetical": 7,
+      "n": 6,
+      "placements": 2,
+      "reachable": 1.0,
+      "reduction": 0.14756950000000002,
+      "repeats": [
+        0,
+        1,
+        2
+      ],
+      "top2_labels": 85582.5
+    },
+    "100": {
+      "aggregation": "single_horizon",
+      "all_labels": 1139494.0,
+      "budget_s": 300,
+      "hypothetical": 97,
+      "n": 6,
+      "placements": 2,
+      "reachable": 6.0,
+      "reduction": 0.7876315,
+      "repeats": [
+        0,
+        1,
+        2
+      ],
+      "top2_labels": 241993.0
+    },
+    "25": {
+      "aggregation": "single_horizon",
+      "all_labels": 254457.0,
+      "budget_s": 300,
+      "hypothetical": 22,
+      "n": 6,
+      "placements": 2,
+      "reachable": 2.0,
+      "reduction": 0.3797185,
+      "repeats": [
+        0,
+        1,
+        2
+      ],
+      "top2_labels": 157835.0
+    },
+    "3": {
+      "aggregation": "single_horizon",
+      "all_labels": 23384.0,
+      "budget_s": 300,
+      "hypothetical": 0,
+      "n": 6,
+      "placements": 2,
+      "reachable": 1.0,
+      "reduction": 0.0,
+      "repeats": [
+        0,
+        1,
+        2
+      ],
+      "top2_labels": 23384.0
+    },
+    "50": {
+      "aggregation": "single_horizon",
+      "all_labels": 563926.0,
+      "budget_s": 300,
+      "hypothetical": 47,
+      "n": 6,
+      "placements": 2,
+      "reachable": 4.0,
+      "reduction": 0.6356445,
+      "repeats": [
+        0,
+        1,
+        2
+      ],
+      "top2_labels": 205469.5
+    }
+  },
+  "compression_stats_helper_600s": {
+    "25": {
+      "aggregation": "single_horizon",
+      "all_labels": 4057236,
+      "budget_s": 600,
+      "hypothetical": 22,
+      "n": 3,
+      "placements": 1,
+      "reachable": 9,
+      "reduction": 0.786986,
+      "repeats": [
+        0,
+        1,
+        2
+      ],
+      "top2_labels": 864247
+    },
+    "3": {
+      "aggregation": "single_horizon",
+      "all_labels": 436468,
+      "budget_s": 600,
+      "hypothetical": 0,
+      "n": 3,
+      "placements": 1,
+      "reachable": 1,
+      "reduction": 0.000135,
+      "repeats": [
+        0,
+        1,
+        2
+      ],
+      "top2_labels": 436409
+    }
+  },
+  "job_completion_vs_comparisons": {
+    "jobs_ok": 114,
+    "jobs_resource_limit": 0,
+    "jobs_total": 114,
+    "jobs_with_mismatch_field": 96,
+    "mismatch_total_reported": 0,
+    "ok_jobs_in_comparison_kinds": 96,
+    "origin_scaling_ok": 18,
+    "wording": "All 114 jobs completed, with zero mismatches in the executed comparisons recorded on compression, lifecycle and long-revision jobs. Origin-scaling jobs completed but historically did not record threshold equality comparisons."
+  },
+  "kind": "baseline_corrected_step01",
+  "manuscript_quarantine": {
+    "action": "quarantine_only_no_rewrite",
+    "issues": [
+      {
+        "match": "F01_method.png",
+        "note": "Obsolete method figure path; file removed from results/figures/main/",
+        "status": "STALE_OR_OBSOLETE"
+      },
+      {
+        "match": "F02_study_area.png",
+        "note": "Obsolete study-area filename; current map is F01_study_area.png",
+        "status": "STALE_OR_OBSOLETE"
+      },
+      {
+        "match": "F03_prediction_accuracy.png",
+        "note": "Obsolete figure name relative to results-final-v1 package",
+        "status": "STALE_OR_OBSOLETE"
+      },
+      {
+        "match": "F04_charging_access.png",
+        "note": "Obsolete figure name; current is F02_charging_accessibility.png",
+        "status": "STALE_OR_OBSOLETE"
+      },
+      {
+        "match": "F05_update_performance.png",
+        "note": "Obsolete figure name; superseded by F04_computational_performance.png",
+        "status": "STALE_OR_OBSOLETE"
+      },
+      {
+        "match": "F06_scalability.png",
+        "note": "Obsolete figure; not in results-final-v1 five-figure package",
+        "status": "STALE_OR_OBSOLETE"
+      },
+      {
+        "match": "LocalRatio",
+        "note": "Macro-bound timing claims from earlier decisive/release panels; verify before reuse",
+        "status": "STALE_OR_OBSOLETE"
+      },
+      {
+        "match": "OldPipelineRatio",
+        "note": "Historical unequal-service / old pipeline ratio macro; invalidated lineage",
+        "status": "STALE_OR_OBSOLETE"
+      },
+      {
+        "match": "GateResult",
+        "note": "Historical gate wording tied to older timing contract",
+        "status": "STALE_OR_OBSOLETE"
+      },
+      {
+        "match": "mixed-horizon compression in RESULTS/T01/F03",
+        "note": "Historical RESULTS/T01/F03 used sealed mixed-horizon aggregation. Corrected 300 s / 600 s panels are under results/v2/baseline_corrected/.",
+        "status": "CORRECTED_IN_V2"
+      },
+      {
+        "match": "short-panel 1.239\u00d7 / 2.119\u00d7 unequal-service speedups",
+        "note": "Preserved as historical invalidations; must not be carried into v2 claims.",
+        "status": "INVALIDATED_HISTORICAL_ONLY"
+      }
+    ],
+    "manuscript_path": "paper/MANUSCRIPT.tex",
+    "manuscript_sha256": "9f1dba7df6b341706e387d69fe4dda1f95c24f525369ddcad9278833cb33a83d"
+  },
+  "multi_k": {
+    "available_k": [
+      1,
+      2,
+      3,
+      5,
+      10,
+      25
+    ],
+    "by_budget_s": {
+      "300": {
+        "10": {
+          "by_k": {
+            "1": {
+              "La_median": 100544.5,
+              "Lk_median": 61107.0,
+              "S_x_median_of_medians": 1.0,
+              "cold_allsite_ms_median": 398.5535,
+              "cold_topk_ms_median": 415.481,
+              "label_reduction_median": 0.39107800000000004,
+              "n_placements": 2,
+              "n_rows": 6
+            },
+            "10": {
+              "La_median": 100544.5,
+              "Lk_median": 100544.5,
+              "S_x_median_of_medians": 1.0,
+              "cold_allsite_ms_median": 225.6605,
+              "cold_topk_ms_median": 344.735,
+              "label_reduction_median": 0.0,
+              "n_placements": 2,
+              "n_rows": 6
+            },
+            "2": {
+              "La_median": 100544.5,
+              "Lk_median": 85582.5,
+              "S_x_median_of_medians": 1.0,
+              "cold_allsite_ms_median": 370.015,
+              "cold_topk_ms_median": 335.999,
+              "label_reduction_median": 0.14756950000000002,
+              "n_placements": 2,
+              "n_rows": 6
+            },
+            "5": {
+              "La_median": 100544.5,
+              "Lk_median": 100515.0,
+              "S_x_median_of_medians": 1.0,
+              "cold_allsite_ms_median": 405.01800000000003,
+              "cold_topk_ms_median": 356.4215,
+              "label_reduction_median": 0.000278,
+              "n_placements": 2,
+              "n_rows": 6
+            }
+          },
+          "n_rows": 6
+        },
+        "100": {
+          "by_k": {
+            "1": {
+              "La_median": 1139494.0,
+              "Lk_median": 131756.0,
+              "S_x_median_of_medians": 6.0,
+              "cold_allsite_ms_median": 2618.7925,
+              "cold_topk_ms_median": 747.1675,
+              "label_reduction_median": 0.8843730000000001,
+              "n_placements": 2,
+              "n_rows": 6
+            },
+            "10": {
+              "La_median": 1139494.0,
+              "Lk_median": 776994.5,
+              "S_x_median_of_medians": 6.0,
+              "cold_allsite_ms_median": 2523.755,
+              "cold_topk_ms_median": 1831.4345,
+              "label_reduction_median": 0.318125,
+              "n_placements": 2,
+              "n_rows": 6
+            },
+            "2": {
+              "La_median": 1139494.0,
+              "Lk_median": 241993.0,
+              "S_x_median_of_medians": 6.0,
+              "cold_allsite_ms_median": 2482.7610000000004,
+              "cold_topk_ms_median": 993.2090000000001,
+              "label_reduction_median": 0.7876315,
+              "n_placements": 2,
+              "n_rows": 6
+            },
+            "5": {
+              "La_median": 1139494.0,
+              "Lk_median": 496603.0,
+              "S_x_median_of_medians": 6.0,
+              "cold_allsite_ms_median": 2494.401,
+              "cold_topk_ms_median": 1456.513,
+              "label_reduction_median": 0.5641915,
+              "n_placements": 2,
+              "n_rows": 6
+            }
+          },
+          "n_rows": 6
+        },
+        "25": {
+          "by_k": {
+            "1": {
+              "La_median": 254457.0,
+              "Lk_median": 96123.0,
+              "S_x_median_of_medians": 2.0,
+              "cold_allsite_ms_median": 816.8375000000001,
+              "cold_topk_ms_median": 525.6305,
+              "label_reduction_median": 0.622242,
+              "n_placements": 2,
+              "n_rows": 6
+            },
+            "10": {
+              "La_median": 254457.0,
+              "Lk_median": 254214.5,
+              "S_x_median_of_medians": 2.0,
+              "cold_allsite_ms_median": 830.288,
+              "cold_topk_ms_median": 617.767,
+              "label_reduction_median": 0.0009530000000000001,
+              "n_placements": 2,
+              "n_rows": 6
+            },
+            "2": {
+              "La_median": 254457.0,
+              "Lk_median": 157835.0,
+              "S_x_median_of_medians": 2.0,
+              "cold_allsite_ms_median": 767.2525,
+              "cold_topk_ms_median": 670.77,
+              "label_reduction_median": 0.3797185,
+              "n_placements": 2,
+              "n_rows": 6
+            },
+            "25": {
+              "La_median": 254457.0,
+              "Lk_median": 254457.0,
+              "S_x_median_of_medians": 2.0,
+              "cold_allsite_ms_median": 704.7995000000001,
+              "cold_topk_ms_median": 757.1625,
+              "label_reduction_median": 0.0,
+              "n_placements": 2,
+              "n_rows": 6
+            },
+            "5": {
+              "La_median": 254457.0,
+              "Lk_median": 235559.0,
+              "S_x_median_of_medians": 2.0,
+              "cold_allsite_ms_median": 785.836,
+              "cold_topk_ms_median": 666.6195,
+              "label_reduction_median": 0.074267,
+              "n_placements": 2,
+              "n_rows": 6
+            }
+          },
+          "n_rows": 6
+        },
+        "3": {
+          "by_k": {
+            "1": {
+              "La_median": 23384.0,
+              "Lk_median": 23026.0,
+              "S_x_median_of_medians": 1.0,
+              "cold_allsite_ms_median": 52.801500000000004,
+              "cold_topk_ms_median": 78.963,
+              "label_reduction_median": 0.01531,
+              "n_placements": 2,
+              "n_rows": 6
+            },
+            "2": {
+              "La_median": 23384.0,
+              "Lk_median": 23384.0,
+              "S_x_median_of_medians": 1.0,
+              "cold_allsite_ms_median": 63.1095,
+              "cold_topk_ms_median": 96.689,
+              "label_reduction_median": 0.0,
+              "n_placements": 2,
+              "n_rows": 6
+            },
+            "3": {
+              "La_median": 23384.0,
+              "Lk_median": 23384.0,
+              "S_x_median_of_medians": 1.0,
+              "cold_allsite_ms_median": 61.407,
+              "cold_topk_ms_median": 62.00150000000001,
+              "label_reduction_median": 0.0,
+              "n_placements": 2,
+              "n_rows": 6
+            }
+          },
+          "n_rows": 6
+        },
+        "50": {
+          "by_k": {
+            "1": {
+              "La_median": 563926.0,
+              "Lk_median": 114517.0,
+              "S_x_median_of_medians": 4.0,
+              "cold_allsite_ms_median": 1606.2530000000002,
+              "cold_topk_ms_median": 739.4335000000001,
+              "label_reduction_median": 0.7969295000000001,
+              "n_placements": 2,
+              "n_rows": 6
+            },
+            "10": {
+              "La_median": 563926.0,
+              "Lk_median": 516622.5,
+              "S_x_median_of_medians": 4.0,
+              "cold_allsite_ms_median": 1570.047,
+              "cold_topk_ms_median": 1474.2040000000002,
+              "label_reduction_median": 0.0838825,
+              "n_placements": 2,
+              "n_rows": 6
+            },
+            "2": {
+              "La_median": 563926.0,
+              "Lk_median": 205469.5,
+              "S_x_median_of_medians": 4.0,
+              "cold_allsite_ms_median": 1559.4769999999999,
+              "cold_topk_ms_median": 947.7565,
+              "label_reduction_median": 0.6356445,
+              "n_placements": 2,
+              "n_rows": 6
+            },
+            "5": {
+              "La_median": 563926.0,
+              "Lk_median": 384224.5,
+              "S_x_median_of_medians": 4.0,
+              "cold_allsite_ms_median": 1365.358,
+              "cold_topk_ms_median": 959.4325,
+              "label_reduction_median": 0.3186615,
+              "n_placements": 2,
+              "n_rows": 6
+            }
+          },
+          "n_rows": 6
+        }
+      },
+      "600": {
+        "25": {
+          "by_k": {
+            "2": {
+              "La_median": 4057236,
+              "Lk_median": 864247,
+              "S_x_median_of_medians": 9,
+              "cold_allsite_ms_median": 10310.528,
+              "cold_topk_ms_median": 3743.683,
+              "label_reduction_median": 0.786986,
+              "n_placements": 1,
+              "n_rows": 3
+            }
+          },
+          "n_rows": 3
+        },
+        "3": {
+          "by_k": {
+            "2": {
+              "La_median": 436468,
+              "Lk_median": 436409,
+              "S_x_median_of_medians": 1,
+              "cold_allsite_ms_median": 1853.668,
+              "cold_topk_ms_median": 2024.956,
+              "label_reduction_median": 0.000135,
+              "n_placements": 1,
+              "n_rows": 3
+            }
+          },
+          "n_rows": 3
+        }
+      }
+    }
+  },
+  "old_versus_corrected": {
+    "10": {
+      "corrected_300s": {
+        "n": 6,
+        "placements": 2,
+        "reduction": 0.14756950000000002
+      },
+      "corrected_600s": null,
+      "legacy_mixed_recomputed": {
+        "n": 6,
+        "reduction": 0.14756950000000002
+      },
+      "sealed_summary": {
+        "La_median": 100544.5,
+        "Lk_median": 85582.5,
+        "S_x_median_of_medians": 1.0,
+        "cold_allsite_ms_median": 370.015,
+        "cold_topk_ms_median": 335.999,
+        "label_reduction_median": 0.14756950000000002,
+        "n": 6
+      }
+    },
+    "100": {
+      "corrected_300s": {
+        "n": 6,
+        "placements": 2,
+        "reduction": 0.7876315
+      },
+      "corrected_600s": null,
+      "legacy_mixed_recomputed": {
+        "n": 6,
+        "reduction": 0.7876315
+      },
+      "sealed_summary": {
+        "La_median": 1139494.0,
+        "Lk_median": 241993.0,
+        "S_x_median_of_medians": 6.0,
+        "cold_allsite_ms_median": 2482.7610000000004,
+        "cold_topk_ms_median": 993.2090000000001,
+        "label_reduction_median": 0.7876315,
+        "n": 6
+      }
+    },
+    "25": {
+      "corrected_300s": {
+        "n": 6,
+        "placements": 2,
+        "reduction": 0.3797185
+      },
+      "corrected_600s": {
+        "n": 3,
+        "placements": 1,
+        "reduction": 0.786986
+      },
+      "legacy_mixed_recomputed": {
+        "n": 9,
+        "reduction": 0.379991
+      },
+      "sealed_summary": {
+        "La_median": 254535,
+        "Lk_median": 157856,
+        "S_x_median_of_medians": 2,
+        "cold_allsite_ms_median": 826.881,
+        "cold_topk_ms_median": 736.104,
+        "label_reduction_median": 0.379991,
+        "n": 9
+      }
+    },
+    "3": {
+      "corrected_300s": {
+        "n": 6,
+        "placements": 2,
+        "reduction": 0.0
+      },
+      "corrected_600s": {
+        "n": 3,
+        "placements": 1,
+        "reduction": 0.000135
+      },
+      "legacy_mixed_recomputed": {
+        "n": 9,
+        "reduction": 0.0
+      },
+      "sealed_summary": {
+        "La_median": 23384,
+        "Lk_median": 23384,
+        "S_x_median_of_medians": 1,
+        "cold_allsite_ms_median": 106.97,
+        "cold_topk_ms_median": 140.227,
+        "label_reduction_median": 0.0,
+        "n": 9
+      }
+    },
+    "50": {
+      "corrected_300s": {
+        "n": 6,
+        "placements": 2,
+        "reduction": 0.6356445
+      },
+      "corrected_600s": null,
+      "legacy_mixed_recomputed": {
+        "n": 6,
+        "reduction": 0.6356445
+      },
+      "sealed_summary": {
+        "La_median": 563926.0,
+        "Lk_median": 205469.5,
+        "S_x_median_of_medians": 4.0,
+        "cold_allsite_ms_median": 1559.4769999999999,
+        "cold_topk_ms_median": 947.7565,
+        "label_reduction_median": 0.6356445,
+        "n": 6
+      }
+    }
+  },
+  "origin_scaling": {
+    "cells": [
+      {
+        "budget_s": 300,
+        "demand_prep_query_ms_deposited": 50.667,
+        "demand_standalone_ms_deposited": 341.784,
+        "demand_timing_status": "REQUIRES_RERUN",
+        "index_topk_lifecycle_ms": 428.114,
+        "origins": 1,
+        "repeat": 0,
+        "step_s": 5
+      },
+      {
+        "budget_s": 300,
+        "demand_prep_query_ms_deposited": 45.305,
+        "demand_standalone_ms_deposited": 356.803,
+        "demand_timing_status": "REQUIRES_RERUN",
+        "index_topk_lifecycle_ms": 456.348,
+        "origins": 1,
+        "repeat": 1,
+        "step_s": 5
+      },
+      {
+        "budget_s": 300,
+        "demand_prep_query_ms_deposited": 41.816,
+        "demand_standalone_ms_deposited": 298.41,
+        "demand_timing_status": "REQUIRES_RERUN",
+        "index_topk_lifecycle_ms": 542.696,
+        "origins": 1,
+        "repeat": 2,
+        "step_s": 5
+      },
+      {
+        "budget_s": 300,
+        "demand_prep_query_ms_deposited": 345.364,
+        "demand_standalone_ms_deposited": 909.092,
+        "demand_timing_status": "REQUIRES_RERUN",
+        "index_topk_lifecycle_ms": 1050.892,
+        "origins": 8,
+        "repeat": 0,
+        "step_s": 5
+      },
+      {
+        "budget_s": 300,
+        "demand_prep_query_ms_deposited": 342.052,
+        "demand_standalone_ms_deposited": 893.883,
+        "demand_timing_status": "REQUIRES_RERUN",
+        "index_topk_lifecycle_ms": 1177.011,
+        "origins": 8,
+        "repeat": 1,
+        "step_s": 5
+      },
+      {
+        "budget_s": 300,
+        "demand_prep_query_ms_deposited": 341.234,
+        "demand_standalone_ms_deposited": 949.226,
+        "demand_timing_status": "REQUIRES_RERUN",
+        "index_topk_lifecycle_ms": 1174.254,
+        "origins": 8,
+        "repeat": 2,
+        "step_s": 5
+      },
+      {
+        "budget_s": 300,
+        "demand_prep_query_ms_deposited": 814.06,
+        "demand_standalone_ms_deposited": 2542.607,
+        "demand_timing_status": "REQUIRES_RERUN",
+        "index_topk_lifecycle_ms": 2536.686,
+        "origins": 32,
+        "repeat": 0,
+        "step_s": 5
+      },
+      {
+        "budget_s": 300,
+        "demand_prep_query_ms_deposited": 856.005,
+        "demand_standalone_ms_deposited": 2576.003,
+        "demand_timing_status": "REQUIRES_RERUN",
+        "index_topk_lifecycle_ms": 2424.839,
+        "origins": 32,
+        "repeat": 1,
+        "step_s": 5
+      },
+      {
+        "budget_s": 300,
+        "demand_prep_query_ms_deposited": 839.894,
+        "demand_standalone_ms_deposited": 2585.989,
+        "demand_timing_status": "REQUIRES_RERUN",
+        "index_topk_lifecycle_ms": 2532.035,
+        "origins": 32,
+        "repeat": 2,
+        "step_s": 5
+      },
+      {
+        "budget_s": 300,
+        "demand_prep_query_ms_deposited": 890.246,
+        "demand_standalone_ms_deposited": 3222.372,
+        "demand_timing_status": "REQUIRES_RERUN",
+        "index_topk_lifecycle_ms": 2890.328,
+        "origins": 64,
+        "repeat": 0,
+        "step_s": 5
+      },
+      {
+        "budget_s": 300,
+        "demand_prep_query_ms_deposited": 1233.529,
+        "demand_standalone_ms_deposited": 3177.544,
+        "demand_timing_status": "REQUIRES_RERUN",
+        "index_topk_lifecycle_ms": 3007.995,
+        "origins": 64,
+        "repeat": 1,
+        "step_s": 5
+      },
+      {
+        "budget_s": 300,
+        "demand_prep_query_ms_deposited": 853.957,
+        "demand_standalone_ms_deposited": 2921.963,
+        "demand_timing_status": "REQUIRES_RERUN",
+        "index_topk_lifecycle_ms": 3243.826,
+        "origins": 64,
+        "repeat": 2,
+        "step_s": 5
+      },
+      {
+        "budget_s": 600,
+        "demand_prep_query_ms_deposited": 4013.195,
+        "demand_standalone_ms_deposited": 13752.248,
+        "demand_timing_status": "REQUIRES_RERUN",
+        "index_topk_lifecycle_ms": 12889.369,
+        "origins": 8,
+        "repeat": 0,
+        "step_s": 5
+      },
+      {
+        "budget_s": 600,
+        "demand_prep_query_ms_deposited": 4242.84,
+        "demand_standalone_ms_deposited": 13137.153,
+        "demand_timing_status": "REQUIRES_RERUN",
+        "index_topk_lifecycle_ms": 13039.509,
+        "origins": 8,
+        "repeat": 1,
+        "step_s": 5
+      },
+      {
+        "budget_s": 600,
+        "demand_prep_query_ms_deposited": 4697.114,
+        "demand_standalone_ms_deposited": 14182.151,
+        "demand_timing_status": "REQUIRES_RERUN",
+        "index_topk_lifecycle_ms": 11614.403,
+        "origins": 8,
+        "repeat": 2,
+        "step_s": 5
+      },
+      {
+        "budget_s": 600,
+        "demand_prep_query_ms_deposited": 6536.693,
+        "demand_standalone_ms_deposited": 16828.653,
+        "demand_timing_status": "REQUIRES_RERUN",
+        "index_topk_lifecycle_ms": 13966.245,
+        "origins": 16,
+        "repeat": 0,
+        "step_s": 5
+      },
+      {
+        "budget_s": 600,
+        "demand_prep_query_ms_deposited": 5810.187,
+        "demand_standalone_ms_deposited": 15455.729,
+        "demand_timing_status": "REQUIRES_RERUN",
+        "index_topk_lifecycle_ms": 14539.928,
+        "origins": 16,
+        "repeat": 1,
+        "step_s": 5
+      },
+      {
+        "budget_s": 600,
+        "demand_prep_query_ms_deposited": 5815.812,
+        "demand_standalone_ms_deposited": 16216.836,
+        "demand_timing_status": "REQUIRES_RERUN",
+        "index_topk_lifecycle_ms": 14471.419,
+        "origins": 16,
+        "repeat": 2,
+        "step_s": 5
+      }
+    ],
+    "demand_timing_defect": "origin_scaling_job previously set demand_prep_query_ms = wall(prep+query) + _prep_ms, double-counting ExactAdapter preparation. Deposited demand_prep_query_ms / demand_standalone_ms cannot be corrected from compact records (no separate prep/query components were stored).",
+    "demand_timing_status": "REQUIRES_RERUN",
+    "index_topk_note": "index_topk_cold_ms / query / lifecycle do not use the demand prep double-count path.",
+    "index_topk_timings_status": "USABLE",
+    "jobs_ok": 18,
+    "jobs_resource_limit": 0,
+    "jobs_total": 18,
+    "rerun_protocol": {
+      "authorization_required": true,
+      "command": "python -m dart_ev.realism.package2_campaign run  # origin_scaling jobs only if subset tooling added",
+      "expected_new_fields": [
+        "demand_prep_ms",
+        "demand_query_ms",
+        "threshold_comparisons_executed",
+        "threshold_mismatch_spots",
+        "mismatches"
+      ],
+      "scope": "origin_scaling panel cells only; do not relaunch full 114-job campaign without approval"
+    },
+    "threshold_comparisons_executed_in_deposit": 0,
+    "threshold_comparisons_note": "Historical origin_scaling rows contain no threshold_comparisons_executed field. Jobs completed, but equality comparisons were not recorded. Future runs after the STEP 01 harness fix record comparisons and mismatches."
+  },
+  "reference_checks": {
+    "n_300_per_S": {
+      "10": 6,
+      "100": 6,
+      "25": 6,
+      "3": 6,
+      "50": 6
+    },
+    "n_600_S25": 3,
+    "n_600_S3": 3,
+    "reduction_300_S100": 0.7876315,
+    "reduction_300_S25": 0.3797185,
+    "reduction_600_S25": 0.786986,
+    "reduction_600_S3": 0.000135
+  },
+  "sealed_utc": "2026-12-12T23:17:33Z",
+  "source_rows_sha256": "58769bc51a11f1636bf88b87064a9d59fef5e7810d7264385052b5745472dacc",
+  "source_summary_sha256": "c8ab8883c45194b5ce80bde41775726cab3cea296064fd5ff8b44a1604ff9d1a"
+}

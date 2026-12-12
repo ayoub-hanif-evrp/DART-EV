@@ -1,0 +1,121 @@
+# Step log
+
+## 2026-12-12 — STEP 01
+
+**Status:** `PASS` (origin-scaling demand timings: `REQUIRES_RERUN`)
+
+### Preflight
+
+- `python scripts/verify_dart_ev_v1_archive.py` → PASS; manifest SHA-256 unchanged `f19127d8dd57d58264efd8a7d2bf5604deeb88fce25816532df986a3a0000164`
+- Git: created branch `research/v2-step01-reporting-corrections` from `main` @ `8ab156a`
+- `tmp/` non-destructive inventory: decisive_fresh (120), fair_campaign (108), final-release (1), menu-diagnostic (128), package2_campaign (114), package3-physical (767, ~170 MB), step8-physical (519, ~119 MB). Not deleted. Unique raw may exist here; durable copies also in external archives / compact deposits.
+
+### 01A — Mixed-horizon compression
+
+Confirmed defect: `compression_stats` / `package2_campaign.analyze` aggregated by `S` without filtering `budget_s`. Sealed summary had n=9 for S=3 and S=25.
+
+Independently recomputed from `results/source/package2_campaign/rows.json`:
+
+| Panel | Finding |
+|---|---|
+| 300 s | 6 rows each for S∈{3,10,25,50,100} |
+| 600 s | 3 rows each for S∈{3,25} |
+| 300 s S=25 median reduction | 0.3797185 ≈ 37.97% |
+| 600 s S=25 median reduction | 0.786986 ≈ 78.70% |
+| 300 s S=100 median reduction | 0.7876315 ≈ 78.76% |
+| 600 s S=3 median reduction | 0.000135 ≈ 0.0135% |
+
+Corrected outputs under `results/v2/baseline_corrected/`. Historical sealed summary and live historical T01/F03 generators kept on `compression_stats_legacy_mixed` for reproduce compatibility.
+
+### 01B — Origin-scaling timing
+
+Confirmed defect in `origin_scaling_job`: `demand_ms = _ms(started) + demand._prep_ms` double-counts `ExactAdapter` preparation (prep already inside the wall interval / `_prep_ms`).
+
+Harness fixed for future runs: separate `demand_prep_ms` / `demand_query_ms`, plus threshold comparisons. Historical deposited demand timings marked `REQUIRES_RERUN` (no component split in deposit). Index-topk timings remain usable. No experimental rerun launched.
+
+Wording: all 114 jobs completed; zero mismatches in executed comparisons on compression/lifecycle/long-revision; origin-scaling historically did not record equality comparisons.
+
+### 01C — Multi-k
+
+Available k in deposits: 1, 2, 3, 5, 10, 25 (not every k at every S/horizon). Analysis in `multi_k_analysis.json`. Per-state `L_k` identity not verifiable from compact deposits; row-level `reduction == 1 - Lk/La` verified.
+
+### Manuscript quarantine
+
+`manuscript_correction_register.json` lists obsolete figure paths (`F01_method.png`, `F02_study_area.png`, …) and stale macros. Manuscript not rewritten.
+
+### Commands / tests actually executed
+
+```text
+python scripts/verify_dart_ev_v1_archive.py
+git checkout -b research/v2-step01-reporting-corrections
+python -m dart_ev.baseline_corrected
+python -m pytest tests/test_baseline_corrected.py -q
+python -m pytest tests/test_release_integrity.py tests/test_timing_contract.py tests/test_service_adapters.py tests/test_baseline_corrected.py -q
+python scripts/build_v2_manifest.py
+python scripts/verify_v2_manifest.py
+# sealed summary equality via check_against_summary + legacy mixed helper: PASS
+python scripts/verify_dart_ev_v1_archive.py   # again after edits: PASS
+```
+
+`dart-ev reproduce` / full pytest suite / CI: **NOT RUN** as a complete gate in this step (targeted tests run).
+
+### Not started
+
+STEP 02, adaptive discretization, certificate maintenance.
+
+---
+
+## 2026-12-12 — STEP 00
+
+**Status:** `PASS`
+
+### Intended change
+
+Protect scientific history before algorithmic changes: inspect the real checkout, create a noncolliding verified `archive/dart-ev-v1/<commit>/` freeze, inventory machine-local archives without claiming copies that were not made, establish `docs/research_v2/` ledger, and create empty `results/v2/` namespace. No algorithm edits.
+
+### Commands and tests actually executed
+
+```text
+git rev-parse HEAD / --short HEAD
+git branch --show-current
+git status --short / --porcelain=v1
+git tag -l
+git remote -v
+git submodule status
+git lfs ls-files / git lfs env
+python --version
+sumo --version
+python -c "import dart_ev, sumolib"
+python scripts/restore_local_archives.py list
+python scripts/freeze_dart_ev_v1_archive.py
+python scripts/verify_dart_ev_v1_archive.py
+```
+
+Acceptance verification observed:
+
+```json
+{
+  "archive": "archive/dart-ev-v1/8ab156a",
+  "manifest_sha256": "f19127d8dd57d58264efd8a7d2bf5604deeb88fce25816532df986a3a0000164",
+  "members_checked": 146,
+  "members_declared": 146,
+  "matched_live_originals": 142,
+  "missing_live_originals": 0,
+  "errors": [],
+  "status": "PASS"
+}
+```
+
+### Changed / created files
+
+- `archive/dart-ev-v1/8ab156a/**`
+- `scripts/freeze_dart_ev_v1_archive.py`
+- `scripts/verify_dart_ev_v1_archive.py`
+- `docs/research_v2/*` (initial ledger)
+- `results/v2/**` placeholders
+
+### Outstanding risks carried forward
+
+- Machine-local raw ZIPs external only
+- `tmp/` not archived
+- `freeze_receipt.json` outside manifest (operator receipt)

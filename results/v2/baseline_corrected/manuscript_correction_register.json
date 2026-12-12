@@ -1,0 +1,62 @@
+{
+  "action": "quarantine_only_no_rewrite",
+  "issues": [
+    {
+      "match": "F01_method.png",
+      "note": "Obsolete method figure path; file removed from results/figures/main/",
+      "status": "STALE_OR_OBSOLETE"
+    },
+    {
+      "match": "F02_study_area.png",
+      "note": "Obsolete study-area filename; current map is F01_study_area.png",
+      "status": "STALE_OR_OBSOLETE"
+    },
+    {
+      "match": "F03_prediction_accuracy.png",
+      "note": "Obsolete figure name relative to results-final-v1 package",
+      "status": "STALE_OR_OBSOLETE"
+    },
+    {
+      "match": "F04_charging_access.png",
+      "note": "Obsolete figure name; current is F02_charging_accessibility.png",
+      "status": "STALE_OR_OBSOLETE"
+    },
+    {
+      "match": "F05_update_performance.png",
+      "note": "Obsolete figure name; superseded by F04_computational_performance.png",
+      "status": "STALE_OR_OBSOLETE"
+    },
+    {
+      "match": "F06_scalability.png",
+      "note": "Obsolete figure; not in results-final-v1 five-figure package",
+      "status": "STALE_OR_OBSOLETE"
+    },
+    {
+      "match": "LocalRatio",
+      "note": "Macro-bound timing claims from earlier decisive/release panels; verify before reuse",
+      "status": "STALE_OR_OBSOLETE"
+    },
+    {
+      "match": "OldPipelineRatio",
+      "note": "Historical unequal-service / old pipeline ratio macro; invalidated lineage",
+      "status": "STALE_OR_OBSOLETE"
+    },
+    {
+      "match": "GateResult",
+      "note": "Historical gate wording tied to older timing contract",
+      "status": "STALE_OR_OBSOLETE"
+    },
+    {
+      "match": "mixed-horizon compression in RESULTS/T01/F03",
+      "note": "Historical RESULTS/T01/F03 used sealed mixed-horizon aggregation. Corrected 300 s / 600 s panels are under results/v2/baseline_corrected/.",
+      "status": "CORRECTED_IN_V2"
+    },
+    {
+      "match": "short-panel 1.239\u00d7 / 2.119\u00d7 unequal-service speedups",
+      "note": "Preserved as historical invalidations; must not be carried into v2 claims.",
+      "status": "INVALIDATED_HISTORICAL_ONLY"
+    }
+  ],
+  "manuscript_path": "paper/MANUSCRIPT.tex",
+  "manuscript_sha256": "9f1dba7df6b341706e387d69fe4dda1f95c24f525369ddcad9278833cb33a83d"
+}

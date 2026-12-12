@@ -1,0 +1,21 @@
+/configs/experiment.yaml text eol=lf
+/datasets/casablanca_sumo/geometry.json text eol=crlf
+/datasets/charging_stations/processed/sites_primary_snapped.csv text eol=crlf
+/paper/*.tex text eol=lf
+/paper/*.bib text eol=lf
+/paper/*.md text eol=lf
+*.png binary
+*.pdf binary
+*.gz binary
+/configs/corrected*.yaml text eol=lf
+/configs/corrected*.json text eol=lf
+/docs/data_provenance.md text eol=lf
+/tests/test_realism.py text eol=lf
+/src/dart_ev/realism/*.py text eol=lf
+/src/dart_ev/incremental/forward_oracle.py text eol=lf
+/configs/release.yaml text eol=lf
+/configs/release.lock.json text eol=lf
+/results/**/*.json text eol=lf
+/results/**/*.csv text eol=lf
+/results/**/*.md text eol=lf
+/results/**/*.tex text eol=lf

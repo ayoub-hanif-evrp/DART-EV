@@ -1,0 +1,69 @@
+{
+  "budget_s": 600,
+  "by_S": {
+    "25": {
+      "La_median": 4057236,
+      "Lk_median": 864247,
+      "S_x_median_of_medians": 9,
+      "broad_repair_ms_median": 11182.95,
+      "cold_allsite_ms_median": 10310.528,
+      "cold_topk_ms_median": 3743.683,
+      "hypothetical_sites": 22,
+      "label_reduction_median_of_placement_medians": 0.786986,
+      "label_reduction_median_over_rows": 0.786986,
+      "local_repair_ms_median": 31.678,
+      "n_placements": 1,
+      "n_rows": 3,
+      "per_state_Lk_identity_note": "Compact deposits store S_x summary stats only, not per-state histograms; L_k = sum_x min(k, S_x) cannot be recomputed from the deposit.",
+      "per_state_Lk_identity_verifiable_from_deposit": false,
+      "placements": [
+        {
+          "La_median": 4057236,
+          "Lk_median": 864247,
+          "n_repeats": 3,
+          "placement_seed": 2026120401,
+          "reduction_median_over_repeats": 0.786986
+        }
+      ],
+      "reduction_equals_1_minus_Lk_over_La_all_rows": true,
+      "repeats": [
+        0,
+        1,
+        2
+      ]
+    },
+    "3": {
+      "La_median": 436468,
+      "Lk_median": 436409,
+      "S_x_median_of_medians": 1,
+      "broad_repair_ms_median": 9738.695,
+      "cold_allsite_ms_median": 1853.668,
+      "cold_topk_ms_median": 2024.956,
+      "hypothetical_sites": 0,
+      "label_reduction_median_of_placement_medians": 0.000135,
+      "label_reduction_median_over_rows": 0.000135,
+      "local_repair_ms_median": 41.093,
+      "n_placements": 1,
+      "n_rows": 3,
+      "per_state_Lk_identity_note": "Compact deposits store S_x summary stats only, not per-state histograms; L_k = sum_x min(k, S_x) cannot be recomputed from the deposit.",
+      "per_state_Lk_identity_verifiable_from_deposit": false,
+      "placements": [
+        {
+          "La_median": 436468,
+          "Lk_median": 436409,
+          "n_repeats": 3,
+          "placement_seed": 2026120401,
+          "reduction_median_over_repeats": 0.000135
+        }
+      ],
+      "reduction_equals_1_minus_Lk_over_La_all_rows": true,
+      "repeats": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "k": 2,
+  "row_count": 6
+}

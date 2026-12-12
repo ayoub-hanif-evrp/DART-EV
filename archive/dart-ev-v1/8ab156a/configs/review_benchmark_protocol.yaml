@@ -1,0 +1,137 @@
+# Fair computational benchmark protocol (review step 6 freeze).
+# Frozen BEFORE the Step 7 confirmatory campaign. Changing any value
+# requires a new schema version and a transparent amendment, never a
+# silent edit. Use 'prespecified/frozen' — not 'preregistered'.
+schema: 1
+name: review-fair-benchmark
+status: frozen-awaiting-step-7
+menu_protocol: configs/menu_protocol.yaml
+ratio_direction: baseline_elapsed / dart_ev_elapsed  # larger favors DART-EV
+primary_endpoint: paired_lifecycle_time_identical_services
+primary_comparators: [full-rebuild, demand-driven]
+secondary_comparators: [forward, index-allsite, menu-physical]
+rejected_historical_policy: index-adaptive  # retained as historical evidence only; not shipped
+
+services:
+  - rank_thresholds
+  - thresholds_witnesses
+  - known_battery
+  - battery_sweep
+
+exact_methods:
+  - index-topk          # maintained OnlineIndex repair (production policy)
+  - index-rebuild       # full compressed rebuild after nonempty revision
+  - index-allsite       # sparse all-site labels; service output truncated to k
+  - demand-driven       # DemandDrivenBackward with shared memo + witness reconstruction
+  - forward             # ForwardModel rank / known-charge / sweep
+
+approximate_methods:
+  - menu-physical       # configs/menu_protocol.yaml; never treated as exact
+
+boundaries:
+  - shared_preconstructed_graph
+  - end_to_end_lifecycle
+components:  # see dart_ev.realism.benchmark_boundaries.COMPONENTS
+  - input_loading_ms
+  - forecast_preparation_ms
+  - movement_cost_generation_ms
+  - state_discovery_ms
+  - id_mapping_ms
+  - graph_build_ms
+  - patch_construction_ms
+  - mutation_ms
+  - solver_preparation_or_repair_ms
+  - threshold_evaluation_ms
+  - witness_reconstruction_ms
+  - query_serialization_ms
+  - cleanup_compaction_ms
+exclusions_default: upstream observation acquisition and raw input loading
+
+origin_sampling:
+  rule: optimistic_quartiles
+  seed: 20261204
+  legal_definition: finite optimistic free-flow bound to a compatible station
+  counts: [1, 2, 4, 8, 16, 32, 64]
+  rebuild_per_count: true  # not nested prefixes of one eight-origin graph
+  sealed_release_origins_named_subset: true
+  topology_view: "shallow copy with origins=list(sample) so Footprint registers start: moves"
+
+grids_s: [1, 2, 5]
+horizons_s: [300, 600, 1200, 1800]
+k_values: [1, 2, 5, 10]
+real_sites: 3
+hypothetical_site_counts: [10, 25, 50]
+hypothetical_placement: geometry-only; labeled not field-validated
+battery_fractions_for_sweep: [0.06, 0.08, 0.10, 0.15, 0.20]
+
+# Preflight-informed non-full-factorial principal cells (development sizing).
+# Confirmatory execution is Step 7 and must not alter these cells by outcome.
+principal_cells:
+  cold_origin_scaling_300_5: {budget_s: 300, step_s: 5, origins: [1, 2, 4, 8, 16, 32, 64], k: 2}
+  cold_origin_scaling_600_5: {budget_s: 600, step_s: 5, origins: [1, 8, 16], k: 2}
+  fine_grid_stress: {budget_s: 300, step_s: 2, origins: [1], k: 2}
+  expected_resource_limits:
+    - {budget_s: 600, step_s: 2, origins: [1]}
+    - {budget_s: 1200, step_s: 5, origins: [1]}
+    - {budget_s: 1800, step_s: 5, origins: [1]}
+  k_sensitivity_on_tractable: {budget_s: 300, step_s: 5, origins: [8], k: [1, 2, 5, 10]}
+  long_revision_sequence: {budget_s: 300, step_s: 5, origins: [4], revisions: 100, k: 2}
+  menu_completeness_subset: {budget_s: 300, step_s: 5, origins: [8], menu_limits: [2, 3, 5, 10]}
+
+# >=20 genuinely varied forecast/workload clusters (design; Step 7 executes).
+# Different designs sharing a traffic source are not independent traffic draws.
+# Process repeats, battery levels and paired arms do not count as clusters.
+workload_clusters:
+  seed_base: 2026120400
+  target_count: 24
+  independent_synthetic_demand: true
+  traffic_conditions: [normal, rush_hour]
+  revision_kinds:
+    - empty_control
+    - scheduled_corridor_restriction   # U1 / U2; not unannounced incidents
+    - corridor_reopening
+    - recent_observation_revision      # past-only completed movements
+    - broad_field_change
+    - local_exposed_edit
+    - no_op_outside_footprint
+  issue_s: [900, 1500]
+  notes: >
+    Each cluster is one independent synthetic demand realization crossed with
+    a fixed revision kind and condition. Four archived tuning controls may
+    seed development sizing only; confirmatory clusters use fresh seeds
+    disjoint from fit/tune/holdout/diagnostic lists.
+
+repetitions:
+  principal_cells: 5
+  process: fresh_serial
+  method_order: deterministic_rotation
+
+resource_caps:  # from release limits / preflight machine
+  max_index_states: 600000
+  max_index_arcs: 1500000
+  max_peak_mib: 2400
+  worker_s: 150
+equal_limits: true
+resource_limit_is_failure_to_complete: true  # never an unreachable-site result
+
+cache_policies: [cold, warm]
+query_cadence:
+  - single_origin_cold
+  - multi_origin_shared_graph
+  - repeated_identical_cached_query  # must be labeled, not confused with varied requests
+
+second_network:
+  status: blocked
+  reason: >
+    No second licensed network with matched forecast, station eligibility and
+    geometry is available in this repository. Topology-based origin-count and
+    horizon sensitivity on Casablanca substitute; blocker recorded.
+
+literature_comparison_notes: docs/literature_and_novelty.md
+historical_unequal_service: dart_ev.realism.benchmark_boundaries.HISTORICAL_UNEQUAL_SERVICE
+
+analysis:
+  report: [absolute_medians, p90, paired_cluster_ratios, win_loss_noop, affected_state_fractions, break_even_observed_or_unobserved, missing_comparisons, cap_failures]
+  p95_p99_only_with_enough_observations: true
+  ratios_of_matched_elapsed_within_clusters: true
+  no_success_from_interval_spanning_parity: true

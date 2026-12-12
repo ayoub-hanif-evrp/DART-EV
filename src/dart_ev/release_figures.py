@@ -70,12 +70,18 @@ def package2_rows():
     return [r for r in read(SOURCE / "package2_campaign/rows.json")["records"] if r.get("status") == "ok"]
 
 
-def compression_stats(rows):
-    """Label reduction at k=2 by nominal site count S (median over profiles)."""
+def compression_stats_legacy_mixed(rows, *, k="2"):
+    """HISTORICAL mixed-horizon aggregation used by the sealed package2 summary.
+
+    Do not use for new scientific claims. Prefer :func:`compression_stats` with an
+    explicit ``budget_s``. Kept so compact reproduction can still assert equality
+    against the immutable sealed summary (S=3 and S=25 mixed 300 s with 600 s).
+    """
     out = {}
+    key = str(k)
     for S in sorted({r["S"] for r in rows if r.get("kind_name") == "compression_profile"}):
-        subset = [r["by_k"]["2"] for r in rows
-                  if r.get("kind_name") == "compression_profile" and r["S"] == S and "2" in r.get("by_k", {})]
+        subset = [r["by_k"][key] for r in rows
+                  if r.get("kind_name") == "compression_profile" and r["S"] == S and key in r.get("by_k", {})]
         added = {sum(not site.startswith("curated/") for site in r["placement"]["site_ids"]) for r in rows
                  if r.get("kind_name") == "compression_profile" and r["S"] == S}
         assert len(added) == 1
@@ -86,6 +92,41 @@ def compression_stats(rows):
             "reachable": median(b["labels"]["index-allsite"]["S_x"]["median"] for b in subset),
             "all_labels": median(b["labels"]["index-allsite"]["total_labels"] for b in subset),
             "top2_labels": median(b["labels"]["index-topk"]["total_labels"] for b in subset),
+            "budget_s": "mixed",
+            "aggregation": "legacy_mixed_horizons",
+        }
+    return out
+
+
+def compression_stats(rows, *, budget_s=300, k="2"):
+    """Label reduction by nominal site count S for a single horizon (default 300 s).
+
+    Medians are over deposited profile rows at the selected ``budget_s``. Timing
+    repeats of the same placement are not independent traffic designs; callers
+    that need placement-level medians should use
+    :func:`dart_ev.baseline_corrected.compression_panel`.
+    """
+    out = {}
+    key = str(k)
+    profiles = [r for r in rows
+                if r.get("kind_name") == "compression_profile" and r.get("budget_s") == budget_s]
+    for S in sorted({r["S"] for r in profiles}):
+        subset = [r for r in profiles if r["S"] == S and key in r.get("by_k", {})]
+        blocks = [r["by_k"][key] for r in subset]
+        added = {sum(not site.startswith("curated/") for site in r["placement"]["site_ids"])
+                 for r in subset}
+        assert len(added) == 1
+        out[S] = {
+            "n": len(subset),
+            "hypothetical": added.pop(),
+            "reduction": median(b["label_reduction_1_minus_Lk_over_La"] for b in blocks),
+            "reachable": median(b["labels"]["index-allsite"]["S_x"]["median"] for b in blocks),
+            "all_labels": median(b["labels"]["index-allsite"]["total_labels"] for b in blocks),
+            "top2_labels": median(b["labels"]["index-topk"]["total_labels"] for b in blocks),
+            "budget_s": budget_s,
+            "aggregation": "single_horizon",
+            "placements": len({r["placement"]["placement_seed"] for r in subset}),
+            "repeats": sorted({r.get("repeat") for r in subset}),
         }
     return out
 
@@ -293,7 +334,8 @@ def charging_accessibility(folder, thresholds):
 
 def compression(folder, rows):
     """F03: share of stored labels removed by keeping the two best distinct sites."""
-    stats = compression_stats(rows)
+    # Historical figure retained for compact reproduce; corrected panel is results/v2/.
+    stats = compression_stats_legacy_mixed(rows)
     sites = sorted(stats)
     values = [100 * stats[s]["reduction"] for s in sites]
     colors = [DART if stats[s]["hypothetical"] else "#5d6d7a" for s in sites]

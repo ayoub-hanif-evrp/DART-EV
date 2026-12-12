@@ -1,0 +1,49 @@
+schema: 1
+name: physical-validation-step8
+purpose: >
+  Independent SUMO validation of both site ranks and near-deadline decisions
+  (review R5). Reuses the audited fit/motion model and matched from-zero engine.
+  Does not refit. Does not edit prior 144-route or 32-probe deposits.
+baseline_release_lock: configs/release.lock.json
+archive: DART-EV-archives/realism-correction-31218479fe16/raw
+limits:
+  max_index_states: 600000
+  max_index_arcs: 1500000
+  max_peak_mib: 2400
+  worker_s: 150
+  minimum_disk_gib: 5
+validation:
+  # Disjoint from fit 283*, tune 284*, holdout 285*, release 286*, bootstrap 286401/287*,
+  # menu diagnostic 289*, fair-benchmark 20261204*.
+  seeds: [290001, 290003, 290005, 290007, 290009, 290011]
+  issue_s: [900, 1500]
+  worker_count: 4
+  search_horizon: 600
+  search_grids: [2, 5]
+  k: 2
+  matched_margin_wh: 80
+  # Selected-path deadline stress (separate scientific question from index timely prediction).
+  deadline_offsets_s: [-12, 12]
+  scopes:
+    - rank1          # first-site index witness, near-threshold SOC
+    - rank2          # second-site witness from the same initial state; distinct site required
+    - rank1_deadline # same rank-1 route/SOC; sealed deadline around predicted arrival
+  # Rank-2 probes also serve as the exogenous first-site-removed / remaining-site arm:
+  # terminal eligibility of the first site is treated as unavailable before query for that scope.
+  availability_change_scope: rank2
+  med_abs_arrival_target_s: 60
+  med_abs_margin_target_wh: 268
+  bootstrap_samples: 4000
+  bootstrap_seed: 290401
+reserve_buffer:
+  status: deferred
+  reason: >
+    Independent development residual calibration for a new nonnegative reserve buffer
+    is not sealed separately from the held-out Step 8 panel; do not tune on this test set.
+    Prior two false-feasible outcomes remain visible in the historical 144-route deposit.
+notes:
+  - Existing 144-route and 32-probe holdouts remain unchanged.
+  - Selected witnesses under the indexed deadline are predicted timely by construction;
+    late-class evidence comes from rank1_deadline (and any actual late arrivals).
+  - Operational charging status is unobserved; modeled eligibility is exogenous.
+  - Traffic independence: paired demand draws (seeds above), not scenario-on-shared-model.

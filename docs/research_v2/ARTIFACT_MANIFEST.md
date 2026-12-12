@@ -1,0 +1,118 @@
+# Artifact manifest and archive policy (research v2)
+
+## Authority
+
+| Layer | Role | Location |
+|---|---|---|
+| Historical sealed freeze | Byte-verified snapshot of scientific trees at STEP 00 | `archive/dart-ev-v1/8ab156a/` |
+| Live compact release | Still the active reproduction layout | `results/`, `configs/`, `docs/`, `paper/` |
+| Future corrected / new campaigns | Must not overwrite historical paths | `results/v2/` |
+| Machine-local raw SUMO / scratch ZIPs | External; not in git | `%LOCALAPPDATA%/DART-EV-archives` (override: `DART_EV_ARCHIVES`) |
+
+## STEP 00 freeze — `archive/dart-ev-v1/8ab156a`
+
+| Item | Value |
+|---|---|
+| Git commit | `8ab156a180bcd98397c2d96d2edf62d9b972ae92` |
+| Sealed UTC | `2026-12-12T23:03:44Z` |
+| `manifest.json` SHA-256 | `f19127d8dd57d58264efd8a7d2bf5604deeb88fce25816532df986a3a0000164` |
+| Members | 146 |
+| Copied+verified vs live originals | 142 |
+| Generated archive metadata | 4 (`ARCHIVE_README.md` counted in manifest; plus reproduction helpers) |
+| Dirty untracked snapshotted | `prompts/DART_EV_Cursor_Master_Implementation_Prompt.md` → `dirty_untracked/prompts/` |
+| Operator receipt (not in manifest) | `reproduction/freeze_receipt.json` SHA-256 `b6f9ac4c5cdebfb7dea6e28d4597e62ba20bb5fee49ea589b7fe9c2548d3b8d5` |
+
+### Contained trees (original relative paths)
+
+- `results/` — figures F01–F05, tables T01–T04 + ST01–ST03, compact source JSON/CSV/gz, verification receipts (including invalidated timing amendments and negative short-panel evidence)
+- `configs/` — protocols, locks, amendments
+- `docs/` — model/provenance/claims/archives docs as of freeze (**does not** include later `docs/research_v2/` edits after seal)
+- `paper/` — `MANUSCRIPT.tex`, `MANUSCRIPT.pdf`, `references.bib`
+- Root: `README.md`, `FINAL_REPORT.md`, `CITATION.cff`, `pyproject.toml`, `requirements.lock.txt`, `.gitattributes`
+- `reproduction/` — `provenance.json`, `ENTRYPOINTS.md`, `local_archives_inventory.json`, `freeze_receipt.json`
+
+### Verify
+
+```sh
+python scripts/verify_dart_ev_v1_archive.py
+python scripts/verify_dart_ev_v1_archive.py --archive archive/dart-ev-v1/8ab156a
+```
+
+### Rebuild freeze (forbidden without new ID)
+
+`scripts/freeze_dart_ev_v1_archive.py` refuses to overwrite an existing `archive/dart-ev-v1/<short>/`.
+
+## Machine-local archives (external)
+
+Inventoried at freeze into `archive/dart-ev-v1/8ab156a/reproduction/local_archives_inventory.json`.
+
+| Folder | Approx. bytes | Copied into repo archive? | Notes |
+|---|---|---|---|
+| `final-consolidation-package3` | ~32 KiB | No | Obsolete active-tree ZIP |
+| `final-simplification` | ~2.2 MiB | No | Obsolete presentation/simplification ZIP |
+| `incremental-evidence-7a18489a5cf3` | ~124 MiB | No | Historical raw JSON/ZIP |
+| `pre-final-release-bd3f78e` | ~222 MiB | No | baseline-tree + raw ZIPs |
+| `pre-incremental-25cd85d` | ~18.3 GiB | No | Stage ZIPs hashed; `workspace-residue/**` hash skipped |
+| `presentation-final-cleanup` | ~6 KiB | No | Obsolete ZIP |
+| `realism-correction-31218479fe16` | ~1.5 GiB | No | Fit/runtime archive |
+| `review-revision-step9` | ~98 MiB | No | Diagnostic/physical/campaign scratch ZIPs |
+| `review-revision-step10` | ~2.2 MiB | No | Review artifacts |
+
+**Public availability:** local-only; no Zenodo/DOI claimed. Retrieval: set `DART_EV_ARCHIVES` or use default LocalAppData path; see live `docs/archives.md` and `scripts/restore_local_archives.py`.
+
+## Git / LFS / redistribution
+
+| Topic | Observation |
+|---|---|
+| Git LFS | Client present; **no** files listed by `git lfs ls-files` at Step 00 |
+| Submodules | None |
+| Symlinks as sole archive | Not used for evidence copies |
+| Secrets | Excluded from freeze (`.env*`, keys, credentials patterns) |
+| Adding large files to git | **Not** done automatically; commit of `archive/` requires explicit user authorization |
+| Redistribution | Casablanca-SUMO / OSM / local GPS restrictions per `docs/data_provenance.md`; raw personal trajectories kept out of publication deposit historically |
+
+## Live reproduction entrypoints (unchanged)
+
+```sh
+python -m pip install -c requirements.lock.txt -e ".[dev,publication,data]"
+python -m pytest
+dart-ev demo
+dart-ev reproduce
+python scripts/verify_final_release.py
+python scripts/restore_local_archives.py verify
+```
+
+## `results/v2/` policy
+
+- Placeholders from Step 00: `baseline_corrected/`, `pilot/`, `confirmatory/`, `verification/`, `tables/`, `figures/`
+- No v2 runner may overwrite `results/source/**` historical deposits or sealed archive members
+- Corrected summaries/tables from Step 01 land under `results/v2/baseline_corrected/`
+
+### STEP 01 corrected outputs
+
+| Path | Role |
+|---|---|
+| `results/v2/baseline_corrected/summary.json` | Full Step 01 payload |
+| `results/v2/baseline_corrected/compression_300s.json` | Principal compression panel |
+| `results/v2/baseline_corrected/compression_600s.json` | Sensitivity panel |
+| `results/v2/baseline_corrected/multi_k_analysis.json` | Multi-k extraction |
+| `results/v2/baseline_corrected/origin_scaling_audit.json` | Timing audit + REQUIRES_RERUN |
+| `results/v2/baseline_corrected/old_versus_corrected.json` | Sealed vs corrected comparison |
+| `results/v2/baseline_corrected/manuscript_correction_register.json` | Quarantine register |
+| `results/v2/baseline_corrected/T01_compression_300s.md` | Corrected table |
+| `results/v2/baseline_corrected/REPORT.md` | Human-readable report |
+| `results/v2/verification/v2_manifest.json` | Separate v2 checksum manifest |
+| `results/v2/verification/v2_manifest.sha256` | Manifest digest |
+
+Verify:
+
+```sh
+python scripts/verify_v2_manifest.py
+python scripts/verify_dart_ev_v1_archive.py
+```
+
+Historical sealed deposits (`results/source/package2_campaign/{rows,summary}.json`) and archive members were **not** modified in Step 01.
+
+## `tmp/` scratch (gitignored)
+
+Local directories observed: `decisive_fresh`, `fair_campaign`, `final-release`, `menu-diagnostic`, `package2_campaign`, `package3-physical`, `step8-physical`. **Not** copied into `archive/`. Compact deposits and external ZIPs are the durable evidence; treat `tmp/` as disposable unless the researcher confirms a sole raw copy.
