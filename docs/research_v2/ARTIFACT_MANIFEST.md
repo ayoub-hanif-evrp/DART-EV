@@ -127,6 +127,15 @@ Historical sealed deposits (`results/source/package2_campaign/{rows,summary}.jso
 
 Locked historical `forward_oracle.py` was **not** modified (release lock preserved).
 
+### STEP 03 problem / literature
+
+| Path | Role |
+|---|---|
+| `docs/research_v2/PROBLEM_CONTRACT.md` | `dart-ev-cert-problem-v1` formal model + Services A/B/C |
+| `docs/research_v2/LITERATURE_MATRIX.md` | Verified sources, access tags, gap hypothesis |
+
+No sealed `results/source/**` or archive members modified.
+
 ## `tmp/` scratch (gitignored)
 
 Local directories observed: `decisive_fresh`, `fair_campaign`, `final-release`, `menu-diagnostic`, `package2_campaign`, `package3-physical`, `step8-physical`. **Not** copied into `archive/`. Compact deposits and external ZIPs are the durable evidence; treat `tmp/` as disposable unless the researcher confirms a sole raw copy.

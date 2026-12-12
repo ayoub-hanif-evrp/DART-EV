@@ -23,3 +23,5 @@ Status values: `HISTORICAL`, `HISTORICAL_MIXED_HORIZON`, `CORRECTED_V2`, `PROPOS
 | Manuscript figure paths F01_method / F02_study_area / … | `HISTORICAL` / stale | `manuscript_correction_register.json` | Quarantined; not rewritten |
 | Independent tiny-instance oracle agreement (path ≡ forward ≡ direct ≡ Index ranks) | `SUPPORTED` | `path_oracle`, `test_independent_oracle.py`, `baseline_oracle/corpus.json` | Finite DAG model only; corpus seeds 42000–42039 / holdout 43000–43019 |
 | Reference service contract v1 | `SUPPORTED` | `docs/research_v2/SERVICE_CONTRACT.md` | Baseline for later certified services; not continuous-time |
+| Formal problem contract v1 (Services A/B/C on finite `G*`) | `SUPPORTED` (specification) | `docs/research_v2/PROBLEM_CONTRACT.md` | Spec only; certified solver not implemented |
+| Literature-substantiated novelty / first-ever claim | `NOT_EVALUATED` / rejected as claim | `LITERATURE_MATRIX.md` | Gap is **hypothesis**; ICDE 2026 ABSTRACT_ONLY |

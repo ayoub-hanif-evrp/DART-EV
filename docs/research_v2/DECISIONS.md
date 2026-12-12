@@ -66,3 +66,16 @@
 - **Decision:** Require agreement of forward SOC-sweep, path enumeration, and `full_direct` on the STEP 02 corpus before trusting Index/Demand/ForwardModel outputs.
 - **Rationale:** Master prompt forbids using the optimized index as its sole correctness reference.
 - **Reversibility:** N/A (methodology).
+
+## D03-1 — Problem contract before solvers
+
+- **Decision:** Freeze `dart-ev-cert-problem-v1` with Services A/B/C and explicit status vocabulary before Steps 04–06 implementation.
+- **Alternatives:** Implement lazy solver first; keep only informal notes.
+- **Rationale:** Master prompt Step 03 gate; prevents silent scope creep.
+- **Reversibility:** New version id required for semantic changes.
+
+## D03-2 — Novelty is hypothesized, not claimed
+
+- **Decision:** Record a research-gap **hypothesis** only; ICDE 2026 remains ABSTRACT_ONLY; no first-ever claim.
+- **Rationale:** Incomplete full-text coverage and prompt red lines.
+- **Reversibility:** Upgrade claims only after fuller audit + evidence.

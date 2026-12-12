@@ -11,9 +11,9 @@
 | Targeted regression tests | 01 | `PASS` | `tests/test_baseline_corrected.py` 7/7; related suites green |
 | Reproducible corrected outputs under v2 | 01 | `PASS` | `python -m dart_ev.baseline_corrected`; v2 manifest PASS |
 | Independent oracle / regression | 02 | `PASS` | Path+forward+direct agreement; 124 passed / 1 skipped locally |
-| Problem contract + literature | 03 | `NOT_STARTED` | — |
-| Fair baselines harness | 04 | `NOT_STARTED` | — |
-| G1 static certification proofs | 05 | `NOT_STARTED` | — |
+| Problem contract + literature | 03 | `PASS` | `PROBLEM_CONTRACT.md` + `LITERATURE_MATRIX.md`; ICDE full text blocked |
+| Fair baselines harness | 04 | `NOT_STARTED` | Eligible after 03 |
+| G1 static certification proofs | 05 | `NOT_STARTED` | Eligible after 03 (either order vs 04) |
 | G2 static pilot go/no-go | 09 | `NOT_STARTED` | — |
 | G3a dynamic certificates | 10 | `NOT_STARTED` | — |
 | G3/G4 dynamic pilot | 11 | `NOT_STARTED` | — |

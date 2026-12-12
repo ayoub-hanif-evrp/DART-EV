@@ -1,5 +1,29 @@
 # Step log
 
+## 2026-12-12 — STEP 03
+
+**Status:** `PASS`
+
+### Actions
+
+1. Closed Step 02 with commit `044957f` (user: finish steps completely).
+2. Verified seed literature via DOI/publisher/arXiv/ICDE accepted list; inspected open full texts/preprints where available.
+3. Rewrote `docs/research_v2/LITERATURE_MATRIX.md` with access tags and explicit non-novelty statements.
+4. Wrote `docs/research_v2/PROBLEM_CONTRACT.md` (`dart-ev-cert-problem-v1`): finite DAG model, three services (exact / tolerance / known-charge), statuses, non-goals.
+5. Updated ledger (STATE, DECISIONS, RISKS, ARTIFACT, CLAIM matrix).
+6. Archive verify PASS; no algorithm/campaign changes.
+
+### Access highlights
+
+- FULL_TEXT / AUTHOR_PREPRINT: He et al. (opt-online), Pottel & Goel (arXiv), Baum et al. (DROPS), Rajan et al. (DROPS), Ahmadi & Jalili (arXiv+AAAI record), Lifelong-GLS, Adapton.
+- ABSTRACT_ONLY: Zhang et al. ICDE 2026 (DOI verified; IEEE full text not obtained).
+
+### Not started
+
+Steps 04–05 (fair harness / static certification proofs).
+
+---
+
 ## 2026-12-12 — STEP 02
 
 **Status:** `PASS`
