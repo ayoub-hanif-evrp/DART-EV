@@ -1,6 +1,6 @@
 # Baseline-corrected reporting (STEP 01)
 
-Generated UTC: `2026-12-12T23:17:33Z`
+Generated UTC: `2026-12-12T23:24:45Z`
 Source rows SHA-256: `58769bc51a11f1636bf88b87064a9d59fef5e7810d7264385052b5745472dacc`
 Source summary SHA-256: `c8ab8883c45194b5ce80bde41775726cab3cea296064fd5ff8b44a1604ff9d1a`
 

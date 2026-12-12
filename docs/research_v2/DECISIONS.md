@@ -53,3 +53,16 @@
 - **Decision:** Land Step 00+01 work on `research/v2-step01-reporting-corrections`; local commit as checkpoint; no push.
 - **Rationale:** User-authorized checkpoint on a dedicated branch without publishing.
 - **Reversibility:** Branch can be discarded or merged later by the user.
+
+## D02-1 — Path oracle in a new module
+
+- **Decision:** Add `path_oracle.py` instead of editing release-locked `forward_oracle.py`.
+- **Alternatives:** Amend `release_active_amendment_01.json` with old/new hashes for `forward_oracle.py`.
+- **Rationale:** Strengthening the independent oracle must not quietly invalidate compact-reproduction lock checks; a new module keeps the historical lock narrow.
+- **Reversibility:** High.
+
+## D02-2 — Triple independent references
+
+- **Decision:** Require agreement of forward SOC-sweep, path enumeration, and `full_direct` on the STEP 02 corpus before trusting Index/Demand/ForwardModel outputs.
+- **Rationale:** Master prompt forbids using the optimized index as its sole correctness reference.
+- **Reversibility:** N/A (methodology).

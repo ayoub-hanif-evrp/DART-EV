@@ -113,6 +113,20 @@ python scripts/verify_dart_ev_v1_archive.py
 
 Historical sealed deposits (`results/source/package2_campaign/{rows,summary}.json`) and archive members were **not** modified in Step 01.
 
+### STEP 02 baseline oracle
+
+| Path | Role |
+|---|---|
+| `docs/research_v2/SERVICE_CONTRACT.md` | Versioned reference service contract |
+| `src/dart_ev/incremental/path_oracle.py` | Path-enumeration independent oracle |
+| `tests/test_independent_oracle.py` | Triple-oracle + corpus seed tests |
+| `results/v2/baseline_oracle/corpus.json` | Frozen seeds, exhaustive counts, demo thresholds |
+| `results/v2/baseline_oracle/corpus.sha256` | Corpus digest |
+| `results/v2/baseline_oracle/environment.json` | Python/platform/package pins at freeze |
+| `scripts/freeze_baseline_oracle_corpus.py` | Corpus builder |
+
+Locked historical `forward_oracle.py` was **not** modified (release lock preserved).
+
 ## `tmp/` scratch (gitignored)
 
 Local directories observed: `decisive_fresh`, `fair_campaign`, `final-release`, `menu-diagnostic`, `package2_campaign`, `package3-physical`, `step8-physical`. **Not** copied into `archive/`. Compact deposits and external ZIPs are the durable evidence; treat `tmp/` as disposable unless the researcher confirms a sole raw copy.

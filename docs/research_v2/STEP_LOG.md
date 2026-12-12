@@ -1,5 +1,38 @@
 # Step log
 
+## 2026-12-12 — STEP 02
+
+**Status:** `PASS`
+
+### Preflight
+
+- Archive verify PASS; manifest SHA unchanged.
+- Branch `research/v2-step01-reporting-corrections` @ parent `743b5de`.
+
+### Inventory
+
+Existing oracles/tests: `forward_oracle`, `reference.full_direct`, `verification.exhaustive/randomized`, `tests/test_exactness_adversarial.py` (14), `test_forward_search.py`, historical `correctness_receipt.json` (0 mismatches).
+
+### Actions
+
+1. Full local pytest: **124 passed, 1 skipped** (`test_benchmark_design` geographic sampling without `DART_EV_TEST_NETWORK_JSON`).
+2. Wrote `docs/research_v2/SERVICE_CONTRACT.md` (`dart-ev-reference-service-v1`).
+3. Added independent `path_oracle.path_enumeration_thresholds` (did **not** modify release-locked `forward_oracle.py`).
+4. Added `tests/test_independent_oracle.py` (triple-oracle agreement, adversarial cases, frozen seeds).
+5. Froze `results/v2/baseline_oracle/{corpus,environment}.json`; exhaustive receipt 95200 inverse comparisons / 13824 graphs / 85938 witnesses.
+6. Regenerated v2 baseline_corrected + v2 manifest; archive re-verify PASS.
+
+### Development / holdout seeds
+
+- Development: `42000–42039` (40 graphs)
+- Holdout: `43000–43019` (20 graphs), disjoint
+
+### Not started
+
+STEP 03 (literature / problem contract). No adaptive discretization / certificates.
+
+---
+
 ## 2026-12-12 — STEP 01
 
 **Status:** `PASS` (origin-scaling demand timings: `REQUIRES_RERUN`)

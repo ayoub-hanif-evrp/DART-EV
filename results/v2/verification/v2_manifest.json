@@ -1,5 +1,5 @@
 {
-  "count": 10,
+  "count": 13,
   "files": {
     "results/v2/README.md": {
       "bytes": 547,
@@ -7,7 +7,7 @@
     },
     "results/v2/baseline_corrected/REPORT.md": {
       "bytes": 2532,
-      "sha256": "ec77193a47950daf1856c688d743bd25f420de370a4cd8305fe4f0e6ab9f5911"
+      "sha256": "28fa5d42bcfb0899c0993bb22e882f483dfd73b99d7ae89ae6fcc541319472de"
     },
     "results/v2/baseline_corrected/T01_compression_300s.md": {
       "bytes": 566,
@@ -39,10 +39,22 @@
     },
     "results/v2/baseline_corrected/summary.json": {
       "bytes": 34354,
-      "sha256": "547e646d1207b3240d42fefc296dc15fcc95f78d91a1b0d3183e2c0dce9751e8"
+      "sha256": "c4d1747691ed09e6340c453f69243638410edcc4194a3f2c6eea18d54bacf104"
+    },
+    "results/v2/baseline_oracle/corpus.json": {
+      "bytes": 1978,
+      "sha256": "ff75dd332e106769422eae54a8b060cda571a447447b5fde21c244cc2c65520d"
+    },
+    "results/v2/baseline_oracle/corpus.sha256": {
+      "bytes": 79,
+      "sha256": "9d300712d0180620bf1b3a6f85c679c32f664586cf8eb8b9d8e0a701ca6a739f"
+    },
+    "results/v2/baseline_oracle/environment.json": {
+      "bytes": 288,
+      "sha256": "a52f0fe1206bdf4e8a4e34b00a95419fbd8e5d2428e0c75d488ae44810e3aee9"
     }
   },
   "kind": "v2_outputs_manifest",
   "policy": "SHA-256 over raw file bytes",
-  "sealed_utc": "2026-12-12T23:18:36Z"
+  "sealed_utc": "2026-12-12T23:27:01Z"
 }

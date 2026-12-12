@@ -21,3 +21,5 @@ Status values: `HISTORICAL`, `HISTORICAL_MIXED_HORIZON`, `CORRECTED_V2`, `PROPOS
 | Physical validation 56 trips; 2 FP / 4 FN | `HISTORICAL` | package3; T04/F05 | Unchanged |
 | DART-EV-Cert certified adaptive expansion | `PROPOSED` | master prompt | Not implemented |
 | Manuscript figure paths F01_method / F02_study_area / … | `HISTORICAL` / stale | `manuscript_correction_register.json` | Quarantined; not rewritten |
+| Independent tiny-instance oracle agreement (path ≡ forward ≡ direct ≡ Index ranks) | `SUPPORTED` | `path_oracle`, `test_independent_oracle.py`, `baseline_oracle/corpus.json` | Finite DAG model only; corpus seeds 42000–42039 / holdout 43000–43019 |
+| Reference service contract v1 | `SUPPORTED` | `docs/research_v2/SERVICE_CONTRACT.md` | Baseline for later certified services; not continuous-time |

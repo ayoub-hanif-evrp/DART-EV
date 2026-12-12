@@ -4,13 +4,13 @@
 
 | Gate | Step | Status | Evidence |
 |---|---|---|---|
-| Archive integrity and provenance | 00 | `PASS` | Re-verified after Step 01; manifest SHA unchanged |
+| Archive integrity and provenance | 00 | `PASS` | Re-verified after Steps 01–02; manifest SHA unchanged |
 | Mixed horizons separated in corrected consumers | 01A | `PASS` | v2 panels + regression tests |
 | Origin-scaling timing confirmed/fixed or rejected | 01B | `PASS` (historical timings `REQUIRES_RERUN`) | Defect confirmed; harness fixed; no fabricated timings |
 | Multi-k evidence with transparent denominators | 01C | `PASS` | `multi_k_analysis.json`; per-state identity not verifiable |
 | Targeted regression tests | 01 | `PASS` | `tests/test_baseline_corrected.py` 7/7; related suites green |
 | Reproducible corrected outputs under v2 | 01 | `PASS` | `python -m dart_ev.baseline_corrected`; v2 manifest PASS |
-| Independent oracle / regression | 02 | `NOT_STARTED` | — |
+| Independent oracle / regression | 02 | `PASS` | Path+forward+direct agreement; 124 passed / 1 skipped locally |
 | Problem contract + literature | 03 | `NOT_STARTED` | — |
 | Fair baselines harness | 04 | `NOT_STARTED` | — |
 | G1 static certification proofs | 05 | `NOT_STARTED` | — |
