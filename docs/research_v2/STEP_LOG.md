@@ -1,5 +1,27 @@
 # Step log
 
+## 2026-12-12 — STEP 07
+
+**Status:** `PASS`
+
+### Actions
+
+1. Implemented `resource_envelopes.py`: compact optimistic Inverse envelope (07A), pointwise-min comparator, `site_time` frontier filter (07B).
+2. Wired `CertifiedRequest.bound_policy` (`baseline` | `site_time`); default remains `baseline`.
+3. Wrote `proofs/resource_envelopes.md` (Prop. E1–E2); property/exhaustive tiny-domain tests; paired ablation smoke (25 random graphs).
+4. No coarse quotients; no net-energy heuristic; archive verify; ledger; commit.
+
+### Findings
+
+- Envelope library sound under property tests; weaker than pointwise min (expected).
+- `site_time` sound vs oracles; kept **opt-in** (not promoted to default solely for sounding tighter).
+
+### Not started
+
+STEP 08 (independent certificate checker).
+
+---
+
 ## 2026-12-12 — STEP 06
 
 **Status:** `PASS`

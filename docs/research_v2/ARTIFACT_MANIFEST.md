@@ -175,6 +175,16 @@ No solver implementation in Step 05; no sealed deposits modified.
 
 No sealed `results/source/**` or archive members modified; no large campaign.
 
+### STEP 07 envelopes
+
+| Path | Role |
+|---|---|
+| `src/dart_ev/certified/resource_envelopes.py` | Inverse envelope + site_time filter |
+| `proofs/resource_envelopes.md` | Prop. E1–E2 + comparison protocol |
+| `tests/test_resource_envelopes.py` | Property tests + paired ablation smoke |
+
+Default `bound_policy` remains `baseline`. No sealed deposits modified.
+
 ## `tmp/` scratch (gitignored)
 
 Local directories observed: `decisive_fresh`, `fair_campaign`, `final-release`, `menu-diagnostic`, `package2_campaign`, `package3-physical`, `step8-physical`. **Not** copied into `archive/`. Compact deposits and external ZIPs are the durable evidence; treat `tmp/` as disposable unless the researcher confirms a sole raw copy.

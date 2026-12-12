@@ -31,3 +31,6 @@ Status values: `HISTORICAL`, `HISTORICAL_MIXED_HORIZON`, `CORRECTED_V2`, `PROPOS
 | Certified coarse-time relaxation of fine `G*` | `NOT_EVALUATED` / out of v1 | C1, C9 in proof catalogue | Blocked pending separate coverage proof |
 | Minimal lazy certified solver matches fine reference on tiny DAGs | `SUPPORTED` (unit/random) | `src/dart_ev/certified/`, `tests/test_certified_solver.py` | Graph-backed `G*`; not a network campaign |
 | Capped certified queries never claim unreachability | `SUPPORTED` | `test_certified_solver` / `test_cert_counterexamples` C8 | — |
+| Compact Inverse envelope dominates each variant (E1) | `SUPPORTED` (property tests) | `resource_envelopes.py`, `test_resource_envelopes.py` | Lower-bound only; may be weaker than pointwise min |
+| Site-time frontier filter sound on fine DAG | `SUPPORTED` (unit/random) | E2 + solver tests with `bound_policy=site_time` | Opt-in; baseline remains default |
+| Envelope/site_time promoted as production default | `NOT_EVALUATED` | D07-1 | Awaiting Step 09 pilot evidence |

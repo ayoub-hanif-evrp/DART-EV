@@ -1,11 +1,14 @@
-"""Optimistic lower bounds via frontier virtual terminals (STEP 06 / Prop. F1)."""
+"""Optimistic lower bounds via frontier virtual terminals (STEP 06–07)."""
 
 from __future__ import annotations
 
-from heapq import nsmallest
-
+from dart_ev.certified.resource_envelopes import (
+    BOUND_BASELINE,
+    optimistic_sites_at,
+    site_max_terminal_layer,
+)
 from dart_ev.incremental.energy import INF
-from dart_ev.incremental.index import Label, _order
+from dart_ev.incremental.index import Label
 
 
 def _order_states(model, states):
@@ -13,21 +16,26 @@ def _order_states(model, states):
     return sorted(states, key=lambda s: (model.layer(s), s), reverse=True)
 
 
-def compute_lower_rows(materialized):
-    """Per-state lower labels under minimal-safe frontier rule.
+def compute_lower_rows(materialized, *, bound_policy=BOUND_BASELINE):
+    """Per-state lower labels under the chosen frontier policy.
 
-    Unexpanded frontier states receive virtual labels of ``r`` for every site in
-    the inventory (merged by site). Expanded states use exact inverses on all
-    discovered successors and real terminals. Virtual arcs never appear.
+    Unexpanded frontier states receive virtual labels of ``r`` for optimistic
+    sites (baseline inventory, or site_time-filtered). Expanded states use
+    exact inverses on all discovered successors and real terminals. Virtual
+    arcs never appear.
     """
     model = materialized.model
     reserve = model.reserve_wh
-    inventory = model.site_inventory
+    layer_index = (
+        site_max_terminal_layer(model) if bound_policy != BOUND_BASELINE else None
+    )
     rows = {}
     for state in _order_states(model, materialized.reached):
         if state not in materialized.expanded:
-            # Frontier: optimistic suffixes only (no partial out-edges).
-            rows[state] = {site: Label(site, reserve, None) for site in inventory}
+            sites = optimistic_sites_at(
+                model, state, bound_policy, layer_index=layer_index
+            )
+            rows[state] = {site: Label(site, reserve, None) for site in sites}
             continue
         row = materialized.expanded[state]
         candidates = {site: Label(site, reserve, None) for site in row.terminals}

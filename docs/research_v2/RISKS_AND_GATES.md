@@ -4,7 +4,7 @@
 
 | Gate | Step | Status | Evidence |
 |---|---|---|---|
-| Archive integrity and provenance | 00 | `PASS` | Re-verified through Step 06; manifest SHA unchanged |
+| Archive integrity and provenance | 00 | `PASS` | Re-verified through Step 07; manifest SHA unchanged |
 | Mixed horizons separated in corrected consumers | 01A | `PASS` | v2 panels + regression tests |
 | Origin-scaling timing confirmed/fixed or rejected | 01B | `PASS` (historical timings `REQUIRES_RERUN`) | Defect confirmed; harness fixed; no fabricated timings |
 | Multi-k evidence with transparent denominators | 01C | `PASS` | `multi_k_analysis.json`; per-state identity not verifiable |
@@ -15,6 +15,7 @@
 | Fair baselines harness | 04 | `PASS` | Selective + snapshot + smoke harness; A* scoped to ForwardModel |
 | G1 static certification proofs | 05 | `PASS` | `proofs/certification_static.md`; coarse quotients narrowed out |
 | Minimal certified lazy solver | 06 | `PASS` | `src/dart_ev/certified/`; oracle sandwiches; capped unresolved |
+| Admissible envelopes / site_time | 07 | `PASS` | Proof E1–E2; baseline default retained; site_time opt-in |
 | G2 static pilot go/no-go | 09 | `NOT_STARTED` | — |
 | G3a dynamic certificates | 10 | `NOT_STARTED` | — |
 | G3/G4 dynamic pilot | 11 | `NOT_STARTED` | — |
@@ -36,6 +37,8 @@
 | Coarse-time method silently treated as certified | High | D05-1; C1/C9 catalogue; STEP 06 must not implement unproved coarse cert |
 | Frontier site omission → false unreachability | High | Minimal safe all-site `r` rule; merge-by-site; tests planned §7 |
 | Resource cap misread as unreachable | High | A7 / C8; status vocabulary |
+| Envelope used as witness / default without evidence | High | D07-1/D07-2; baseline default |
+| Site-time filter omits reachable site | High | E2 + oracle tests; only layer-necessary condition |
 
 ## Overall STEP 01 acceptance
 

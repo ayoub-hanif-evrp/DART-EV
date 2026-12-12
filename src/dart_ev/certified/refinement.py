@@ -10,6 +10,7 @@ from dart_ev.certified.frontier_bounds import (
     per_site_lower_at,
     ranked_values,
 )
+from dart_ev.certified.resource_envelopes import BOUND_BASELINE, BOUND_POLICIES
 from dart_ev.certified.lazy_expansion import MaterializedSubgraph
 from dart_ev.certified.rank_certificates import (
     build_rank_intervals,
@@ -32,7 +33,7 @@ def _request_digest(request, model):
     raw = (
         f"{request.source}|{request.k}|{request.mode.value}|"
         f"{request.epsilon_ticks}|{request.starting_charge}|{request.j}|"
-        f"{model.digest()}"
+        f"{getattr(request, 'bound_policy', BOUND_BASELINE)}|{model.digest()}"
     )
     return hashlib.sha256(raw.encode()).hexdigest()
 
@@ -72,6 +73,9 @@ def _nest_upper(prev, fresh):
 
 def refine(model, request):
     """Run lazy expansion until the mode is certified or a budget stops us."""
+    policy = getattr(request, "bound_policy", BOUND_BASELINE) or BOUND_BASELINE
+    if policy not in BOUND_POLICIES:
+        raise ValueError(f"unknown bound_policy {policy}")
     started = perf_counter()
     H = MaterializedSubgraph(model, request.source)
     prev_L = {}
@@ -90,7 +94,7 @@ def refine(model, request):
 
     while True:
         iterations += 1
-        lower_rows = compute_lower_rows(H)
+        lower_rows = compute_lower_rows(H, bound_policy=policy)
         upper_rows = compute_upper_rows(H)
         fresh_L = per_site_lower_at(lower_rows, request.source)
         fresh_U = per_site_upper_at(upper_rows, request.source)
@@ -113,6 +117,7 @@ def refine(model, request):
             "iteration": iterations,
             "expanded": H.n_expanded,
             "frontier": H.n_frontier,
+            "bound_policy": policy,
             "L_ranks": [r.lower for r in ranks],
             "U_ranks": [r.upper for r in ranks],
             "fresh_L_ranks": ranked_values(fresh_L, request.k),
@@ -175,4 +180,5 @@ def refine(model, request):
         "timings_ms": {"total_ms": round(elapsed_ms, 6)},
         "incomplete": incomplete,
         "resource_limit": resource_limit,
+        "bound_policy": policy,
     }

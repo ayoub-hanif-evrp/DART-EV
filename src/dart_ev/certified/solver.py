@@ -5,6 +5,7 @@ from __future__ import annotations
 from dart_ev.certified.contracts import CertifiedRequest, CertifiedResult, SolveMode
 from dart_ev.certified.reference_model import GraphReferenceModel
 from dart_ev.certified.refinement import refine
+from dart_ev.certified.resource_envelopes import BOUND_BASELINE, BOUND_POLICIES
 
 
 def solve(graph, request: CertifiedRequest) -> CertifiedResult:
@@ -21,6 +22,9 @@ def solve(graph, request: CertifiedRequest) -> CertifiedResult:
         raise ValueError("epsilon_ticks must be >= 0")
     if request.mode == SolveMode.KNOWN_CHARGE and request.starting_charge is None:
         raise ValueError("known_charge mode requires starting_charge")
+    policy = request.bound_policy or BOUND_BASELINE
+    if policy not in BOUND_POLICIES:
+        raise ValueError(f"unknown bound_policy {policy}")
 
     model = GraphReferenceModel(graph)
     raw = refine(model, request)
@@ -48,5 +52,6 @@ def solve(graph, request: CertifiedRequest) -> CertifiedResult:
             "U_site": raw["U_site"],
             "incomplete": raw["incomplete"],
             "resource_limit": raw["resource_limit"],
+            "bound_policy": raw["bound_policy"],
         },
     )

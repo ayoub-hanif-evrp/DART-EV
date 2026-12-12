@@ -29,6 +29,8 @@ class CertifiedRequest:
     max_expansions: int | None = None
     max_seconds: float | None = None
     units: str = "integer_wh_ticks"
+    # STEP 07: "baseline" (Step 06 ablation) or "site_time" (tighter frontier)
+    bound_policy: str = "baseline"
 
 
 @dataclass

@@ -112,3 +112,15 @@
 - **Alternatives:** Online movement generation only; incremental bound repair.
 - **Rationale:** Matches Gate G1 fine-lazy design on tractable fixtures; keeps proof obligations simple.
 - **Reversibility:** Later adapters can generate successors without a prebuilt Graph.
+
+## D07-1 — Keep baseline default; site_time opt-in
+
+- **Decision:** Do not change the certified solver default away from `bound_policy=baseline`; expose `site_time` as a sound candidate.
+- **Rationale:** Master prompt forbids promoting envelopes merely because they sound advanced; Step 06 remains ablation/fallback.
+- **Reversibility:** Promote after pilot evidence in Step 09 if justified.
+
+## D07-2 — Envelope is a lower-bound library, not a witness path
+
+- **Decision:** Ship `optimistic_inverse_envelope` with Prop. E1 tests; never use it to build upper witnesses.
+- **Rationale:** Parameters may not coexist; upper paths require real Inverse replay.
+- **Reversibility:** N/A.
