@@ -11,7 +11,7 @@ parent_campaign: confirmatory-v1
 parent_status: DEFERRED_UNCHANGED
 code_branch: research/dart-ev-cert-14r
 # Filled at freeze commit; runner refuses launch if mismatched without amendment.
-implementation_commit_placeholder: "SET_AT_FREEZE_COMMIT"
+implementation_commit: "9864604"
 methodology_tip_at_draft: "37175293eddc75f933d1207936d3c3c5039ba951"
 model_contract: dart-ev-reference-service-v1
 problem_contract: dart-ev-cert-problem-v1

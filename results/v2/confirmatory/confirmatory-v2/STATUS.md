@@ -14,6 +14,6 @@
 | G2 / G3–G4 | `ITERATE` / `ITERATE` (v2) |
 | Parent confirmatory-v1 | DEFERRED / unchanged |
 | Methodology tip at draft | `3717529` (14R-G) |
-| Implementation commit | recorded at 14R-H freeze push |
+| Implementation commit | `9864604` (14R-H freeze) |
 
 No raw rows deposited. Launch only after `CAMPAIGN_APPROVAL_v2.md` records user approval **and** an execution wiring step is authorized.

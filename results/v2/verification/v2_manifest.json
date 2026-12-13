@@ -71,15 +71,15 @@
     },
     "results/v2/confirmatory/confirmatory-v2/STATUS.json": {
       "bytes": 286,
-      "sha256": "277a71c8f9da981321d1c9a4b23f1bba6337b0d2c61313c5e113099247e33d65"
+      "sha256": "ed63f1456e6d7af41193c80004535397f3f338cb3be23aa35b8d5f460490d401"
     },
     "results/v2/confirmatory/confirmatory-v2/STATUS.md": {
-      "bytes": 755,
-      "sha256": "5db26662394c046618f526a229248e81dd02e46c5d6a4e87c098f1de5d448249"
+      "bytes": 750,
+      "sha256": "37667b5de9e2779246f883c7be5b24459adb55372229c2fca259a7dd7cc0bf7f"
     },
     "results/v2/confirmatory/confirmatory-v2/protocol.sha256": {
       "bytes": 105,
-      "sha256": "7bf96cb5cd3bbf1e128faf9f1489fbf748ad4a15b8266d2defce6bbd4732212a"
+      "sha256": "0cc2463fea3e4f233538c02d05d24a78380c1ed6024f224dbc0a611845e5dedd"
     },
     "results/v2/dynamic_pilot/REPORT.md": {
       "bytes": 1194,
@@ -188,5 +188,5 @@
   },
   "kind": "v2_outputs_manifest",
   "policy": "SHA-256 over raw file bytes",
-  "sealed_utc": "2026-12-13T20:56:21Z"
+  "sealed_utc": "2026-12-13T20:56:56Z"
 }
