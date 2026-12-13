@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 from time import perf_counter_ns
 
 from dart_ev.certified.certificate_format import CERTIFICATE_FORMAT, request_from_dict
+from dart_ev.certified.identity import compute_request_digest
 from dart_ev.certified.frontier_bounds import compute_lower_rows, per_site_lower_at, ranked_values
 from dart_ev.certified.lazy_expansion import MaterializedSubgraph
 from dart_ev.certified.rank_certificates import (
@@ -100,6 +101,15 @@ def check_certificate(graph, certificate: dict) -> CheckReport:
         report.checker_ms = _ms(started)
         return report
 
+    if request.k < 1:
+        report.reject("invalid request: k < 1")
+    if not (0 <= int(request.source) < len(graph.states)):
+        report.reject("invalid request: source state id out of range")
+    if request.mode.value == "known_charge" and request.starting_charge is None:
+        report.reject("invalid request: known_charge requires starting_charge")
+    if request.epsilon_ticks < 0:
+        report.reject("invalid request: negative epsilon_ticks")
+
     claim = certificate.get("claim") or {}
     mat = certificate.get("materialization") or {}
     model = GraphReferenceModel(graph)
@@ -114,7 +124,16 @@ def check_certificate(graph, certificate: dict) -> CheckReport:
         report.reject("reference_step_s mismatch")
     if certificate.get("units") != request.units:
         report.reject("units mismatch between certificate and request")
-    report.checks["digest_ok"] = report.accepted
+    live_request_digest = compute_request_digest(request, live_digest)
+    if certificate.get("request_digest") != live_request_digest:
+        report.reject("request_digest does not match live request + model")
+    if claim.get("k") != request.k:
+        report.reject("claim.k does not match request.k")
+    if claim.get("mode") != request.mode.value:
+        report.reject("claim.mode does not match request.mode")
+    report.checks["digest_ok"] = report.accepted and not any(
+        "digest" in e for e in report.errors
+    )
 
     policy = mat.get("bound_policy", request.bound_policy)
     if policy not in BOUND_POLICIES:
@@ -173,11 +192,22 @@ def check_certificate(graph, certificate: dict) -> CheckReport:
         claimed_ranks = claim.get("ranks") or []
         if len(claimed_ranks) != request.k:
             report.reject("rank vector length mismatch")
-        else:
+        rank_ids = []
+        for claimed in claimed_ranks:
+            rid = claimed.get("rank")
+            if rid is None:
+                report.reject("rank entry missing rank index")
+                continue
+            if rid in rank_ids:
+                report.reject(f"duplicate rank index {rid}")
+            rank_ids.append(rid)
+            if not 1 <= int(rid) <= request.k:
+                report.reject(f"rank index out of range: {rid}")
+        if rank_ids and len(rank_ids) == len(claimed_ranks):
             for claimed, fresh in zip(claimed_ranks, recomputed_ranks):
+                if int(claimed.get("rank", -1)) != fresh.rank:
+                    report.reject(f"rank index {claimed.get('rank')} not in order")
                 if claimed.get("lower") != fresh.lower or claimed.get("upper") != fresh.upper:
-                    # Nested envelopes in solver may retain prior maxima/minima;
-                    # require sandwich vs fresh and vs oracle below.
                     report.warnings.append(
                         f"rank {claimed.get('rank')}: claimed bounds differ from fresh rebuild "
                         f"(claimed L/U={claimed.get('lower')}/{claimed.get('upper')}, "
@@ -199,13 +229,18 @@ def check_certificate(graph, certificate: dict) -> CheckReport:
 
     # --- witnesses: independent replay ---
     seen_sites = set()
+    wit_by_site = {}
     for wit in claim.get("witnesses") or []:
         site = int(wit["site"])
         thr = int(wit["threshold_wh"])
         arcs = list(wit["arc_ids"])
+        kind = wit.get("witness_kind", "feasible_upper")
+        if kind not in {"feasible_upper", "exact_minimal"}:
+            report.reject(f"unknown witness_kind {kind!r}")
         if site in seen_sites:
             report.reject(f"duplicate witness site {site}")
         seen_sites.add(site)
+        wit_by_site[site] = wit
         try:
             replay = replay_arcs(graph, request.source, thr, arcs)
         except Exception as exc:  # noqa: BLE001
@@ -231,6 +266,7 @@ def check_certificate(graph, certificate: dict) -> CheckReport:
     while len(R_values) < request.k:
         R_values.append(INF)
     R_values = R_values[: request.k]
+    status = claim.get("status")
 
     for claimed in claim.get("ranks") or []:
         j = int(claimed["rank"]) - 1
@@ -238,24 +274,43 @@ def check_certificate(graph, certificate: dict) -> CheckReport:
             report.reject(f"invalid rank index {claimed['rank']}")
             continue
         lo, up, r = claimed.get("lower"), claimed.get("upper"), R_values[j]
+        if r is not None and lo is None:
+            report.reject(
+                f"unsound infinite/omitted lower at rank {j + 1} while R*={r} is finite"
+            )
         if lo is not None and r is not None and lo > r:
             report.reject(f"unsound lower at rank {j + 1}: L={lo} > R*={r}")
         if up is not None and (r is None or r > up):
             report.reject(f"unsound upper at rank {j + 1}: U={up} vs R*={r}")
+        if up is not None and status in {"EXACT", "TOLERANCE_MET"}:
+            if not any(
+                int(w["threshold_wh"]) == int(up) for w in (claim.get("witnesses") or [])
+            ):
+                report.reject(
+                    f"missing witness for finite upper at rank {j + 1} (U={up})"
+                )
         if claimed.get("exact"):
             if not (
                 (lo is not None and up is not None and lo == up == r)
                 or (lo is None and up is None and r is None)
             ):
-                report.reject(f"false exact claim at rank {j + 1}")
+                report.reject(f"false exact flag at rank {j + 1}")
         if claimed.get("tolerance_met"):
-            if up is None or lo is None or (up - lo) > request.epsilon_ticks:
+            if lo is None or up is None:
+                report.reject(f"tolerance_met with missing bound at rank {j + 1}")
+            elif (up - lo) > request.epsilon_ticks:
                 report.reject(f"false tolerance_met at rank {j + 1}")
-            if r is not None and not (lo <= r <= up):
+            elif r is not None and not (lo <= r <= up):
                 report.reject(f"tolerance interval misses R* at rank {j + 1}")
 
-    status = claim.get("status")
     mode = claim.get("mode")
+    if request.mode.value == "known_charge":
+        req_b, req_j = request.starting_charge, request.j if request.j is not None else request.k
+        kc = claim.get("known_charge") or {}
+        if kc.get("battery_wh") is not None and int(kc["battery_wh"]) != int(req_b):
+            report.reject("known_charge battery differs from request.starting_charge")
+        if kc.get("j") is not None and int(kc["j"]) != int(req_j):
+            report.reject("known_charge j differs from request")
 
     if status == "EXACT":
         for claimed, r in zip(claim.get("ranks") or [], R_values):
@@ -302,7 +357,11 @@ def check_certificate(graph, certificate: dict) -> CheckReport:
             ranks = claim.get("ranks") or []
             if 0 <= int(j) - 1 < len(ranks):
                 lo = ranks[int(j) - 1].get("lower")
-                if lo is not None and not (b < lo):
+                if lo is None:
+                    report.reject(
+                        "CERTIFIED_INSUFFICIENT with infinite/omitted L_j (cannot certify)"
+                    )
+                elif not (b < lo):
                     report.reject("CERTIFIED_INSUFFICIENT without b < L_j")
 
     report.checks["oracle_ok"] = not any(

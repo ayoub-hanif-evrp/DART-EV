@@ -14,6 +14,8 @@ from dart_ev.certified.contracts import (
 )
 
 CERTIFICATE_FORMAT = "dart-ev-cert-v1"
+# Identity digests use ``dart_ev.certified.identity`` schema v2 (topology + full request).
+IDENTITY_SCHEMA = 2
 PROOF_REFS = (
     "dart-ev-cert-static-proof-v1",
     "dart-ev-cert-envelopes-v1",
@@ -61,6 +63,7 @@ def build_certificate(graph, request: CertifiedRequest, result: CertifiedResult)
     frontier = list(diag.get("frontier_state_ids", []))
     return {
         "format": CERTIFICATE_FORMAT,
+        "identity_schema": IDENTITY_SCHEMA,
         "proof_refs": list(PROOF_REFS),
         "units": request.units,
         "reference_step_s": graph.grid.step_s,
@@ -88,6 +91,11 @@ def build_certificate(graph, request: CertifiedRequest, result: CertifiedResult)
                     "threshold_wh": w.threshold_wh,
                     "arc_ids": list(w.arc_ids),
                     "terminal_state": w.terminal_state,
+                    "witness_kind": (
+                        "exact_minimal"
+                        if result.status == "EXACT"
+                        else "feasible_upper"
+                    ),
                 }
                 for w in result.witnesses
             ],

@@ -1,5 +1,23 @@
 # Step log
 
+## 2026-12-13 — STEP 14R-A
+
+**Status:** `PASS`
+
+### Actions
+
+1. Independent adjudication of certificate identity, checker, and pilot timing concerns.
+2. Shipped identity schema v2 (topology + full request digests); hardened checker + adversarial tests.
+3. Equal-service timing contract; pilot runners updated (deposited G2/G3 summaries marked `REQUIRES_RERUN`).
+4. `DynamicCertifiedSession.on_graph_revision` for fair dynamic invalidation path.
+5. Receipt `results/v2/audit_14ra/receipt.json`; ledger updates; no confirmatory launch.
+
+### Not started
+
+14R-B through 14R-H (await authorization).
+
+---
+
 ## 2026-12-13 — STEP 14A
 
 **Status:** `PASS` (protocol freeze only)

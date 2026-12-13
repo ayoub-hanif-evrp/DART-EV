@@ -5,6 +5,7 @@ from __future__ import annotations
 from time import perf_counter
 
 from dart_ev.certified.contracts import SolveMode, WitnessRoute
+from dart_ev.certified.identity import compute_model_digest, compute_request_digest
 from dart_ev.certified.frontier_bounds import (
     compute_lower_rows,
     per_site_lower_at,
@@ -25,17 +26,6 @@ from dart_ev.certified.witness_bounds import (
     top_k_upper_sites,
 )
 from dart_ev.incremental.energy import INF
-
-
-def _request_digest(request, model):
-    import hashlib
-
-    raw = (
-        f"{request.source}|{request.k}|{request.mode.value}|"
-        f"{request.epsilon_ticks}|{request.starting_charge}|{request.j}|"
-        f"{getattr(request, 'bound_policy', BOUND_BASELINE)}|{model.digest()}"
-    )
-    return hashlib.sha256(raw.encode()).hexdigest()
 
 
 def _nest_lower(prev, fresh):
@@ -175,8 +165,10 @@ def refine(model, request):
         "history": history,
         "L_site": L_site,
         "U_site": U_site,
-        "request_digest": _request_digest(request, model),
-        "model_digest": model.digest(),
+        "model_digest": compute_model_digest(model.graph),
+        "request_digest": compute_request_digest(
+            request, compute_model_digest(model.graph)
+        ),
         "timings_ms": {"total_ms": round(elapsed_ms, 6)},
         "incomplete": incomplete,
         "resource_limit": resource_limit,

@@ -20,6 +20,7 @@ from dart_ev.certified import (
     check_certificate,
     solve,
 )
+from dart_ev.certified.timing_contract import conventional_median, ms_since
 from dart_ev.incremental import Arc, Graph, Grid, Index
 from dart_ev.incremental.forward_search import DemandDrivenBackward, ForwardModel
 from dart_ev.incremental.reference import full_direct
@@ -73,6 +74,24 @@ def _rank_values(graph, source, k):
     while len(vals) < k:
         vals.append(None)
     return vals, direct
+
+
+def oracle_validate_exact_thresholds(graph, source, k, threshold_rows):
+    """Independent reference check (caller must keep outside method timers)."""
+    direct = full_direct(graph)[source]
+    expected = sorted(direct.values())[:k]
+    while len(expected) < k:
+        expected.append(None)
+    got = []
+    for row in threshold_rows[:k]:
+        wh = row.get("threshold_wh")
+        if wh is None and row.get("L") is not None and row.get("U") is not None:
+            if row["L"] == row["U"]:
+                wh = row["L"]
+        got.append(wh)
+    while len(got) < k:
+        got.append(None)
+    return got == expected[:k]
 
 
 def _gap(lo, up):
@@ -172,11 +191,13 @@ def run_certified(graph, request, method_name):
     tracemalloc.start()
     t0 = perf_counter_ns()
     result = solve(graph, request)
-    solve_ms = _ms(t0)
-    cert = build_certificate(graph, request, result)
+    query_ms = ms_since(t0)
     t1 = perf_counter_ns()
+    cert = build_certificate(graph, request, result)
+    serialize_ms = ms_since(t1)
+    t2 = perf_counter_ns()
     report = check_certificate(graph, cert)
-    checker_ms = _ms(t1)
+    checker_ms = ms_since(t2)
     peak = tracemalloc.get_traced_memory()[1]
     tracemalloc.stop()
     hist = result.diagnostics.get("history") or []
@@ -195,11 +216,15 @@ def run_certified(graph, request, method_name):
         "method": method_name,
         "status": result.status,
         "prep_ms": 0.0,
-        "query_ms": solve_ms,
+        "query_ms": query_ms,
+        "cert_serialize_ms": serialize_ms,
         "checker_ms": checker_ms,
+        "oracle_validation_ms": 0.0,
+        "total_solver_ms": query_ms,
+        "total_service_ms": query_ms + serialize_ms + checker_ms,
         "checker_accepted": report.accepted,
         "checker_errors": list(report.errors),
-        "total_ms": solve_ms + checker_ms,
+        "total_ms": query_ms + serialize_ms + checker_ms,
         "peak_tracemalloc_bytes": peak,
         "n_states_materialized": result.expanded_states,
         "n_movements": result.generated_movements,
@@ -272,6 +297,11 @@ def run_synthetic_panel(cfg):
                         if method not in panel["methods"]:
                             continue
                         out = runner(graph, source, k)
+                        t_or = perf_counter_ns()
+                        oracle_ok = oracle_validate_exact_thresholds(
+                            graph, source, k, out["thresholds"],
+                        )
+                        oracle_ms = ms_since(t_or)
                         out.update({
                             "panel": "synthetic",
                             "seed": seed,
@@ -284,7 +314,8 @@ def run_synthetic_panel(cfg):
                             "R_star_rank1": R_vals[0],
                             "n_sites_reachable": len(direct),
                             "max_expansions": None,
-                            "validity_ok": True,
+                            "oracle_validation_ms": oracle_ms,
+                            "validity_ok": oracle_ok,
                         })
                         rows.append(out)
 
@@ -299,6 +330,16 @@ def run_synthetic_panel(cfg):
                             max_expansions=max_exp, policy=policy,
                         )
                         out = run_certified(graph, req, method)
+                        t_or = perf_counter_ns()
+                        oracle_ok = True
+                        if mode_spec["mode"] == "exact":
+                            oracle_ok = oracle_validate_exact_thresholds(
+                                graph, source, k, out["thresholds"],
+                            )
+                        oracle_ms = ms_since(t_or)
+                        out["oracle_validation_ms"] = (
+                            out.get("oracle_validation_ms", 0.0) + oracle_ms
+                        )
                         out.update({
                             "panel": "synthetic",
                             "seed": seed,
@@ -312,7 +353,7 @@ def run_synthetic_panel(cfg):
                             "R_star_rank1": R_vals[0],
                             "n_sites_reachable": len(direct),
                             "max_expansions": max_exp,
-                            "validity_ok": bool(out.get("checker_accepted", True)),
+                            "validity_ok": bool(out.get("checker_accepted", True)) and oracle_ok,
                         })
                         rows.append(out)
     return rows
@@ -346,11 +387,7 @@ def summarize(rows, casablanca_meta, cfg):
     index_exact = [r for r in rows if r["method"] == "index-topk" and r["mode"] == "exact"]
     demand_exact = [r for r in rows if r["method"] == "demand-driven" and r["mode"] == "exact"]
 
-    def median(xs):
-        xs = sorted(xs)
-        if not xs:
-            return None
-        return xs[len(xs) // 2]
+    median = conventional_median
 
     cert_frac = [r["materialized_fraction"] for r in cert_exact]
     index_frac = [r["materialized_fraction"] for r in index_exact]

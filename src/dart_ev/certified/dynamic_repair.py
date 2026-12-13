@@ -138,6 +138,17 @@ class DynamicCertifiedSession:
             self._last_invalidate_kind = "noop"
             return {"kind": "noop", "dirty": set(), "n_arc_edits": n_arcs, "n_terminal_edits": n_terms}
 
+        meta = self.on_graph_revision(dirty, n_arcs=n_arcs, n_terms=n_terms)
+        return meta
+
+    def on_graph_revision(self, dirty, *, n_arcs=0, n_terms=0):
+        """Invalidate after the graph was already updated (shared-graph fair pilots)."""
+        dirty = set(dirty)
+        if not dirty:
+            self.costs.noop_revisions += 1
+            self._last_invalidate_kind = "noop"
+            return {"kind": "noop", "dirty": set(), "n_arc_edits": n_arcs, "n_terminal_edits": n_terms}
+
         self.costs.nonempty_revisions += 1
         inv_started = perf_counter_ns()
         salvaged = []
@@ -187,7 +198,7 @@ class DynamicCertifiedSession:
         self._last_invalidate_kind = "mixed_invalidate"
         return {
             "kind": "mixed_invalidate",
-            "dirty": set(dirty),
+            "dirty": dirty,
             "n_arc_edits": n_arcs,
             "n_terminal_edits": n_terms,
             "salvaged_witnesses": len(salvaged),

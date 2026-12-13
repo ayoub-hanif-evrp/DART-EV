@@ -1,0 +1,24 @@
+{
+  "step": "14R-A",
+  "status": "PASS",
+  "completed_utc": "2026-12-13",
+  "commit_checkpoint_preserved": "b12b92c69d178a363b3e5de37da64daf4bc8c8e6",
+  "branch": "research/dart-ev-cert-14r",
+  "confirmatory_v1": "NOT_EXECUTED_UNCHANGED",
+  "archive_verify": "PASS",
+  "identity_schema": 2,
+  "tests": {
+    "test_audit_14ra": "PASS",
+    "test_certificate_checker": "PASS",
+    "test_dynamic_repair": "PASS",
+    "test_certified_solver": "PASS",
+    "test_static_pilot": "PASS",
+    "test_dynamic_pilot": "PASS",
+    "test_independent_oracle": "PASS"
+  },
+  "pilot_timings": {
+    "static_pilot_v1": "REQUIRES_RERUN_equal_service_contract",
+    "dynamic_pilot_v1": "REQUIRES_RERUN_equal_service_contract",
+    "deposited_summaries_preserved": true
+  }
+}

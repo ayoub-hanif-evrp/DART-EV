@@ -5,7 +5,7 @@
 | Protocol | `docs/research_v2/CAMPAIGN_PROTOCOL_v1.md` |
 | Config | `configs/confirmatory_campaign_v1.yaml` |
 | Protocol status | `PROTOCOL_FROZEN_AWAITING_EXECUTION_AUTH` |
-| Execution status | **NOT AUTHORIZED** |
+| Execution status | **DEFERRED** (independent review 2026-12-13; not authorized) |
 | Estimated jobs | ~1695 synthetic-only (~1 h wall); +Casablanca if env (~4 h cap) |
 | Downloads | None |
 | G2 / G3–G4 | `ITERATE` / `ITERATE` — no mandatory certified speedup |

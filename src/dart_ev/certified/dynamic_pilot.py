@@ -12,7 +12,8 @@ import yaml
 
 from dart_ev.certified import CertifiedRequest, SolveMode
 from dart_ev.certified.dynamic_repair import DynamicCertifiedSession
-from dart_ev.certified.static_pilot import make_synthetic_graph
+from dart_ev.certified.static_pilot import make_synthetic_graph, oracle_validate_exact_thresholds
+from dart_ev.certified.timing_contract import conventional_median, ms_since
 from dart_ev.comparators.selective_demand import SelectiveDemandCache
 from dart_ev.comparators.snapshot_cache import BoundedSnapshotCache
 from dart_ev.incremental import Arc, Batch, Index
@@ -112,35 +113,49 @@ class _MethodDriver:
 
     def query_batch(self, n_queries, repeat_frac, rng):
         t0 = perf_counter_ns()
-        thresholds = None
+        threshold_rows = None
+        n_repeat = max(1, int(round(n_queries * float(repeat_frac))))
         for i in range(n_queries):
-            # repeated queries hit same source; diversity would use other sources if present
+            _repeated = i < n_repeat
             src = self.source
             if self.name == "index-topk":
                 labels = self._index.labels(src)
-                thresholds = [lab.need_wh for lab in labels]
+                threshold_rows = [{"threshold_wh": lab.need_wh} for lab in labels]
             elif self.name == "demand-driven":
-                thresholds = [v for v, _ in self._demand.thresholds(src)]
+                threshold_rows = [
+                    {"threshold_wh": v} for v, _ in self._demand.thresholds(src)
+                ]
             elif self.name == "selective-demand":
-                thresholds = [v for v, _ in self._selective.thresholds(src)]
+                threshold_rows = [
+                    {"threshold_wh": v} for v, _ in self._selective.thresholds(src)
+                ]
             elif self.name == "snapshot-cache":
                 rows, _ = self._snapshot.query_thresholds(self.graph, src, self.k)
-                thresholds = [r["threshold_wh"] for r in rows]
+                threshold_rows = [
+                    {"threshold_wh": r["threshold_wh"]} for r in rows
+                ]
             elif self.name in {"cert-static", "cert-dynamic"}:
                 result = self._session.certify()
-                thresholds = [r.lower for r in result.ranks]
-                direct = full_direct(self.graph)[src]
-                expected = sorted(direct.values())[: self.k]
-                while len(expected) < self.k:
-                    expected.append(None)
-                if thresholds != expected:
-                    self.validity_ok = False
+                threshold_rows = [
+                    {
+                        "threshold_wh": r.lower if r.exact else None,
+                        "L": r.lower,
+                        "U": r.upper,
+                    }
+                    for r in result.ranks
+                ]
             else:
                 raise ValueError(self.name)
-            _ = repeat_frac, rng, i  # reserved for multi-origin extension
-        q = _ms(t0)
+            _ = _repeated  # batch includes repeated + later samples (timing contract)
+        q = ms_since(t0)
         self.Q.append(q)
-        return thresholds
+        t_or = perf_counter_ns()
+        if not oracle_validate_exact_thresholds(
+            self.graph, self.source, self.k, threshold_rows or [],
+        ):
+            self.validity_ok = False
+        self._last_oracle_ms = ms_since(t_or)
+        return threshold_rows
 
     def update(self, batch, meta):
         t0 = perf_counter_ns()
@@ -157,15 +172,12 @@ class _MethodDriver:
         elif self.name == "snapshot-cache":
             pass  # digest miss on revision
         elif self.name in {"cert-static", "cert-dynamic"}:
-            # Session expects to apply itself — harness already applied to shared graph.
-            # Replicate invalidate path without double-apply:
-            self._session._cached = None
-            self._session._cached_revision = None
-            self._session.costs.nonempty_revisions += 1
-            self._session.costs.full_clears += 1
-            self._session._last_invalidate_kind = "mixed_invalidate"
-            self._session._family.observe_graph(self.graph)
-        u = _ms(t0)
+            self._session.on_graph_revision(
+                meta.get("dirty") or set(),
+                n_arcs=meta.get("n_arc_edits", 0),
+                n_terms=meta.get("n_terminal_edits", 0),
+            )
+        u = ms_since(t0)
         self.U.append(u)
         return u
 
@@ -321,9 +333,7 @@ def run_repeating_panel(cfg):
 
 
 def summarize(rows, casa_meta, cfg):
-    def median(xs):
-        xs = sorted(x for x in xs if x is not None)
-        return xs[len(xs) // 2] if xs else None
+    median = conventional_median
 
     validity_fail = [r for r in rows if not r.get("validity_ok", True)]
     nonrep = [r for r in rows if r["panel"] == "synthetic_nonrepeating"]

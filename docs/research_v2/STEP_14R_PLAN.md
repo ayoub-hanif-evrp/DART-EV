@@ -1,0 +1,18 @@
+# STEP 14R iteration plan
+
+**Checkpoint preserved:** `b12b92c` on `research/dart-ev-cert-v2` (immutable audit target)  
+**Active iteration branch:** `research/dart-ev-cert-14r`  
+**confirmatory-v1:** frozen, unexecuted (user deferral)
+
+| Substep | Status | Authorization |
+|---|---|---|
+| **14R-A** Correctness + timing accounting audit | `PASS` | Executed |
+| **14R-B** Implicit fine-grid reference model | `NOT_STARTED` | After 14R-A pass — **await explicit auth** |
+| **14R-C** Incremental bound propagation | `NOT_STARTED` | After 14R-B |
+| **14R-D** Scalable certificate verification | `NOT_STARTED` | After 14R-C |
+| **14R-E** Genuine dynamic reuse | `NOT_STARTED` | After 14R-D |
+| **14R-F** Realistic network integration | `NOT_STARTED` | After 14R-E |
+| **14R-G** Revised scientific pilots | `NOT_STARTED` | After 14R-F or amended scope |
+| **14R-H** confirmatory-v2 protocol | `NOT_STARTED` | After revised gates reviewed |
+
+See `INDEPENDENT_AUDIT_RESPONSE.md` for 14R-A findings. Do not merge to `main` or alter historical tags/archive without explicit authorization.

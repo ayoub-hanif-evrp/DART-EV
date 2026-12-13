@@ -1,9 +1,13 @@
 {
-  "count": 27,
+  "count": 28,
   "files": {
     "results/v2/README.md": {
       "bytes": 547,
       "sha256": "8ae38b0cfd247744e20b4501c205dbc2ad40a59d8f29ba3518bf692b3802ef3a"
+    },
+    "results/v2/audit_14ra/receipt.json": {
+      "bytes": 754,
+      "sha256": "0a19002a25b065489cc082b3d47cb282b3acf1fcf6d56e784017ee5f30afbf3c"
     },
     "results/v2/baseline_corrected/REPORT.md": {
       "bytes": 2532,
@@ -112,5 +116,5 @@
   },
   "kind": "v2_outputs_manifest",
   "policy": "SHA-256 over raw file bytes",
-  "sealed_utc": "2026-12-13T15:30:21Z"
+  "sealed_utc": "2026-12-13T16:22:43Z"
 }

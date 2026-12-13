@@ -7,10 +7,9 @@ still discovers them lazily into the materialized subgraph H.
 
 from __future__ import annotations
 
-import hashlib
-import json
 from dataclasses import dataclass
 
+from dart_ev.certified.identity import compute_model_digest
 from dart_ev.incremental.energy import Inverse
 
 
@@ -68,16 +67,5 @@ class GraphReferenceModel:
         return frozenset(self.graph.terminals[int(state)])
 
     def digest(self):
-        grid = self.graph.grid
-        payload = {
-            "revision": self.graph.revision,
-            "grid": [
-                grid.start_s, grid.deadline_s, grid.step_s,
-                grid.capacity_wh, grid.reserve_wh,
-            ],
-            "n_states": len(self.graph.states),
-            "n_arcs": len(self.graph.arcs),
-            "sites": sorted(self._site_inventory),
-        }
-        blob = json.dumps(payload, separators=(",", ":"))
-        return hashlib.sha256(blob.encode()).hexdigest()
+        """Topology-inclusive digest (identity schema v2)."""
+        return compute_model_digest(self.graph)

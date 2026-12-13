@@ -22,8 +22,11 @@
 | G3/G4 dynamic pilot | 11 | `ITERATE` | dyn < static-cert, > selective/demand; 11B not authorized |
 | Isolated memory / representation | 12 | `PASS` | Inverse intern; per-process RSS; no inactive GC |
 | Independent networks / site inventories | 13 | `PASS` | Manifest; site grouping; synthetic second net; InTAS/MoST pending auth |
-| Confirmatory protocol freeze (14A) | 14A | `PASS` | `confirmatory-v1` protocol + budget; execution blocked |
-| G5 confirmatory campaign | 14B–D | `NOT_STARTED` | Awaits explicit execution approval |
+| Confirmatory protocol freeze (14A) | 14A | `PASS` | `confirmatory-v1` frozen |
+| confirmatory-v1 execution | — | `DEFERRED` | Independent review 2026-12-13 |
+| STEP 14R-A audit | 14R-A | `PASS` | Identity v2 + checker + timing contract |
+| G5 confirmatory campaign | 14B–D / 14R-H | `NOT_STARTED` | Awaits revised methodology + auth |
+| 14R-B implicit fine grid | 14R-B | `NOT_STARTED` | Not authorized |
 
 ## Risks
 

@@ -271,6 +271,19 @@ No InTAS/MoST/BNetzA download; sealed `results/source/**` and `archive/` untouch
 
 No confirmatory rows/summary yet; G5 not started.
 
+### STEP 14R-A audit
+
+| Path | Role |
+|---|---|
+| `src/dart_ev/certified/identity.py` | Topology + request digests (schema v2) |
+| `src/dart_ev/certified/timing_contract.py` | Equal-service timing + median |
+| `docs/research_v2/INDEPENDENT_AUDIT_RESPONSE.md` | Adjudication table |
+| `docs/research_v2/STEP_14R_PLAN.md` | 14R-B–H roadmap |
+| `tests/test_audit_14ra.py` | Adversarial regressions |
+| `results/v2/audit_14ra/receipt.json` | Verification receipt |
+
+Pilot summary JSON files preserved; timing claims `REQUIRES_RERUN`.
+
 ## `tmp/` scratch (gitignored)
 
 Local directories observed: `decisive_fresh`, `fair_campaign`, `final-release`, `menu-diagnostic`, `package2_campaign`, `package3-physical`, `step8-physical`. **Not** copied into `archive/`. Compact deposits and external ZIPs are the durable evidence; treat `tmp/` as disposable unless the researcher confirms a sole raw copy.

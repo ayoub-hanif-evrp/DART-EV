@@ -196,3 +196,20 @@
 - **Decision:** Pre-register confirmatory objectives around RQ1 correctness and honest RQ2–RQ5 characterization; forbid treating 10× / cert-beats-demand as mandatory success.
 - **Rationale:** Static/dynamic pilots already show limited exact-mode savings vs demand/selective.
 - **Reversibility:** New campaign id if objectives change after envelope redesign.
+
+## D14R-0 — Defer confirmatory-v1; preserve checkpoint
+
+- **Decision:** User independent review defers `confirmatory-v1`; keep `b12b92c` immutable on `research/dart-ev-cert-v2`; iterate on `research/dart-ev-cert-14r`.
+- **Rationale:** Substantive limitations before large campaign.
+- **Reversibility:** 14R-H / confirmatory-v2 later.
+
+## D14R-1 — Identity schema v2 without format rename
+
+- **Decision:** Strengthen digests under `dart-ev-cert-v1` with `identity_schema: 2`; document migration (re-solve certificates).
+- **Alternatives:** New format id only; silent digest change.
+- **Rationale:** Explicit migration beats silent semantic drift.
+
+## D14R-2 — Pilot timing deposits preserved, comparisons REQUIRE_RERUN
+
+- **Decision:** Do not rewrite `results/v2/{static,dynamic}_pilot/summary.json`; mark timing comparability `REQUIRES_RERUN` after equal-service fixes.
+- **Rationale:** Preserve negative historical evidence; honest accounting.
