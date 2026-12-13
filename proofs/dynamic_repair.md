@@ -24,7 +24,14 @@
 | Improving-only | Old paths preserved; transforms pointwise ≤ old | May be invalid | Old verified U may remain if path preserved |
 | Mixed / unknown | Rewires, mixed energy, new reachability | Invalidate | Revalidate / drop |
 
-**v1 implementation default:** treat every nonempty `dirty` set as **mixed/unknown** unless a no-op. Optionally attempt witness salvage via independent replay. Never keep an outdated `EXACT` / known-charge status across a nonempty revision without re-certification.
+**14R-E implementation:** classify batches *before* `Graph.apply` using analytic Inverse dominance (no battery scan). After a nonempty revision:
+
+1. Revalidate witnesses by signed-sample replay (surviving paths are real upper bounds once re-materialized).
+2. Refresh the previous expanded set plus witness/dirty states and **continue** refinement (`seed_expanded`) instead of discarding H and calling a cold `solve()`.
+3. Recompute L/U on the live refreshed H so certificates still match independent evidence rebuild.
+4. `reuse=False` remains the cold-solve ablation.
+
+Never keep an outdated identity (`model_digest` / revision) across a nonempty revision. Exact ranks are kept only if the refreshed H still certifies them.
 
 ---
 
@@ -46,7 +53,7 @@ An Inverse-parameter family envelope (`f_↓,h_↓,c_↑`) may lower-bound a rev
 1. every concrete Inverse in the revision remains dominated by the envelope (Prop. E1), and  
 2. temporal/terminal coverage still includes every site the envelope assumes.
 
-**v1 membership:** if any edited arc’s new Inverse is outside the recorded family, or terminal coverage changes, membership fails → invalidate lowers. Unknown membership → invalidate (never assume). This is investigated and tested; it is **not** a performance claim.
+**14R-E membership:** `inverse_requirement_le(envelope, variant)` on Inverse breakpoints (O(1) per variant), not `range(r, C)`. Fail-closed if any variant is not dominated; then refresh the stored family. **Not** a performance claim.
 
 ---
 

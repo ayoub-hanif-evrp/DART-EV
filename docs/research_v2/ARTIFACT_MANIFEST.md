@@ -324,7 +324,16 @@ Pilot summary JSON files preserved; timing claims `REQUIRES_RERUN`.
 | `src/dart_ev/certified/certificate_checker.py` | D1 soundness repairs + `check_certificate_model` |
 | `tests/test_14rd1.py` | Adversarial D1.1–D1.8 tests |
 | `results/v2/step_14rd1/` | New evidence (14R-D receipts unchanged) |
-| `proofs/scalable_verification.md` | Complexity + V1–V3 |
+
+### STEP 14R-E
+
+| Path | Role |
+|---|---|
+| `src/dart_ev/certified/dynamic_repair.py` | Classification + seeded refine |
+| `src/dart_ev/certified/resource_envelopes.py` | `inverse_requirement_le` |
+| `proofs/dynamic_reuse.md` | R1–R3 |
+| `tests/test_14re.py` | Adversarial reuse tests |
+| `results/v2/step_14re/` | Limited lifecycle smoke |
 
 ## `tmp/` scratch (gitignored)
 

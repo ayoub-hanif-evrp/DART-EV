@@ -11,7 +11,7 @@
 | **14R-C** Incremental bound propagation | `PASS` | C0 repairs; incr DP; cert-directed frontier; spatial bound; compression opt-in only |
 | **14R-D** Scalable certificate verification | `PASS` | Evidence/oracle split; qualified by 14R-D1 |
 | **14R-D1** Certificate soundness repairs | `PASS` | INSUFFICIENT_SITES, witness multiplicity, implicit verifier, frozen inputs, I1' |
-| **14R-E** Genuine dynamic reuse | `NOT_STARTED` | After 14R-D |
+| **14R-E** Genuine dynamic reuse | `PASS` | Classified revisions; seeded H refine; analytic Inverse dominance; G3/G4 ITERATE |
 | **14R-F** Realistic network integration | `NOT_STARTED` | After 14R-E |
 | **14R-G** Revised scientific pilots | `NOT_STARTED` | After 14R-F or amended scope |
 | **14R-H** confirmatory-v2 protocol | `NOT_STARTED` | After revised gates reviewed |

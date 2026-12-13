@@ -236,6 +236,11 @@
 - **Decision:** Explicitly record that exact certification on the realism fixture discovers 43/43 states; do not cite root-expand savings as complete-query reduction.
 - **Rationale:** Independent audit of 14R-B.
 
+## D14R-10 — Genuine dynamic reuse is seeded continuation, not cache-clear
+
+- **Decision:** After nonempty revisions, refresh previous expanded states and surviving witness paths, then continue `refine`. Classify batches before apply. Envelope membership uses `inverse_requirement_le`. `reuse=False` remains a cold solve. G3/G4 stay ITERATE.
+- **Rationale:** 14R-E; cache-clear + `solve()` is not reuse.
+
 ## D14R-8 — INSUFFICIENT_SITES requires certified missing kth rank
 
 - **Decision:** Exact-service `INSUFFICIENT_SITES` needs L_k=U_k=∞, exact finite prefix, and distinct-site prefix witnesses. Missing uppers with finite L are `RESOURCE_LIMIT`/`UNRESOLVED`, not unreachability.

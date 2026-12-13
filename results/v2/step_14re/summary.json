@@ -1,0 +1,51 @@
+{
+  "step": "14R-E",
+  "status": "PASS",
+  "disclosure": "Implementation gate only. Seeded refinement after classified revisions. G2/G3/G4 remain ITERATE. Not a lifecycle speedup claim.",
+  "demo_lifecycle": [
+    {
+      "i": 0,
+      "reuse_kind": "worsening",
+      "reuse_seeded": true,
+      "reuse_expanded": 1,
+      "cold_expanded": 1,
+      "ranks_equal": true,
+      "reuse_status": "INSUFFICIENT_SITES",
+      "cold_status": "INSUFFICIENT_SITES"
+    },
+    {
+      "i": 1,
+      "reuse_kind": "improving",
+      "reuse_seeded": true,
+      "reuse_expanded": 4,
+      "cold_expanded": 4,
+      "ranks_equal": true,
+      "reuse_status": "EXACT",
+      "cold_status": "EXACT"
+    },
+    {
+      "i": 2,
+      "reuse_kind": "worsening",
+      "reuse_seeded": true,
+      "reuse_expanded": 4,
+      "cold_expanded": 4,
+      "ranks_equal": true,
+      "reuse_status": "INSUFFICIENT_SITES",
+      "cold_status": "INSUFFICIENT_SITES"
+    }
+  ],
+  "reuse_costs": {
+    "seeded_refines": 3,
+    "unseeded_solves": 1,
+    "full_clears": 0,
+    "worsening_revisions": 2,
+    "improving_revisions": 1,
+    "mixed_revisions": 0
+  },
+  "gates": {
+    "implementation_14R_E": "PASS",
+    "G2": "ITERATE (unchanged)",
+    "G3_G4": "ITERATE (unchanged)",
+    "scientific_performance": "NOT_EVALUATED / no claim"
+  }
+}

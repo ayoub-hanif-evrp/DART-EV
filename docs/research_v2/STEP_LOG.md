@@ -1,5 +1,13 @@
 # Step log
 
+## 2026-12-13 — STEP 14R-E
+
+**Status:** `PASS` (implementation gate only)
+
+Genuine reuse: classify worsening/improving/mixed before `Graph.apply`; revalidate witnesses; continue refinement from previous expanded states (`seed_expanded`). Analytic Inverse dominance replaces battery-domain envelope scans. Cold `reuse=False` ablation retained. Limited demo lifecycle ranks match static solve. **G2/G3/G4 remain ITERATE.** No confirmatory-v1. No 14R-F.
+
+---
+
 ## 2026-12-13 — STEP 14R-D1
 
 **Status:** `PASS` (implementation gate only)

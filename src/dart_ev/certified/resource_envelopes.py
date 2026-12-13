@@ -50,6 +50,34 @@ def optimistic_inverse_envelope(inverses, reserve: int, capacity: int) -> Invers
     return Inverse(h_lower, f_lower, c_upper)
 
 
+def inverse_requirement_le(a: Inverse, b: Inverse, reserve: int, capacity: int) -> bool:
+    """True iff ``a.requirement(q) <= b.requirement(q)`` for all ``q∈[r,C]``.
+
+    Exact O(1) check on the Inverse PWL breakpoints (floor/shift/cutoff).
+    Does **not** scan the battery domain (14R-E).
+    """
+    points = {int(reserve), int(capacity)}
+    for inv in (a, b):
+        if inverse_feasible(inv, reserve):
+            points.add(min(capacity, max(reserve, int(inv.cutoff))))
+            qsw = int(inv.floor) - int(inv.shift)
+            for cand in (qsw - 1, qsw, qsw + 1, int(inv.cutoff) + 1):
+                if reserve <= cand <= capacity:
+                    points.add(cand)
+    for q in points:
+        fa, fb = a.requirement(q), b.requirement(q)
+        if fb is INF:
+            continue
+        if fa is INF or fa > fb:
+            return False
+    return True
+
+
+def inverse_worsens(old: Inverse, new: Inverse, reserve: int, capacity: int) -> bool:
+    """New transform is pointwise at least as demanding as old (worsening arc)."""
+    return inverse_requirement_le(old, new, reserve, capacity)
+
+
 def envelope_requirement(envelope: Inverse, q, reserve: int):
     """Evaluate envelope; preserve infinity."""
     if q is INF:

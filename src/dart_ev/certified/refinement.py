@@ -79,6 +79,7 @@ def refine(
     frontier_policy=POLICY_CHRONOLOGICAL,
     verify_incremental=False,
     use_compression=COMPRESSION_DEFAULT,
+    seed_expanded=None,
 ):
     """Run lazy expansion until the mode is certified or a budget stops us."""
     policy = getattr(request, "bound_policy", BOUND_BASELINE) or BOUND_BASELINE
@@ -113,6 +114,21 @@ def refine(
     incr_mismatches = 0
 
     H.expand(request.source)
+    if seed_expanded:
+        ordered = sorted(
+            {int(s) for s in seed_expanded},
+            key=lambda s: (model.layer(s), s),
+        )
+        progressed = True
+        pending = set(ordered)
+        pending.discard(int(request.source))
+        while pending and progressed:
+            progressed = False
+            for sid in sorted(pending, key=lambda s: (model.layer(s), s)):
+                if sid in H.reached and sid not in H.expanded:
+                    H.expand(sid)
+                    pending.discard(sid)
+                    progressed = True
     if bound_maintenance == MAINT_INCREMENTAL:
         engine = IncrementalBoundEngine(H, bound_policy=policy)
         lower_rows, upper_rows = engine.lower_rows, engine.upper_rows

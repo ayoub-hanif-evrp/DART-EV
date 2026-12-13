@@ -133,11 +133,13 @@ def test_dynamic_session_on_graph_revision_not_manual_cache_clear():
     req = CertifiedRequest(source=0, k=1, mode=SolveMode.EXACT)
     session = DynamicCertifiedSession(graph, req, reuse=True)
     session.certify()
-    before = session.costs.full_clears
     dirty, _, _ = graph.apply(Batch(upsert=(Arc(0, 0, 1, (5,)),)))
     session.on_graph_revision(dirty)
-    assert session.costs.full_clears == before + 1
-    assert session._cached is None
+    assert session._stale is True
+    assert session._cached_revision is None
+    after = session.certify()
+    assert after.model_revision == graph.revision
+    assert check_certificate(graph, build_certificate(graph, req, after)).accepted
 
 
 def test_conventional_median_even_length():

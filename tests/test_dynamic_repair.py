@@ -61,7 +61,7 @@ def test_closure_destroys_upper_witness_opening_new_site():
     assert before.status in {"EXACT", "INSUFFICIENT_SITES"}
     # Close site 10, improve path toward site 20 only (already exists)
     info = session.apply_revision(Batch(terminals=((1, 10, False),)))
-    assert info["kind"] == "mixed_invalidate"
+    assert info["kind"] in {"worsening", "mixed"}
     after = session.certify()
     assert check_certificate(
         graph, build_certificate(graph, _exact_req(k=2), after)
