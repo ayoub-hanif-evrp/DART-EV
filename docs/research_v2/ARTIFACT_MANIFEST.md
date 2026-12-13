@@ -233,6 +233,17 @@ No sealed deposits modified; no speedup campaign.
 | `docs/research_v2/G3G4_DECISION.md` | Gate decision |
 | `tests/test_dynamic_pilot.py` | Config/artifact smoke |
 
+### STEP 12 memory / representation
+
+| Path | Role |
+|---|---|
+| `src/dart_ev/incremental/energy.py` | `Inverse.compile` LRU interning |
+| `src/dart_ev/incremental/memory_eval.py` | Isolated process memory eval |
+| `scripts/run_isolated_memory_eval.py` | CLI |
+| `results/v2/memory_eval/` | rows/summary/REPORT |
+| `tests/test_inverse_intern.py` | Semantics + identity sharing |
+| `tests/test_memory_eval.py` | Smoke |
+
 ## `tmp/` scratch (gitignored)
 
 Local directories observed: `decisive_fresh`, `fair_campaign`, `final-release`, `menu-diagnostic`, `package2_campaign`, `package3-physical`, `step8-physical`. **Not** copied into `archive/`. Compact deposits and external ZIPs are the durable evidence; treat `tmp/` as disposable unless the researcher confirms a sole raw copy.

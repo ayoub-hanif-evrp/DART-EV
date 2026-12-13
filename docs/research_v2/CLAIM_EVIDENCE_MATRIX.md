@@ -45,3 +45,6 @@ Status values: `HISTORICAL`, `HISTORICAL_MIXED_HORIZON`, `CORRECTED_V2`, `PROPOS
 | Dynamic cert lifecycle beats static cert ablation | `SUPPORTED` (synthetic pilot) | `results/v2/dynamic_pilot/summary.json` | Within-revision reuse; not vs selective/demand |
 | Dynamic cert lifecycle beats selective/demand baselines | `NOT_EVALUATED` / negative on median | same | G3/G4=`ITERATE` |
 | Gate G3/G4 go for major dynamic campaign | `ITERATE` | `G3G4_DECISION.md` | 11B not authorized |
+| Isolated per-method memory methodology | `SUPPORTED` | `results/v2/memory_eval/` | Fresh processes; RSS + tracemalloc |
+| Inverse interning reduces algorithmic complexity | `NOT_EVALUATED` / rejected as claim | D12-1 | Representation sharing only |
+| Safe inactive-state garbage collection | `NOT_EVALUATED` | deferred | Needs live-reference proof |

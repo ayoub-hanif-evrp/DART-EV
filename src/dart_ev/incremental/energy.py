@@ -1,6 +1,7 @@
 """Exact battery maps with reserve checks at every signed sample."""
 
 from dataclasses import dataclass
+from functools import lru_cache
 
 INF = None
 LIMIT = (1 << 63) - 1
@@ -32,16 +33,37 @@ class Inverse:
 
     @classmethod
     def compile(cls, samples, capacity, reserve):
-        shift, floor, cutoff = 0, reserve, capacity
-        for demand in reversed(samples):
-            shift += demand
-            floor = max(reserve, floor + demand)
-            cutoff = min(cutoff, capacity - shift)
-            if floor > capacity or cutoff < reserve:
-                return cls(0, reserve, reserve - 1)
-        return cls(shift, floor, cutoff)
+        """Compile an inverse map; identical (samples,C,r) share one interned object.
+
+        STEP 12 representation improvement: intern resource transforms without
+        changing the mathematical map. Semantics match the uncached compile.
+        """
+        if not isinstance(samples, tuple):
+            samples = tuple(samples)
+        return _compile_inverse(samples, int(capacity), int(reserve))
 
     def requirement(self, downstream):
         if downstream is INF or downstream > self.cutoff:
             return INF
         return max(self.floor, downstream + self.shift)
+
+
+@lru_cache(maxsize=65_536)
+def _compile_inverse(samples: tuple, capacity: int, reserve: int) -> Inverse:
+    shift, floor, cutoff = 0, reserve, capacity
+    for demand in samples[::-1]:
+        shift += demand
+        floor = max(reserve, floor + demand)
+        cutoff = min(cutoff, capacity - shift)
+        if floor > capacity or cutoff < reserve:
+            return Inverse(0, reserve, reserve - 1)
+    return Inverse(shift, floor, cutoff)
+
+
+def clear_inverse_cache():
+    """Test/helper: drop interned Inverse objects."""
+    _compile_inverse.cache_clear()
+
+
+def inverse_cache_info():
+    return _compile_inverse.cache_info()

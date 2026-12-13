@@ -157,3 +157,9 @@
 - **Decision:** Record G3/G4 `ITERATE` from synthetic dynamic pilot; do not authorize workload-adaptive 11B; keep G2 ban on certified exact speedup campaigns.
 - **Rationale:** Dynamic beat static-cert ablation (within-revision cache) but not selective/demand baselines; master prompt forbids forcing favorable dynamic narrative.
 - **Reversibility:** Re-pilot after partial-reuse redesign.
+
+## D12-1 — Inverse interning only; no inactive GC
+
+- **Decision:** One representation change — LRU-intern `Inverse.compile`; measure methods in isolated processes; defer inactive-state GC until a live-reference proof exists.
+- **Rationale:** Master prompt: one improvement at a time; prefer correctness over aggressive collection.
+- **Reversibility:** High (cache can be cleared / disabled).

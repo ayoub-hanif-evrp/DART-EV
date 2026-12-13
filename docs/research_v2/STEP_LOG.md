@@ -1,5 +1,27 @@
 # Step log
 
+## 2026-12-13 — STEP 12
+
+**Status:** `PASS`
+
+### Actions
+
+1. Profiled component timings; implemented one representation change: interned `Inverse.compile` via `lru_cache`.
+2. Isolated per-method fresh-process memory eval (`memory_eval.py`); Windows peak RSS + tracemalloc; label counts separate from RAM.
+3. Did **not** implement inactive-state GC (proof required).
+4. Results in `results/v2/memory_eval/`; oracle regressions green; ledger; commit.
+
+### Findings
+
+- Inverse cache hits observed (28 across runs) — representation sharing, not algorithmic novelty.
+- RSS deltas vs graph-only recorded per method; no language rewrite.
+
+### Not started
+
+STEP 13 (networks / site inventories).
+
+---
+
 ## 2026-12-13 — STEP 11
 
 **Status:** `PASS` — Gates G3/G4 = `ITERATE`
