@@ -52,3 +52,5 @@ Status values: `HISTORICAL`, `HISTORICAL_MIXED_HORIZON`, `CORRECTED_V2`, `PROPOS
 | Second network semantic compatibility (oracle smoke) | `SUPPORTED` (synthetic) | `synthetic_external_v1`, `results/v2/network_integration/` | `SYNTHETIC_STRESS` only; not geographic |
 | Connectors ≠ distinct physical sites | `SUPPORTED` | `SITE_IDENTITY.md`, `test_site_identity.py` | Casablanca primary CSV regroup |
 | Real InTAS / MoST integration | `NOT_EVALUATED` | pending user download auth | GPL-3.0 InTAS rechecked; not fetched |
+| Confirmatory campaign G5 evidence | `NOT_EVALUATED` | `CAMPAIGN_PROTOCOL_v1.md` | Protocol frozen; execution not authorized |
+| Mandatory certified exact speedup vs demand | `NOT_EVALUATED` / rejected as gate | D14-2; G2/G3/G4 ITERATE | Characterization only |

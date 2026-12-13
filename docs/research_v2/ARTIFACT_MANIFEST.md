@@ -259,6 +259,18 @@ No sealed deposits modified; no speedup campaign.
 
 No InTAS/MoST/BNetzA download; sealed `results/source/**` and `archive/` untouched.
 
+### STEP 14A confirmatory protocol
+
+| Path | Role |
+|---|---|
+| `configs/confirmatory_campaign_v1.yaml` | Frozen pre-registered design + budget |
+| `docs/research_v2/CAMPAIGN_PROTOCOL_v1.md` | Human protocol |
+| `docs/research_v2/CAMPAIGN_APPROVAL.md` | Launch gate / approval phrases |
+| `results/v2/confirmatory/confirmatory-v1/STATUS.md` | Execution `NOT_AUTHORIZED` |
+| `tests/test_confirmatory_protocol.py` | Config + no premature rows |
+
+No confirmatory rows/summary yet; G5 not started.
+
 ## `tmp/` scratch (gitignored)
 
 Local directories observed: `decisive_fresh`, `fair_campaign`, `final-release`, `menu-diagnostic`, `package2_campaign`, `package3-physical`, `step8-physical`. **Not** copied into `archive/`. Compact deposits and external ZIPs are the durable evidence; treat `tmp/` as disposable unless the researcher confirms a sole raw copy.

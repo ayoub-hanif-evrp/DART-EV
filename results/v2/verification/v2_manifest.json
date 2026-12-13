@@ -1,5 +1,5 @@
 {
-  "count": 25,
+  "count": 27,
   "files": {
     "results/v2/README.md": {
       "bytes": 547,
@@ -57,6 +57,14 @@
       "bytes": 423,
       "sha256": "cbae28e8ce685978617ac6cee00ea38e5e2cabfc126dd32443453dc56495a6de"
     },
+    "results/v2/confirmatory/README.md": {
+      "bytes": 337,
+      "sha256": "ceaf40cab57e5af73ec62725abee3a6f2d616dd2bd60004a24ec83f5f8d57ca4"
+    },
+    "results/v2/confirmatory/confirmatory-v1/STATUS.md": {
+      "bytes": 201,
+      "sha256": "ef87048e324f566694be78ea02148a295cd5bfee8d40e7c29e54290c193b963b"
+    },
     "results/v2/dynamic_pilot/REPORT.md": {
       "bytes": 1194,
       "sha256": "3e883edf3fae6dcf3786b496b279572b932ee5bc86f2b6811c2adbeef8b2a093"
@@ -104,5 +112,5 @@
   },
   "kind": "v2_outputs_manifest",
   "policy": "SHA-256 over raw file bytes",
-  "sealed_utc": "2026-12-13T15:23:45Z"
+  "sealed_utc": "2026-12-13T15:30:21Z"
 }

@@ -1,5 +1,28 @@
 # Step log
 
+## 2026-12-13 — STEP 14A
+
+**Status:** `PASS` (protocol freeze only)
+
+### Actions
+
+1. Pre-registered RQ1–RQ5 (RQ6 deferred to STEP 15) under G2/G3/G4 `ITERATE`.
+2. Froze `configs/confirmatory_campaign_v1.yaml` + `CAMPAIGN_PROTOCOL_v1.md` with staged panels A–F, seeds, metrics, failure treatment.
+3. Estimated budget ~1695 synthetic jobs / ≤1 h wall (≤4 h if Casablanca env); no downloads.
+4. Wrote `CAMPAIGN_APPROVAL.md` with explicit launch phrases; no confirmatory runner executed.
+5. Protocol load tests green; ledger; commit.
+
+### Findings
+
+- Under ITERATE gates, campaign success = validity + honest characterization, not mandatory certified speedups.
+- Execution and Gate G5 remain blocked pending user approval.
+
+### Not started
+
+STEP 14B–D (execution/analysis); STEP 15–16.
+
+---
+
 ## 2026-12-13 — STEP 13
 
 **Status:** `PASS`

@@ -22,7 +22,8 @@
 | G3/G4 dynamic pilot | 11 | `ITERATE` | dyn < static-cert, > selective/demand; 11B not authorized |
 | Isolated memory / representation | 12 | `PASS` | Inverse intern; per-process RSS; no inactive GC |
 | Independent networks / site inventories | 13 | `PASS` | Manifest; site grouping; synthetic second net; InTAS/MoST pending auth |
-| G5 confirmatory campaign | 14 | `NOT_STARTED` | — |
+| Confirmatory protocol freeze (14A) | 14A | `PASS` | `confirmatory-v1` protocol + budget; execution blocked |
+| G5 confirmatory campaign | 14B–D | `NOT_STARTED` | Awaits explicit execution approval |
 
 ## Risks
 
@@ -50,6 +51,8 @@
 | Synthetic second network misread as city generalization | High | `SYNTHETIC_STRESS` label; narrowed geo claims in STATE/CLAIM/manifest |
 | Unauthorized InTAS/MoST download | Medium | Manifest blocker `PENDING_USER_DOWNLOAD_AUTH` |
 | Connectors counted as distinct sites | High | `SITE_IDENTITY.md` + grouping module + tests |
+| Launching confirmatory without approval | High | `CAMPAIGN_APPROVAL.md`; STATUS `NOT_AUTHORIZED`; tests assert no rows |
+| Treating ITERATE pilots as GO for speedup claims | High | Forbidden success conditions in campaign YAML |
 
 ## Overall STEP 01 acceptance
 

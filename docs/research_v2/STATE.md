@@ -2,13 +2,14 @@
 
 | Field | Value |
 |---|---|
-| Last completed step | **13** — Independent networks / site inventories |
-| Last completed status | `PASS` |
-| Gate G2 / G3–G4 | `ITERATE` / `ITERATE` |
-| Next eligible step | **14** (requires campaign plan + compute budget authorization) |
-| Next step status | `NOT_STARTED` |
+| Last completed step | **14A** — Confirmatory campaign protocol freeze |
+| Last completed status | `PASS` (protocol only) |
+| Gate G2 / G3–G4 / G5 | `ITERATE` / `ITERATE` / `NOT_STARTED` |
+| Next eligible | **14B execution** of `confirmatory-v1` — **requires explicit user approval** |
+| Next step status | `AWAITING_EXECUTION_AUTH` |
 | Branch | `research/v2-step01-reporting-corrections` |
-| Second network | `synthetic_external_v1` (`SYNTHETIC_STRESS`, author-owned) |
+| Campaign | `confirmatory-v1` — protocol frozen; no rows yet |
+| Second network | `synthetic_external_v1` (`SYNTHETIC_STRESS`) |
 | Real external city nets | InTAS / MoST = `PENDING_USER_DOWNLOAD_AUTH` |
 | Geo claim scope | Casablanca only; no multi-city generalization |
 | Frozen commit (archive authority) | `8ab156a180bcd98397c2d96d2edf62d9b972ae92` |
@@ -18,18 +19,20 @@
 
 | Step | Status | Notes |
 |---|---|---|
-| 00–12 | `PASS` | G2/G3/G4 = ITERATE |
-| 13 | `PASS` | Manifest + site grouping + synthetic second net; InTAS/MoST blocked pending auth |
-| 14–16 | `NOT_STARTED` | Next: confirmatory campaign (needs explicit approval) |
+| 00–13 | `PASS` | G2/G3/G4 = ITERATE |
+| 14A | `PASS` | Protocol + budget frozen; execution not launched |
+| 14B–14D | `NOT_STARTED` | Await `Approve confirmatory-v1 execution` |
+| 15–16 | `NOT_STARTED` | — |
 
 ## Blockers / disclosures
 
-- No certified-lazy speedup campaign (G2/G3/G4).
-- Inactive-state GC deferred pending live-reference proof.
-- Casablanca network panels still SKIPPED without env.
-- InTAS (preferred) and MoST (selected third) not downloaded — standing no-download rule.
-- Geographic generalization narrowed to Casablanca city network only.
+- No certified-lazy speedup campaign as success gate (G2/G3/G4).
+- Confirmatory runner blocked until user approval phrase (see `CAMPAIGN_APPROVAL.md`).
+- Inactive-state GC deferred; 11B not authorized.
+- Casablanca panel SKIPPED without `DART_EV_TEST_NETWORK_JSON`.
+- InTAS/MoST not downloaded.
 
 ## User decisions
 
 - Finish each step completely before stopping.
+- Expensive campaigns: protocol first; launch only on explicit approve.

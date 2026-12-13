@@ -183,3 +183,16 @@
 - **Decision:** Select MoST as third-network candidate (`PENDING_USER_DOWNLOAD_AUTH`); explicitly forbid multi-city geographic generalization claims until a real external city panel is integrated.
 - **Rationale:** Prompt: third selected or blocker documented; grade semantics unverified.
 - **Reversibility:** Swap selection after suitability recheck at download time.
+
+## D14-1 — Protocol freeze before confirmatory launch
+
+- **Decision:** Complete STEP 14A as a frozen `confirmatory-v1` protocol + budget only; do not launch panels until explicit user approval.
+- **Alternatives:** Immediately run full confirmatory under user `next`; skip STEP 14 until gates flip to GO.
+- **Rationale:** Master prompt: expensive campaigns require protocol + budget approval; G2/G3/G4 remain `ITERATE`.
+- **Reversibility:** High — approval or amendment phrases documented.
+
+## D14-2 — Characterization campaign under ITERATE (no mandatory speedup)
+
+- **Decision:** Pre-register confirmatory objectives around RQ1 correctness and honest RQ2–RQ5 characterization; forbid treating 10× / cert-beats-demand as mandatory success.
+- **Rationale:** Static/dynamic pilots already show limited exact-mode savings vs demand/selective.
+- **Reversibility:** New campaign id if objectives change after envelope redesign.
