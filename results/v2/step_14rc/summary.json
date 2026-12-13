@@ -1,0 +1,172 @@
+{
+  "step": "14R-C",
+  "status": "PASS",
+  "disclosure": "Complete exact queries on the realism fixture discover the full reachable component (43/43). Root-only expansion savings are not complete-query graph reduction.",
+  "fixture_methods": [
+    {
+      "method": "explicit_graph_adapter",
+      "status": "EXACT",
+      "expanded": 41,
+      "movements": 42,
+      "L": [
+        37,
+        38
+      ],
+      "U": [
+        37,
+        38
+      ],
+      "gen": null,
+      "incr": null
+    },
+    {
+      "method": "implicit_chrono_full",
+      "status": "EXACT",
+      "expanded": 41,
+      "movements": 42,
+      "L": [
+        37,
+        38
+      ],
+      "U": [
+        37,
+        38
+      ],
+      "gen": {
+        "kind": "implicit_fine_grid_v1",
+        "movement_generator_semantics": "costview_row_v1",
+        "n_states_discovered": 43,
+        "n_states_evaluated": 41,
+        "n_movements_evaluated": 42,
+        "n_successor_calls": 41,
+        "n_inverses_compiled": 42,
+        "n_discovered_graph_builds": 0,
+        "note": "Discovered counts measure on-demand generation; complete exact queries may still evaluate the full reachable component. Do not cite root-only expansion as complete-query graph reduction."
+      },
+      "incr": null,
+      "discovered": 43,
+      "evaluated_movements": 42
+    },
+    {
+      "method": "implicit_chrono_incr",
+      "status": "EXACT",
+      "expanded": 41,
+      "movements": 42,
+      "L": [
+        37,
+        38
+      ],
+      "U": [
+        37,
+        38
+      ],
+      "gen": {
+        "kind": "implicit_fine_grid_v1",
+        "movement_generator_semantics": "costview_row_v1",
+        "n_states_discovered": 43,
+        "n_states_evaluated": 41,
+        "n_movements_evaluated": 42,
+        "n_successor_calls": 41,
+        "n_inverses_compiled": 42,
+        "n_discovered_graph_builds": 0,
+        "note": "Discovered counts measure on-demand generation; complete exact queries may still evaluate the full reachable component. Do not cite root-only expansion as complete-query graph reduction."
+      },
+      "incr": {
+        "full_recomputes": 1,
+        "incremental_updates": 40,
+        "rows_recomputed": 280,
+        "propagation_visits": 280,
+        "signature_changes": 159
+      },
+      "discovered": 43,
+      "evaluated_movements": 42
+    },
+    {
+      "method": "implicit_certdir_incr",
+      "status": "EXACT",
+      "expanded": 41,
+      "movements": 42,
+      "L": [
+        37,
+        38
+      ],
+      "U": [
+        37,
+        38
+      ],
+      "gen": {
+        "kind": "implicit_fine_grid_v1",
+        "movement_generator_semantics": "costview_row_v1",
+        "n_states_discovered": 43,
+        "n_states_evaluated": 41,
+        "n_movements_evaluated": 42,
+        "n_successor_calls": 41,
+        "n_inverses_compiled": 42,
+        "n_discovered_graph_builds": 0,
+        "note": "Discovered counts measure on-demand generation; complete exact queries may still evaluate the full reachable component. Do not cite root-only expansion as complete-query graph reduction."
+      },
+      "incr": {
+        "full_recomputes": 1,
+        "incremental_updates": 40,
+        "rows_recomputed": 280,
+        "propagation_visits": 280,
+        "signature_changes": 159
+      },
+      "discovered": 43,
+      "evaluated_movements": 42
+    }
+  ],
+  "synthetic_incremental": [
+    {
+      "seed": 1,
+      "iterations_full": 6,
+      "iterations_incr": 6,
+      "incr_rows_recomputed": 13,
+      "incr_full_recomputes": 1,
+      "mismatch_repairs": 0,
+      "ranks_match": true
+    },
+    {
+      "seed": 2,
+      "iterations_full": 1,
+      "iterations_incr": 1,
+      "incr_rows_recomputed": 0,
+      "incr_full_recomputes": 1,
+      "mismatch_repairs": 0,
+      "ranks_match": true
+    },
+    {
+      "seed": 3,
+      "iterations_full": 4,
+      "iterations_incr": 4,
+      "incr_rows_recomputed": 8,
+      "incr_full_recomputes": 1,
+      "mismatch_repairs": 0,
+      "ranks_match": true
+    },
+    {
+      "seed": 4,
+      "iterations_full": 5,
+      "iterations_incr": 5,
+      "incr_rows_recomputed": 11,
+      "incr_full_recomputes": 1,
+      "mismatch_repairs": 0,
+      "ranks_match": true
+    },
+    {
+      "seed": 5,
+      "iterations_full": 3,
+      "iterations_incr": 3,
+      "incr_rows_recomputed": 5,
+      "incr_full_recomputes": 1,
+      "mismatch_repairs": 0,
+      "ranks_match": true
+    }
+  ],
+  "gates": {
+    "implementation_14R_C": "PASS",
+    "G2": "ITERATE (unchanged; no forced PASS)",
+    "G3_G4": "ITERATE (unchanged)",
+    "scientific_performance": "NOT_EVALUATED / no claim"
+  }
+}

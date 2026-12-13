@@ -1,10 +1,9 @@
-"""Real-path upper bounds and witness reconstruction (STEP 06 / A6)."""
+"""Real-path upper bounds and witness reconstruction (STEP 06 / A6 / 14R-C0.4)."""
 
 from __future__ import annotations
 
-from dart_ev.certified.frontier_bounds import _order_states, ranked_values
+from dart_ev.certified.frontier_bounds import _order_states
 from dart_ev.incremental.energy import INF
-from dart_ev.incremental.forward_search import replay_arcs
 from dart_ev.incremental.index import Label
 
 
@@ -42,9 +41,39 @@ def per_site_upper_at(rows, source):
     return {site: lab.need_wh for site, lab in source_row.items()}
 
 
+def replay_materialized(materialized, source, battery, arc_ids):
+    """Forward sample-by-sample replay on expanded successors (no Graph rebuild)."""
+    model = materialized.model
+    reserve, capacity = model.reserve_wh, model.capacity_wh
+    if not reserve <= battery <= capacity:
+        raise ValueError("witness battery outside [reserve, capacity]")
+    state, minimum, charge = int(source), battery, battery
+    for arc_id in arc_ids:
+        if state not in materialized.expanded:
+            raise ValueError("witness arc leaves expanded subgraph")
+        movement = None
+        for succ in materialized.expanded[state].successors:
+            if succ.arc_id == arc_id:
+                movement = succ
+                break
+        if movement is None:
+            raise ValueError("witness arc does not leave the current state")
+        for demand in movement.samples:
+            charge -= demand
+            if charge < reserve:
+                raise ValueError("witness violates the reserve")
+            charge = min(charge, capacity)
+            minimum = min(minimum, charge)
+        state = movement.target
+    return {
+        "terminal_state": state,
+        "minimum_wh": minimum,
+        "final_wh": charge,
+    }
+
+
 def reconstruct_witness(materialized, upper_rows, source, site):
-    """Follow upper arc pointers; verify with independent forward replay."""
-    graph = materialized.model.graph
+    """Follow upper arc pointers; verify via materialized replay (14R-C0.4)."""
     state = int(source)
     label = upper_rows.get(state, {}).get(site)
     if label is None:
@@ -68,10 +97,10 @@ def reconstruct_witness(materialized, upper_rows, source, site):
             raise ValueError("stale witness successor")
     if site not in materialized.expanded[state].terminals:
         raise ValueError("stale witness terminal")
-    replay = replay_arcs(graph, source, initial, arc_ids)
-    if site not in graph.terminals[replay["terminal_state"]]:
+    replay = replay_materialized(materialized, source, initial, arc_ids)
+    if site not in materialized.expanded[replay["terminal_state"]].terminals:
         raise ValueError("replay terminal mismatch")
-    if replay["minimum_wh"] < graph.grid.reserve_wh:
+    if replay["minimum_wh"] < materialized.model.reserve_wh:
         raise ValueError("replay reserve breach")
     return {
         "site": site,

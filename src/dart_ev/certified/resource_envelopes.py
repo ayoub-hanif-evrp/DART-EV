@@ -22,7 +22,9 @@ from dart_ev.incremental.energy import INF, Inverse
 # Bound policies for lower-frontier construction.
 BOUND_BASELINE = "baseline"
 BOUND_SITE_TIME = "site_time"
-BOUND_POLICIES = (BOUND_BASELINE, BOUND_SITE_TIME)
+# Spatial deadline prune via OnlineFootprint.grid_geometry lower (14R-C4).
+BOUND_SPATIAL = "spatial"
+BOUND_POLICIES = (BOUND_BASELINE, BOUND_SITE_TIME, BOUND_SPATIAL)
 
 
 def inverse_feasible(inv: Inverse, reserve: int) -> bool:
@@ -87,7 +89,11 @@ def assert_envelope_dominates(inverses, envelope, reserve, capacity):
 
 
 def site_max_terminal_layer(model) -> dict:
-    """Precompute latest terminal layer per site on the fine reference."""
+    """Latest terminal layer per site by enumerating ``range(n_states())``.
+
+    **Unsafe on incomplete models** where ``n_states()`` is discovery-dependent
+    (e.g. ``ImplicitFineGridModel``). Use ``resolve_site_terminal_layers``.
+    """
     best = {}
     for state in range(model.n_states()):
         layer = model.layer(state)
@@ -98,26 +104,75 @@ def site_max_terminal_layer(model) -> dict:
     return best
 
 
+def resolve_site_terminal_layers(model, policy: str) -> dict | None:
+    """Admissible site→max-layer index for ``site_time``, or ``None`` for baseline.
+
+    Prefer a model-provided discovery-independent index. Refuse to scan
+    ``n_states()`` on incomplete models (would treat undiscovered terminals as
+    absent — unsound).
+    """
+    if policy in {BOUND_BASELINE, BOUND_SPATIAL}:
+        return None
+    if policy != BOUND_SITE_TIME:
+        raise ValueError(f"unknown bound policy {policy}")
+    if hasattr(model, "site_terminal_layer_index"):
+        return dict(model.site_terminal_layer_index())
+    if getattr(model, "states_complete", True) is False:
+        raise ValueError(
+            "site_time is disabled for incomplete models without "
+            "site_terminal_layer_index(); undiscovered terminals must not be "
+            "treated as unreachable (STEP 14R-C0.1)"
+        )
+    return site_max_terminal_layer(model)
+
+
+def _spatial_deadline_reachable(model, state) -> bool:
+    """True unless ``CostView`` reverse lower proves no station by deadline."""
+    import math
+
+    view = getattr(model, "view", None)
+    if view is None or not hasattr(view, "lower"):
+        return True
+    if hasattr(model, "physical_key"):
+        node, layer = model.physical_key(state)
+    else:
+        node, layer = model.location(state), model.layer(state)
+    if isinstance(node, str) and node.startswith("site:"):
+        return True
+    edge = node[6:] if isinstance(node, str) and node.startswith("start:") else node
+    remaining = view.layers - layer
+    return not (view.lower.get(edge, math.inf) > remaining)
+
+
 def optimistic_sites_at(model, state, policy: str, *, layer_index=None) -> frozenset:
     """Sites allowed as optimistic frontier terminals under ``policy``.
 
     ``baseline``: full inventory.
-    ``site_time``: local terminals at ``state`` plus sites with some terminal at
-    a strictly later fine layer (necessary for a forward fine path).
+    ``site_time``: local terminals + sites with a later terminal layer.
+    ``spatial``: baseline inventory, or local-only if geometry proves no
+    station is deadline-reachable (OnlineFootprint.grid_geometry).
     """
     if policy == BOUND_BASELINE:
         return frozenset(model.site_inventory)
+    if policy == BOUND_SPATIAL:
+        state = int(state)
+        if _spatial_deadline_reachable(model, state):
+            return frozenset(model.site_inventory)
+        return frozenset(model.terminals(state))
     if policy != BOUND_SITE_TIME:
         raise ValueError(f"unknown bound policy {policy}")
     state = int(state)
     layer = model.layer(state)
     sites = set(model.terminals(state))
-    index = layer_index if layer_index is not None else site_max_terminal_layer(model)
+    index = (
+        layer_index
+        if layer_index is not None
+        else resolve_site_terminal_layers(model, policy)
+    )
     for site, max_layer in index.items():
         if max_layer > layer:
             sites.add(site)
     return frozenset(sites)
-
 
 @dataclass
 class EnvelopeSmokeStats:

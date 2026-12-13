@@ -5,7 +5,7 @@ from __future__ import annotations
 from dart_ev.certified.resource_envelopes import (
     BOUND_BASELINE,
     optimistic_sites_at,
-    site_max_terminal_layer,
+    resolve_site_terminal_layers,
 )
 from dart_ev.incremental.energy import INF
 from dart_ev.incremental.index import Label
@@ -26,9 +26,7 @@ def compute_lower_rows(materialized, *, bound_policy=BOUND_BASELINE):
     """
     model = materialized.model
     reserve = model.reserve_wh
-    layer_index = (
-        site_max_terminal_layer(model) if bound_policy != BOUND_BASELINE else None
-    )
+    layer_index = resolve_site_terminal_layers(model, bound_policy)
     rows = {}
     for state in _order_states(model, materialized.reached):
         if state not in materialized.expanded:

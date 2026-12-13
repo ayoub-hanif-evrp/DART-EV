@@ -1,11 +1,11 @@
-"""Implicit fine-grid reference model (STEP 14R-B).
+"""Implicit fine-grid reference model (STEP 14R-B / 14R-C0).
 
-Generates legal fine-grid successors on demand from a ``CostView`` (spatial
-topology + forecast movement function) without eagerly constructing the full
-reachable ``Graph``. ``GraphReferenceModel`` remains the explicit-graph adapter.
+Generates legal fine-grid successors on demand from a ``CostView`` without
+eagerly constructing the full reachable ``Graph``.
 
-State identity is the physical key ``(location, layer)``. Integer IDs are
-allocated only when a state is first discovered — not by a complete expand.
+**Physical identity:** certificates and equivalence use ``(location, layer)``.
+Integer IDs are session-local discovery order and are **not** portable across
+independently constructed models (STEP 14R-C0.3).
 """
 
 from __future__ import annotations
@@ -19,6 +19,7 @@ from dart_ev.incremental.schema import digest as schema_digest
 
 
 IMPLICIT_MODEL_KIND = "implicit_fine_grid_v1"
+MOVEMENT_GENERATOR_SEMANTICS = "costview_row_v1"
 
 
 @dataclass
@@ -35,17 +36,9 @@ class ImplicitGenerationStats:
 class ImplicitFineGridModel:
     """On-demand fine G* over ``CostView.row``; no hidden full expand."""
 
+    states_complete = False  # n_states() is discovery-dependent
+
     def __init__(self, view, roots, grid, *, revision=0):
-        """
-        Parameters
-        ----------
-        view : CostView
-            Forecast-scoped movement templates (topology + field + step).
-        roots : iterable of (location, layer)
-            Physical origin keys (typically ``("start:"+edge, 0)``).
-        grid : Grid
-            Issue/deadline/step/capacity/reserve matching the view.
-        """
         self.view = view
         self.grid = grid
         self._revision = int(revision)
@@ -62,6 +55,7 @@ class ImplicitFineGridModel:
         self.stats.states_allocated = len(self._id_to_key)
         self._root_keys = tuple(sorted(tuple(k) for k in roots))
         self._digest = None
+        self._input_fingerprint = self._compute_input_fingerprint()
 
     # --- identity / inventory ---
 
@@ -94,6 +88,10 @@ class ImplicitFineGridModel:
     def physical_key(self, state):
         return self._id_to_key[int(state)]
 
+    def id_to_physical_map(self):
+        """Portable mapping: internal id → physical key for this session."""
+        return {i: key for i, key in enumerate(self._id_to_key)}
+
     def state_id(self, key):
         key = tuple(key)
         if key not in self._key_to_id:
@@ -109,6 +107,87 @@ class ImplicitFineGridModel:
         self._id_to_key.append(key)
         self.stats.states_allocated = len(self._id_to_key)
         return sid
+
+    def site_terminal_layer_index(self):
+        """Discovery-independent admissible max layer per inventory site.
+
+        Uses the fine deadline layer count as a safe over-approximation: a
+        charging terminal cannot appear after the deadline grid. Never claims
+        undiscovered terminals are unreachable (14R-C0.1).
+        """
+        max_layer = int(self.view.layers)
+        return {int(site): max_layer for site in self._site_inventory}
+
+    def bump_revision(self, *, reason="input_mutation"):
+        """Invalidate cached identity after immutable-input mutation."""
+        self._revision += 1
+        self._digest = None
+        self._input_fingerprint = self._compute_input_fingerprint()
+        return self._revision
+
+    def _compute_input_fingerprint(self):
+        top = self.view.footprint.topology
+        field = self.view.field
+        roads = {
+            e: [float(row[0]), float(row[1]), list(row[2]), int(row[3]) if len(row) > 3 else 1]
+            for e, row in sorted(top["roads"].items())
+        }
+        turns = {
+            e: {c: list(v) for c, v in sorted(ch.items())}
+            for e, ch in sorted(top.get("turns", {}).items())
+        }
+        stations = [
+            {
+                "edge": s.get("edge"),
+                "arrival_pos_m": s.get("arrival_pos_m"),
+                "site": s.get("site"),
+            }
+            for s in top.get("stations", [])
+        ]
+        hist = getattr(field, "hist", None) or {}
+        recent = getattr(field, "recent", None) or {}
+        motion = getattr(field, "motion", None) or {}
+        # Tuple keys → sortable string keys for canonical hashing
+        def _table_digest(table):
+            rows = []
+            for key, val in table.items():
+                if isinstance(key, tuple):
+                    k = list(key)
+                else:
+                    k = key
+                rows.append([k, list(val) if isinstance(val, (list, tuple)) else val])
+            rows.sort(key=lambda r: str(r[0]))
+            return schema_digest(rows)
+
+        payload = {
+            "kind": IMPLICIT_MODEL_KIND,
+            "movement_generator_semantics": MOVEMENT_GENERATOR_SEMANTICS,
+            "revision": self._revision,
+            "grid": [
+                self.grid.start_s,
+                self.grid.deadline_s,
+                self.grid.step_s,
+                self.grid.capacity_wh,
+                self.grid.reserve_wh,
+            ],
+            "traffic": self.view.traffic,
+            "step": self.view.step,
+            "layers": self.view.layers,
+            "roots": [list(k) for k in self._root_keys],
+            "issue": field.issue,
+            "condition": field.condition,
+            "roads": roads,
+            "turns": turns,
+            "stations": stations,
+            "config": dict(field.config),
+            "vehicle": dict(field.vehicle),
+            "motion": motion,
+            "event": field.event,
+            "units": getattr(field, "units", None),
+            "hist_digest": _table_digest(hist),
+            "recent_digest": _table_digest(recent),
+        }
+        return schema_digest(payload)
 
     # --- reference interface ---
 
@@ -141,46 +220,21 @@ class ImplicitFineGridModel:
         yield from outgoing.values()
 
     def digest(self):
-        """Identity of the implicit model (topology/forecast/roots) — not |G*|."""
+        """Canonical immutable-input identity (not |G*| contents)."""
         if self._digest is not None:
+            # Guard: fingerprint must still match (detect silent mutation)
+            live = self._compute_input_fingerprint()
+            if live != self._input_fingerprint:
+                self._revision += 1
+                self._input_fingerprint = live
+                self._digest = live
             return self._digest
-        top = self.view.footprint.topology
-        field = self.view.field
-        payload = {
-            "kind": IMPLICIT_MODEL_KIND,
-            "revision": self._revision,
-            "grid": [
-                self.grid.start_s,
-                self.grid.deadline_s,
-                self.grid.step_s,
-                self.grid.capacity_wh,
-                self.grid.reserve_wh,
-            ],
-            "traffic": self.view.traffic,
-            "step": self.view.step,
-            "layers": self.view.layers,
-            "roots": [list(k) for k in self._root_keys],
-            "issue": field.issue,
-            "condition": field.condition,
-            "roads": sorted(top["roads"]),
-            "turns": {e: sorted(ch) for e, ch in sorted(top.get("turns", {}).items())},
-            "stations": [
-                [s.get("edge"), s.get("arrival_pos_m"), s.get("site")]
-                for s in top.get("stations", [])
-            ],
-            "bin_s": field.config.get("bin_s"),
-            "reserve_wh_cfg": field.config.get("reserve_wh"),
-            "vehicle_capacity": field.vehicle.get("capacity_wh"),
-            "event": field.event,
-        }
-        self._digest = schema_digest(payload)
+        self._digest = self._input_fingerprint
         return self._digest
-
-    # --- discovered-only graph for witness replay (not full G*) ---
 
     @property
     def graph(self):
-        """Graph of **discovered** states/arcs only — never a silent full expand."""
+        """Discovered-only graph — prefer ``replay_materialized`` for witnesses."""
         self.stats.discovered_graph_builds += 1
         keys = list(self._id_to_key)
         arcs = [
@@ -198,6 +252,7 @@ class ImplicitFineGridModel:
     def generation_report(self):
         return {
             "kind": IMPLICIT_MODEL_KIND,
+            "movement_generator_semantics": MOVEMENT_GENERATOR_SEMANTICS,
             "n_states_discovered": self.n_states(),
             "n_states_evaluated": len(self._evaluated),
             "n_movements_evaluated": self.stats.movements_evaluated,
@@ -205,8 +260,9 @@ class ImplicitFineGridModel:
             "n_inverses_compiled": self.stats.inverses_compiled,
             "n_discovered_graph_builds": self.stats.discovered_graph_builds,
             "note": (
-                "Discovered counts measure on-demand generation; they are not "
-                "a fraction of a pre-built fine graph."
+                "Discovered counts measure on-demand generation; complete exact "
+                "queries may still evaluate the full reachable component. Do not "
+                "cite root-only expansion as complete-query graph reduction."
             ),
         }
 
@@ -255,7 +311,6 @@ def equivalence_report(implicit: ImplicitFineGridModel, explicit_graph, source_e
     from dart_ev.certified.reference_model import GraphReferenceModel
 
     explicit = GraphReferenceModel(explicit_graph)
-    # Map explicit states by physical key
     exp_ids = {
         (explicit.location(i), explicit.layer(i)): i
         for i in range(explicit.n_states())

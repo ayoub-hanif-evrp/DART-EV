@@ -59,4 +59,8 @@ Status values: `HISTORICAL`, `HISTORICAL_MIXED_HORIZON`, `CORRECTED_V2`, `PROPOS
 | 14R-A checker hardening | `SUPPORTED` | `test_audit_14ra.py`, `test_certificate_checker.py` | Witness/rank/kc rules |
 | Implicit fine-grid ≡ explicit CostView expand | `SUPPORTED` (fixture) | `implicit_model.py`, `test_implicit_model.py`, `results/v2/implicit_model/` | Small realism fixture; not Casablanca campaign |
 | Certified solve without pre-built full G* | `SUPPORTED` (smoke) | `solve_model` + avoidance smoke | Exact mode may still expand most reachable states |
+| Complete exact query graph reduction (implicit) | `NOT_EVALUATED` / negative on fixture | `results/v2/step_14rc/` | 43/43 states discovered on realism fixture |
+| Incremental DP ≡ full recompute | `SUPPORTED` | `incremental_bounds.py`, `test_14rc.py` | Prop. I1 draft |
+| Bound compression default | `NOT_EVALUATED` / disabled | `bound_compression.md` | Opt-in blocked until C2 closed |
+| site_time on implicit via n_states scan | `INVALIDATED` | C0.1 | Requires discovery-independent index |
 | Mandatory certified exact speedup vs demand | `NOT_EVALUATED` / rejected as gate | D14-2; G2/G3/G4 ITERATE | Characterization only |

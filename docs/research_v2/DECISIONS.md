@@ -220,3 +220,18 @@
 - **Alternatives:** Only document limitation; rewrite OnlineGraph internals.
 - **Rationale:** 14R-B gate requires genuine on-demand fine-grid construction with equivalence tests.
 - **Reversibility:** High — explicit path unchanged.
+
+## D14R-4 — site_time requires discovery-independent terminal index
+
+- **Decision:** Never scan `n_states()` for `site_time` on incomplete models; require `site_terminal_layer_index()` or refuse.
+- **Rationale:** Undiscovered terminals must not be treated as absent (C0.1).
+
+## D14R-5 — Incremental DP default; compression opt-in only
+
+- **Decision:** Default `bound_maintenance=incremental` with full ablation; keep all-site rows; refuse enabling compression in `refine` until C2 obligations closed.
+- **Rationale:** Prop. I1 + T1 truncation risks for independent L/U maps.
+
+## D14R-6 — Disclose complete-query full reachable expand
+
+- **Decision:** Explicitly record that exact certification on the realism fixture discovers 43/43 states; do not cite root-expand savings as complete-query reduction.
+- **Rationale:** Independent audit of 14R-B.

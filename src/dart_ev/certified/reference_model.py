@@ -24,6 +24,8 @@ class FineSuccessor:
 class GraphReferenceModel:
     """Reference model adapter: stable state IDs and revision from ``Graph``."""
 
+    states_complete = True  # n_states() enumerates the full fine reference
+
     def __init__(self, graph):
         self.graph = graph
         self._site_inventory = frozenset(

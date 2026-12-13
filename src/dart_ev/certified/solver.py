@@ -22,10 +22,10 @@ def _validate_request(request: CertifiedRequest):
         raise ValueError(f"unknown bound_policy {policy}")
 
 
-def solve_model(model, request: CertifiedRequest) -> CertifiedResult:
+def solve_model(model, request: CertifiedRequest, **refine_kw) -> CertifiedResult:
     """Certify against any fine reference model (explicit or implicit)."""
     _validate_request(request)
-    raw = refine(model, request)
+    raw = refine(model, request, **refine_kw)
     H = raw["H"]
     diagnostics = {
         "history": raw["history"],
@@ -36,6 +36,7 @@ def solve_model(model, request: CertifiedRequest) -> CertifiedResult:
         "bound_policy": raw["bound_policy"],
         "expanded_state_ids": sorted(H.expanded),
         "frontier_state_ids": sorted(H.frontier),
+        "instrumentation": raw.get("instrumentation"),
     }
     if hasattr(model, "generation_report"):
         diagnostics["generation"] = model.generation_report()

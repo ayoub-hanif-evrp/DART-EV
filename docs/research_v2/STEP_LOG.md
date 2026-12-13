@@ -1,5 +1,31 @@
 # Step log
 
+## 2026-12-13 — STEP 14R-C
+
+**Status:** `PASS` (implementation gate only)
+
+### C0 findings
+
+1. **site_time + implicit `n_states()`:** CONFIRMED unsound — disabled unless `site_terminal_layer_index()` provided.
+2. **Digest:** CONFIRMED incomplete — now hashes roads/vehicle/hist/motion/semantics; mutation invalidates.
+3. **Integer IDs:** CONFIRMED non-portable — physical keys documented; expansion-order test.
+4. **Witness Graph rebuild:** CONFIRMED overhead — `replay_materialized` avoids discovered-graph builds.
+5. **KC + ∞ ranks:** CONFIRMED — missing rank (L=U=∞) → `CERTIFIED_INSUFFICIENT`.
+
+### C1–C5
+
+- Incremental DP (Prop. I1) with full recompute ablation; verified after every expansion.
+- Top-k compression documented; **not** default.
+- Certificate-directed frontier + starvation prevention (Prop. P1).
+- `spatial` bound via `grid_geometry` lower.
+- Limited fixture smoke: all methods EXACT; complete query discovers 43/43 (disclosed).
+
+### Not started
+
+14R-D+; confirmatory-v1.
+
+---
+
 ## 2026-12-13 — STEP 14R-B
 
 **Status:** `PASS`

@@ -293,6 +293,19 @@ Pilot summary JSON files preserved; timing claims `REQUIRES_RERUN`.
 | `tests/test_implicit_model.py` | Equivalence + avoidance + rank match |
 | `results/v2/implicit_model/` | smoke.json + REPORT |
 
+### STEP 14R-C
+
+| Path | Role |
+|---|---|
+| `src/dart_ev/certified/incremental_bounds.py` | Incremental L/U engine |
+| `src/dart_ev/certified/frontier_policy.py` | Chronological / certificate-directed |
+| `src/dart_ev/certified/bound_compression.py` | Opt-in compression (disabled) |
+| `proofs/incremental_bounds.md` | Prop. I1 |
+| `proofs/bound_compression.md` | C2 obligations |
+| `proofs/frontier_policy.md` | Prop. P1 |
+| `tests/test_14rc.py` | C0–C5 regressions |
+| `results/v2/step_14rc/` | Limited evaluation deposit |
+
 ## `tmp/` scratch (gitignored)
 
 Local directories observed: `decisive_fresh`, `fair_campaign`, `final-release`, `menu-diagnostic`, `package2_campaign`, `package3-physical`, `step8-physical`. **Not** copied into `archive/`. Compact deposits and external ZIPs are the durable evidence; treat `tmp/` as disposable unless the researcher confirms a sole raw copy.

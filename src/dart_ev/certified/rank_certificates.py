@@ -44,6 +44,16 @@ def known_charge_decision(ranks, battery, j, reserve, capacity):
         return {"status": "INVALID_REQUEST", "battery_wh": battery, "j": j}
     interval = ranks[j - 1]
     lo, up = interval.lower, interval.upper
+    # Certified missing j-th site (L=U=∞): no battery reaches j distinct sites.
+    if lo is INF and up is INF:
+        return {
+            "status": "CERTIFIED_INSUFFICIENT",
+            "battery_wh": battery,
+            "j": j,
+            "L_j": lo,
+            "U_j": up,
+            "reason": "rank_missing",
+        }
     if lo is not INF and battery < lo:
         return {
             "status": "CERTIFIED_INSUFFICIENT",

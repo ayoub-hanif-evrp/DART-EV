@@ -353,13 +353,17 @@ def check_certificate(graph, certificate: dict) -> CheckReport:
             reachable = reachable_forward(graph, request.source, int(b))
             if len(reachable) >= int(j):
                 report.reject("false CERTIFIED_INSUFFICIENT known-charge claim")
-            # Also require claimed L_j > b when L_j finite
             ranks = claim.get("ranks") or []
             if 0 <= int(j) - 1 < len(ranks):
                 lo = ranks[int(j) - 1].get("lower")
-                if lo is None:
+                up = ranks[int(j) - 1].get("upper")
+                if lo is None and up is None:
+                    # Rank missing (L=U=∞): oracle already checked |reachable|<j
+                    pass
+                elif lo is None:
                     report.reject(
-                        "CERTIFIED_INSUFFICIENT with infinite/omitted L_j (cannot certify)"
+                        "CERTIFIED_INSUFFICIENT with infinite/omitted L_j "
+                        "while U_j is finite (cannot certify)"
                     )
                 elif not (b < lo):
                     report.reject("CERTIFIED_INSUFFICIENT without b < L_j")
