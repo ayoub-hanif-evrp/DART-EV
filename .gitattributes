@@ -10,7 +10,6 @@
 /configs/corrected*.yaml text eol=lf
 /configs/corrected*.json text eol=lf
 /docs/data_provenance.md text eol=lf
-/docs/benchmark_contract.md text eol=lf
 /tests/test_realism.py text eol=lf
 /src/dart_ev/realism/*.py text eol=lf
 /src/dart_ev/incremental/forward_oracle.py text eol=lf
