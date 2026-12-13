@@ -382,6 +382,17 @@ Pilot summary JSON files preserved; timing claims `REQUIRES_RERUN`.
 | `results/v2/step_14rh1/` | REPORT, smoke, Casablanca prep |
 | `results/v2/confirmatory/confirmatory-v2-amendment-01/` | Dry-run + protocol checksum |
 
+### STEP 14R-H2
+
+| Path | Role |
+|---|---|
+| `configs/confirmatory_campaign_v2_amendment_02.yaml` | Execution protocol |
+| `src/dart_ev/certified/confirmatory_execute.py` | Campaign executor |
+| `src/dart_ev/certified/worker_limits.py` | Hard worker timeouts |
+| `results/v2/step_14rh2/preflight/` | Phase-1 preflight PASS |
+| `results/v2/confirmatory/confirmatory-v2-amendment-02/campaign/` | rows/summary/report/analysis/figures |
+| `docs/research_v2/G5_DECISION.md` | G5 COMPLETE_NO_GO_CLAIM |
+
 ## `tmp/` scratch (gitignored)
 
 Local directories observed: `decisive_fresh`, `fair_campaign`, `final-release`, `menu-diagnostic`, `package2_campaign`, `package3-physical`, `step8-physical`. **Not** copied into `archive/`. Compact deposits and external ZIPs are the durable evidence; treat `tmp/` as disposable unless the researcher confirms a sole raw copy.

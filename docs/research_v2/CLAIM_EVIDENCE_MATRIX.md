@@ -68,7 +68,10 @@ Status values: `HISTORICAL`, `HISTORICAL_MIXED_HORIZON`, `CORRECTED_V2`, `PROPOS
 | confirmatory-v2 protocol freeze (14R-H) | `SUPPORTED` (protocol only) | `configs/confirmatory_campaign_v2.yaml`, `test_14rh.py`, `protocol.sha256` | No rows; refuse-gated runner |
 | Oracle must not re-enter measured methods | `SUPPORTED` | `test_14rh1.py`, timing-v2-h1 | Recorded-output validation |
 | Dynamic bound tables retained across revisions | `INVALIDATED` / disclosed false | `dynamic_repair.py` diagnostics | Seed-expanded fresh bounds only |
-| confirmatory-v2-amendment-01 dry-run job count | `SUPPORTED` | dry_run_manifest 4334 invocations | Not executed |
+| confirmatory-v2-amendment-01 dry-run job count | `SUPPORTED` | dry_run_manifest 4334 invocations | Superseded by amendment-02 execution |
+| Confirmatory-v2-amendment-02 exact service vs demand | `NOT_EVALUATED` / negative | campaign paired median ratio ≈0.026 | Cert slower; 0/16 faster |
+| Confirmatory dynamic vs static cert | `SUPPORTED` (synthetic) | campaign dyn 33.7 vs static 38.1 ms | Still loses to demand/index |
+| Gate G5 confirmatory complete without performance GO | `SUPPORTED` | `G5_DECISION.md`, `SCIENTIFIC_REPORT.md` | Validity PASS; no top-tier claim |
 | G2 static pilot timing / medians (pre-14R-A) | `REQUIRES_RERUN` | `results/v2/static_pilot/summary.json` | Unequal oracle embedding + median definition |
 | G3/G4 dynamic pilot timing | `REQUIRES_RERUN` | `results/v2/dynamic_pilot/summary.json` | Oracle-in-query + manual invalidate path |
 | Certificate identity binding v2 | `SUPPORTED` | `identity.py`, `test_audit_14ra.py` | Topology digest; request caps |

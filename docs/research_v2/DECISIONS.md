@@ -259,6 +259,12 @@
 - **Rationale:** Audit of freeze helper vs scalability hypothesis; honest budget reconciliation.
 - **Reversibility:** High — amendment directory; parent freeze untouched.
 
+## D14R-15 — Execute amendment-02; G5 complete without performance GO
+
+- **Decision:** Under conditional authorization, freeze amendment-02 (matched services, hard workers), pass preflight, execute 1138-row campaign. Keep G2/G3/G4 as `ITERATE`. Record G5 as `COMPLETE_NO_GO_CLAIM`. Do not start STEP 15/16. Do not claim top-tier exact speedups.
+- **Rationale:** Validity PASS but equal-service exact performance remains behind demand/index; dynamic helps only vs static cert.
+- **Reversibility:** N/A — evidence deposited.
+
 ## D14R-10 — Genuine dynamic reuse is seeded continuation, not cache-clear
 
 - **Decision:** After nonempty revisions, refresh previous expanded states and surviving witness paths, then continue `refine`. Classify batches before apply. Envelope membership uses `inverse_requirement_le`. `reuse=False` remains a cold solve. G3/G4 stay ITERATE.

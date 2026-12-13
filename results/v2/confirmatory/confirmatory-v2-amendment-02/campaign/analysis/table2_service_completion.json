@@ -1,0 +1,30 @@
+[
+  {
+    "service": "exact",
+    "n": 634,
+    "pct_success": 100.0,
+    "statuses": {
+      "EXACT": 230,
+      "INSUFFICIENT_SITES": 113,
+      "RESOURCE_LIMIT": 9,
+      "ok": 282
+    }
+  },
+  {
+    "service": "known_charge",
+    "n": 240,
+    "pct_success": 100.0,
+    "statuses": {
+      "CERTIFIED_FEASIBLE": 240
+    }
+  },
+  {
+    "service": "tolerance",
+    "n": 192,
+    "pct_success": 100.0,
+    "statuses": {
+      "RESOURCE_LIMIT": 6,
+      "TOLERANCE_MET": 186
+    }
+  }
+]

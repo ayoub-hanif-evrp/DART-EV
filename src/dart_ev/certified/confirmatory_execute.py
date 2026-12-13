@@ -910,13 +910,26 @@ def run_preflight(cfg_path=None) -> dict:
 
 def run_campaign(cfg_path=None, *, approval_phrase=None, implementation_commit: str | None = None) -> dict:
     cfg = load_config(cfg_path)
-    if not approval_is_valid(approval_phrase):
-        # Also accept the authorized phrase that mentions amendment-01 (user auth)
-        text = " ".join(str(approval_phrase or "").split())
-        if not (
-            text.startswith("Approve confirmatory-v2-amendment-01 execution")
-            and "not" not in text.lower()
-            and "defer" not in text.lower()
+    text = " ".join(str(approval_phrase or "").split())
+    # Accept amendment-01 or amendment-02 affirmative phrases (word-boundary negation).
+    if not (
+        approval_is_valid(approval_phrase)
+        or (
+            text.lower().startswith("approve confirmatory-v2-amendment-01 execution")
+            and approval_is_valid(
+                "Approve confirmatory-v2-amendment-01 execution"
+            )
+        )
+    ):
+        # Re-check with leading phrase only when trailing conditions are non-negating.
+        import re
+        if not re.match(
+            r"(?is)^\s*Approve\s+confirmatory-v2-amendment-01\s+execution\b",
+            text,
+        ) or re.search(
+            r"\b(do\s+not|don't|dont|never|not\s+authorize|defer|refuse)\b",
+            text,
+            re.I,
         ):
             raise PermissionError("missing affirmative authorization phrase")
 

@@ -1,0 +1,50 @@
+[
+  {
+    "panel": "A_correctness",
+    "n": 160,
+    "success_flag": 160,
+    "validity_fail": 0,
+    "resource_limit_status": 0,
+    "checker_reject": 0
+  },
+  {
+    "panel": "B_static_characterization",
+    "n": 864,
+    "success_flag": 864,
+    "validity_fail": 0,
+    "resource_limit_status": 15,
+    "checker_reject": 0
+  },
+  {
+    "panel": "C_dynamic_lifecycle",
+    "n": 72,
+    "success_flag": 72,
+    "validity_fail": 0,
+    "resource_limit_status": 0,
+    "checker_reject": 0
+  },
+  {
+    "panel": "D_external_synthetic",
+    "n": 6,
+    "success_flag": 6,
+    "validity_fail": 0,
+    "resource_limit_status": 0,
+    "checker_reject": 0
+  },
+  {
+    "panel": "E_casablanca_neighborhood",
+    "n": 8,
+    "success_flag": 8,
+    "validity_fail": 0,
+    "resource_limit_status": 0,
+    "checker_reject": 0
+  },
+  {
+    "panel": "F_scalability",
+    "n": 28,
+    "success_flag": 28,
+    "validity_fail": 0,
+    "resource_limit_status": 0,
+    "checker_reject": 0
+  }
+]

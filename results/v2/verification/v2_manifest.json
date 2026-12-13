@@ -1,5 +1,5 @@
 {
-  "count": 58,
+  "count": 79,
   "files": {
     "results/v2/README.md": {
       "bytes": 547,
@@ -62,8 +62,8 @@
       "sha256": "cbae28e8ce685978617ac6cee00ea38e5e2cabfc126dd32443453dc56495a6de"
     },
     "results/v2/confirmatory/README.md": {
-      "bytes": 656,
-      "sha256": "d043d637d58efc3dc18881d15e4d7f14e2fd9e1585a7d96b7e79271978042123"
+      "bytes": 625,
+      "sha256": "d02287272a57cda8cca8ef8eb175b143ee97dbcb39fa2b1a46e180f25f37ea33"
     },
     "results/v2/confirmatory/confirmatory-v1/STATUS.md": {
       "bytes": 201,
@@ -84,6 +84,74 @@
     "results/v2/confirmatory/confirmatory-v2-amendment-01/protocol.sha256": {
       "bytes": 118,
       "sha256": "3fa752ff214388f2ef5680c65661d9a0009a5b829a73acce301dcf5d296961a6"
+    },
+    "results/v2/confirmatory/confirmatory-v2-amendment-02/STATUS.md": {
+      "bytes": 563,
+      "sha256": "62f2f6e013a4853702e92556a5dcba43248700f7c28466aeaa96cab0bac056c6"
+    },
+    "results/v2/confirmatory/confirmatory-v2-amendment-02/campaign/REPORT.md": {
+      "bytes": 2962,
+      "sha256": "fbaec58aa0ca59e348858c193234aa2f274657009bb6b586149ecbc2f42dee88"
+    },
+    "results/v2/confirmatory/confirmatory-v2-amendment-02/campaign/SCIENTIFIC_REPORT.md": {
+      "bytes": 6360,
+      "sha256": "042bee790be1f72e7eece7aaa2486124bae8beab1ed99fb3a33fcb7d60ec47db"
+    },
+    "results/v2/confirmatory/confirmatory-v2-amendment-02/campaign/analysis/table1_panel_counts.json": {
+      "bytes": 1027,
+      "sha256": "f89c346bbd1d4182f4eb85c60928f15d73e2888c1b497000fe2b4ff17769bd96"
+    },
+    "results/v2/confirmatory/confirmatory-v2-amendment-02/campaign/analysis/table2_service_completion.json": {
+      "bytes": 517,
+      "sha256": "93c873e1c0a899570f006ab9f2fbe1c44e87b2a29f0118ed22f0c5334f5e6cda"
+    },
+    "results/v2/confirmatory/confirmatory-v2-amendment-02/campaign/analysis/table3_paired_exact_B.json": {
+      "bytes": 12190,
+      "sha256": "2a69e5b495304c6067000f6ccdd5590ac0d12d35d85ae1085816878e5c316ef1"
+    },
+    "results/v2/confirmatory/confirmatory-v2-amendment-02/campaign/analysis/table4_dynamic_lifecycle.json": {
+      "bytes": 17193,
+      "sha256": "3c4f9b22f345c0ebf6e6e205cef58e386042f1a6cdb87060cf44f9d9719196f7"
+    },
+    "results/v2/confirmatory/confirmatory-v2-amendment-02/campaign/analysis/table5_scalability.json": {
+      "bytes": 10679,
+      "sha256": "9584f559bd5370966872213428a96a25fe37afd2172477edb754f818e6127041"
+    },
+    "results/v2/confirmatory/confirmatory-v2-amendment-02/campaign/analysis/table6_casablanca.json": {
+      "bytes": 2889,
+      "sha256": "42e3834442cbd3141ee53522a7afe931952c7b6fabe4b0de75f3a340ef2fd0f2"
+    },
+    "results/v2/confirmatory/confirmatory-v2-amendment-02/campaign/checkpoint.json": {
+      "bytes": 61392,
+      "sha256": "a044729259084c83b5e28ef25afb99a3cb8ac23c35e704ba7f04ec212ff7f592"
+    },
+    "results/v2/confirmatory/confirmatory-v2-amendment-02/campaign/execution_manifest.json": {
+      "bytes": 608138,
+      "sha256": "23c2e38bffe067f129803365dff98617405df56f9be96cfdf9f182092bb4adfa"
+    },
+    "results/v2/confirmatory/confirmatory-v2-amendment-02/campaign/figures/F_dynamic_medians.png": {
+      "bytes": 24526,
+      "sha256": "a9102d36d9369d6d030a4ae79c298518d00c9454f7d80a0c329659f966de504b"
+    },
+    "results/v2/confirmatory/confirmatory-v2-amendment-02/campaign/figures/F_paired_service_ratios.png": {
+      "bytes": 25109,
+      "sha256": "f4f8ff530e8ed9a8f3b1c5f210977df87d46d8384740b260d8f971a7e6a84390"
+    },
+    "results/v2/confirmatory/confirmatory-v2-amendment-02/campaign/figures/F_scalability_states.png": {
+      "bytes": 36212,
+      "sha256": "3d10f9d97e7267a9a36c14253d6623d368c35b6e1b8815e8b599f6e60fdc0253"
+    },
+    "results/v2/confirmatory/confirmatory-v2-amendment-02/campaign/rows.jsonl": {
+      "bytes": 1215586,
+      "sha256": "6b5dc5e703ac005a937b3be32531983a26a144a0fb0e75332e579cf1560e27dd"
+    },
+    "results/v2/confirmatory/confirmatory-v2-amendment-02/campaign/summary.json": {
+      "bytes": 3472,
+      "sha256": "1599597240deebc72a8ee11c1343caf16ca628f7cc92d33015689a1f751b4c21"
+    },
+    "results/v2/confirmatory/confirmatory-v2-amendment-02/protocol.sha256": {
+      "bytes": 118,
+      "sha256": "da577d371575ff87d73f1358bed4b1900741f7adf176d37b4d31a0ffad8f18a3"
     },
     "results/v2/confirmatory/confirmatory-v2/STATUS.json": {
       "bytes": 286,
@@ -215,26 +283,42 @@
     },
     "results/v2/step_14rh1/smoke/environment.json": {
       "bytes": 350,
-      "sha256": "dc62951d18370a9c380de9d20d43ef0e9d2f909806d6db6ab17819128a160c16"
+      "sha256": "5945401e1efa9f033a442db47fefd299439809962ea924f4c9cdfedbde611251"
     },
     "results/v2/step_14rh1/smoke/manifest.json": {
       "bytes": 1065,
-      "sha256": "2243ff89a21a64c5a12b75ec1fc1ae11a483a63c830ef6959f7ee4b5e1f022fc"
+      "sha256": "c3f55ec7aa8b03301b262086d6d133003de4865d15fb2ae30a6b6010fe0c72d1"
     },
     "results/v2/step_14rh1/smoke/smoke_checkpoint.json": {
       "bytes": 1468,
       "sha256": "59181bc94630304b8976473c44d625d3a10d21825d5ee5820069564ccb3ef1ac"
     },
     "results/v2/step_14rh1/smoke/smoke_rows.jsonl": {
-      "bytes": 21825,
-      "sha256": "4422f8798e31bf8b3462bcd196ae997a365d509d9897ff6072c7bf4381dc1b66"
+      "bytes": 21840,
+      "sha256": "e1c2a8a3f37632e81e44a0f0fae477b844a552ae22f77fe6672af3ffe458cbe7"
     },
     "results/v2/step_14rh1/smoke/smoke_summary.json": {
       "bytes": 1720,
       "sha256": "9c6df3b568bf938d858b2b21880e9ad5539dffb363b78e2e5acd555be319ac4e"
+    },
+    "results/v2/step_14rh2/preflight/PREFLIGHT.json": {
+      "bytes": 1881,
+      "sha256": "abea97c43f797c67afc3f593de868c6cc31252d2ffee00545c5cb4cc7ed2f08a"
+    },
+    "results/v2/step_14rh2/preflight/environment.json": {
+      "bytes": 182,
+      "sha256": "2109fbee557a055f788a6cc588e538e41047a1eaf52934c9fe25a7eb7f7d2253"
+    },
+    "results/v2/step_14rh2/preflight/preflight_checkpoint.json": {
+      "bytes": 9825,
+      "sha256": "edf37941f37ee3599d63ab5b79c6750656bbefa9602af7279a1f2e102063b227"
+    },
+    "results/v2/step_14rh2/preflight/preflight_rows.jsonl": {
+      "bytes": 197039,
+      "sha256": "90c3a09af29be765f7e193f0298d5517e7679d72cfca51668a33dfbdc240de13"
     }
   },
   "kind": "v2_outputs_manifest",
   "policy": "SHA-256 over raw file bytes",
-  "sealed_utc": "2026-12-13T21:19:51Z"
+  "sealed_utc": "2026-12-13T23:04:59Z"
 }

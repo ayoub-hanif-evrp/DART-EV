@@ -1,5 +1,13 @@
 # Step log
 
+## 2026-12-13 — STEP 14R-H2 (conditional confirmatory execution)
+
+**Status:** `COMPLETE` (campaign); gates `ITERATE` / `ITERATE` / `COMPLETE_NO_GO_CLAIM`
+
+Phase-1 preflight PASS (hard worker limits, full panel dispatch, checkpoint safety). Froze amendment-02 (matched services; seed separation). Executed confirmatory holdouts: **1138** rows, **0** validity failures, 15 capped RESOURCE_LIMIT probes. Exact service slower than demand (paired median ratio ≈0.026). Dynamic > static cert only. Casablanca neighborhoods depth 1–2 only. Scientific report deposited. **No STEP 15/16.** No top-tier performance claim.
+
+---
+
 ## 2026-12-13 — STEP 14R-H1
 
 **Status:** `PASS` (execution readiness; confirmatory not launched)

@@ -16,5 +16,6 @@
 | **14R-G** Revised scientific pilots | `PASS` | Equal-service v2 pilots; G2/G3/G4 remain ITERATE |
 | **14R-H** confirmatory-v2 protocol | `PASS` | Protocol frozen; execution NOT_AUTHORIZED |
 | **14R-H1** amendments + runner readiness | `PASS` | Accounting repairs; dry-run 4334; smoke only; no launch |
+| **14R-H2** conditional campaign execution | `PASS` | amendment-02; 1138 rows; G5 COMPLETE_NO_GO_CLAIM |
 
 See `INDEPENDENT_AUDIT_RESPONSE.md` for 14R-A findings. Do not merge to `main` or alter historical tags/archive without explicit authorization.
