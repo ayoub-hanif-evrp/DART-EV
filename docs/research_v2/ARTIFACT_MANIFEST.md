@@ -306,6 +306,16 @@ Pilot summary JSON files preserved; timing claims `REQUIRES_RERUN`.
 | `tests/test_14rc.py` | C0–C5 regressions |
 | `results/v2/step_14rc/` | Limited evaluation deposit |
 
+### STEP 14R-D
+
+| Path | Role |
+|---|---|
+| `src/dart_ev/certified/certificate_checker.py` | Evidence + oracle verification modes |
+| `proofs/certificate_checker.md` | Updated TCB + modes |
+| `proofs/scalable_verification.md` | Prop. V1–V2 |
+| `tests/test_14rd.py` | Evidence/oracle separation regressions |
+| `results/v2/step_14rd/` | Limited cost-separation smoke |
+
 ## `tmp/` scratch (gitignored)
 
 Local directories observed: `decisive_fresh`, `fair_campaign`, `final-release`, `menu-diagnostic`, `package2_campaign`, `package3-physical`, `step8-physical`. **Not** copied into `archive/`. Compact deposits and external ZIPs are the durable evidence; treat `tmp/` as disposable unless the researcher confirms a sole raw copy.

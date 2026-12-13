@@ -1,0 +1,152 @@
+{
+  "step": "14R-D",
+  "status": "PASS",
+  "disclosure": "Evidence verification does not call full_direct; oracle mode retains exhaustive sandwich on tractable graphs. No sublinear checking claim.",
+  "cases": [
+    {
+      "case": "exact_k2",
+      "status": "EXACT",
+      "solve_ms": 0.3345,
+      "certificate_ms": 0.0109,
+      "evidence": {
+        "accepted": true,
+        "errors": [],
+        "warnings": [],
+        "checker_ms": 0.1412,
+        "oracle_ms": 0.0,
+        "verification": "evidence",
+        "used_full_direct": false,
+        "checks": {
+          "digest_ok": true,
+          "coverage_ok": true,
+          "frontier_ok": true,
+          "rank_rebuild_ok": true,
+          "witnesses_ok": true,
+          "status_evidence_ok": true
+        }
+      },
+      "oracle_check": {
+        "accepted": true,
+        "errors": [],
+        "warnings": [],
+        "checker_ms": 0.1172,
+        "oracle_ms": 0.0166,
+        "verification": "oracle",
+        "used_full_direct": true,
+        "checks": {
+          "digest_ok": true,
+          "coverage_ok": true,
+          "frontier_ok": true,
+          "rank_rebuild_ok": true,
+          "witnesses_ok": true,
+          "status_evidence_ok": true,
+          "oracle_ok": true
+        }
+      },
+      "research_oracle_full_direct_ms": 0.006,
+      "evidence_accepted": true,
+      "oracle_accepted": true,
+      "evidence_used_full_direct": false,
+      "oracle_used_full_direct": true
+    },
+    {
+      "case": "resource_limit",
+      "status": "RESOURCE_LIMIT",
+      "solve_ms": 0.0863,
+      "certificate_ms": 0.0086,
+      "evidence": {
+        "accepted": true,
+        "errors": [],
+        "warnings": [],
+        "checker_ms": 0.0553,
+        "oracle_ms": 0.0,
+        "verification": "evidence",
+        "used_full_direct": false,
+        "checks": {
+          "digest_ok": true,
+          "coverage_ok": true,
+          "frontier_ok": true,
+          "rank_rebuild_ok": true,
+          "witnesses_ok": true,
+          "status_evidence_ok": true
+        }
+      },
+      "oracle_check": {
+        "accepted": true,
+        "errors": [],
+        "warnings": [],
+        "checker_ms": 0.0564,
+        "oracle_ms": 0.0093,
+        "verification": "oracle",
+        "used_full_direct": true,
+        "checks": {
+          "digest_ok": true,
+          "coverage_ok": true,
+          "frontier_ok": true,
+          "rank_rebuild_ok": true,
+          "witnesses_ok": true,
+          "status_evidence_ok": true,
+          "oracle_ok": true
+        }
+      },
+      "research_oracle_full_direct_ms": 0.005,
+      "evidence_accepted": true,
+      "oracle_accepted": true,
+      "evidence_used_full_direct": false,
+      "oracle_used_full_direct": true
+    },
+    {
+      "case": "known_charge",
+      "status": "CERTIFIED_FEASIBLE",
+      "solve_ms": 0.1468,
+      "certificate_ms": 0.0123,
+      "evidence": {
+        "accepted": true,
+        "errors": [],
+        "warnings": [],
+        "checker_ms": 0.0772,
+        "oracle_ms": 0.0,
+        "verification": "evidence",
+        "used_full_direct": false,
+        "checks": {
+          "digest_ok": true,
+          "coverage_ok": true,
+          "frontier_ok": true,
+          "rank_rebuild_ok": true,
+          "witnesses_ok": true,
+          "status_evidence_ok": true
+        }
+      },
+      "oracle_check": {
+        "accepted": true,
+        "errors": [],
+        "warnings": [],
+        "checker_ms": 0.0879,
+        "oracle_ms": 0.0135,
+        "verification": "oracle",
+        "used_full_direct": true,
+        "checks": {
+          "digest_ok": true,
+          "coverage_ok": true,
+          "frontier_ok": true,
+          "rank_rebuild_ok": true,
+          "witnesses_ok": true,
+          "status_evidence_ok": true,
+          "oracle_ok": true
+        }
+      },
+      "research_oracle_full_direct_ms": 0.0057,
+      "evidence_accepted": true,
+      "oracle_accepted": true,
+      "evidence_used_full_direct": false,
+      "oracle_used_full_direct": true
+    }
+  ],
+  "gates": {
+    "implementation_14R_D": "PASS",
+    "sublinear_checking": "NOT_CLAIMED",
+    "G2": "ITERATE (unchanged)",
+    "G3_G4": "ITERATE (unchanged)",
+    "scientific_performance": "NOT_EVALUATED / no claim"
+  }
+}

@@ -1,5 +1,26 @@
 # Step log
 
+## 2026-12-13 — STEP 14R-D
+
+**Status:** `PASS` (implementation gate only)
+
+### Delivered
+
+1. Separated **evidence** certificate verification from **oracle** `full_direct` sandwich.
+2. Default `check_certificate` uses evidence mode (identity, coverage, L/U rebuild, witnesses, status semantics) without unconditional `full_direct`.
+3. `oracle_crosscheck_certificate` / `verification="oracle"` retained for tractable development corpora.
+4. Props V1–V2 drafted (`proofs/scalable_verification.md`); checker proof updated.
+5. Tests: `tests/test_14rd.py` + existing checker/audit suites green.
+6. Limited cost-separation smoke: `results/v2/step_14rd/`.
+
+### Non-claims
+
+- Sublinear checking.
+- G2/G3/G4 PASS.
+- 14R-E+ / confirmatory-v1.
+
+---
+
 ## 2026-12-13 — STEP 14R-C
 
 **Status:** `PASS` (implementation gate only)

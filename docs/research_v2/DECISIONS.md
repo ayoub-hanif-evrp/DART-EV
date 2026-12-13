@@ -235,3 +235,8 @@
 
 - **Decision:** Explicitly record that exact certification on the realism fixture discovers 43/43 states; do not cite root-expand savings as complete-query reduction.
 - **Rationale:** Independent audit of 14R-B.
+
+## D14R-7 — Evidence verification default; oracle optional
+
+- **Decision:** Default certificate checking is evidence-based (no unconditional `full_direct`). Retain oracle mode for development sandwiches. Do not claim sublinear checking.
+- **Rationale:** 14R-D separation of service verification from exhaustive research oracles; Prop. V1–V2.

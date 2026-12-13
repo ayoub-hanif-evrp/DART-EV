@@ -67,5 +67,5 @@ Receipt: `results/v2/audit_14ra/receipt.json`
 
 - Pilot median tables not recomputed (by design this substep).
 - Dynamic query diversity beyond repeat segment still narrow at fixed `k`.
-- Checker still invokes `full_direct` on tractable graphs (14R-D scope).
-- Implicit fine-grid model not implemented (14R-B).
+- Checker evidence mode no longer requires unconditional `full_direct` (14R-D `PASS`); oracle mode retained for tractable sandwiches.
+- Implicit fine-grid model implemented (14R-B `PASS`); complete exact may still expand full reachable component.

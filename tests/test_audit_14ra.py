@@ -52,7 +52,16 @@ def test_rejects_infinite_lower_with_finite_reference():
     cert = mutate_certificate(cert, ("claim", "ranks", 0, "upper"), 7)
     report = check_certificate(graph, cert)
     assert not report.accepted
-    assert any("infinite" in e.lower() or "omitted lower" in e.lower() for e in report.errors)
+    assert any(
+        "infinite" in e.lower()
+        or "omitted lower" in e.lower()
+        or "disagree" in e.lower()
+        for e in report.errors
+    ), report.errors
+    # Oracle mode also rejects via R* sandwich
+    oracle = check_certificate(graph, cert, verification="oracle")
+    assert not oracle.accepted
+    assert oracle.used_full_direct
 
 
 def test_rejects_duplicate_rank_index():

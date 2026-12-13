@@ -28,7 +28,8 @@
 | STEP 14R-B implicit fine grid | 14R-B | `PASS` | On-demand; complete exact still full reachable |
 | STEP 14R-C incremental + C0 | 14R-C | `PASS` | Impl gate; scientific G2/G3/G4 still ITERATE |
 | G5 confirmatory campaign | 14R-H | `NOT_STARTED` | Deferred |
-| 14R-D scalable checker | 14R-D | `NOT_STARTED` | Not authorized |
+| STEP 14R-D scalable checker | 14R-D | `PASS` | Evidence default; oracle retained; no sublinear claim |
+| 14R-E dynamic reuse | 14R-E | `NOT_STARTED` | Not authorized |
 
 ## Risks
 

@@ -36,7 +36,9 @@ Status values: `HISTORICAL`, `HISTORICAL_MIXED_HORIZON`, `CORRECTED_V2`, `PROPOS
 | Envelope/site_time promoted as production default | `NOT_EVALUATED` | D07-1 | Awaiting Step 09 pilot evidence |
 | Independent checker accepts honest tiny certificates | `SUPPORTED` | `test_certificate_checker.py`, `checker_smoke/summary.json` | Shared energy TCB; oracle cross-check |
 | Tampered / false EXACT / false known-charge certificates rejected | `SUPPORTED` | mutation + adversarial corpus seed 808 | — |
-| Sublinear independent checking of large certificates | `NOT_EVALUATED` | `proofs/certificate_checker.md` | Enumerative coverage; no claim |
+| Sublinear independent checking of large certificates | `NOT_EVALUATED` / not claimed | `proofs/certificate_checker.md`, 14R-D | Enumerative coverage of H retained |
+| Evidence verification without unconditional `full_direct` | `SUPPORTED` | `certificate_checker.py`, `test_14rd.py`, `results/v2/step_14rd/` | Oracle mode still available |
+| Exact/KC status from independent L/U evidence (Prop. V1–V2) | `SUPPORTED` (draft) | `proofs/scalable_verification.md` | Shared energy TCB still needs oracle corpora |
 | Certified lazy exact mode faster/leaner than demand-driven on pilot | `NOT_EVALUATED` / negative on median states | `results/v2/static_pilot/summary.json` | Median states 4=4; cert+checker slower on tiny DAGs |
 | Useful early known-charge / tolerance / capped certificates | `SUPPORTED` (pilot) | static pilot KC=24, tol=72, capped=123 | Synthetic only; Casablanca SKIPPED |
 | Gate G2 go for major certified performance campaign | `ITERATE` | `G2_DECISION.md` | User must choose iterate/pivot/override |

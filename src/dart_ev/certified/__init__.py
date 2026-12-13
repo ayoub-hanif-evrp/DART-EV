@@ -1,6 +1,12 @@
 """Minimal certified lazy fine-grid solver (STEP 06–08 / 14R-B)."""
 
-from .certificate_checker import check_certificate, check_result
+from .certificate_checker import (
+    VERIFICATION_EVIDENCE,
+    VERIFICATION_ORACLE,
+    check_certificate,
+    check_result,
+    oracle_crosscheck_certificate,
+)
 from .certificate_format import build_certificate
 from .contracts import CertifiedRequest, CertifiedResult, SolveMode
 from .dynamic_repair import DynamicCertifiedSession
@@ -22,5 +28,8 @@ __all__ = [
     "build_certificate",
     "check_certificate",
     "check_result",
+    "oracle_crosscheck_certificate",
+    "VERIFICATION_EVIDENCE",
+    "VERIFICATION_ORACLE",
     "DynamicCertifiedSession",
 ]

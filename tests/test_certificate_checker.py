@@ -51,10 +51,10 @@ def test_checker_overhead_measured_separately():
     [
         (("model_digest",), "deadbeef", "model_digest"),
         (("model_revision",), 999999, "model_revision"),
-        (("claim", "status"), "EXACT", None),  # may still be exact; handled below
-        (("claim", "ranks", 0, "lower"), 0, "unsound lower"),
-        (("claim", "ranks", 0, "upper"), 0, "unsound upper"),
-        (("claim", "ranks", 0, "exact"), True, None),
+        (("claim", "status"), "EXACT", "disagree"),  # corrupt ranks + EXACT
+        (("claim", "ranks", 0, "lower"), 0, "disagree"),
+        (("claim", "ranks", 0, "upper"), 0, "disagree"),
+        (("claim", "ranks", 0, "exact"), True, "disagree"),
         (("claim", "witnesses", 0, "threshold_wh"), 3, "witness"),
         (("claim", "witnesses", 0, "site"), 999, "witness"),
         (("materialization", "expanded_states"), [], "expanded_states"),
@@ -71,14 +71,12 @@ def test_mutations_rejected(path, value, needle):
         cert = mutate_certificate(cert, ("claim", "ranks", 0, "lower"), 0)
         cert = mutate_certificate(cert, ("claim", "ranks", 0, "upper"), 0)
         cert = mutate_certificate(cert, ("claim", "status"), "EXACT")
-        needle = "EXACT"
     elif path == ("claim", "ranks", 0, "exact") and value is True:
         cert = mutate_certificate(cert, ("claim", "ranks", 0, "lower"), 0)
         cert = mutate_certificate(cert, ("claim", "ranks", 0, "upper"), 999)
         cert = mutate_certificate(cert, ("claim", "ranks", 0, "exact"), True)
-        needle = "false exact"
     elif path == ("claim", "ranks", 0, "lower"):
-        # Raise lower above true R* 
+        # Raise lower above independent rebuild
         true_u = cert["claim"]["ranks"][0]["upper"]
         cert = mutate_certificate(cert, path, true_u + 5 if true_u is not None else 99)
     elif path == ("claim", "ranks", 0, "upper"):
@@ -90,6 +88,8 @@ def test_mutations_rejected(path, value, needle):
     assert not report.accepted, (path, report.errors)
     if needle:
         assert any(needle in e for e in report.errors), report.errors
+    # Oracle mode still rejects the same mutations (sandwich when applicable)
+    assert not check_certificate(graph, cert, verification="oracle").accepted
 
 
 def test_false_known_charge_feasible_rejected():
