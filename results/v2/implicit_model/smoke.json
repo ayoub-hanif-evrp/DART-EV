@@ -1,0 +1,67 @@
+{
+  "step": "14R-B",
+  "status": "PASS",
+  "equivalence": {
+    "equivalent": true,
+    "n_explicit_states": 43,
+    "n_implicit_discovered": 43,
+    "n_implicit_expanded": 43,
+    "n_explicit_expanded": 43,
+    "n_explicit_arcs": 42,
+    "n_implicit_movements_evaluated": 42,
+    "missing_in_implicit": [],
+    "extra_in_implicit": [],
+    "mismatches": [],
+    "generation": {
+      "kind": "implicit_fine_grid_v1",
+      "n_states_discovered": 43,
+      "n_states_evaluated": 43,
+      "n_movements_evaluated": 42,
+      "n_successor_calls": 43,
+      "n_inverses_compiled": 42,
+      "n_discovered_graph_builds": 0,
+      "note": "Discovered counts measure on-demand generation; they are not a fraction of a pre-built fine graph."
+    }
+  },
+  "avoidance_smoke": {
+    "explicit_states": 43,
+    "explicit_arcs": 42,
+    "after_root_expand_discovered": 3,
+    "after_root_expand_movements": 2,
+    "avoided_prebuild": true
+  },
+  "solve_match": {
+    "explicit_status": "EXACT",
+    "implicit_status": "EXACT",
+    "explicit_ranks": [
+      {
+        "L": 37,
+        "U": 37
+      },
+      {
+        "L": 38,
+        "U": 38
+      }
+    ],
+    "implicit_ranks": [
+      {
+        "L": 37,
+        "U": 37
+      },
+      {
+        "L": 38,
+        "U": 38
+      }
+    ],
+    "generation": {
+      "kind": "implicit_fine_grid_v1",
+      "n_states_discovered": 43,
+      "n_states_evaluated": 41,
+      "n_movements_evaluated": 42,
+      "n_successor_calls": 41,
+      "n_inverses_compiled": 42,
+      "n_discovered_graph_builds": 2,
+      "note": "Discovered counts measure on-demand generation; they are not a fraction of a pre-built fine graph."
+    }
+  }
+}

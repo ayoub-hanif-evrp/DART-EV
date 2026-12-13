@@ -284,6 +284,15 @@ No confirmatory rows/summary yet; G5 not started.
 
 Pilot summary JSON files preserved; timing claims `REQUIRES_RERUN`.
 
+### STEP 14R-B implicit fine grid
+
+| Path | Role |
+|---|---|
+| `src/dart_ev/certified/implicit_model.py` | `ImplicitFineGridModel` + equivalence helper |
+| `src/dart_ev/certified/solver.py` | `solve_model` |
+| `tests/test_implicit_model.py` | Equivalence + avoidance + rank match |
+| `results/v2/implicit_model/` | smoke.json + REPORT |
+
 ## `tmp/` scratch (gitignored)
 
 Local directories observed: `decisive_fresh`, `fair_campaign`, `final-release`, `menu-diagnostic`, `package2_campaign`, `package3-physical`, `step8-physical`. **Not** copied into `archive/`. Compact deposits and external ZIPs are the durable evidence; treat `tmp/` as disposable unless the researcher confirms a sole raw copy.

@@ -1,4 +1,4 @@
-"""Public ``solve`` API for the minimal certified lazy solver (STEP 06)."""
+"""Public ``solve`` API for the minimal certified lazy solver (STEP 06 / 14R-B)."""
 
 from __future__ import annotations
 
@@ -8,12 +8,7 @@ from dart_ev.certified.refinement import refine
 from dart_ev.certified.resource_envelopes import BOUND_BASELINE, BOUND_POLICIES
 
 
-def solve(graph, request: CertifiedRequest) -> CertifiedResult:
-    """Certify ``request`` against fine reference ``graph`` (lazy materialization).
-
-    Does not mutate Index semantics and does not pre-build full DP rows up front.
-    Honest ``RESOURCE_LIMIT`` / ``UNRESOLVED`` when budgets stop refinement.
-    """
+def _validate_request(request: CertifiedRequest):
     if not isinstance(request, CertifiedRequest):
         raise TypeError("expected CertifiedRequest")
     if request.k < 1:
@@ -26,9 +21,24 @@ def solve(graph, request: CertifiedRequest) -> CertifiedResult:
     if policy not in BOUND_POLICIES:
         raise ValueError(f"unknown bound_policy {policy}")
 
-    model = GraphReferenceModel(graph)
+
+def solve_model(model, request: CertifiedRequest) -> CertifiedResult:
+    """Certify against any fine reference model (explicit or implicit)."""
+    _validate_request(request)
     raw = refine(model, request)
     H = raw["H"]
+    diagnostics = {
+        "history": raw["history"],
+        "L_site": raw["L_site"],
+        "U_site": raw["U_site"],
+        "incomplete": raw["incomplete"],
+        "resource_limit": raw["resource_limit"],
+        "bound_policy": raw["bound_policy"],
+        "expanded_state_ids": sorted(H.expanded),
+        "frontier_state_ids": sorted(H.frontier),
+    }
+    if hasattr(model, "generation_report"):
+        diagnostics["generation"] = model.generation_report()
     return CertifiedResult(
         status=raw["status"],
         mode=request.mode.value,
@@ -46,14 +56,16 @@ def solve(graph, request: CertifiedRequest) -> CertifiedResult:
         iterations=raw["iterations"],
         stop_reason=raw["stop_reason"],
         timings_ms=raw["timings_ms"],
-        diagnostics={
-            "history": raw["history"],
-            "L_site": raw["L_site"],
-            "U_site": raw["U_site"],
-            "incomplete": raw["incomplete"],
-            "resource_limit": raw["resource_limit"],
-            "bound_policy": raw["bound_policy"],
-            "expanded_state_ids": sorted(H.expanded),
-            "frontier_state_ids": sorted(H.frontier),
-        },
+        diagnostics=diagnostics,
     )
+
+
+def solve(graph, request: CertifiedRequest) -> CertifiedResult:
+    """Certify ``request`` against fine reference ``graph`` (lazy materialization).
+
+    Uses ``GraphReferenceModel`` — an adapter over an already-built ``Graph``.
+    For on-demand fine-grid generation without full expand, use ``solve_model``
+    with ``ImplicitFineGridModel`` (STEP 14R-B).
+    """
+    _validate_request(request)
+    return solve_model(GraphReferenceModel(graph), request)

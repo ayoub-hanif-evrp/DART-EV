@@ -7,7 +7,7 @@
 | Substep | Status | Authorization |
 |---|---|---|
 | **14R-A** Correctness + timing accounting audit | `PASS` | Executed |
-| **14R-B** Implicit fine-grid reference model | `NOT_STARTED` | After 14R-A pass — **await explicit auth** |
+| **14R-B** Implicit fine-grid reference model | `PASS` | CostView on-demand successors; equivalence + avoidance smoke |
 | **14R-C** Incremental bound propagation | `NOT_STARTED` | After 14R-B |
 | **14R-D** Scalable certificate verification | `NOT_STARTED` | After 14R-C |
 | **14R-E** Genuine dynamic reuse | `NOT_STARTED` | After 14R-D |

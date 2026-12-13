@@ -57,4 +57,6 @@ Status values: `HISTORICAL`, `HISTORICAL_MIXED_HORIZON`, `CORRECTED_V2`, `PROPOS
 | G3/G4 dynamic pilot timing | `REQUIRES_RERUN` | `results/v2/dynamic_pilot/summary.json` | Oracle-in-query + manual invalidate path |
 | Certificate identity binding v2 | `SUPPORTED` | `identity.py`, `test_audit_14ra.py` | Topology digest; request caps |
 | 14R-A checker hardening | `SUPPORTED` | `test_audit_14ra.py`, `test_certificate_checker.py` | Witness/rank/kc rules |
+| Implicit fine-grid ≡ explicit CostView expand | `SUPPORTED` (fixture) | `implicit_model.py`, `test_implicit_model.py`, `results/v2/implicit_model/` | Small realism fixture; not Casablanca campaign |
+| Certified solve without pre-built full G* | `SUPPORTED` (smoke) | `solve_model` + avoidance smoke | Exact mode may still expand most reachable states |
 | Mandatory certified exact speedup vs demand | `NOT_EVALUATED` / rejected as gate | D14-2; G2/G3/G4 ITERATE | Characterization only |

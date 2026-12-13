@@ -25,8 +25,9 @@
 | Confirmatory protocol freeze (14A) | 14A | `PASS` | `confirmatory-v1` frozen |
 | confirmatory-v1 execution | — | `DEFERRED` | Independent review 2026-12-13 |
 | STEP 14R-A audit | 14R-A | `PASS` | Identity v2 + checker + timing contract |
+| STEP 14R-B implicit fine grid | 14R-B | `PASS` | CostView on-demand; ≡ explicit expand; avoidance smoke |
 | G5 confirmatory campaign | 14B–D / 14R-H | `NOT_STARTED` | Awaits revised methodology + auth |
-| 14R-B implicit fine grid | 14R-B | `NOT_STARTED` | Not authorized |
+| 14R-C incremental bounds | 14R-C | `NOT_STARTED` | Not authorized |
 
 ## Risks
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 from time import perf_counter
 
 from dart_ev.certified.contracts import SolveMode, WitnessRoute
-from dart_ev.certified.identity import compute_model_digest, compute_request_digest
+from dart_ev.certified.identity import compute_request_digest
 from dart_ev.certified.frontier_bounds import (
     compute_lower_rows,
     per_site_lower_at,
@@ -165,10 +165,8 @@ def refine(model, request):
         "history": history,
         "L_site": L_site,
         "U_site": U_site,
-        "model_digest": compute_model_digest(model.graph),
-        "request_digest": compute_request_digest(
-            request, compute_model_digest(model.graph)
-        ),
+        "model_digest": model.digest(),
+        "request_digest": compute_request_digest(request, model.digest()),
         "timings_ms": {"total_ms": round(elapsed_ms, 6)},
         "incomplete": incomplete,
         "resource_limit": resource_limit,

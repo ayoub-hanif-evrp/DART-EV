@@ -1,5 +1,23 @@
 # Step log
 
+## 2026-12-13 — STEP 14R-B
+
+**Status:** `PASS`
+
+### Actions
+
+1. Implemented `ImplicitFineGridModel` over `CostView.row` (topology + forecast movements).
+2. Stable physical keys `(location, layer)`; Inverse compiled lazily; terminals from `site:*`.
+3. Kept `GraphReferenceModel` as explicit adapter; added `solve_model` for either model.
+4. Equivalence vs `build_graph_only` on realism fixture; avoidance smoke (3 vs 43 states after root expand).
+5. Receipt `results/v2/implicit_model/`; ledger; no 14R-C+; no confirmatory.
+
+### Not started
+
+14R-C through 14R-H (await authorization).
+
+---
+
 ## 2026-12-13 — STEP 14R-A
 
 **Status:** `PASS`

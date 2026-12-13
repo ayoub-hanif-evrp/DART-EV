@@ -213,3 +213,10 @@
 
 - **Decision:** Do not rewrite `results/v2/{static,dynamic}_pilot/summary.json`; mark timing comparability `REQUIRES_RERUN` after equal-service fixes.
 - **Rationale:** Preserve negative historical evidence; honest accounting.
+
+## D14R-3 — Implicit fine grid via CostView; keep Graph adapter
+
+- **Decision:** Add `ImplicitFineGridModel` generating successors from `CostView` without eager full expand; retain `GraphReferenceModel` + `solve(graph)`; expose `solve_model`.
+- **Alternatives:** Only document limitation; rewrite OnlineGraph internals.
+- **Rationale:** 14R-B gate requires genuine on-demand fine-grid construction with equivalence tests.
+- **Reversibility:** High — explicit path unchanged.
