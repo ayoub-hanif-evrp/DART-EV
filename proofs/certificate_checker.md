@@ -60,8 +60,10 @@ Oracle mode adds the exhaustive `full_direct` rank sandwich and status cross-che
 3. Rebuild of materialized H; full successor and terminal coverage per expanded row.
 4. Frontier site-set admissibility under `baseline` / `site_time` / `spatial`.
 5. Independent L/U rebuild; claimed ranks must equal fresh ranks; flag honesty.
-6. Independent witness replay + per-threshold forward minimality/feasibility.
-7. Status-specific evidence checks (EXACT, TOLERANCE_MET, KC, unreachable, insufficient sites).
+6. Distinct-site witness obligations (multiplicity preserved). Signed-sample replay.
+   `feasible_upper`: feasibility only. `exact_minimal`: same path infeasible at τ−1.
+7. Status-specific evidence checks per `status_table.py` (INSUFFICIENT_SITES requires
+   certified missing kth rank; do not infer unreachability from missing uppers).
 
 ### Oracle (additional)
 
@@ -71,7 +73,9 @@ Oracle mode adds the exhaustive `full_direct` rank sandwich and status cross-che
 
 ## Limitations (normative)
 
-- Frontier / expanded coverage checks enumerate claimed states and live successors — **not** sublinear; do not claim independently certified large instances from a self-hash alone.
+- Coverage and full verification are both at least linear in |H| (see `scalable_verification.md`). **Do not claim sublinear checking.** Checking is **not sublinear**.
+- Evidence mode performs **no** `reachable_forward` / `full_direct` searches.
+- Implicit verification binds portable physical keys; discovery IDs are not portable.
 - Evidence mode soundness rests on bound lemmas + coverage; shared energy TCB bugs require oracle / path-oracle corpora.
 - Overhead must be measured separately (`CheckReport.checker_ms`, `oracle_ms`) and included in certified end-to-end comparisons.
 - No sublinear checking claim is made in STEP 14R-D.

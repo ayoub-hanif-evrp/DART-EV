@@ -37,7 +37,12 @@ Status values: `HISTORICAL`, `HISTORICAL_MIXED_HORIZON`, `CORRECTED_V2`, `PROPOS
 | Independent checker accepts honest tiny certificates | `SUPPORTED` | `test_certificate_checker.py`, `checker_smoke/summary.json` | Shared energy TCB; oracle cross-check |
 | Tampered / false EXACT / false known-charge certificates rejected | `SUPPORTED` | mutation + adversarial corpus seed 808 | — |
 | Sublinear independent checking of large certificates | `NOT_EVALUATED` / not claimed | `proofs/certificate_checker.md`, 14R-D | Enumerative coverage of H retained |
-| Evidence verification without unconditional `full_direct` | `SUPPORTED` | `certificate_checker.py`, `test_14rd.py`, `results/v2/step_14rd/` | Oracle mode still available |
+| Evidence verification without unconditional `full_direct` | `SUPPORTED` | `certificate_checker.py`, `test_14rd.py`, `results/v2/step_14rd/` | Oracle mode still available; 14R-D1 repaired false INSUFFICIENT_SITES |
+| INSUFFICIENT_SITES from missing uppers only | `INVALIDATED` | `test_14rd1.py` D1.1 | Requires certified missing kth rank |
+| Distinct-site witness multiplicity | `SUPPORTED` | `test_14rd1.py` D1.2 | `any()` matching removed |
+| Feasible_upper global minimality | `INVALIDATED` | `test_14rd1.py` D1.3 | Replay-only; no evidence-mode `reachable_forward` |
+| Implicit evidence verification (no pre-built G*) | `SUPPORTED` (fixture) | `check_certificate_model`, `test_14rd1.py` D1.5 | Physical keys; independent model init |
+| Signature-stopping incremental DP | `SUPPORTED` | `incremental_bounds.py` I1', `test_14rd1.py` D1.7 | Closure ablation retained |
 | Exact/KC status from independent L/U evidence (Prop. V1–V2) | `SUPPORTED` (draft) | `proofs/scalable_verification.md` | Shared energy TCB still needs oracle corpora |
 | Certified lazy exact mode faster/leaner than demand-driven on pilot | `NOT_EVALUATED` / negative on median states | `results/v2/static_pilot/summary.json` | Median states 4=4; cert+checker slower on tiny DAGs |
 | Useful early known-charge / tolerance / capped certificates | `SUPPORTED` (pilot) | static pilot KC=24, tol=72, capped=123 | Synthetic only; Casablanca SKIPPED |

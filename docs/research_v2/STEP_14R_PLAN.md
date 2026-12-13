@@ -9,7 +9,8 @@
 | **14R-A** Correctness + timing accounting audit | `PASS` | Executed |
 | **14R-B** Implicit fine-grid reference model | `PASS` | CostView on-demand successors; equivalence + avoidance smoke |
 | **14R-C** Incremental bound propagation | `PASS` | C0 repairs; incr DP; cert-directed frontier; spatial bound; compression opt-in only |
-| **14R-D** Scalable certificate verification | `PASS` | Evidence mode default (no unconditional `full_direct`); oracle mode retained; no sublinear claim |
+| **14R-D** Scalable certificate verification | `PASS` | Evidence/oracle split; qualified by 14R-D1 |
+| **14R-D1** Certificate soundness repairs | `PASS` | INSUFFICIENT_SITES, witness multiplicity, implicit verifier, frozen inputs, I1' |
 | **14R-E** Genuine dynamic reuse | `NOT_STARTED` | After 14R-D |
 | **14R-F** Realistic network integration | `NOT_STARTED` | After 14R-E |
 | **14R-G** Revised scientific pilots | `NOT_STARTED` | After 14R-F or amended scope |

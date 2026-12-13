@@ -43,7 +43,12 @@ def compute_model_digest(graph) -> str:
     return schema_digest(graph_topology_payload(graph))
 
 
-def compute_request_digest(request: CertifiedRequest, model_digest: str) -> str:
+def compute_request_digest(
+    request: CertifiedRequest,
+    model_digest: str,
+    *,
+    source_physical_key=None,
+) -> str:
     payload = {
         "identity_schema": IDENTITY_SCHEMA,
         "source": int(request.source),
@@ -58,5 +63,8 @@ def compute_request_digest(request: CertifiedRequest, model_digest: str) -> str:
         "bound_policy": request.bound_policy,
         "model_digest": model_digest,
     }
+    if source_physical_key is not None:
+        loc, layer = source_physical_key[0], int(source_physical_key[1])
+        payload["source_physical_key"] = [loc, layer]
     blob = json.dumps(payload, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(blob.encode()).hexdigest()

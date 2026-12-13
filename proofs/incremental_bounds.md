@@ -15,13 +15,29 @@ Fix a legal expansion of frontier state `v∈F` that adds all fine successors of
 Maintain predecessor sets among expanded states: if expanded `u` has a real
 successor to `w`, then `u∈pred(w)`.
 
-**Update rule.** After expanding `v`:
+**Update rule (14R-C ancestor closure).** After expanding `v`:
 
 1. Initialize virtual lower rows for newly reached frontier children of `v`.
-2. Let `A` be `{v}` union all expanded ancestors of `v` under `pred` (states that
-   can reach `v` via reverse expanded arcs).
-3. Recompute exact (or virtual) rows for states in `A` in **decreasing layer
-   order**.
+2. Let `A` be `{v}` union all expanded ancestors of `v` under `pred`.
+3. Recompute rows for every state in `A` in decreasing layer order.
+
+The 14R-C implementation collected `A` and recomputed **all** of it even when
+intermediate signatures were unchanged. That fact is retained as the
+`signature_stopping=False` ablation.
+
+**Update rule I1' (14R-D1 signature stopping).** After expanding `v`:
+
+1. Same child initialization.
+2. Insert `v` into a decreasing-layer worklist.
+3. Recompute the popped state. If **both** lower and upper signatures are
+   unchanged, **do not** schedule its predecessors. If a signature changes,
+   schedule each predecessor.
+
+**Claim.** I1 and I1' produce the same rows as a fresh complete recomputation.
+
+Unchanged signatures imply unchanged successor labels for every parent, so
+parents' rows cannot change. The finite DAG is processed later-layer first,
+so a child's final row is visible before its parents are recomputed. □
 
 **Claim.** The resulting lower/upper rows equal those of a fresh complete
 recomputation on the same `H`.

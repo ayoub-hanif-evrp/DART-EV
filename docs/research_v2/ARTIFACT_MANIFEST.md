@@ -316,6 +316,16 @@ Pilot summary JSON files preserved; timing claims `REQUIRES_RERUN`.
 | `tests/test_14rd.py` | Evidence/oracle separation regressions |
 | `results/v2/step_14rd/` | Limited cost-separation smoke |
 
+### STEP 14R-D1
+
+| Path | Role |
+|---|---|
+| `src/dart_ev/certified/status_table.py` | Status-by-mode truth table |
+| `src/dart_ev/certified/certificate_checker.py` | D1 soundness repairs + `check_certificate_model` |
+| `tests/test_14rd1.py` | Adversarial D1.1–D1.8 tests |
+| `results/v2/step_14rd1/` | New evidence (14R-D receipts unchanged) |
+| `proofs/scalable_verification.md` | Complexity + V1–V3 |
+
 ## `tmp/` scratch (gitignored)
 
 Local directories observed: `decisive_fresh`, `fair_campaign`, `final-release`, `menu-diagnostic`, `package2_campaign`, `package3-physical`, `step8-physical`. **Not** copied into `archive/`. Compact deposits and external ZIPs are the durable evidence; treat `tmp/` as disposable unless the researcher confirms a sole raw copy.

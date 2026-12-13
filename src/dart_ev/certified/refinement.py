@@ -242,7 +242,15 @@ def refine(
         "U_site": U_site,
         "upper_rows": upper_rows,
         "model_digest": model.digest(),
-        "request_digest": compute_request_digest(request, model.digest()),
+        "request_digest": compute_request_digest(
+            request,
+            model.digest(),
+            source_physical_key=(
+                model.physical_key(request.source)
+                if hasattr(model, "physical_key")
+                else None
+            ),
+        ),
         "timings_ms": {"total_ms": round(elapsed_ms, 6)},
         "incomplete": incomplete,
         "resource_limit": resource_limit,

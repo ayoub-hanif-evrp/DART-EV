@@ -57,6 +57,11 @@ class GraphReferenceModel:
     def location(self, state):
         return self.graph.states[int(state)][0]
 
+    def physical_key(self, state):
+        """Portable (location, layer) identity (stable on explicit graphs)."""
+        loc, layer = self.graph.states[int(state)]
+        return (loc, layer)
+
     def successors(self, state):
         """Lazy exact successors — one FineSuccessor per legal outgoing arc."""
         state = int(state)

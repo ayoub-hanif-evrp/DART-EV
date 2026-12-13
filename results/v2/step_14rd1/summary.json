@@ -1,0 +1,23 @@
+{
+  "step": "14R-D1",
+  "status": "PASS",
+  "parent_step_14rd_receipts": "results/v2/step_14rd/ (unchanged)",
+  "findings": {
+    "D1.1": "CONFIRMED",
+    "D1.2": "CONFIRMED",
+    "D1.3": "CONFIRMED",
+    "D1.4": "CONFIRMED",
+    "D1.5": "CONFIRMED",
+    "D1.6": "CONFIRMED",
+    "D1.7": "CONFIRMED",
+    "D1.8": "CONFIRMED"
+  },
+  "gates": {
+    "implementation_14R_D1": "PASS",
+    "sublinear_checking": "NOT_CLAIMED",
+    "G2": "ITERATE (unchanged)",
+    "G3_G4": "ITERATE (unchanged)",
+    "14R_E": "NOT_STARTED"
+  },
+  "disclosure": "Evidence verification remains linear in |H|. INSUFFICIENT_SITES requires certified missing kth rank. Implicit certificates bind physical keys, not discovery IDs."
+}

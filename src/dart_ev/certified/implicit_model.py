@@ -22,6 +22,10 @@ IMPLICIT_MODEL_KIND = "implicit_fine_grid_v1"
 MOVEMENT_GENERATOR_SEMANTICS = "costview_row_v1"
 
 
+class ImplicitInputMutationError(RuntimeError):
+    """Raised when CostView/field inputs change under a frozen implicit model."""
+
+
 @dataclass
 class ImplicitGenerationStats:
     """Instruments discovery — not the fraction of a pre-built graph."""
@@ -118,12 +122,34 @@ class ImplicitFineGridModel:
         max_layer = int(self.view.layers)
         return {int(site): max_layer for site in self._site_inventory}
 
-    def bump_revision(self, *, reason="input_mutation"):
-        """Invalidate cached identity after immutable-input mutation."""
-        self._revision += 1
+    def _invalidate_derived(self):
+        """Drop movement/successor caches so they cannot bind a new digest."""
+        self._outgoing.clear()
+        self._evaluated.clear()
         self._digest = None
+        view = getattr(self, "view", None)
+        cache = getattr(view, "cache", None)
+        if isinstance(cache, dict):
+            cache.clear()
+
+    def bump_revision(self, *, reason="input_mutation"):
+        """Invalidate derived caches and identity after an intentional update."""
+        self._invalidate_derived()
+        self._revision += 1
         self._input_fingerprint = self._compute_input_fingerprint()
+        self._digest = self._input_fingerprint
         return self._revision
+
+    def _assert_inputs_frozen(self):
+        live = self._compute_input_fingerprint()
+        if live != self._input_fingerprint:
+            self._invalidate_derived()
+            raise ImplicitInputMutationError(
+                "ImplicitFineGridModel inputs mutated after construction; "
+                "derived successor caches were invalidated and must not be "
+                "rebound to a new digest. Call bump_revision() only after an "
+                "intentional, proved update."
+            )
 
     def _compute_input_fingerprint(self):
         top = self.view.footprint.topology
@@ -199,6 +225,7 @@ class ImplicitFineGridModel:
 
     def successors(self, state):
         """Evaluate ``CostView.row`` once per state; compile Inverse lazily."""
+        self._assert_inputs_frozen()
         state = int(state)
         self.stats.successor_calls += 1
         if state in self._evaluated:
@@ -221,15 +248,9 @@ class ImplicitFineGridModel:
 
     def digest(self):
         """Canonical immutable-input identity (not |G*| contents)."""
-        if self._digest is not None:
-            # Guard: fingerprint must still match (detect silent mutation)
-            live = self._compute_input_fingerprint()
-            if live != self._input_fingerprint:
-                self._revision += 1
-                self._input_fingerprint = live
-                self._digest = live
-            return self._digest
-        self._digest = self._input_fingerprint
+        self._assert_inputs_frozen()
+        if self._digest is None:
+            self._digest = self._input_fingerprint
         return self._digest
 
     @property

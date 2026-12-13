@@ -91,19 +91,25 @@ def build_certificate(graph, request: CertifiedRequest, result: CertifiedResult)
                     "threshold_wh": w.threshold_wh,
                     "arc_ids": list(w.arc_ids),
                     "terminal_state": w.terminal_state,
+                    "terminal_physical_key": (
+                        (diag.get("witness_terminal_physical_keys") or [None] * len(result.witnesses))[i]
+                    ),
                     "witness_kind": (
                         "exact_minimal"
-                        if result.status == "EXACT"
+                        if result.status in {"EXACT", "INSUFFICIENT_SITES"}
                         else "feasible_upper"
                     ),
                 }
-                for w in result.witnesses
+                for i, w in enumerate(result.witnesses)
             ],
             "known_charge": deepcopy(result.known_charge),
             "stop_reason": result.stop_reason,
         },
         "materialization": {
             "bound_policy": diag.get("bound_policy", request.bound_policy),
+            "source_physical_key": diag.get("source_physical_key"),
+            "expanded_physical_keys": diag.get("expanded_physical_keys"),
+            "frontier_physical_keys": diag.get("frontier_physical_keys"),
             "expanded_states": expanded,
             "frontier_states": frontier,
             "expanded_count": result.expanded_states,

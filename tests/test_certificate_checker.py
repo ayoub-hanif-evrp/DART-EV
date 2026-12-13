@@ -57,7 +57,7 @@ def test_checker_overhead_measured_separately():
         (("claim", "ranks", 0, "exact"), True, "disagree"),
         (("claim", "witnesses", 0, "threshold_wh"), 3, "witness"),
         (("claim", "witnesses", 0, "site"), 999, "witness"),
-        (("materialization", "expanded_states"), [], "expanded_states"),
+        (("materialization", "expanded_states"), [], "expanded"),
     ],
 )
 def test_mutations_rejected(path, value, needle):
@@ -82,6 +82,9 @@ def test_mutations_rejected(path, value, needle):
     elif path == ("claim", "ranks", 0, "upper"):
         true_l = cert["claim"]["ranks"][0]["lower"]
         cert = mutate_certificate(cert, path, max(0, (true_l or 1) - 1))
+    elif path == ("materialization", "expanded_states"):
+        cert = mutate_certificate(cert, path, value)
+        cert = mutate_certificate(cert, ("materialization", "expanded_physical_keys"), [])
     else:
         cert = mutate_certificate(cert, path, value)
     report = check_certificate(graph, cert)

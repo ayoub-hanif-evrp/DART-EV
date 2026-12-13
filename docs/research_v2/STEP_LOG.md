@@ -1,5 +1,15 @@
 # Step log
 
+## 2026-12-13 — STEP 14R-D1
+
+**Status:** `PASS` (implementation gate only)
+
+Independent review of `77327e8` accepted the evidence/oracle split but required soundness repairs.
+
+All D1.1–D1.8 findings **CONFIRMED** and repaired (see `results/v2/step_14rd1/`). 14R-D receipts preserved. No 14R-E. No confirmatory-v1. G2/G3/G4 remain `ITERATE`.
+
+---
+
 ## 2026-12-13 — STEP 14R-D
 
 **Status:** `PASS` (implementation gate only)

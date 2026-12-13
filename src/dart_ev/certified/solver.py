@@ -38,6 +38,17 @@ def solve_model(model, request: CertifiedRequest, **refine_kw) -> CertifiedResul
         "frontier_state_ids": sorted(H.frontier),
         "instrumentation": raw.get("instrumentation"),
     }
+    if hasattr(model, "physical_key"):
+        diagnostics["source_physical_key"] = list(model.physical_key(request.source))
+        diagnostics["expanded_physical_keys"] = [
+            list(model.physical_key(s)) for s in sorted(H.expanded)
+        ]
+        diagnostics["frontier_physical_keys"] = [
+            list(model.physical_key(s)) for s in sorted(H.frontier)
+        ]
+        diagnostics["witness_terminal_physical_keys"] = [
+            list(model.physical_key(w.terminal_state)) for w in raw["witnesses"]
+        ]
     if hasattr(model, "generation_report"):
         diagnostics["generation"] = model.generation_report()
     return CertifiedResult(

@@ -236,6 +236,16 @@
 - **Decision:** Explicitly record that exact certification on the realism fixture discovers 43/43 states; do not cite root-expand savings as complete-query reduction.
 - **Rationale:** Independent audit of 14R-B.
 
+## D14R-8 — INSUFFICIENT_SITES requires certified missing kth rank
+
+- **Decision:** Exact-service `INSUFFICIENT_SITES` needs L_k=U_k=∞, exact finite prefix, and distinct-site prefix witnesses. Missing uppers with finite L are `RESOURCE_LIMIT`/`UNRESOLVED`, not unreachability.
+- **Rationale:** 14R-D1 D1.1 counterexample.
+
+## D14R-9 — Implicit certificates bind physical keys; inputs are frozen
+
+- **Decision:** `check_certificate_model` rebuilds H from physical keys on an independently initialized implicit model. Discovery IDs are not portable. Input mutation is rejected; `bump_revision` is the only proved cache-clearing update.
+- **Rationale:** 14R-D1 D1.5–D1.6.
+
 ## D14R-7 — Evidence verification default; oracle optional
 
 - **Decision:** Default certificate checking is evidence-based (no unconditional `full_direct`). Retain oracle mode for development sandwiches. Do not claim sublinear checking.
