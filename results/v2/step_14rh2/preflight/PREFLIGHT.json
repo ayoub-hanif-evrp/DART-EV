@@ -1,0 +1,62 @@
+{
+  "blocked_reasons": [],
+  "casablanca_available": true,
+  "checkpoint_ok": true,
+  "classification": {
+    "by_panel": {
+      "A_correctness": 16,
+      "B_static_characterization": 144,
+      "C_dynamic_lifecycle": 4,
+      "D_external_synthetic": 6,
+      "E_casablanca_neighborhood": 2,
+      "F_scalability": 4
+    },
+    "by_seed_class": {
+      "casablanca_local": 2,
+      "development": 168,
+      "reference": 6
+    },
+    "independent_graph_seeds": [
+      16001,
+      16002
+    ],
+    "n_independent_graph_seeds": 2,
+    "n_independent_revision_sequences": 1,
+    "n_method_invocations_enumerated": 176,
+    "n_query_design_combinations": 58,
+    "n_timing_repeat_slots": 58,
+    "note": "Do not equate design-combination IDs with independent graph realizations. Report completion rates separately from paired ratios."
+  },
+  "implementation_commit_expected": "97f262e4ae21969ccca6567e7e3bc08fc44f2ea0",
+  "modes_seen": [
+    "exact",
+    "known_charge",
+    "tolerance"
+  ],
+  "n_preflight_rows": 177,
+  "panels_seen": [
+    "A_correctness",
+    "B_static_characterization",
+    "C_dynamic_lifecycle",
+    "D_external_synthetic",
+    "E_casablanca_neighborhood",
+    "F_scalability"
+  ],
+  "protocol_sha256": "535377aeb553b939830464216b99c9cf6fe62260d2d7e09363e7c7191e1dee4c",
+  "resume_ok": true,
+  "sealed": {
+    "amendment_01": {
+      "live": "d84d07268b341b970b6584991df06695d2e63c232322578cffa4f806ac8997de",
+      "ok": true,
+      "recorded": "d84d07268b341b970b6584991df06695d2e63c232322578cffa4f806ac8997de"
+    },
+    "ok": true,
+    "original_v2": {
+      "live": "4e0589ae67eb12b1f4be9e4c08900ea63c56a073d011b4abd2285f4eea3609e7",
+      "ok": true,
+      "recorded": "4e0589ae67eb12b1f4be9e4c08900ea63c56a073d011b4abd2285f4eea3609e7"
+    }
+  },
+  "status": "PASS",
+  "timeout_ok": true
+}

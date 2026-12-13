@@ -1,0 +1,179 @@
+# STEP 14R-H2 — confirmatory-v2-amendment-02
+# Preserves amendment-01 checksum and original confirmatory-v2 freeze.
+# Scientific design fixes for matched services, seed separation, execution wiring.
+schema: 1
+campaign_id: confirmatory-v2-amendment-02
+name: dart-ev-cert-confirmatory-v2-amendment-02
+status: PROTOCOL_FROZEN_AWAITING_EXECUTION_AUTH
+execution_enabled: true
+created_utc: "2026-12-13"
+step: 14R-H2
+parent_campaign: confirmatory-v2-amendment-01
+parent_config: configs/confirmatory_campaign_v2_amendment_01.yaml
+parent_checksum_path: results/v2/confirmatory/confirmatory-v2-amendment-01/protocol.sha256
+original_v2_config: configs/confirmatory_campaign_v2.yaml
+original_v2_checksum_path: results/v2/confirmatory/confirmatory-v2/protocol.sha256
+amendment_reasons:
+  - Wire complete authorized execution loop for panels A–F
+  - Enumerate only matched method×mode services (no SKIPPED_SERVICE_MISMATCH as success)
+  - Separate development seeds from confirmatory holdouts including scalability
+  - Hard worker process timeouts and memory soft-caps
+  - Correct scenario classification (seeds ≠ independent scenarios)
+  - Actual Panel C lifecycle and Panel E Casablanca neighborhood runs
+code_branch: research/dart-ev-cert-14r
+timing_contract: dart-ev-timing-v2-h1
+certificate_format: dart-ev-cert-v1
+identity_schema: 2
+g2_context: ITERATE
+g3g4_context: ITERATE
+compression_enabled: false
+bound_tables_retained_across_revisions: false
+reuse_kind: seed_expanded_fresh_bounds
+scalability_class: certified_refinement_over_preconstructed_reference_graph
+
+holdout_seed_block:
+  lo: 15000
+  hi: 15999
+  note: Panel A correctness holdouts
+
+development_seeds: [16001, 16002, 16003, 16004]
+
+selection_rule:
+  description: >
+    Staged stratified design. Panel B enumerates only matched method×mode pairs.
+    Scalability confirmatory uses 163xx holdout seeds; development uses 1600x.
+    No silent cell dropping — unmatched combinations are not enumerated.
+  matched_services_only: true
+  A_seed_stride: 5  # stratified: every 5th seed from ranges (pre-registered)
+  F_holdout_seeds_only_in_campaign: true
+
+research_questions:
+  RQ1: Evidence/oracle certificate validity on holdouts.
+  RQ2: Equal-service complexity under dart-ev-timing-v2-h1.
+  RQ2b: Early decisions vs matched uncapped exact expansion.
+  RQ3: Seeded dynamic reuse vs static cert (bound tables NOT retained).
+  RQ4: Win/lose map vs matched baselines including forward-known-charge.
+  RQ5: External synthetic + Casablanca neighborhood (local only).
+  RQ_scale: Progressive structured DAG bands over preconstructed graphs.
+
+panels:
+  A_correctness:
+    enabled: true
+    seed_range: [15000, 15079]
+    holdout_seed_range: [15080, 15099]
+    use_seed_range_for_enumeration: true
+    sources: [0]
+    k_values: [1, 2]
+    methods: [index-topk, demand-driven, forward-rank, cert-chrono-incr]
+    services: [rank_thresholds]
+    graph:
+      layers: [3, 4]
+      width: [2, 3]
+      capacity_choices: [24]
+      reserve_max: 2
+
+  B_static_characterization:
+    enabled: true
+    development_seeds: [16001, 16002]
+    confirmatory_seeds: [16101, 16102, 16103, 16104]
+    sources: [0, 1]
+    k_values: [1, 2]
+    graph:
+      layers: [4, 5]
+      width: [3]
+      capacity_choices: [32]
+      reserve_max: 3
+    mode_method_matrix:
+      exact:
+        - index-topk
+        - demand-driven
+        - forward-rank
+        - cert-chrono-incr
+        - cert-certdir-incr
+        - cert-site_time-incr
+      known_charge:
+        - forward-known-charge
+        - cert-chrono-incr
+        - cert-certdir-incr
+      tolerance:
+        - cert-chrono-incr
+        - cert-certdir-incr
+    modes:
+      - {id: exact, mode: exact}
+      - {id: known_j1_mid, mode: known_charge, battery_frac: 0.5, j: 1}
+      - {id: tol_5, mode: tolerance, epsilon_ticks: 5}
+    resource_caps:
+      cert_max_expansions: [null, 4]
+    timing_repeats: 3
+
+  C_dynamic_lifecycle:
+    enabled: true
+    development_seeds: [16001]
+    confirmatory_seeds: [16201, 16202]
+    k: 2
+    revision_counts: [1, 5, 10]
+    queries_per_revision: 2
+    repeated_query_fraction: 0.5
+    methods: [index-topk, demand-driven, cert-static, cert-dynamic]
+    timing_repeats: 3
+    origin_diversification: implemented_required
+    edit_kinds: [upsert_samples, delete_restore, terminal_toggle, mixed]
+    graph:
+      layers: [3, 4]
+      width: [2, 3]
+      capacity_choices: [28]
+      reserve_max: 2
+
+  D_external_synthetic:
+    enabled: true
+    sources: [0]
+    k_values: [1, 2]
+    methods: [index-topk, demand-driven, cert-chrono-incr]
+
+  E_casablanca_neighborhood:
+    enabled: true
+    depths: [1, 2]
+    horizon_s: 30
+    max_expansions: [null, 6]
+    methods: [cert-implicit-chrono-incr, cert-implicit-certdir-incr]
+    launch_city_scale: false
+
+  F_scalability:
+    enabled: true
+    k_values: [1, 2]
+    timing_repeats: 1
+    methods: [demand-driven, cert-chrono-incr]
+    development_bands:
+      - {id: S100, seeds: [16001], max_expansions: null}
+    confirmatory_bands:
+      - {id: S100, seeds: [16301, 16302], max_expansions: null}
+      - {id: S500, seeds: [16301], max_expansions: 200}
+      - {id: S1k, seeds: [16301], max_expansions: 400}
+      - {id: S5k, seeds: [16301], max_expansions: 800}
+      - {id: S10k, seeds: [16301], max_expansions: 1000}
+      - {id: S50k, seeds: [16301], max_expansions: 2000}
+
+resource_budget:
+  max_wall_clock_hours_synthetic: 3.0
+  max_wall_clock_hours_with_casablanca_local: 4.0
+  max_seconds_per_job: 60
+  max_disk_mb: 400
+  max_parallel_workers: 1
+  max_worker_memory_bytes: 2147483648
+  downloads_allowed: false
+  paid_resources: false
+
+outputs:
+  root: results/v2/confirmatory/confirmatory-v2-amendment-02/
+  preflight_root: results/v2/step_14rh2/preflight/
+  campaign_root: results/v2/confirmatory/confirmatory-v2-amendment-02/campaign/
+  protocol: docs/research_v2/CAMPAIGN_PROTOCOL_v2_amendment_02.md
+  protocol_checksum: results/v2/confirmatory/confirmatory-v2-amendment-02/protocol.sha256
+
+execution_gate:
+  require_user_phrase: "Approve confirmatory-v2-amendment-01 execution"
+  note: >
+    User authorized amendment-01 execution subject to Phase-1 readiness.
+    Amendment-02 is the readiness-compliant protocol that inherits that
+    authorization after preflight PASS (documented scientific design fixes).
+  reject_negated_phrases: true
