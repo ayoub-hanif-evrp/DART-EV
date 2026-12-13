@@ -1,5 +1,5 @@
 {
-  "count": 43,
+  "count": 46,
   "files": {
     "results/v2/README.md": {
       "bytes": 547,
@@ -62,12 +62,24 @@
       "sha256": "cbae28e8ce685978617ac6cee00ea38e5e2cabfc126dd32443453dc56495a6de"
     },
     "results/v2/confirmatory/README.md": {
-      "bytes": 337,
-      "sha256": "ceaf40cab57e5af73ec62725abee3a6f2d616dd2bd60004a24ec83f5f8d57ca4"
+      "bytes": 490,
+      "sha256": "f1d6b813c775ac958c66a5b60cfc84b5614c878a8f9aabb6157916d251586e10"
     },
     "results/v2/confirmatory/confirmatory-v1/STATUS.md": {
       "bytes": 201,
       "sha256": "ef87048e324f566694be78ea02148a295cd5bfee8d40e7c29e54290c193b963b"
+    },
+    "results/v2/confirmatory/confirmatory-v2/STATUS.json": {
+      "bytes": 286,
+      "sha256": "277a71c8f9da981321d1c9a4b23f1bba6337b0d2c61313c5e113099247e33d65"
+    },
+    "results/v2/confirmatory/confirmatory-v2/STATUS.md": {
+      "bytes": 755,
+      "sha256": "5db26662394c046618f526a229248e81dd02e46c5d6a4e87c098f1de5d448249"
+    },
+    "results/v2/confirmatory/confirmatory-v2/protocol.sha256": {
+      "bytes": 105,
+      "sha256": "7bf96cb5cd3bbf1e128faf9f1489fbf748ad4a15b8266d2defce6bbd4732212a"
     },
     "results/v2/dynamic_pilot/REPORT.md": {
       "bytes": 1194,
@@ -176,5 +188,5 @@
   },
   "kind": "v2_outputs_manifest",
   "policy": "SHA-256 over raw file bytes",
-  "sealed_utc": "2026-12-13T20:49:52Z"
+  "sealed_utc": "2026-12-13T20:56:21Z"
 }

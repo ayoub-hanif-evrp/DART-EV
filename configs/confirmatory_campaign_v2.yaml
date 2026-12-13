@@ -1,0 +1,309 @@
+# STEP 14R-H — Confirmatory-v2 protocol (PRE-REGISTERED / FROZEN FOR APPROVAL).
+# Do NOT execute until status becomes user-authorized.
+# confirmatory-v1 remains frozen/deferred and unchanged.
+schema: 1
+campaign_id: confirmatory-v2
+name: dart-ev-cert-confirmatory-v2
+status: PROTOCOL_FROZEN_AWAITING_EXECUTION_AUTH
+created_utc: "2026-12-13"
+step: 14R-H
+parent_campaign: confirmatory-v1
+parent_status: DEFERRED_UNCHANGED
+code_branch: research/dart-ev-cert-14r
+# Filled at freeze commit; runner refuses launch if mismatched without amendment.
+implementation_commit_placeholder: "SET_AT_FREEZE_COMMIT"
+methodology_tip_at_draft: "37175293eddc75f933d1207936d3c3c5039ba951"
+model_contract: dart-ev-reference-service-v1
+problem_contract: dart-ev-cert-problem-v1
+timing_contract: dart-ev-timing-v2
+certificate_format: dart-ev-cert-v1
+identity_schema: 2
+g2_context: ITERATE
+g3g4_context: ITERATE
+g2_decision_doc: docs/research_v2/G2_DECISION_v2.md
+g3g4_decision_doc: docs/research_v2/G3G4_DECISION_v2.md
+substep_11B: NOT_AUTHORIZED
+pilot_evidence: results/v2/revised_pilot/
+
+primary_objectives:
+  - RQ1_certificate_correctness_evidence_and_oracle
+  - RQ2_characterize_equal_service_complexity_and_early_decisions
+  - RQ3_measure_seeded_dynamic_reuse_vs_static_cert
+  - RQ4_report_where_certified_methods_win_or_lose_honestly
+  - RQ5_hold_on_synthetic_external_and_casablanca_neighborhood
+forbidden_success_conditions:
+  - mandatory_exact_speedup_over_demand
+  - mandatory_10x_speedup
+  - mandatory_60min_horizon_completion
+  - multi_city_geographic_generalization
+  - treat_ITERATE_gates_as_GO
+  - execute_confirmatory_v1_as_substitute
+
+research_questions:
+  RQ1: >
+    Do evidence-mode certificates (identity schema 2) and exact/known-charge/
+    tolerance decisions remain valid on independent holdout corpora versus
+    oracle sandwiches when tractable?
+  RQ2: >
+    Under dart-ev-timing-v2 equal-service accounting, what materialization,
+    movements, solver-only time, checker time, and total_service_ms do
+    cert-chrono-incr / cert-certdir-incr / cert-site_time-incr use versus
+    index / demand / selective — as characterization, not a speedup gate?
+  RQ2b: >
+    Do known-charge, tolerance, and capped probes yield useful early
+    certified decisions without full exact expansion?
+  RQ3: >
+    Does seeded dynamic reuse beat cold static certified ablation on
+    lifecycle T_M under implemented origin diversification? (Primary dynamic
+    claim; beating selective/demand is secondary and not required.)
+  RQ4: >
+    Where do 14R certified methods win or lose against strong matched
+    baselines on medium/realistic synthetics?
+  RQ5: >
+    Do RQ1–RQ4 hold on synthetic_external_v1 and local Casablanca
+    neighborhood smokes (casablanca_local; no download)?
+  RQ6: Deferred to STEP 15 (outage resilience application)
+
+seeds:
+  development_note: >
+    Disjoint from pilot-v1 (9xxx/11xxx), revised-pilot-v2 (14001–142xx),
+    and confirmatory-v1 (14xxx). Confirmatory-v2 uses 15xxx blocks.
+  correctness: [15000, 15079]
+  correctness_holdout: [15080, 15099]
+  static_panel: [15201, 15202, 15203, 15204, 15205, 15206, 15207, 15208, 15209, 15210]
+  dynamic_panel: [15301, 15302, 15303, 15304, 15305, 15306, 15307, 15308]
+  timing_repeats_per_timing_cell: 3
+
+held_out:
+  networks: [synthetic_external_v1]
+  correctness_seeds: [15080, 15099]
+  casablanca_mode: neighborhood_via_casablanca_local
+  note: >
+    City-scale Casablanca and InTAS/MoST/BNetzA remain out of scope without
+    separate download/campaign auth. Neighborhood is not geographic generalization.
+
+panels:
+  A_correctness:
+    enabled: true
+    priority: 1
+    description: >
+      Independent holdout correctness — not a mass tiny-timing campaign.
+      Evidence checker + oracle sandwich on tractable DAGs.
+    n_seeds: 80
+    holdout_seeds: 20
+    sources: [0, 1]
+    k_values: [1, 2]
+    methods:
+      - path-oracle
+      - full-direct
+      - index-topk
+      - demand-driven
+      - cert-chrono-incr
+      - cert-certdir-incr
+    services: [rank_thresholds, known_charge]
+    resource_caps: null
+    estimated_jobs: 400
+
+  B_static_characterization:
+    enabled: true
+    priority: 2
+    description: >
+      Medium/realistic synthetics under G2 ITERATE. Primary = validity +
+      early KC/tol/capped usefulness + equal-service characterization.
+      Exact-vs-demand speedup is NOT a success gate.
+    seeds: [15201, 15202, 15203, 15204, 15205, 15206, 15207, 15208, 15209, 15210]
+    sources: [0, 1]
+    k_values: [1, 2, 3]
+    graph:
+      layers: [4, 5, 6]
+      width: [3, 4]
+      capacity_choices: [24, 32, 40]
+      reserve_max: 3
+    modes:
+      - {id: exact, mode: exact}
+      - {id: known_j1_mid, mode: known_charge, battery_frac: 0.5, j: 1}
+      - {id: known_j1_high, mode: known_charge, battery_frac: 0.75, j: 1}
+      - {id: tol_2, mode: tolerance, epsilon_ticks: 2}
+      - {id: tol_5, mode: tolerance, epsilon_ticks: 5}
+    methods:
+      - index-topk
+      - demand-driven
+      - selective-demand
+      - cert-chrono-full
+      - cert-chrono-incr
+      - cert-certdir-incr
+      - cert-site_time-incr
+    resource_caps:
+      cert_max_expansions: [null, 4, 8]
+    timing_repeats: 3
+    estimated_jobs: 900
+
+  C_dynamic_lifecycle:
+    enabled: true
+    priority: 3
+    description: >
+      Seeded dynamic reuse vs static cert + selective/demand/snapshot/index.
+      Origin diversification must be implemented (repeat frac on primary;
+      remainder alternates). Expect dyn may beat static and lose to selective/demand.
+    seeds: [15301, 15302, 15303, 15304, 15305, 15306, 15307, 15308]
+    primary_source: 0
+    k: 2
+    revision_counts: [1, 5, 10, 25]
+    queries_per_revision: 2
+    repeated_query_fraction: 0.5
+    origin_diversification: implemented_required
+    methods:
+      - index-topk
+      - demand-driven
+      - selective-demand
+      - snapshot-cache
+      - cert-static
+      - cert-dynamic
+    edit_kinds: [upsert_samples, delete_restore, terminal_toggle, mixed]
+    timing_repeats: 3
+    estimated_jobs: 576
+
+  D_external_synthetic:
+    enabled: true
+    priority: 4
+    network_id: synthetic_external_v1
+    class: SYNTHETIC_STRESS
+    sources: [0]
+    k_values: [1, 2, 3]
+    methods:
+      - full-direct
+      - index-topk
+      - demand-driven
+      - cert-chrono-incr
+      - cert-certdir-incr
+    estimated_jobs: 15
+
+  E_casablanca_neighborhood:
+    enabled: true
+    priority: 5
+    resolve: casablanca_local
+    skip_if_missing: true
+    no_download: true
+    depth: 1
+    horizon_s: [30, 60]
+    max_expansions: [null, 6, 12]
+    k_values: [1]
+    methods:
+      - cert-implicit-chrono-incr
+      - cert-implicit-certdir-incr
+    note: neighborhood_only_not_city_scale
+    estimated_jobs_if_local: 12
+    estimated_jobs_if_skipped: 0
+
+baselines_required:
+  - full_fine_reference_when_tractable
+  - index-topk
+  - demand-driven
+  - selective-demand
+  - snapshot-cache
+  - cert-chrono-full
+  - cert-chrono-incr
+  - cert-certdir-incr
+  - cert-site_time-incr
+  - cert-static
+  - cert-dynamic
+  - cert-implicit-chrono-incr
+  - cert-implicit-certdir-incr
+optional_deferred:
+  - city_scale_casablanca
+  - InTAS
+  - MoST
+  - BNetzA
+  - A_star_unmatched
+  - inactive_state_GC
+  - 11B_adaptive_controller
+  - confirmatory-v1_execution
+
+metrics:
+  correctness:
+    - evidence_checker_accept_reject
+    - oracle_exact_mismatches_when_claims_exact
+    - false_accepted_certificates
+    - unresolved_capped_decisions
+    - witness_replays
+  complexity:
+    - n_states_materialized
+    - n_movements_evaluated
+    - frontier_size
+    - seeded_expand_count
+    - witness_survival_rate
+  timing_ms:
+    - graph_build_ms_outside
+    - method_prep_ms
+    - query_ms
+    - cert_serialize_ms
+    - checker_ms
+    - oracle_validation_ms_outside
+    - total_solver_ms
+    - total_service_ms
+    - update_ms
+    - total_lifecycle_T_ms
+  memory:
+    - isolated_peak_rss_subsample_only
+    - tracemalloc_peak
+  statistics:
+    - conventional_median
+    - paired_per_scenario_ratios_baseline_over_method
+    - timing_repeat_variability
+    - independent_scenario_counts
+    - completion_rates
+    - no_overstated_p95_with_n_lt_30
+
+failure_treatment:
+  - Retain every failed/incomplete row in raw JSONL
+  - Ratios only on matched completed pairs
+  - Completion rates reported separately
+  - Do not discard unfavorable cells after seeing results
+  - RESOURCE_LIMIT/UNRESOLVED are not exact-oracle failures
+  - Protocol amendments require confirmatory-v2-amendment-NN + new run dir
+
+resource_budget:
+  max_wall_clock_hours_synthetic: 2.0
+  max_wall_clock_hours_with_casablanca_local: 3.0
+  max_disk_mb: 300
+  max_parallel_workers: 1
+  isolated_rss_subsample_max_jobs: 24
+  estimated_total_jobs_synthetic_only: 1891
+  estimated_total_jobs_with_casablanca_neighborhood: 1903
+  downloads_allowed: false
+  paid_resources: false
+  note: >
+    Job count is an upper bound for staged A–E with timing repeats.
+    Runner may stage A→E and stop early on validity FAIL (fail-closed).
+
+runner:
+  module: dart_ev.certified.confirmatory_v2
+  entrypoint: run_if_authorized
+  design_doc: docs/research_v2/CONFIRMATORY_V2_RUNNER.md
+  refuses_without: docs/research_v2/CAMPAIGN_APPROVAL_v2.md execution approval
+  reuses:
+    - dart_ev.certified.revised_pilot
+    - dart_ev.certified.timing_contract
+    - dart_ev.networks.casablanca_local
+    - dart_ev.networks.synthetic_external
+
+outputs:
+  root: results/v2/confirmatory/confirmatory-v2/
+  protocol: docs/research_v2/CAMPAIGN_PROTOCOL_v2.md
+  approval: docs/research_v2/CAMPAIGN_APPROVAL_v2.md
+  runner_design: docs/research_v2/CONFIRMATORY_V2_RUNNER.md
+  protocol_checksum: results/v2/confirmatory/confirmatory-v2/protocol.sha256
+  rows: results/v2/confirmatory/confirmatory-v2/rows.jsonl
+  summary: results/v2/confirmatory/confirmatory-v2/summary.json
+  report: results/v2/confirmatory/confirmatory-v2/REPORT.md
+  environment: results/v2/confirmatory/confirmatory-v2/environment.json
+  manifest: results/v2/confirmatory/confirmatory-v2/manifest.sha256
+
+execution_gate:
+  require_user_phrase: >
+    Approve confirmatory-v2 execution (or quote budget amendments).
+  until_then: write_protocol_artifacts_only
+  g5_note: >
+    G5 remains NOT_STARTED until execution completes under approval.
+    ITERATE gates mean this campaign is characterization/correctness —
+    not a top-tier performance GO campaign.

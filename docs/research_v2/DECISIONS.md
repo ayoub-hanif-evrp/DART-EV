@@ -247,6 +247,12 @@
 - **Rationale:** 14R-G evidence — some state savings and KC/tol/capped value; equal-service cert totals still slower than demand; dyn beats static cert only.
 - **Reversibility:** High — new deposits; historical untouched.
 
+## D14R-13 — confirmatory-v2 protocol freeze; no execution under ITERATE
+
+- **Decision:** Freeze `confirmatory-v2` as a correctness/characterization campaign under `dart-ev-timing-v2`, disjoint 15xxx seeds, refuse-gated runner. Preserve `confirmatory-v1` deferred/unchanged. Do not execute either campaign; do not treat ITERATE as GO; forbid exact-vs-demand speedup as a success condition.
+- **Rationale:** 14R-H requires a protocol aligned with validated methodology; gates remain ITERATE so G5 stays NOT_STARTED until explicit approval + execution.
+- **Reversibility:** High — protocol-only artifacts.
+
 ## D14R-10 — Genuine dynamic reuse is seeded continuation, not cache-clear
 
 - **Decision:** After nonempty revisions, refresh previous expanded states and surviving witness paths, then continue `refine`. Classify batches before apply. Envelope membership uses `inverse_requirement_le`. `reuse=False` remains a cold solve. G3/G4 stay ITERATE.

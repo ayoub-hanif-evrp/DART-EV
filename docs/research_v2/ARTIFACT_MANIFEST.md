@@ -356,6 +356,18 @@ Pilot summary JSON files preserved; timing claims `REQUIRES_RERUN`.
 | `docs/research_v2/G2_DECISION_v2.md` | Revised Gate G2 |
 | `docs/research_v2/G3G4_DECISION_v2.md` | Revised Gates G3/G4 |
 
+### STEP 14R-H
+
+| Path | Role |
+|---|---|
+| `docs/research_v2/CAMPAIGN_PROTOCOL_v2.md` | Frozen confirmatory-v2 protocol |
+| `docs/research_v2/CAMPAIGN_APPROVAL_v2.md` | Execution approval gate |
+| `docs/research_v2/CONFIRMATORY_V2_RUNNER.md` | Runner design |
+| `configs/confirmatory_campaign_v2.yaml` | Predeclared campaign config |
+| `src/dart_ev/certified/confirmatory_v2.py` | Checksum + refuse-gated entrypoint |
+| `tests/test_14rh.py` | Freeze / refuse / v1-untouched tests |
+| `results/v2/confirmatory/confirmatory-v2/` | STATUS + protocol.sha256 (no rows) |
+
 ## `tmp/` scratch (gitignored)
 
 Local directories observed: `decisive_fresh`, `fair_campaign`, `final-release`, `menu-diagnostic`, `package2_campaign`, `package3-physical`, `step8-physical`. **Not** copied into `archive/`. Compact deposits and external ZIPs are the durable evidence; treat `tmp/` as disposable unless the researcher confirms a sole raw copy.

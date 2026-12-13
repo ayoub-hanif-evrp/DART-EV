@@ -1,5 +1,13 @@
 # Step log
 
+## 2026-12-13 — STEP 14R-H
+
+**Status:** `PASS` (protocol freeze only)
+
+Froze `confirmatory-v2` aligned with 14R-A–G methodology and ITERATE gates: `CAMPAIGN_PROTOCOL_v2.md`, `configs/confirmatory_campaign_v2.yaml`, `CAMPAIGN_APPROVAL_v2.md`, runner design + refuse-gated `confirmatory_v2.py`, protocol SHA-256 deposit. Disjoint 15xxx holdout seeds; equal-service timing; neighborhood Casablanca only. **confirmatory-v1 unchanged (DEFERRED).** No execution. G5 remains `NOT_STARTED`.
+
+---
+
 ## 2026-12-13 — STEP 14R-G
 
 **Status:** `PASS` (pilot executed; scientific gates reevaluated honestly)

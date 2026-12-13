@@ -14,6 +14,6 @@
 | **14R-E** Genuine dynamic reuse | `PASS` | Classified revisions; seeded H refine; analytic Inverse dominance; G3/G4 ITERATE |
 | **14R-F** Realistic network integration | `PASS` | Local archive resolve; neighborhood implicit smoke; acquisition plan only |
 | **14R-G** Revised scientific pilots | `PASS` | Equal-service v2 pilots; G2/G3/G4 remain ITERATE |
-| **14R-H** confirmatory-v2 protocol | `NOT_STARTED` | After revised gates independently reviewed |
+| **14R-H** confirmatory-v2 protocol | `PASS` | Protocol frozen; execution NOT_AUTHORIZED |
 
 See `INDEPENDENT_AUDIT_RESPONSE.md` for 14R-A findings. Do not merge to `main` or alter historical tags/archive without explicit authorization.

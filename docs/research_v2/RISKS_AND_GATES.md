@@ -29,7 +29,8 @@
 | STEP 14R-A audit | 14R-A | `PASS` | Identity v2 + checker + timing contract |
 | STEP 14R-B implicit fine grid | 14R-B | `PASS` | On-demand; complete exact still full reachable |
 | STEP 14R-C incremental + C0 | 14R-C | `PASS` | Impl gate; scientific G2/G3/G4 still ITERATE |
-| G5 confirmatory campaign | 14R-H | `NOT_STARTED` | Deferred |
+| G5 confirmatory campaign | 14R-H / exec | `NOT_STARTED` | Protocol v2 frozen; execution not authorized |
+| STEP 14R-H confirmatory-v2 protocol | 14R-H | `PASS` | `CAMPAIGN_PROTOCOL_v2.md`; checksum; refuse-gated runner |
 | STEP 14R-D scalable checker | 14R-D | `PASS` | Qualified by 14R-D1 soundness repairs |
 | STEP 14R-D1 certificate soundness | 14R-D1 | `PASS` | INSUFFICIENT_SITES, witnesses, implicit verifier |
 | STEP 14R-E dynamic reuse | 14R-E | `PASS` | Seeded refine; G3/G4 still ITERATE |
@@ -62,7 +63,7 @@
 | Synthetic second network misread as city generalization | High | `SYNTHETIC_STRESS` label; narrowed geo claims in STATE/CLAIM/manifest |
 | Unauthorized InTAS/MoST download | Medium | Manifest blocker `PENDING_USER_DOWNLOAD_AUTH` |
 | Connectors counted as distinct sites | High | `SITE_IDENTITY.md` + grouping module + tests |
-| Launching confirmatory without approval | High | `CAMPAIGN_APPROVAL.md`; STATUS `NOT_AUTHORIZED`; tests assert no rows |
+| Launching confirmatory without approval | High | `CAMPAIGN_APPROVAL.md` / `_v2.md`; refuse-gated runner; tests assert no rows |
 | Treating ITERATE pilots as GO for speedup claims | High | Forbidden success conditions in campaign YAML |
 
 ## Overall STEP 01 acceptance

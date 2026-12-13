@@ -64,7 +64,8 @@ Status values: `HISTORICAL`, `HISTORICAL_MIXED_HORIZON`, `CORRECTED_V2`, `PROPOS
 | Second network semantic compatibility (oracle smoke) | `SUPPORTED` (synthetic) | `synthetic_external_v1`, `results/v2/network_integration/` | `SYNTHETIC_STRESS` only; not geographic |
 | Connectors ≠ distinct physical sites | `SUPPORTED` | `SITE_IDENTITY.md`, `test_site_identity.py` | Casablanca primary CSV regroup |
 | Real InTAS / MoST integration | `NOT_EVALUATED` | pending user download auth | GPL-3.0 InTAS rechecked; not fetched |
-| Confirmatory campaign G5 evidence | `NOT_EVALUATED` | `CAMPAIGN_PROTOCOL_v1.md` | Protocol frozen; **deferred** |
+| Confirmatory campaign G5 evidence | `NOT_EVALUATED` | `CAMPAIGN_PROTOCOL_v1.md` (deferred); `CAMPAIGN_PROTOCOL_v2.md` (frozen, unexecuted) | G5 NOT_STARTED; ITERATE gates |
+| confirmatory-v2 protocol freeze (14R-H) | `SUPPORTED` (protocol only) | `configs/confirmatory_campaign_v2.yaml`, `test_14rh.py`, `protocol.sha256` | No rows; refuse-gated runner |
 | G2 static pilot timing / medians (pre-14R-A) | `REQUIRES_RERUN` | `results/v2/static_pilot/summary.json` | Unequal oracle embedding + median definition |
 | G3/G4 dynamic pilot timing | `REQUIRES_RERUN` | `results/v2/dynamic_pilot/summary.json` | Oracle-in-query + manual invalidate path |
 | Certificate identity binding v2 | `SUPPORTED` | `identity.py`, `test_audit_14ra.py` | Topology digest; request caps |
