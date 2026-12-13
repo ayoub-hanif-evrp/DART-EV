@@ -124,3 +124,10 @@
 - **Decision:** Ship `optimistic_inverse_envelope` with Prop. E1 tests; never use it to build upper witnesses.
 - **Rationale:** Parameters may not coexist; upper paths require real Inverse replay.
 - **Reversibility:** N/A.
+
+## D08-1 — Oracle-backed checker, not self-hash trust
+
+- **Decision:** Accept certificates only after live digest recompute, materialization coverage, independent witness replay, and `full_direct` / forward claim checks.
+- **Alternatives:** Trust solver digests/status alone.
+- **Rationale:** Master prompt forbids self-issued receipts as sole evidence.
+- **Reversibility:** Low (methodology).

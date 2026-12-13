@@ -53,5 +53,7 @@ def solve(graph, request: CertifiedRequest) -> CertifiedResult:
             "incomplete": raw["incomplete"],
             "resource_limit": raw["resource_limit"],
             "bound_policy": raw["bound_policy"],
+            "expanded_state_ids": sorted(H.expanded),
+            "frontier_state_ids": sorted(H.frontier),
         },
     )

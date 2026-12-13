@@ -34,3 +34,6 @@ Status values: `HISTORICAL`, `HISTORICAL_MIXED_HORIZON`, `CORRECTED_V2`, `PROPOS
 | Compact Inverse envelope dominates each variant (E1) | `SUPPORTED` (property tests) | `resource_envelopes.py`, `test_resource_envelopes.py` | Lower-bound only; may be weaker than pointwise min |
 | Site-time frontier filter sound on fine DAG | `SUPPORTED` (unit/random) | E2 + solver tests with `bound_policy=site_time` | Opt-in; baseline remains default |
 | Envelope/site_time promoted as production default | `NOT_EVALUATED` | D07-1 | Awaiting Step 09 pilot evidence |
+| Independent checker accepts honest tiny certificates | `SUPPORTED` | `test_certificate_checker.py`, `checker_smoke/summary.json` | Shared energy TCB; oracle cross-check |
+| Tampered / false EXACT / false known-charge certificates rejected | `SUPPORTED` | mutation + adversarial corpus seed 808 | — |
+| Sublinear independent checking of large certificates | `NOT_EVALUATED` | `proofs/certificate_checker.md` | Enumerative coverage; no claim |

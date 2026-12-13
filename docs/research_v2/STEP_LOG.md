@@ -1,5 +1,24 @@
 # Step log
 
+## 2026-12-12 — STEP 08
+
+**Status:** `PASS`
+
+### Actions
+
+1. Defined `dart-ev-cert-v1` serialization (`certificate_format.py`) with materialization IDs, digests, ranks, witnesses, proof refs.
+2. Implemented independent `certificate_checker.py`: live digest/revision, H rebuild + coverage, witness replay/minimality, `full_direct` / `reachable_forward` claim checks.
+3. Documented TCB + non-sublinear limitation in `proofs/certificate_checker.md`.
+4. Mutation suite + adversarial seed `808` (30 graphs); honest certs accepted; false EXACT/known-charge rejected.
+5. Checker overhead measured separately (`results/v2/checker_smoke/summary.json`).
+6. Archive verify; ledger; commit.
+
+### Not started
+
+STEP 09 (static scalability pilot / G2).
+
+---
+
 ## 2026-12-12 — STEP 07
 
 **Status:** `PASS`

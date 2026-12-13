@@ -185,6 +185,18 @@ No sealed `results/source/**` or archive members modified; no large campaign.
 
 Default `bound_policy` remains `baseline`. No sealed deposits modified.
 
+### STEP 08 certificate checker
+
+| Path | Role |
+|---|---|
+| `src/dart_ev/certified/certificate_format.py` | `dart-ev-cert-v1` serialize/mutate |
+| `src/dart_ev/certified/certificate_checker.py` | Independent accept/reject |
+| `proofs/certificate_checker.md` | TCB + limitations |
+| `tests/test_certificate_checker.py` | Honest / mutation / adversarial |
+| `results/v2/checker_smoke/summary.json` | Overhead + seed record |
+
+No sealed `results/source/**` or archive members modified.
+
 ## `tmp/` scratch (gitignored)
 
 Local directories observed: `decisive_fresh`, `fair_campaign`, `final-release`, `menu-diagnostic`, `package2_campaign`, `package3-physical`, `step8-physical`. **Not** copied into `archive/`. Compact deposits and external ZIPs are the durable evidence; treat `tmp/` as disposable unless the researcher confirms a sole raw copy.
