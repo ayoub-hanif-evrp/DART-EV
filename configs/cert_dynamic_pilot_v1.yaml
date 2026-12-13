@@ -1,0 +1,65 @@
+# STEP 11 — Dynamic pilot (Gates G3/G4). Predeclared before execution.
+# Under G2 ITERATE: correctness + comparator fairness mandatory; no forced speedup.
+# Optional 11B adaptive controller is NOT authorized by this manifest.
+schema: 1
+name: cert-dynamic-pilot-v1
+status: frozen-for-step-11
+g2_context: ITERATE
+primary_question: >
+  Does dynamic certificate maintenance add value beyond static certified
+  refinement and Step 04 baselines after update discovery, invalidation,
+  and checker costs? Emphasize non-repeating revisions.
+
+cost_model: "T_M = B_M + Q_M0 + sum_j (U_M,j + Q_M,j)"
+
+panels:
+  synthetic_nonrepeating:
+    enabled: true
+    seeds: [11001, 11002, 11003, 11004]
+    source: 0
+    k: 2
+    revision_counts: [1, 5, 10, 25]
+    queries_per_revision: 2
+    repeated_query_fraction: 0.5  # half the batch repeats source
+    graph:
+      layers: [3, 4]
+      width: [2, 3]
+      capacity_choices: [20, 28]
+      reserve_max: 2
+    methods:
+      - index-topk
+      - demand-driven
+      - selective-demand
+      - snapshot-cache
+      - cert-static  # DynamicCertifiedSession(reuse=False)
+      - cert-dynamic # DynamicCertifiedSession(reuse=True)
+    edit_kinds:
+      - upsert_samples
+      - delete_restore
+      - terminal_toggle
+      - mixed
+
+  synthetic_repeating:
+    enabled: true
+    description: Historical continuity — restrict then reopen same arc
+    seeds: [11101, 11102]
+    source: 0
+    k: 2
+    cycles: 5  # restrict/reopen pairs
+    methods:
+      - demand-driven
+      - selective-demand
+      - snapshot-cache
+      - cert-static
+      - cert-dynamic
+
+  casablanca:
+    enabled: true
+    require_env: DART_EV_TEST_NETWORK_JSON
+    note: skipped_if_env_missing_no_download
+
+outputs:
+  rows: results/v2/dynamic_pilot/rows.json
+  summary: results/v2/dynamic_pilot/summary.json
+  report: results/v2/dynamic_pilot/REPORT.md
+  g3g4: docs/research_v2/G3G4_DECISION.md

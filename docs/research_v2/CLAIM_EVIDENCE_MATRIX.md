@@ -42,3 +42,6 @@ Status values: `HISTORICAL`, `HISTORICAL_MIXED_HORIZON`, `CORRECTED_V2`, `PROPOS
 | Gate G2 go for major certified performance campaign | `ITERATE` | `G2_DECISION.md` | User must choose iterate/pivot/override |
 | Dynamic certificates remain valid after revisions; no stale accept | `SUPPORTED` | `test_dynamic_repair.py`, `dynamic_repair.py` | Conservative full invalidate; not a reuse speedup claim |
 | Revision-stable envelope reuse across non-repeating forecasts | `NOT_EVALUATED` / investigative | `ForecastFamilyEnvelope` membership | Fail-closed; no survival-rate performance claim |
+| Dynamic cert lifecycle beats static cert ablation | `SUPPORTED` (synthetic pilot) | `results/v2/dynamic_pilot/summary.json` | Within-revision reuse; not vs selective/demand |
+| Dynamic cert lifecycle beats selective/demand baselines | `NOT_EVALUATED` / negative on median | same | G3/G4=`ITERATE` |
+| Gate G3/G4 go for major dynamic campaign | `ITERATE` | `G3G4_DECISION.md` | 11B not authorized |

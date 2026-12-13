@@ -222,6 +222,17 @@ No sealed `results/source/**` or archive members modified; no Casablanca downloa
 
 No sealed deposits modified; no speedup campaign.
 
+### STEP 11 dynamic pilot / G3–G4
+
+| Path | Role |
+|---|---|
+| `configs/cert_dynamic_pilot_v1.yaml` | Predeclared dynamic pilot |
+| `src/dart_ev/certified/dynamic_pilot.py` | Lifecycle runner + G3/G4 summary |
+| `scripts/run_cert_dynamic_pilot.py` | CLI |
+| `results/v2/dynamic_pilot/` | rows/summary/REPORT |
+| `docs/research_v2/G3G4_DECISION.md` | Gate decision |
+| `tests/test_dynamic_pilot.py` | Config/artifact smoke |
+
 ## `tmp/` scratch (gitignored)
 
 Local directories observed: `decisive_fresh`, `fair_campaign`, `final-release`, `menu-diagnostic`, `package2_campaign`, `package3-physical`, `step8-physical`. **Not** copied into `archive/`. Compact deposits and external ZIPs are the durable evidence; treat `tmp/` as disposable unless the researcher confirms a sole raw copy.

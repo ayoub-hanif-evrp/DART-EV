@@ -4,7 +4,7 @@
 
 | Gate | Step | Status | Evidence |
 |---|---|---|---|
-| Archive integrity and provenance | 00 | `PASS` | Re-verified through Step 10; manifest SHA unchanged |
+| Archive integrity and provenance | 00 | `PASS` | Re-verified through Step 11; manifest SHA unchanged |
 | Mixed horizons separated in corrected consumers | 01A | `PASS` | v2 panels + regression tests |
 | Origin-scaling timing confirmed/fixed or rejected | 01B | `PASS` (historical timings `REQUIRES_RERUN`) | Defect confirmed; harness fixed; no fabricated timings |
 | Multi-k evidence with transparent denominators | 01C | `PASS` | `multi_k_analysis.json`; per-state identity not verifiable |
@@ -19,7 +19,7 @@
 | Independent certificate checker | 08 | `PASS` | `dart-ev-cert-v1`; mutations rejected; corpus seed 808 |
 | G2 static pilot go/no-go | 09 | `ITERATE` | Synthetic 528 rows; exact ≈ demand; early KC/tol value; Casablanca SKIPPED |
 | G3a dynamic certificates | 10 | `PASS` | Conservative invalidate; adversarial suite green; no speedup claims |
-| G3/G4 dynamic pilot | 11 | `NOT_STARTED` | — |
+| G3/G4 dynamic pilot | 11 | `ITERATE` | dyn < static-cert, > selective/demand; 11B not authorized |
 | G5 confirmatory campaign | 14 | `NOT_STARTED` | — |
 
 ## Risks

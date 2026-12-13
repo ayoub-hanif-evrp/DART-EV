@@ -1,0 +1,31 @@
+{
+  "validity_mandatory": "PASS",
+  "n_validity_failures": 0,
+  "n_rows": 106,
+  "median_T_ms": {
+    "index-topk": 0.217,
+    "demand-driven": 0.2528,
+    "selective-demand": 0.29469999999999996,
+    "snapshot-cache": 1.3689999999999998,
+    "cert-static": 6.5075,
+    "cert-dynamic": 3.704099999999999
+  },
+  "prefix_median_T_at_max_revisions": {
+    "cert-dynamic": 13.592100000000002,
+    "cert-static": 23.643000000000008,
+    "selective-demand": 0.8897,
+    "demand-driven": 0.7141000000000001
+  },
+  "dyn_beats_static": true,
+  "dyn_beats_selective": false,
+  "casablanca": {
+    "status": "SKIPPED",
+    "reason": "missing network env; no download"
+  },
+  "decision": "ITERATE",
+  "rationale": "Dynamic reuse beats static certified ablation sometimes, but not selective/demand baselines after full lifecycle costs. Center paper on static certification services or improve invalidation reuse before a major dynamic campaign.",
+  "proposed_redesign": "Reduce full-clear frequency with proved worsening-only reuse; measure survival rates; do not authorize 11B without separate request.",
+  "config": "cert-dynamic-pilot-v1",
+  "g2_context": "ITERATE",
+  "substep_11B": "NOT_AUTHORIZED"
+}

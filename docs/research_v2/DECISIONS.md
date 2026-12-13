@@ -151,3 +151,9 @@
 - **Decision:** On nonempty `dirty`, clear cached certificates; salvage witnesses only via independent replay; envelope family membership may fail closed.
 - **Rationale:** G3a forbids stale acceptance; omitted improving routes must invalidate lowers.
 - **Reversibility:** Tighter reuse later with stronger proofs.
+
+## D11-1 — Gate G3/G4 = ITERATE; 11B not authorized
+
+- **Decision:** Record G3/G4 `ITERATE` from synthetic dynamic pilot; do not authorize workload-adaptive 11B; keep G2 ban on certified exact speedup campaigns.
+- **Rationale:** Dynamic beat static-cert ablation (within-revision cache) but not selective/demand baselines; master prompt forbids forcing favorable dynamic narrative.
+- **Reversibility:** Re-pilot after partial-reuse redesign.

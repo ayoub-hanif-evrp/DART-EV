@@ -1,5 +1,23 @@
 # Step log
 
+## 2026-12-13 — STEP 11
+
+**Status:** `PASS` — Gates G3/G4 = `ITERATE`
+
+### Actions
+
+1. Froze `configs/cert_dynamic_pilot_v1.yaml` (non-repeating + repeating; 11B not authorized).
+2. Implemented `dynamic_pilot.py` + runner; compared index/demand/selective/snapshot/cert-static/cert-dynamic.
+3. Ran pilot: 106 rows; validity PASS; Casablanca SKIPPED.
+4. Median T_ms: dyn≈3.70 < static≈6.51 but > selective≈0.29 / demand≈0.25.
+5. Wrote `G3G4_DECISION.md` + `results/v2/dynamic_pilot/*`; ledger; commit.
+
+### Not started
+
+STEP 12; optional 11B still unauthorized.
+
+---
+
 ## 2026-12-13 — STEP 10
 
 **Status:** `PASS` (G3a) — narrowed under G2 `ITERATE`
