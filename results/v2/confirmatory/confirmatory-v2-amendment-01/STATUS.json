@@ -1,0 +1,36 @@
+{
+  "campaign_id": "confirmatory-v2-amendment-01",
+  "status": "PROTOCOL_FROZEN_AWAITING_EXECUTION_AUTH",
+  "execution": "NOT_AUTHORIZED",
+  "protocol_sha256": "d84d07268b341b970b6584991df06695d2e63c232322578cffa4f806ac8997de",
+  "dry_run_summary": {
+    "n_method_invocations": 4334,
+    "n_independent_scenarios": 577,
+    "n_timing_repeat_slots": 883,
+    "n_design_cells": 577,
+    "n_deposited_rows_expected_if_all_complete": 4334,
+    "oracle_validations_per_exact_row": 1,
+    "by_panel": {
+      "A_correctness": 2000,
+      "B_static_characterization": 2160,
+      "C_dynamic_lifecycle": 108,
+      "D_external_synthetic": 6,
+      "E_casablanca_neighborhood": 12,
+      "F_scalability": 48
+    },
+    "by_method": {
+      "cert-certdir-incr": 848,
+      "cert-chrono-incr": 850,
+      "demand-driven": 661,
+      "forward-rank": 616,
+      "index-topk": 645,
+      "cert-site_time-incr": 432,
+      "forward-known-charge": 216,
+      "cert-dynamic": 27,
+      "cert-static": 27,
+      "cert-implicit-certdir-incr": 6,
+      "cert-implicit-chrono-incr": 6
+    },
+    "note": "Oracle validations are outside timers and are not method invocations. Deposited rows == completed method invocations (incl. failures)."
+  }
+}

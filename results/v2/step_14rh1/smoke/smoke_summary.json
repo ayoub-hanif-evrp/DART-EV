@@ -1,0 +1,48 @@
+{
+  "step": "14R-H1",
+  "mode": "development_smoke",
+  "campaign_id": "confirmatory-v2-amendment-01",
+  "n_dry_run_jobs": 4334,
+  "dry_run_summary": {
+    "n_method_invocations": 4334,
+    "n_independent_scenarios": 577,
+    "n_timing_repeat_slots": 883,
+    "n_design_cells": 577,
+    "n_deposited_rows_expected_if_all_complete": 4334,
+    "oracle_validations_per_exact_row": 1,
+    "by_panel": {
+      "A_correctness": 2000,
+      "B_static_characterization": 2160,
+      "C_dynamic_lifecycle": 108,
+      "D_external_synthetic": 6,
+      "E_casablanca_neighborhood": 12,
+      "F_scalability": 48
+    },
+    "by_method": {
+      "cert-certdir-incr": 848,
+      "cert-chrono-incr": 850,
+      "demand-driven": 661,
+      "forward-rank": 616,
+      "index-topk": 645,
+      "cert-site_time-incr": 432,
+      "forward-known-charge": 216,
+      "cert-dynamic": 27,
+      "cert-static": 27,
+      "cert-implicit-certdir-incr": 6,
+      "cert-implicit-chrono-incr": 6
+    },
+    "note": "Oracle validations are outside timers and are not method invocations. Deposited rows == completed method invocations (incl. failures)."
+  },
+  "n_smoke_executed": 24,
+  "n_validity_failures": 0,
+  "n_failed": 0,
+  "original_v2_preserved": {
+    "ok": true,
+    "recorded": "4e0589ae67eb12b1f4be9e4c08900ea63c56a073d011b4abd2285f4eea3609e7",
+    "live": "4e0589ae67eb12b1f4be9e4c08900ea63c56a073d011b4abd2285f4eea3609e7",
+    "path": "C:/Users/AYOUB/OneDrive - EMSI/Bureau/PHD_WORK/DART-EV/configs/confirmatory_campaign_v2.yaml"
+  },
+  "protocol_sha256": "d84d07268b341b970b6584991df06695d2e63c232322578cffa4f806ac8997de",
+  "holdouts_executed": false,
+  "confirmatory_launched": false
+}

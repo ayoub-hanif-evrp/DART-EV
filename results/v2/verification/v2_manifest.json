@@ -1,5 +1,5 @@
 {
-  "count": 46,
+  "count": 58,
   "files": {
     "results/v2/README.md": {
       "bytes": 547,
@@ -62,12 +62,28 @@
       "sha256": "cbae28e8ce685978617ac6cee00ea38e5e2cabfc126dd32443453dc56495a6de"
     },
     "results/v2/confirmatory/README.md": {
-      "bytes": 490,
-      "sha256": "f1d6b813c775ac958c66a5b60cfc84b5614c878a8f9aabb6157916d251586e10"
+      "bytes": 656,
+      "sha256": "d043d637d58efc3dc18881d15e4d7f14e2fd9e1585a7d96b7e79271978042123"
     },
     "results/v2/confirmatory/confirmatory-v1/STATUS.md": {
       "bytes": 201,
       "sha256": "ef87048e324f566694be78ea02148a295cd5bfee8d40e7c29e54290c193b963b"
+    },
+    "results/v2/confirmatory/confirmatory-v2-amendment-01/STATUS.json": {
+      "bytes": 1263,
+      "sha256": "984d204b38be01c6a37c8bf57478e6b5733f84454260d5bda52f99b4240fa443"
+    },
+    "results/v2/confirmatory/confirmatory-v2-amendment-01/STATUS.md": {
+      "bytes": 420,
+      "sha256": "98b93fd784c39b5d254435218be40e6ca6b96ede06cbfb5c59b6391491aae692"
+    },
+    "results/v2/confirmatory/confirmatory-v2-amendment-01/dry_run_manifest.json": {
+      "bytes": 2078897,
+      "sha256": "10d3d9e7c9449ff211d92aba8caca37b1d24be00bcbb5b00511a3dc799e2c34f"
+    },
+    "results/v2/confirmatory/confirmatory-v2-amendment-01/protocol.sha256": {
+      "bytes": 118,
+      "sha256": "3fa752ff214388f2ef5680c65661d9a0009a5b829a73acce301dcf5d296961a6"
     },
     "results/v2/confirmatory/confirmatory-v2/STATUS.json": {
       "bytes": 286,
@@ -184,9 +200,41 @@
     "results/v2/step_14rf/summary.json": {
       "bytes": 3105,
       "sha256": "29be634169ab53f92a83e298fb4c7b3f06a72c31ae0079fceb509e75250d750b"
+    },
+    "results/v2/step_14rh1/REPORT.md": {
+      "bytes": 2818,
+      "sha256": "ffed9aba209c8916310f5ec84b56b7dba0a492b9c50b1b15be534f782684565d"
+    },
+    "results/v2/step_14rh1/casablanca_panel_prep.json": {
+      "bytes": 5829,
+      "sha256": "4ea8d325a280c96f93e4cf749476660cd1275f5323d2d2b2b068d7186997656f"
+    },
+    "results/v2/step_14rh1/smoke/dry_run_manifest.json": {
+      "bytes": 2078897,
+      "sha256": "10d3d9e7c9449ff211d92aba8caca37b1d24be00bcbb5b00511a3dc799e2c34f"
+    },
+    "results/v2/step_14rh1/smoke/environment.json": {
+      "bytes": 350,
+      "sha256": "dc62951d18370a9c380de9d20d43ef0e9d2f909806d6db6ab17819128a160c16"
+    },
+    "results/v2/step_14rh1/smoke/manifest.json": {
+      "bytes": 1065,
+      "sha256": "2243ff89a21a64c5a12b75ec1fc1ae11a483a63c830ef6959f7ee4b5e1f022fc"
+    },
+    "results/v2/step_14rh1/smoke/smoke_checkpoint.json": {
+      "bytes": 1468,
+      "sha256": "59181bc94630304b8976473c44d625d3a10d21825d5ee5820069564ccb3ef1ac"
+    },
+    "results/v2/step_14rh1/smoke/smoke_rows.jsonl": {
+      "bytes": 21825,
+      "sha256": "4422f8798e31bf8b3462bcd196ae997a365d509d9897ff6072c7bf4381dc1b66"
+    },
+    "results/v2/step_14rh1/smoke/smoke_summary.json": {
+      "bytes": 1720,
+      "sha256": "9c6df3b568bf938d858b2b21880e9ad5539dffb363b78e2e5acd555be319ac4e"
     }
   },
   "kind": "v2_outputs_manifest",
   "policy": "SHA-256 over raw file bytes",
-  "sealed_utc": "2026-12-13T20:56:56Z"
+  "sealed_utc": "2026-12-13T21:19:51Z"
 }

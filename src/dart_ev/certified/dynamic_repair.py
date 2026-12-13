@@ -4,8 +4,13 @@ Genuine cross-revision reuse (not cache-clear + ``solve()``):
 
 * Classify revisions as no-op / worsening / improving / mixed.
 * Revalidate witnesses by signed-sample replay; keep surviving paths in H.
-* Refresh the previous expanded set on the live graph and continue refinement.
+* Seed the previous expanded set on a *fresh* ``MaterializedSubgraph`` and continue
+  refinement (14R-H1 disclosure: complete bound tables are **not** retained across
+  revisions — ``bound_tables_retained=false``).
 * Analytic Inverse dominance (no battery-domain scan) for envelope membership.
+
+Do **not** claim fully persistent dynamic certificates unless bound-table retention
+is implemented and verified.
 
 ``reuse=False`` remains the static rebuild ablation. No G2/G3/G4 claims.
 """
@@ -331,6 +336,8 @@ class DynamicCertifiedSession:
             "reuse": self.reuse,
             "last_invalidate_kind": self._last_invalidate_kind,
             "seeded": seeded,
+            "bound_tables_retained": False,
+            "reuse_kind": "seed_expanded_fresh_bounds",
             "salvaged_witness_sites": [w.site for w in self._salvaged_witnesses],
             "costs": {
                 "noop_revisions": self.costs.noop_revisions,

@@ -1,0 +1,162 @@
+{
+  "status": "PREPARED",
+  "network_path": "C:\\Users\\AYOUB\\AppData\\Local\\DART-EV-archives\\realism-correction-31218479fe16\\raw\\network.json",
+  "n_roads_city": 6268,
+  "n_stations_city": 3,
+  "n_proposals": 12,
+  "proposals": [
+    {
+      "root": "1308568107",
+      "depth": 1,
+      "n_roads_neighborhood": 3,
+      "n_stations_neighborhood": 1,
+      "station_sites": [
+        "curated/fastvolt_afriquia_panoramique"
+      ],
+      "n_roads_city": 6268,
+      "class": "CASABLANCA_NEIGHBORHOOD_PROPOSAL",
+      "city_scale": false,
+      "note": "Proposal only. Preserve physical battery/reserve/energy/forecast semantics on authorized runs. Not launched in 14R-H1."
+    },
+    {
+      "root": "1308568107",
+      "depth": 2,
+      "n_roads_neighborhood": 7,
+      "n_stations_neighborhood": 1,
+      "station_sites": [
+        "curated/fastvolt_afriquia_panoramique"
+      ],
+      "n_roads_city": 6268,
+      "class": "CASABLANCA_NEIGHBORHOOD_PROPOSAL",
+      "city_scale": false,
+      "note": "Proposal only. Preserve physical battery/reserve/energy/forecast semantics on authorized runs. Not launched in 14R-H1."
+    },
+    {
+      "root": "1308568107",
+      "depth": 3,
+      "n_roads_neighborhood": 14,
+      "n_stations_neighborhood": 1,
+      "station_sites": [
+        "curated/fastvolt_afriquia_panoramique"
+      ],
+      "n_roads_city": 6268,
+      "class": "CASABLANCA_NEIGHBORHOOD_PROPOSAL",
+      "city_scale": false,
+      "note": "Proposal only. Preserve physical battery/reserve/energy/forecast semantics on authorized runs. Not launched in 14R-H1."
+    },
+    {
+      "root": "422535963",
+      "depth": 1,
+      "n_roads_neighborhood": 2,
+      "n_stations_neighborhood": 1,
+      "station_sites": [
+        "curated/fastvolt_marina_shopping"
+      ],
+      "n_roads_city": 6268,
+      "class": "CASABLANCA_NEIGHBORHOOD_PROPOSAL",
+      "city_scale": false,
+      "note": "Proposal only. Preserve physical battery/reserve/energy/forecast semantics on authorized runs. Not launched in 14R-H1."
+    },
+    {
+      "root": "422535963",
+      "depth": 2,
+      "n_roads_neighborhood": 3,
+      "n_stations_neighborhood": 1,
+      "station_sites": [
+        "curated/fastvolt_marina_shopping"
+      ],
+      "n_roads_city": 6268,
+      "class": "CASABLANCA_NEIGHBORHOOD_PROPOSAL",
+      "city_scale": false,
+      "note": "Proposal only. Preserve physical battery/reserve/energy/forecast semantics on authorized runs. Not launched in 14R-H1."
+    },
+    {
+      "root": "422535963",
+      "depth": 3,
+      "n_roads_neighborhood": 4,
+      "n_stations_neighborhood": 1,
+      "station_sites": [
+        "curated/fastvolt_marina_shopping"
+      ],
+      "n_roads_city": 6268,
+      "class": "CASABLANCA_NEIGHBORHOOD_PROPOSAL",
+      "city_scale": false,
+      "note": "Proposal only. Preserve physical battery/reserve/energy/forecast semantics on authorized runs. Not launched in 14R-H1."
+    },
+    {
+      "root": "1499517989",
+      "depth": 1,
+      "n_roads_neighborhood": 4,
+      "n_stations_neighborhood": 1,
+      "station_sites": [
+        "curated/plugshare_massira_corner"
+      ],
+      "n_roads_city": 6268,
+      "class": "CASABLANCA_NEIGHBORHOOD_PROPOSAL",
+      "city_scale": false,
+      "note": "Proposal only. Preserve physical battery/reserve/energy/forecast semantics on authorized runs. Not launched in 14R-H1."
+    },
+    {
+      "root": "1499517989",
+      "depth": 2,
+      "n_roads_neighborhood": 12,
+      "n_stations_neighborhood": 1,
+      "station_sites": [
+        "curated/plugshare_massira_corner"
+      ],
+      "n_roads_city": 6268,
+      "class": "CASABLANCA_NEIGHBORHOOD_PROPOSAL",
+      "city_scale": false,
+      "note": "Proposal only. Preserve physical battery/reserve/energy/forecast semantics on authorized runs. Not launched in 14R-H1."
+    },
+    {
+      "root": "1499517989",
+      "depth": 3,
+      "n_roads_neighborhood": 27,
+      "n_stations_neighborhood": 1,
+      "station_sites": [
+        "curated/plugshare_massira_corner"
+      ],
+      "n_roads_city": 6268,
+      "class": "CASABLANCA_NEIGHBORHOOD_PROPOSAL",
+      "city_scale": false,
+      "note": "Proposal only. Preserve physical battery/reserve/energy/forecast semantics on authorized runs. Not launched in 14R-H1."
+    },
+    {
+      "root": "1499520832",
+      "depth": 1,
+      "n_roads_neighborhood": 5,
+      "n_stations_neighborhood": 0,
+      "station_sites": [],
+      "n_roads_city": 6268,
+      "class": "CASABLANCA_NEIGHBORHOOD_PROPOSAL",
+      "city_scale": false,
+      "note": "Proposal only. Preserve physical battery/reserve/energy/forecast semantics on authorized runs. Not launched in 14R-H1."
+    },
+    {
+      "root": "1499520832",
+      "depth": 2,
+      "n_roads_neighborhood": 17,
+      "n_stations_neighborhood": 0,
+      "station_sites": [],
+      "n_roads_city": 6268,
+      "class": "CASABLANCA_NEIGHBORHOOD_PROPOSAL",
+      "city_scale": false,
+      "note": "Proposal only. Preserve physical battery/reserve/energy/forecast semantics on authorized runs. Not launched in 14R-H1."
+    },
+    {
+      "root": "1499520832",
+      "depth": 3,
+      "n_roads_neighborhood": 39,
+      "n_stations_neighborhood": 0,
+      "station_sites": [],
+      "n_roads_city": 6268,
+      "class": "CASABLANCA_NEIGHBORHOOD_PROPOSAL",
+      "city_scale": false,
+      "note": "Proposal only. Preserve physical battery/reserve/energy/forecast semantics on authorized runs. Not launched in 14R-H1."
+    }
+  ],
+  "smoke_depth1_roads": 3,
+  "disclosure": "Depth-1 neighborhoods may remain tiny (e.g. 3 roads). Progressive depths are proposals for later budget authorization \u2014 not executed.",
+  "downloads": false
+}

@@ -368,6 +368,20 @@ Pilot summary JSON files preserved; timing claims `REQUIRES_RERUN`.
 | `tests/test_14rh.py` | Freeze / refuse / v1-untouched tests |
 | `results/v2/confirmatory/confirmatory-v2/` | STATUS + protocol.sha256 (no rows) |
 
+### STEP 14R-H1
+
+| Path | Role |
+|---|---|
+| `docs/research_v2/H1_AUDIT_FINDINGS.md` | Confirmed/rejected accounting findings |
+| `docs/research_v2/CAMPAIGN_PROTOCOL_v2_amendment_01.md` | Amended protocol |
+| `configs/confirmatory_campaign_v2_amendment_01.yaml` | Amendment config |
+| `src/dart_ev/certified/confirmatory_runner.py` | Executable runner infrastructure |
+| `src/dart_ev/certified/scalability_graphs.py` | Progressive DAG bands |
+| `src/dart_ev/networks/casablanca_panel_prep.py` | Neighborhood proposals |
+| `tests/test_14rh1.py` | H1 regressions |
+| `results/v2/step_14rh1/` | REPORT, smoke, Casablanca prep |
+| `results/v2/confirmatory/confirmatory-v2-amendment-01/` | Dry-run + protocol checksum |
+
 ## `tmp/` scratch (gitignored)
 
 Local directories observed: `decisive_fresh`, `fair_campaign`, `final-release`, `menu-diagnostic`, `package2_campaign`, `package3-physical`, `step8-physical`. **Not** copied into `archive/`. Compact deposits and external ZIPs are the durable evidence; treat `tmp/` as disposable unless the researcher confirms a sole raw copy.

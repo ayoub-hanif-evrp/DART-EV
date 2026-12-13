@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 
 import yaml
@@ -20,6 +21,16 @@ PROTOCOL_SHA_PATH = CAMPAIGN_ROOT / "protocol.sha256"
 
 APPROVAL_PHRASES = (
     "Approve confirmatory-v2 execution",
+    "Approve confirmatory-v2-amendment-01 execution",
+)
+
+_APPROVAL_RE = re.compile(
+    r"^\s*Approve\s+confirmatory-v2(?:-amendment-01)?\s+execution\b",
+    re.IGNORECASE,
+)
+_NEGATION_RE = re.compile(
+    r"\b(do\s+not|don't|dont|never|not\s+authorize|defer|refuse|without\s+approv)\b",
+    re.IGNORECASE,
 )
 
 
@@ -65,11 +76,18 @@ def verify_protocol_checksum(path=None) -> bool:
     return recorded == protocol_sha256(path)
 
 
-def _approval_ok(phrase: str | None) -> bool:
+def approval_is_valid(phrase: str | None) -> bool:
+    """Affirmative approval only; reject negated / deferred embeddings (14R-H1)."""
     if not phrase:
         return False
     text = " ".join(str(phrase).strip().split())
-    return any(text.startswith(p) or p in text for p in APPROVAL_PHRASES)
+    if _NEGATION_RE.search(text):
+        return False
+    return bool(_APPROVAL_RE.match(text))
+
+
+def _approval_ok(phrase: str | None) -> bool:
+    return approval_is_valid(phrase)
 
 
 def run_if_authorized(config_path=None, *, approval_phrase=None):

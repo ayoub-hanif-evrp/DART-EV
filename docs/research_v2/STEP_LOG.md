@@ -1,5 +1,13 @@
 # Step log
 
+## 2026-12-13 — STEP 14R-H1
+
+**Status:** `PASS` (execution readiness; confirmatory not launched)
+
+Deferred confirmatory-v2 execution. Confirmed 5/5 accounting audit findings; repaired oracle recorded-output validation, dynamic cert service timing split, early-vs-matched counters, bound-table disclosure. Implemented executable `confirmatory_runner.py` (dry-run/checkpoint/auth/smoke). Amendment-01 enumerates **4334** method invocations. Scalability bands + Casablanca neighborhood proposals prepared. Dev-seed smoke only (1600x). Original v2 checksum preserved. G2/G3/G4 remain ITERATE. No STEP 15.
+
+---
+
 ## 2026-12-13 — STEP 14R-H
 
 **Status:** `PASS` (protocol freeze only)

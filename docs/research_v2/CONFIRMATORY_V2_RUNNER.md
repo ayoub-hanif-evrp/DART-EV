@@ -1,8 +1,9 @@
 # Confirmatory-v2 runner design
 
-**Module:** `src/dart_ev/certified/confirmatory_v2.py`  
-**Entrypoint:** `run_if_authorized(config_path=None, *, approval_phrase=None)`  
-**Status at 14R-H:** implemented as **protocol freeze helper + hard refuse**; full panel execution code is staged behind approval.
+**Freeze helper:** `src/dart_ev/certified/confirmatory_v2.py`  
+**Executable runner (14R-H1):** `src/dart_ev/certified/confirmatory_runner.py`  
+**Entrypoints:** `write_dry_run_manifest`, `run_smoke_dev`, `run_if_authorized`  
+**Status at 14R-H1:** dry-run + development-seed smoke implemented; full campaign launch still gated (`execution_enabled: false`).
 
 ## Responsibilities
 

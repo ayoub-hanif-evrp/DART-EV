@@ -66,6 +66,9 @@ Status values: `HISTORICAL`, `HISTORICAL_MIXED_HORIZON`, `CORRECTED_V2`, `PROPOS
 | Real InTAS / MoST integration | `NOT_EVALUATED` | pending user download auth | GPL-3.0 InTAS rechecked; not fetched |
 | Confirmatory campaign G5 evidence | `NOT_EVALUATED` | `CAMPAIGN_PROTOCOL_v1.md` (deferred); `CAMPAIGN_PROTOCOL_v2.md` (frozen, unexecuted) | G5 NOT_STARTED; ITERATE gates |
 | confirmatory-v2 protocol freeze (14R-H) | `SUPPORTED` (protocol only) | `configs/confirmatory_campaign_v2.yaml`, `test_14rh.py`, `protocol.sha256` | No rows; refuse-gated runner |
+| Oracle must not re-enter measured methods | `SUPPORTED` | `test_14rh1.py`, timing-v2-h1 | Recorded-output validation |
+| Dynamic bound tables retained across revisions | `INVALIDATED` / disclosed false | `dynamic_repair.py` diagnostics | Seed-expanded fresh bounds only |
+| confirmatory-v2-amendment-01 dry-run job count | `SUPPORTED` | dry_run_manifest 4334 invocations | Not executed |
 | G2 static pilot timing / medians (pre-14R-A) | `REQUIRES_RERUN` | `results/v2/static_pilot/summary.json` | Unequal oracle embedding + median definition |
 | G3/G4 dynamic pilot timing | `REQUIRES_RERUN` | `results/v2/dynamic_pilot/summary.json` | Oracle-in-query + manual invalidate path |
 | Certificate identity binding v2 | `SUPPORTED` | `identity.py`, `test_audit_14ra.py` | Topology digest; request caps |

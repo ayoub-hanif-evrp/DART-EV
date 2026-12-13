@@ -1,0 +1,156 @@
+# STEP 14R-H1 — confirmatory-v2-amendment-01
+# Preserves original confirmatory-v2 freeze (checksum must still match).
+# Execution of full confirmatory remains NOT AUTHORIZED in this substep.
+schema: 1
+campaign_id: confirmatory-v2-amendment-01
+name: dart-ev-cert-confirmatory-v2-amendment-01
+status: PROTOCOL_FROZEN_AWAITING_EXECUTION_AUTH
+execution_enabled: false
+created_utc: "2026-12-13"
+step: 14R-H1
+parent_campaign: confirmatory-v2
+parent_config: configs/confirmatory_campaign_v2.yaml
+parent_checksum_path: results/v2/confirmatory/confirmatory-v2/protocol.sha256
+code_branch: research/dart-ev-cert-14r
+timing_contract: dart-ev-timing-v2-h1
+certificate_format: dart-ev-cert-v1
+identity_schema: 2
+g2_context: ITERATE
+g3g4_context: ITERATE
+compression_enabled: false
+bound_tables_retained_across_revisions: false
+reuse_kind: seed_expanded_fresh_bounds
+
+holdout_seed_block:
+  lo: 15000
+  hi: 15999
+  note: Reserved confirmatory holdouts — never used by H1 smoke.
+
+development_seeds: [16001, 16002, 16003, 16004]
+smoke_panels: [B_static_characterization, F_scalability]
+smoke_max_jobs: 24
+
+selection_rule:
+  description: >
+    Staged stratified design, not a silent drop. Panel A uses optional seed
+    stride only when declared. Scalability uses explicit band seed lists.
+    Full Cartesian within each enabled panel is enumerated in dry-run.
+  A_seed_stride: 1
+  F_bands_explicit: true
+
+research_questions:
+  RQ1: Evidence/oracle certificate validity on holdouts (execution later).
+  RQ2: Equal-service complexity under dart-ev-timing-v2-h1.
+  RQ2b: Early decisions vs matched uncapped exact expansion.
+  RQ3: Seeded dynamic reuse vs static cert (bound tables NOT retained).
+  RQ4: Win/lose map vs matched baselines including forward-known-charge.
+  RQ5: External synthetic + Casablanca neighborhood proposals.
+  RQ_scale: Progressive structured DAG bands (design targets).
+
+panels:
+  A_correctness:
+    enabled: true
+    seeds: [15000]  # holdout placeholder for dry-run count only; smoke blocked
+    # Real holdout range documented; dry-run may list reserved seeds but smoke refuses.
+    seed_range: [15000, 15079]
+    holdout_seed_range: [15080, 15099]
+    sources: [0, 1]
+    k_values: [1, 2]
+    methods: [index-topk, demand-driven, forward-rank, cert-chrono-incr, cert-certdir-incr]
+    services: [rank_thresholds]
+    # For dry-run job count use seed_range expansion:
+    use_seed_range_for_enumeration: true
+
+  B_static_characterization:
+    enabled: true
+    seeds: [16001, 16002, 16003, 16004, 16101, 16102]  # smoke 1600x; amendment holdouts 1610x (outside 15xxx)
+    sources: [0, 1]
+    k_values: [1, 2]
+    graph:
+      layers: [4, 5]
+      width: [3]
+      capacity_choices: [32]
+      reserve_max: 3
+    modes:
+      - {id: exact, mode: exact}
+      - {id: known_j1_mid, mode: known_charge, battery_frac: 0.5, j: 1}
+      - {id: tol_5, mode: tolerance, epsilon_ticks: 5}
+    methods:
+      - index-topk
+      - demand-driven
+      - forward-rank
+      - forward-known-charge
+      - cert-chrono-incr
+      - cert-certdir-incr
+      - cert-site_time-incr
+    resource_caps:
+      cert_max_expansions: [null, 4]
+    timing_repeats: 3
+
+  C_dynamic_lifecycle:
+    enabled: true
+    seeds: [16201, 16202, 16001]
+    k: 2
+    revision_counts: [1, 5, 10]
+    methods: [index-topk, demand-driven, cert-static, cert-dynamic]
+    timing_repeats: 3
+    origin_diversification: implemented_required
+
+  D_external_synthetic:
+    enabled: true
+    sources: [0]
+    k_values: [1, 2]
+    methods: [index-topk, demand-driven, cert-chrono-incr]
+
+  E_casablanca_neighborhood:
+    enabled: true
+    depths: [1, 2, 3]
+    max_expansions: [null, 6]
+    methods: [cert-implicit-chrono-incr, cert-implicit-certdir-incr]
+    launch_city_scale: false
+
+  F_scalability:
+    enabled: true
+    k_values: [1, 2]
+    timing_repeats: 1
+    methods: [demand-driven, cert-chrono-incr, cert-certdir-incr]
+    bands:
+      - {id: S100, seeds: [16001, 16002], max_expansions: null}
+      - {id: S500, seeds: [16001], max_expansions: 200}
+      - {id: S1k, seeds: [16001], max_expansions: 400}
+      - {id: S5k, seeds: [16001], max_expansions: 800}
+      - {id: S10k, seeds: [16001], max_expansions: 1000}
+      # S50k / S100k optional stress — enumerated but resource-limited by default
+      - {id: S50k, seeds: [16001], max_expansions: 2000}
+      - {id: S100k, seeds: [16001], max_expansions: 2000}
+
+resource_budget:
+  max_wall_clock_hours_synthetic: 3.0
+  max_wall_clock_hours_with_casablanca_local: 4.0
+  max_seconds_per_job: 60
+  max_disk_mb: 400
+  max_parallel_workers: 1
+  max_tracemalloc_mb_soft: 2048
+  downloads_allowed: false
+  paid_resources: false
+  note: Staged; fail-closed on validity; preserve RESOURCE_LIMIT rows.
+
+failure_treatment:
+  - Retain failed/incomplete/resource-limited rows
+  - Ratios only on matched completed pairs
+  - No silent cell dropping
+  - RESOURCE_LIMIT ≠ mathematical infeasibility
+  - Amendments require confirmatory-v2-amendment-NN
+
+outputs:
+  root: results/v2/confirmatory/confirmatory-v2-amendment-01/
+  smoke_root: results/v2/step_14rh1/smoke/
+  protocol: docs/research_v2/CAMPAIGN_PROTOCOL_v2_amendment_01.md
+  audit: docs/research_v2/H1_AUDIT_FINDINGS.md
+  dry_run_manifest: results/v2/confirmatory/confirmatory-v2-amendment-01/dry_run_manifest.json
+  protocol_checksum: results/v2/confirmatory/confirmatory-v2-amendment-01/protocol.sha256
+
+execution_gate:
+  require_user_phrase: "Approve confirmatory-v2-amendment-01 execution"
+  reject_negated_phrases: true
+  until_then: dry_run_and_dev_smoke_only

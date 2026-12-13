@@ -474,7 +474,13 @@ def _make_edit(rng, graph, kind, next_id):
 
 
 class _LifecycleDriver:
-    """Equal-service lifecycle driver with implemented origin diversification."""
+    """Equal-service lifecycle driver with implemented origin diversification.
+
+    14R-H1 accounting:
+    * Timed query records threshold rows; oracle validates those rows only
+      (never re-enters the measured method).
+    * Certificate serialize + evidence checker are timed separately for cert methods.
+    """
 
     def __init__(self, name, graph, k, primary_source, alt_sources):
         self.name = name
@@ -483,16 +489,21 @@ class _LifecycleDriver:
         self.primary_source = primary_source
         self.alt_sources = list(alt_sources) or [primary_source]
         self.B = 0.0
-        self.Q = []
+        self.Q = []  # solver-only query batch totals
+        self.Q_serialize = []
+        self.Q_checker = []
         self.U = []
         self.validity_ok = True
         self.prefix_totals = []
+        self.prefix_totals_certified_service = []
         self.origin_trace = []
         self._index = None
         self._demand = None
         self._selective = None
         self._snapshot = None
         self._session = None
+        self._last_result = None
+        self._last_request = None
         self._cold()
 
     def _cold(self):
@@ -510,11 +521,13 @@ class _LifecycleDriver:
                 source=self.primary_source, k=self.k, mode=SolveMode.EXACT,
             )
             self._session = DynamicCertifiedSession(self.graph, req, reuse=False)
+            self._last_request = req
         elif self.name == "cert-dynamic":
             req = CertifiedRequest(
                 source=self.primary_source, k=self.k, mode=SolveMode.EXACT,
             )
             self._session = DynamicCertifiedSession(self.graph, req, reuse=True)
+            self._last_request = req
         else:
             raise ValueError(self.name)
         self.B = ms_since(t0)
@@ -534,39 +547,75 @@ class _LifecycleDriver:
     def query_batch(self, n_queries, repeat_frac):
         sources = self._pick_sources(n_queries, repeat_frac)
         self.origin_trace.append(list(sources))
+        recorded = []  # (src, threshold_rows)
         t0 = perf_counter_ns()
         last_rows = None
+        last_result = None
+        last_req = None
         for src in sources:
-            last_rows = self._query_one(src)
-        self.Q.append(ms_since(t0))
-        # Oracle outside method timers; recompute per distinct origin.
-        for src in sorted(set(sources)):
-            rows = self._thresholds_for_oracle(src)
+            rows, result, req = self._query_one(src)
+            recorded.append((src, rows))
+            last_rows = rows
+            if result is not None:
+                last_result = result
+                last_req = req
+        query_ms = ms_since(t0)
+        self.Q.append(query_ms)
+
+        serialize_ms = 0.0
+        checker_ms = 0.0
+        if self.name in {"cert-static", "cert-dynamic"} and last_result is not None:
+            t1 = perf_counter_ns()
+            cert = build_certificate(self.graph, last_req, last_result)
+            serialize_ms = ms_since(t1)
+            t2 = perf_counter_ns()
+            report = check_certificate(
+                self.graph, cert, verification=VERIFICATION_EVIDENCE,
+            )
+            checker_ms = ms_since(t2)
+            if not report.accepted:
+                self.validity_ok = False
+        self.Q_serialize.append(serialize_ms)
+        self.Q_checker.append(checker_ms)
+
+        # Oracle outside timers — validate *recorded* outputs only (H1.3).
+        t_or = perf_counter_ns()
+        for src, rows in recorded:
             if not oracle_validate_exact_thresholds(self.graph, src, self.k, rows):
                 self.validity_ok = False
+        self._last_oracle_ms = ms_since(t_or)
+        self._last_result = last_result
+        self._last_request = last_req
         return last_rows
 
     def _query_one(self, src):
+        """Return (threshold_rows, optional CertifiedResult, optional request)."""
         if self.name == "index-topk":
             labels = self._index.labels(src)
-            return [{"threshold_wh": lab.need_wh} for lab in labels]
+            return [{"threshold_wh": lab.need_wh} for lab in labels], None, None
         if self.name == "demand-driven":
-            return [{"threshold_wh": v} for v, _ in self._demand.thresholds(src)]
+            return (
+                [{"threshold_wh": v} for v, _ in self._demand.thresholds(src)],
+                None,
+                None,
+            )
         if self.name == "selective-demand":
-            return [{"threshold_wh": v} for v, _ in self._selective.thresholds(src)]
+            return (
+                [{"threshold_wh": v} for v, _ in self._selective.thresholds(src)],
+                None,
+                None,
+            )
         if self.name == "snapshot-cache":
             rows, _ = self._snapshot.query_thresholds(self.graph, src, self.k)
-            return [{"threshold_wh": r["threshold_wh"]} for r in rows]
+            return [{"threshold_wh": r["threshold_wh"]} for r in rows], None, None
         if self.name in {"cert-static", "cert-dynamic"}:
-            # Session is bound to primary; non-primary origins are independent solves.
             if src == self.primary_source:
                 result = self._session.certify()
+                req = self._session.request
             else:
-                result = solve_model(
-                    GraphReferenceModel(self.graph),
-                    CertifiedRequest(source=src, k=self.k, mode=SolveMode.EXACT),
-                )
-            return [
+                req = CertifiedRequest(source=src, k=self.k, mode=SolveMode.EXACT)
+                result = solve_model(GraphReferenceModel(self.graph), req)
+            rows = [
                 {
                     "threshold_wh": r.lower if r.exact else None,
                     "L": r.lower,
@@ -574,11 +623,8 @@ class _LifecycleDriver:
                 }
                 for r in result.ranks
             ]
+            return rows, result, req
         raise ValueError(self.name)
-
-    def _thresholds_for_oracle(self, src):
-        # Re-invoke outside method timers (cache hits for maintained structures).
-        return self._query_one(src)
 
     def update(self, batch, meta):
         t0 = perf_counter_ns()
@@ -601,6 +647,7 @@ class _LifecycleDriver:
         self.U.append(ms_since(t0))
 
     def cumulative(self):
+        """Solver-only lifecycle: B + Q + U (certificate work excluded)."""
         total = self.B
         prefixes = []
         if self.Q:
@@ -612,6 +659,25 @@ class _LifecycleDriver:
                 total += self.Q[j + 1]
             prefixes.append(total)
         self.prefix_totals = prefixes
+        return total
+
+    def cumulative_certified_service(self):
+        """B + (Q + serialize + checker) + U for cert methods; else == cumulative()."""
+        total = self.B
+        prefixes = []
+        if self.Q:
+            total += self.Q[0] + self.Q_serialize[0] + self.Q_checker[0]
+            prefixes.append(total)
+        for j in range(len(self.U)):
+            total += self.U[j]
+            if j + 1 < len(self.Q):
+                total += (
+                    self.Q[j + 1]
+                    + self.Q_serialize[j + 1]
+                    + self.Q_checker[j + 1]
+                )
+            prefixes.append(total)
+        self.prefix_totals_certified_service = prefixes
         return total
 
 
@@ -678,7 +744,8 @@ def run_dynamic_panel(cfg):
                     )
 
             for name, d in drivers.items():
-                total = d.cumulative()
+                total_solver = d.cumulative()
+                total_service = d.cumulative_certified_service()
                 rows.append({
                     "panel": "C_dynamic_lifecycle",
                     "seed": seed,
@@ -687,9 +754,14 @@ def run_dynamic_panel(cfg):
                     "graph_build_ms": graph_build_ms,
                     "B_ms": d.B,
                     "Q_ms": list(d.Q),
+                    "Q_serialize_ms": list(d.Q_serialize),
+                    "Q_checker_ms": list(d.Q_checker),
                     "U_ms": list(d.U),
-                    "T_ms": total,
+                    "T_ms": total_solver,
+                    "T_solver_only_ms": total_solver,
+                    "T_certified_service_ms": total_service,
                     "prefix_T_ms": list(d.prefix_totals),
+                    "prefix_T_certified_service_ms": list(d.prefix_totals_certified_service),
                     "validity_ok": d.validity_ok,
                     "k": panel["k"],
                     "primary_source": primary,
@@ -697,6 +769,8 @@ def run_dynamic_panel(cfg):
                     "n_states": len(graph.states),
                     "n_arcs": len(graph.arcs),
                     "repeated_query_fraction": panel["repeated_query_fraction"],
+                    "timing_contract": "dart-ev-timing-v2-h1",
+                    "oracle_used_recorded_output": True,
                 })
     return rows
 
@@ -913,6 +987,7 @@ def summarize_g2(static_rows, casa_meta, cfg):
         r for r in static_rows
         if r["method"].startswith("cert-") and r.get("validity_ok") is False
     ]
+    # Status counts (do NOT alone prove early termination vs matched complete exact).
     early_known = [
         r for r in static_rows
         if r["method"].startswith("cert-") and r.get("mode") == "known_charge"
@@ -936,6 +1011,28 @@ def summarize_g2(static_rows, casa_meta, cfg):
         and r.get("n_states_ref")
         and r["expanded_states"] < r["n_states_ref"]
     ]
+    # Matched complete exact expansion by (panel, seed, source, k, method).
+    exact_uncapped_by_key = {}
+    for r in static_rows:
+        if (
+            r.get("mode") == "exact"
+            and r.get("max_expansions") is None
+            and r["method"].startswith("cert-")
+            and r.get("status") == "EXACT"
+        ):
+            key = (r.get("panel"), r.get("seed"), r.get("source"), r.get("k"), r["method"])
+            exact_uncapped_by_key[key] = r.get("expanded_states")
+    early_vs_matched = []
+    for r in early_known + early_tol + capped_success:
+        key = (r.get("panel"), r.get("seed"), r.get("source"), r.get("k"), r["method"])
+        matched = exact_uncapped_by_key.get(key)
+        if matched is None:
+            # Fall back to same cell exact with cert-chrono-incr if method differs.
+            key2 = (r.get("panel"), r.get("seed"), r.get("source"), r.get("k"), "cert-chrono-incr")
+            matched = exact_uncapped_by_key.get(key2)
+        if matched is not None and r.get("expanded_states") is not None:
+            if r["expanded_states"] < matched:
+                early_vs_matched.append(r)
 
     med_cert_frac = median([r["materialized_fraction"] for r in cert_primary])
     med_index_frac = median([r["materialized_fraction"] for r in index_exact])
@@ -988,6 +1085,11 @@ def summarize_g2(static_rows, casa_meta, cfg):
         "n_known_charge_certified": len(early_known),
         "n_tolerance_met": len(early_tol),
         "n_capped_early_decisions": len(capped_success),
+        "n_early_vs_matched_exact_expansion": len(early_vs_matched),
+        "early_decision_note": (
+            "Status counts alone do not prove early termination; "
+            "n_early_vs_matched_exact_expansion requires paired uncapped EXACT expansion."
+        ),
         "n_cert_exact_rows": len(cert_exact),
         "fraction_improved_vs_index": frac_improved,
         "states_below_demand_median": less_than_demand,

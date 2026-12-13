@@ -253,6 +253,12 @@
 - **Rationale:** 14R-H requires a protocol aligned with validated methodology; gates remain ITERATE so G5 stays NOT_STARTED until explicit approval + execution.
 - **Reversibility:** High — protocol-only artifacts.
 
+## D14R-14 — confirmatory-v2-amendment-01 without launch
+
+- **Decision:** Preserve original confirmatory-v2 checksum; add amendment-01 with executable runner, exact 4334-job dry-run enumeration, timing-v2-h1 repairs, scalability bands, Casablanca proposals, forward-known-charge baseline. Smoke on development seeds only. Reject negated approval phrases. Do not execute confirmatory campaigns in H1.
+- **Rationale:** Audit of freeze helper vs scalability hypothesis; honest budget reconciliation.
+- **Reversibility:** High — amendment directory; parent freeze untouched.
+
 ## D14R-10 — Genuine dynamic reuse is seeded continuation, not cache-clear
 
 - **Decision:** After nonempty revisions, refresh previous expanded states and surviving witness paths, then continue `refine`. Classify batches before apply. Envelope membership uses `inverse_requirement_le`. `reuse=False` remains a cold solve. G3/G4 stay ITERATE.

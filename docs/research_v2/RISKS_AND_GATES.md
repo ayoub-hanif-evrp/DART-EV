@@ -31,6 +31,7 @@
 | STEP 14R-C incremental + C0 | 14R-C | `PASS` | Impl gate; scientific G2/G3/G4 still ITERATE |
 | G5 confirmatory campaign | 14R-H / exec | `NOT_STARTED` | Protocol v2 frozen; execution not authorized |
 | STEP 14R-H confirmatory-v2 protocol | 14R-H | `PASS` | `CAMPAIGN_PROTOCOL_v2.md`; checksum; refuse-gated runner |
+| STEP 14R-H1 amendment + runner | 14R-H1 | `PASS` | Amendment-01; dry-run 4334; accounting repairs; no launch |
 | STEP 14R-D scalable checker | 14R-D | `PASS` | Qualified by 14R-D1 soundness repairs |
 | STEP 14R-D1 certificate soundness | 14R-D1 | `PASS` | INSUFFICIENT_SITES, witnesses, implicit verifier |
 | STEP 14R-E dynamic reuse | 14R-E | `PASS` | Seeded refine; G3/G4 still ITERATE |
