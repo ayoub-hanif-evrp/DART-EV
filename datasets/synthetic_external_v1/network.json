@@ -1,0 +1,52 @@
+{
+  "network_id": "synthetic_external_v1",
+  "class": "SYNTHETIC_STRESS",
+  "title": "Author-owned corridor stress DAG (STEP 13 second network)",
+  "permission": "author-created; full redistribution rights within this repository",
+  "not_a_city": true,
+  "license": "same as repository software tree; not a third-party traffic scenario",
+  "citation": "DART-EV research v2 STEP 13 synthetic_external_v1",
+  "semantics": "dart-ev-reference-service-v1 finite DAG; same legal-arc / signed-sample / terminal rules",
+  "n_physical_sites": 3,
+  "connector_note": "Physical sites A/B/C; multiple connectors must not inflate site cardinality",
+  "default_source": 0,
+  "default_k": 2,
+  "grid": {
+    "issue": 0,
+    "deadline": 6,
+    "step": 1,
+    "capacity": 40,
+    "reserve": 2
+  },
+  "states": [
+    ["origin", 0],
+    ["j1", 1],
+    ["j2", 2],
+    ["siteA", 3],
+    ["siteB", 3],
+    ["j3", 3],
+    ["siteC", 5],
+    ["viaC", 4]
+  ],
+  "arcs": [
+    {"id": 0, "source": 0, "target": 1, "samples": [4, -1]},
+    {"id": 1, "source": 1, "target": 2, "samples": [3]},
+    {"id": 2, "source": 2, "target": 3, "samples": [5, -2]},
+    {"id": 3, "source": 2, "target": 4, "samples": [6]},
+    {"id": 4, "source": 1, "target": 5, "samples": [8]},
+    {"id": 5, "source": 3, "target": 7, "samples": [2]},
+    {"id": 6, "source": 4, "target": 7, "samples": [1, -1]},
+    {"id": 7, "source": 5, "target": 7, "samples": [3]},
+    {"id": 8, "source": 7, "target": 6, "samples": [2]}
+  ],
+  "terminals": [
+    {"state": 3, "site": 101},
+    {"state": 4, "site": 202},
+    {"state": 6, "site": 303}
+  ],
+  "limitations": [
+    "No SUMO geometry, no measured traffic, no charger registry alignment",
+    "Not usable as evidence of geographic generalization",
+    "Energy samples are synthetic integers for oracle/smoke only"
+  ]
+}

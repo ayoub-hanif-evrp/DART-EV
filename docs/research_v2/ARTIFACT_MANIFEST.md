@@ -244,6 +244,21 @@ No sealed deposits modified; no speedup campaign.
 | `tests/test_inverse_intern.py` | Semantics + identity sharing |
 | `tests/test_memory_eval.py` | Smoke |
 
+### STEP 13 networks / site inventories
+
+| Path | Role |
+|---|---|
+| `docs/research_v2/NETWORK_DATASET_MANIFEST.md` | Sources, licenses, blockers |
+| `docs/research_v2/SITE_IDENTITY.md` | Connector→site grouping contract |
+| `src/dart_ev/networks/` | site_identity, synthetic_external, validate |
+| `datasets/synthetic_external_v1/` | Author-owned second network |
+| `scripts/run_network_integration_smoke.py` | CLI smoke writer |
+| `results/v2/network_integration/` | summary + REPORT |
+| `tests/test_site_identity.py` | Grouping regression |
+| `tests/test_network_integration.py` | Second-network oracle smoke |
+
+No InTAS/MoST/BNetzA download; sealed `results/source/**` and `archive/` untouched.
+
 ## `tmp/` scratch (gitignored)
 
 Local directories observed: `decisive_fresh`, `fair_campaign`, `final-release`, `menu-diagnostic`, `package2_campaign`, `package3-physical`, `step8-physical`. **Not** copied into `archive/`. Compact deposits and external ZIPs are the durable evidence; treat `tmp/` as disposable unless the researcher confirms a sole raw copy.

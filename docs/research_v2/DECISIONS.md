@@ -163,3 +163,23 @@
 - **Decision:** One representation change — LRU-intern `Inverse.compile`; measure methods in isolated processes; defer inactive-state GC until a live-reference proof exists.
 - **Rationale:** Master prompt: one improvement at a time; prefer correctness over aggressive collection.
 - **Reversibility:** High (cache can be cleared / disabled).
+
+## D13-1 — No unauthorized network downloads
+
+- **Decision:** Document InTAS/MoST/etc. in the manifest with licenses and blockers; do not clone or fetch remotes without user authorization.
+- **Alternatives:** Auto-download InTAS (GPL-3.0 available); skip STEP 13.
+- **Rationale:** Master standing rule; acceptance allows documenting blockers and narrowing geo claims.
+- **Reversibility:** High — authorize a later fetch step.
+
+## D13-2 — Author-owned synthetic second network
+
+- **Decision:** Integrate `synthetic_external_v1` (`SYNTHETIC_STRESS`) as the STEP 13 second network with full author permission; keep InTAS as preferred real external pending auth.
+- **Alternatives:** Leave second network blocked entirely; wait indefinitely for download auth.
+- **Rationale:** Acceptance requires ≥1 additional network with documented permission + oracle smoke; synthetic meets semantics without inventing city field data.
+- **Reversibility:** Replace with InTAS when download authorized.
+
+## D13-3 — MoST selected as third; geo claims narrowed
+
+- **Decision:** Select MoST as third-network candidate (`PENDING_USER_DOWNLOAD_AUTH`); explicitly forbid multi-city geographic generalization claims until a real external city panel is integrated.
+- **Rationale:** Prompt: third selected or blocker documented; grade semantics unverified.
+- **Reversibility:** Swap selection after suitability recheck at download time.

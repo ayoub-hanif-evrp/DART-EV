@@ -1,5 +1,29 @@
 # Step log
 
+## 2026-12-13 — STEP 13
+
+**Status:** `PASS`
+
+### Actions
+
+1. Inventoried local Casablanca geometry/sites + empty OCM manifest; no unauthorized downloads.
+2. Wrote `NETWORK_DATASET_MANIFEST.md` (licenses, blockers, InTAS GPL-3.0 recheck).
+3. Implemented site-identity grouping (`site_identity.py` + `SITE_IDENTITY.md`); connectors ≠ sites.
+4. Integrated author-owned second network `synthetic_external_v1` (`SYNTHETIC_STRESS`) with oracle smoke.
+5. Selected MoST as third-network candidate; status `PENDING_USER_DOWNLOAD_AUTH` (grade caveat).
+6. Narrowed geographic claims to Casablanca-only city panel; results under `results/v2/network_integration/`.
+
+### Findings
+
+- Primary CSV already has 4 physical sites; exploded EVSE rows regroup to the same `canonical_id` set.
+- Historical v1 “second network blocked” remains true for sealed deposits; research path unblocked via synthetic.
+
+### Not started
+
+STEP 14 (campaign — needs explicit plan/budget auth). InTAS/MoST downloads unauthorized.
+
+---
+
 ## 2026-12-13 — STEP 12
 
 **Status:** `PASS`

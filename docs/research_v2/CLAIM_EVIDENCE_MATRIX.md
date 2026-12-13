@@ -48,3 +48,7 @@ Status values: `HISTORICAL`, `HISTORICAL_MIXED_HORIZON`, `CORRECTED_V2`, `PROPOS
 | Isolated per-method memory methodology | `SUPPORTED` | `results/v2/memory_eval/` | Fresh processes; RSS + tracemalloc |
 | Inverse interning reduces algorithmic complexity | `NOT_EVALUATED` / rejected as claim | D12-1 | Representation sharing only |
 | Safe inactive-state garbage collection | `NOT_EVALUATED` | deferred | Needs live-reference proof |
+| Multi-city / geographic generalization beyond Casablanca | `NOT_EVALUATED` / narrowed | `NETWORK_DATASET_MANIFEST.md` | Only Casablanca city net integrated; InTAS/MoST pending download auth |
+| Second network semantic compatibility (oracle smoke) | `SUPPORTED` (synthetic) | `synthetic_external_v1`, `results/v2/network_integration/` | `SYNTHETIC_STRESS` only; not geographic |
+| Connectors ≠ distinct physical sites | `SUPPORTED` | `SITE_IDENTITY.md`, `test_site_identity.py` | Casablanca primary CSV regroup |
+| Real InTAS / MoST integration | `NOT_EVALUATED` | pending user download auth | GPL-3.0 InTAS rechecked; not fetched |

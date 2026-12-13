@@ -21,6 +21,7 @@
 | G3a dynamic certificates | 10 | `PASS` | Conservative invalidate; adversarial suite green; no speedup claims |
 | G3/G4 dynamic pilot | 11 | `ITERATE` | dyn < static-cert, > selective/demand; 11B not authorized |
 | Isolated memory / representation | 12 | `PASS` | Inverse intern; per-process RSS; no inactive GC |
+| Independent networks / site inventories | 13 | `PASS` | Manifest; site grouping; synthetic second net; InTAS/MoST pending auth |
 | G5 confirmatory campaign | 14 | `NOT_STARTED` | — |
 
 ## Risks
@@ -46,6 +47,9 @@
 | Proceeding to Step 10/11 as speedup claim after G2 ITERATE | High | Step 10 narrowed to correctness; Step 11 must not claim speedups without redesign |
 | Stale dynamic certificate accepted | Critical | Invalidate on nonempty dirty; checker rejects old digests |
 | Missing Casablanca fine-grid pilot evidence | Medium | SKIPPED honestly; authorize later smoke with caps |
+| Synthetic second network misread as city generalization | High | `SYNTHETIC_STRESS` label; narrowed geo claims in STATE/CLAIM/manifest |
+| Unauthorized InTAS/MoST download | Medium | Manifest blocker `PENDING_USER_DOWNLOAD_AUTH` |
+| Connectors counted as distinct sites | High | `SITE_IDENTITY.md` + grouping module + tests |
 
 ## Overall STEP 01 acceptance
 

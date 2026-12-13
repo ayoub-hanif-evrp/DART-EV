@@ -1,5 +1,5 @@
 {
-  "count": 13,
+  "count": 25,
   "files": {
     "results/v2/README.md": {
       "bytes": 547,
@@ -52,9 +52,57 @@
     "results/v2/baseline_oracle/environment.json": {
       "bytes": 288,
       "sha256": "a52f0fe1206bdf4e8a4e34b00a95419fbd8e5d2428e0c75d488ae44810e3aee9"
+    },
+    "results/v2/checker_smoke/summary.json": {
+      "bytes": 423,
+      "sha256": "cbae28e8ce685978617ac6cee00ea38e5e2cabfc126dd32443453dc56495a6de"
+    },
+    "results/v2/dynamic_pilot/REPORT.md": {
+      "bytes": 1194,
+      "sha256": "3e883edf3fae6dcf3786b496b279572b932ee5bc86f2b6811c2adbeef8b2a093"
+    },
+    "results/v2/dynamic_pilot/rows.json": {
+      "bytes": 93467,
+      "sha256": "8d74efb21be5f635b0626888c44703f8d03043784f3507f1edcd2b7a3c6f0ded"
+    },
+    "results/v2/dynamic_pilot/summary.json": {
+      "bytes": 1222,
+      "sha256": "a3b455cfe315212c9bb0e24790d166ad1552fa04acf76dbb9457ea9dc7ce9b64"
+    },
+    "results/v2/memory_eval/REPORT.md": {
+      "bytes": 1488,
+      "sha256": "5239bd60a7eecd6be848b8935b9aafc452d118bc6046b21af03d7c899f3f77ac"
+    },
+    "results/v2/memory_eval/rows.json": {
+      "bytes": 3432,
+      "sha256": "a83a0450e893f59d0bfcfd2e8a6e55866bc900cc99ce88652b2d2313ff773452"
+    },
+    "results/v2/memory_eval/summary.json": {
+      "bytes": 1498,
+      "sha256": "60ac99e2859973a5cbd4c0095f72f42103062952f92ea82ae2cf6cfb09868834"
+    },
+    "results/v2/network_integration/REPORT.md": {
+      "bytes": 931,
+      "sha256": "01a44fc592b4e47489d7b0483cee927d0ee725c3ffebcdd58ae799d15d18ba5d"
+    },
+    "results/v2/network_integration/summary.json": {
+      "bytes": 2307,
+      "sha256": "d067f4506da4bd60663c483c117f7399ca045de82ff5b7768200cf4f46456198"
+    },
+    "results/v2/static_pilot/REPORT.md": {
+      "bytes": 1429,
+      "sha256": "dc690a741edf300ebb07ea060094d51ad8db83fabead5f21119b105412c1b23d"
+    },
+    "results/v2/static_pilot/rows.json": {
+      "bytes": 552328,
+      "sha256": "376b5046e8707dbe71ed1e513e2dc50d6c8c95a7260705d601f069c77ccd9ed8"
+    },
+    "results/v2/static_pilot/summary.json": {
+      "bytes": 1432,
+      "sha256": "3da8408f87cdf818300eb212fe536cc0de1d6bc37093f120cdfa96fdc903f8f7"
     }
   },
   "kind": "v2_outputs_manifest",
   "policy": "SHA-256 over raw file bytes",
-  "sealed_utc": "2026-12-12T23:27:01Z"
+  "sealed_utc": "2026-12-13T15:23:45Z"
 }

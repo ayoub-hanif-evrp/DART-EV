@@ -1,0 +1,74 @@
+{
+  "step": 13,
+  "status": "PASS",
+  "oracle_smoke": {
+    "status": "PASS",
+    "networks": [
+      {
+        "network": "demo_fixture",
+        "status": "PASS",
+        "n_states": 4,
+        "n_arcs": 4,
+        "n_sites_reachable": 2,
+        "thresholds": [
+          8,
+          9
+        ],
+        "source": 0,
+        "k": 2
+      },
+      {
+        "network": "synthetic_external_v1",
+        "status": "PASS",
+        "n_states": 8,
+        "n_arcs": 9,
+        "n_sites_reachable": 3,
+        "thresholds": [
+          13,
+          14
+        ],
+        "source": 0,
+        "k": 2
+      }
+    ],
+    "geo_claim": "No multi-city geographic generalization. Casablanca remains the only licensed city-network panel; synthetic_external_v1 is SYNTHETIC_STRESS only.",
+    "intas_status": "PENDING_USER_DOWNLOAD_AUTH",
+    "third_network": {
+      "selected": "MoST (Monaco)",
+      "status": "PENDING_USER_DOWNLOAD_AUTH",
+      "caveat": "Verify grade/elevation semantics before claiming model coverage."
+    }
+  },
+  "casablanca_site_grouping": {
+    "n_connector_members": 9,
+    "n_physical_sites": 4,
+    "n_included": 4,
+    "n_excluded": 0,
+    "n_ambiguous": 0,
+    "n_unmatched": 0,
+    "n_operational_claimed": 0,
+    "site_ids": [
+      "curated/fastvolt_afriquia_panoramique",
+      "curated/fastvolt_afriquia_tafraouti",
+      "curated/fastvolt_marina_shopping",
+      "curated/plugshare_massira_corner"
+    ],
+    "disclosure": "Registry / directory location does not establish live operation, availability, queueing, or power capacity."
+  },
+  "second_network": {
+    "network_id": "synthetic_external_v1",
+    "class": "SYNTHETIC_STRESS",
+    "n_physical_sites": 3,
+    "permission": "author-created; full redistribution rights within this repository"
+  },
+  "intas": {
+    "status": "PENDING_USER_DOWNLOAD_AUTH",
+    "license_recheck": "GPL-3.0"
+  },
+  "third_network": {
+    "selected": "MoST (Monaco)",
+    "status": "PENDING_USER_DOWNLOAD_AUTH",
+    "caveat": "Verify grade/elevation semantics before claiming model coverage."
+  },
+  "geo_claim_scope": "No multi-city geographic generalization. Casablanca remains the only licensed city-network panel; synthetic_external_v1 is SYNTHETIC_STRESS only."
+}
