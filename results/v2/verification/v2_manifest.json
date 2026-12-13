@@ -1,5 +1,5 @@
 {
-  "count": 38,
+  "count": 40,
   "files": {
     "results/v2/README.md": {
       "bytes": 547,
@@ -152,9 +152,17 @@
     "results/v2/step_14re/summary.json": {
       "bytes": 1364,
       "sha256": "bd889c12f00e7044544f5ca6a5d3bc89bf3d984521ec8603f43b64bfffd7448e"
+    },
+    "results/v2/step_14rf/REPORT.md": {
+      "bytes": 724,
+      "sha256": "403f122968545df7cc20e5f5ab5e9a052ae58217f5a2ed4e085a64c9920fdb5b"
+    },
+    "results/v2/step_14rf/summary.json": {
+      "bytes": 3105,
+      "sha256": "29be634169ab53f92a83e298fb4c7b3f06a72c31ae0079fceb509e75250d750b"
     }
   },
   "kind": "v2_outputs_manifest",
   "policy": "SHA-256 over raw file bytes",
-  "sealed_utc": "2026-12-13T20:08:52Z"
+  "sealed_utc": "2026-12-13T20:26:31Z"
 }

@@ -103,6 +103,28 @@ Grouping rule applied by `dart_ev.networks.site_identity` collapses exploded EVS
 
 Sealed `docs/benchmark_contract.md` recorded **Second network: Blocked** for the v1 campaign. That historical statement remains true for sealed deposits. Research v2 STEP 13 supersedes the *research-path* blocker via `synthetic_external_v1` while keeping real city externals behind download auth.
 
+## 6. STEP 14R-F — local resolution and external acquisition (not downloaded)
+
+### Local Casablanca blocker
+
+Historical pilots skip when `DART_EV_TEST_NETWORK_JSON` is unset. That gate is **left in place** so a present archive does not launch the old campaign.
+
+Non-destructive resolution for 14R-F only: `resolve_casablanca_network_json()` uses the env path if set, otherwise `LOCALAPPDATA` + `configs/release.yaml` `archive` / `network.json`. No copy, no fetch, no rewrite of the archive.
+
+Bounded smoke (`results/v2/step_14rf/`): one charging-edge neighborhood (3 roads of 6,268), implicit fine grid, `max_expansions=6`. This is **not** a city-scale reduction and **not** the 0.1 Wh production contract.
+
+Physical sites vs connectors: primary CSV regroups to **4** canonical sites; connector members are strictly more. Directory status is not live availability. Hypothetical `synthetic_external_v1` terminals remain `SYNTHETIC_STRESS`.
+
+### External acquisition plan (do not download until authorized)
+
+| Dataset | License (as recorded) | Pin | Expected storage | Compatibility | Preprocessing (not run) |
+|---|---|---|---|---|---|
+| InTAS Ingolstadt | GPL-3.0 (GitHub `silaslobo/InTAS`; Zenodo record `5176025`) | Commit/tag + SHA-256 of net/routes **after** authorized fetch. Not pinned yet. | Not measured. Do not guess. | Historically SUMO 1.7–1.10; recheck before use | Clone → pin → hash → version note → turn/terminal validation → tiny oracle smoke |
+| MoST Monaco | Recheck https://github.com/lcodeca/MoSTScenario at fetch time | Same | Not measured | SUMO scenario; elevation **not** in the current energy model | Same as InTAS; do not claim grade |
+| BNetzA Ladesäulenkarte | Recheck snapshot date and license on the registry page before any download | Snapshot date required | Not measured | Registry rows are connectors/EVSE, not automatic distinct sites | Group with `site_identity`; directory ≠ live operation |
+
+**Authorization still required** before any of those downloads or before a city-scale simulation.
+
 ## Authorization ask (for a later step)
 
 To replace the synthetic second network with a real city panel, authorize **one** of:

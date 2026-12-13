@@ -31,7 +31,8 @@
 | STEP 14R-D scalable checker | 14R-D | `PASS` | Qualified by 14R-D1 soundness repairs |
 | STEP 14R-D1 certificate soundness | 14R-D1 | `PASS` | INSUFFICIENT_SITES, witnesses, implicit verifier |
 | STEP 14R-E dynamic reuse | 14R-E | `PASS` | Seeded refine; G3/G4 still ITERATE |
-| 14R-F network integration | 14R-F | `NOT_STARTED` | Not authorized |
+| STEP 14R-F network integration | 14R-F | `PASS` | Local archive; neighborhood smoke; no download |
+| 14R-G revised pilots | 14R-G | `NOT_STARTED` | Not authorized |
 
 ## Risks
 

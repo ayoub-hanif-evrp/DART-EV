@@ -335,6 +335,15 @@ Pilot summary JSON files preserved; timing claims `REQUIRES_RERUN`.
 | `tests/test_14re.py` | Adversarial reuse tests |
 | `results/v2/step_14re/` | Limited lifecycle smoke |
 
+### STEP 14R-F
+
+| Path | Role |
+|---|---|
+| `src/dart_ev/networks/casablanca_local.py` | Local archive resolve + neighborhood smoke |
+| `tests/test_14rf.py` | No-download / neighborhood regressions |
+| `results/v2/step_14rf/` | Limited deposit |
+| `docs/research_v2/NETWORK_DATASET_MANIFEST.md` | §6 acquisition plan |
+
 ## `tmp/` scratch (gitignored)
 
 Local directories observed: `decisive_fresh`, `fair_campaign`, `final-release`, `menu-diagnostic`, `package2_campaign`, `package3-physical`, `step8-physical`. **Not** copied into `archive/`. Compact deposits and external ZIPs are the durable evidence; treat `tmp/` as disposable unless the researcher confirms a sole raw copy.

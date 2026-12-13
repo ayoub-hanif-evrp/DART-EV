@@ -1,5 +1,13 @@
 # Step log
 
+## 2026-12-13 — STEP 14R-F
+
+**Status:** `PASS` (implementation gate only)
+
+Resolved machine-local Casablanca `network.json` via release-archive path (no download). Campaign env gate left unchanged. Bounded charging-edge neighborhood implicit smoke EXACT (3/6268 roads). Site identity: 4 physical sites. External InTAS/MoST/BNetzA acquisition documented only. **G2/G3/G4 remain ITERATE.** No 14R-G. No confirmatory-v1.
+
+---
+
 ## 2026-12-13 — STEP 14R-E
 
 **Status:** `PASS` (implementation gate only)

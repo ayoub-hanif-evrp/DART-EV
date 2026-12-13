@@ -236,6 +236,11 @@
 - **Decision:** Explicitly record that exact certification on the realism fixture discovers 43/43 states; do not cite root-expand savings as complete-query reduction.
 - **Rationale:** Independent audit of 14R-B.
 
+## D14R-11 — Local Casablanca resolve without campaign launch or download
+
+- **Decision:** Resolve existing archive/`DART_EV_TEST_NETWORK_JSON` for bounded neighborhood smokes. Keep the historical env SKIPPED gate for old pilots. Document InTAS/MoST/BNetzA acquisition without fetching.
+- **Rationale:** 14R-F; standing no-download rule.
+
 ## D14R-10 — Genuine dynamic reuse is seeded continuation, not cache-clear
 
 - **Decision:** After nonempty revisions, refresh previous expanded states and surviving witness paths, then continue `refine`. Classify batches before apply. Envelope membership uses `inverse_requirement_le`. `reuse=False` remains a cold solve. G3/G4 stay ITERATE.

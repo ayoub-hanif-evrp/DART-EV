@@ -1,0 +1,100 @@
+{
+  "step": "14R-F",
+  "status": "PASS",
+  "disclosure": "Local archive resolved without download. Bounded neighborhood smoke only. No InTAS/MoST/BNetzA fetch. G2/G3/G4 remain ITERATE.",
+  "casablanca_resolver": {
+    "path": "C:\\Users\\AYOUB\\AppData\\Local\\DART-EV-archives\\realism-correction-31218479fe16\\raw\\network.json",
+    "n_roads_city": 6268,
+    "n_stations_city": 3
+  },
+  "neighborhood_smoke": {
+    "class": "CASABLANCA_NEIGHBORHOOD",
+    "root": "1308568107",
+    "depth": 1,
+    "horizon_s": 30,
+    "max_expansions": 6,
+    "n_roads_city": 6268,
+    "n_roads_neighborhood": 3,
+    "n_stations_neighborhood": 1,
+    "station_sites": [
+      "curated/fastvolt_afriquia_panoramique"
+    ],
+    "status": "EXACT",
+    "ranks": [
+      [
+        188,
+        188
+      ]
+    ],
+    "expanded_states": 2,
+    "discovered_states": 2,
+    "movements_evaluated": 1,
+    "units": "integer ticks with energy_ticks_per_wh=1 on a neighborhood; not the 0.1 Wh city contract",
+    "note": "Neighborhood smoke only. Do not cite as city-scale graph reduction or geographic generalization beyond this Casablanca subset."
+  },
+  "site_identity_primary_csv": {
+    "n_connector_members": 9,
+    "n_physical_sites": 4,
+    "n_included": 4,
+    "n_excluded": 0,
+    "n_ambiguous": 0,
+    "n_unmatched": 0,
+    "n_operational_claimed": 0,
+    "site_ids": [
+      "curated/fastvolt_afriquia_panoramique",
+      "curated/fastvolt_afriquia_tafraouti",
+      "curated/fastvolt_marina_shopping",
+      "curated/plugshare_massira_corner"
+    ],
+    "disclosure": "Registry / directory location does not establish live operation, availability, queueing, or power capacity."
+  },
+  "synthetic_external_oracle": {
+    "status": "PASS",
+    "networks": [
+      {
+        "network": "demo_fixture",
+        "status": "PASS",
+        "n_states": 4,
+        "n_arcs": 4,
+        "n_sites_reachable": 2,
+        "thresholds": [
+          8,
+          9
+        ],
+        "source": 0,
+        "k": 2
+      },
+      {
+        "network": "synthetic_external_v1",
+        "status": "PASS",
+        "n_states": 8,
+        "n_arcs": 9,
+        "n_sites_reachable": 3,
+        "thresholds": [
+          13,
+          14
+        ],
+        "source": 0,
+        "k": 2
+      }
+    ],
+    "geo_claim": "No multi-city geographic generalization. Casablanca remains the only licensed city-network panel; synthetic_external_v1 is SYNTHETIC_STRESS only.",
+    "intas_status": "PENDING_USER_DOWNLOAD_AUTH",
+    "third_network": {
+      "selected": "MoST (Monaco)",
+      "status": "PENDING_USER_DOWNLOAD_AUTH",
+      "caveat": "Verify grade/elevation semantics before claiming model coverage."
+    }
+  },
+  "external_downloads": {
+    "InTAS": "PENDING_USER_DOWNLOAD_AUTH",
+    "MoST": "PENDING_USER_DOWNLOAD_AUTH",
+    "BNetzA": "PENDING_USER_DOWNLOAD_AUTH"
+  },
+  "gates": {
+    "implementation_14R_F": "PASS",
+    "G2": "ITERATE (unchanged)",
+    "G3_G4": "ITERATE (unchanged)",
+    "geographic_generalization": "NOT_CLAIMED"
+  }
+}
