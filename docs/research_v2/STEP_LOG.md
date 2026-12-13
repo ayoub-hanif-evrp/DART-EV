@@ -1,5 +1,13 @@
 # Step log
 
+## 2026-12-13 — STEP 14R-G
+
+**Status:** `PASS` (pilot executed; scientific gates reevaluated honestly)
+
+Froze `PILOT_PROTOCOL_v2` + `configs/cert_revised_pilot_v2.yaml`. Implemented equal-service revised harness (`revised_pilot.py`) with 14R-A–F methods, matched baselines, origin diversification, graph-build outside timers, evidence checker inside cert service totals, oracle outside. Ran panels A–E (685 rows): tiny/medium synthetics, dynamic lifecycle, `synthetic_external_v1`, local Casablanca neighborhood. **G2_DECISION_v2 = ITERATE**; **G3G4_DECISION_v2 = ITERATE**. Historical static/dynamic pilot deposits preserved. No confirmatory-v1. No 14R-H.
+
+---
+
 ## 2026-12-13 — STEP 14R-F
 
 **Status:** `PASS` (implementation gate only)

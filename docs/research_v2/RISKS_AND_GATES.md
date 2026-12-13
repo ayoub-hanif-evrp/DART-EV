@@ -17,9 +17,11 @@
 | Minimal certified lazy solver | 06 | `PASS` | `src/dart_ev/certified/`; oracle sandwiches; capped unresolved |
 | Admissible envelopes / site_time | 07 | `PASS` | Proof E1–E2; baseline default retained; site_time opt-in |
 | Independent certificate checker | 08 | `PASS` | `dart-ev-cert-v1`; mutations rejected; corpus seed 808 |
-| G2 static pilot go/no-go | 09 | `ITERATE` | Synthetic 528 rows; exact ≈ demand; early KC/tol value; Casablanca SKIPPED |
+| G2 static pilot go/no-go | 09 | `ITERATE` | Historical v1; see G2 v2 (14R-G) |
+| G2 revised equal-service | 14R-G | `ITERATE` | `G2_DECISION_v2.md`; cert states ≤ demand median but service slower after checker |
 | G3a dynamic certificates | 10 | `PASS` | Conservative invalidate; adversarial suite green; no speedup claims |
-| G3/G4 dynamic pilot | 11 | `ITERATE` | dyn < static-cert, > selective/demand; 11B not authorized |
+| G3/G4 dynamic pilot | 11 | `ITERATE` | Historical v1; see G3/G4 v2 (14R-G) |
+| G3/G4 revised equal-service | 14R-G | `ITERATE` | `G3G4_DECISION_v2.md`; dyn beats static cert; not selective/demand |
 | Isolated memory / representation | 12 | `PASS` | Inverse intern; per-process RSS; no inactive GC |
 | Independent networks / site inventories | 13 | `PASS` | Manifest; site grouping; synthetic second net; InTAS/MoST pending auth |
 | Confirmatory protocol freeze (14A) | 14A | `PASS` | `confirmatory-v1` frozen |
@@ -32,7 +34,7 @@
 | STEP 14R-D1 certificate soundness | 14R-D1 | `PASS` | INSUFFICIENT_SITES, witnesses, implicit verifier |
 | STEP 14R-E dynamic reuse | 14R-E | `PASS` | Seeded refine; G3/G4 still ITERATE |
 | STEP 14R-F network integration | 14R-F | `PASS` | Local archive; neighborhood smoke; no download |
-| 14R-G revised pilots | 14R-G | `NOT_STARTED` | Not authorized |
+| STEP 14R-G revised pilots | 14R-G | `PASS` | `results/v2/revised_pilot/`; gates remain ITERATE |
 
 ## Risks
 

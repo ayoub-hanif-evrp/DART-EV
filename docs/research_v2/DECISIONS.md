@@ -241,6 +241,12 @@
 - **Decision:** Resolve existing archive/`DART_EV_TEST_NETWORK_JSON` for bounded neighborhood smokes. Keep the historical env SKIPPED gate for old pilots. Document InTAS/MoST/BNetzA acquisition without fetching.
 - **Rationale:** 14R-F; standing no-download rule.
 
+## D14R-12 — Revised pilots under equal-service; gates stay ITERATE
+
+- **Decision:** Freeze `PILOT_PROTOCOL_v2` / `cert-revised-pilot-v2`; deposit `results/v2/revised_pilot/` and `G2_DECISION_v2` / `G3G4_DECISION_v2`. Do not rewrite historical pilot summaries. Do not force GO: both revised gates remain `ITERATE`. Do not execute confirmatory-v1 or authorize 14R-H without independent review.
+- **Rationale:** 14R-G evidence — some state savings and KC/tol/capped value; equal-service cert totals still slower than demand; dyn beats static cert only.
+- **Reversibility:** High — new deposits; historical untouched.
+
 ## D14R-10 — Genuine dynamic reuse is seeded continuation, not cache-clear
 
 - **Decision:** After nonempty revisions, refresh previous expanded states and surviving witness paths, then continue `refine`. Classify batches before apply. Envelope membership uses `inverse_requirement_le`. `reuse=False` remains a cold solve. G3/G4 stay ITERATE.

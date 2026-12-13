@@ -45,15 +45,16 @@ Status values: `HISTORICAL`, `HISTORICAL_MIXED_HORIZON`, `CORRECTED_V2`, `PROPOS
 | Signature-stopping incremental DP | `SUPPORTED` | `incremental_bounds.py` I1', `test_14rd1.py` D1.7 | Closure ablation retained |
 | Exact/KC status from independent L/U evidence (Prop. V1–V2) | `SUPPORTED` (draft) | `proofs/scalable_verification.md` | Shared energy TCB still needs oracle corpora |
 | Certified lazy exact mode faster/leaner than demand-driven on pilot | `NOT_EVALUATED` / negative on median states | `results/v2/static_pilot/summary.json` | Median states 4=4; cert+checker slower on tiny DAGs |
-| Useful early known-charge / tolerance / capped certificates | `SUPPORTED` (pilot) | static pilot KC=24, tol=72, capped=123 | Synthetic only; Casablanca SKIPPED |
-| Gate G2 go for major certified performance campaign | `ITERATE` | `G2_DECISION.md` | User must choose iterate/pivot/override |
+| Certified exact equal-service advance vs demand (14R-G) | `NOT_EVALUATED` / negative on service median | `results/v2/revised_pilot/`; `G2_DECISION_v2.md` | Some state savings; service slower after checker; ITERATE |
+| Useful early known-charge / tolerance / capped certificates | `SUPPORTED` (pilot) | static pilot KC=24, tol=72, capped=123; revised pilot KC/tol/capped | Synthetic + neighborhood; not city campaign |
+| Gate G2 go for major certified performance campaign | `ITERATE` | `G2_DECISION.md` (hist) / `G2_DECISION_v2.md` | Still ITERATE after 14R repairs |
 | Dynamic certificates remain valid after revisions; no stale accept | `SUPPORTED` | `test_dynamic_repair.py`, `dynamic_repair.py`, `test_14re.py` | Seeded refine; not a reuse speedup claim |
 | Genuine cross-revision H/witness reuse (not cache-clear+solve) | `SUPPORTED` (unit) | `test_14re.py`, `results/v2/step_14re/` | Demo graphs; G3/G4 ITERATE |
 | Analytic Inverse dominance (no [r,C] scan) | `SUPPORTED` | `inverse_requirement_le`, `test_14re.py` | Breakpoint equivalence to scan |
 | Revision-stable envelope reuse across non-repeating forecasts | `NOT_EVALUATED` / investigative | `ForecastFamilyEnvelope` membership | Fail-closed; no survival-rate performance claim |
-| Dynamic cert lifecycle beats static cert ablation | `SUPPORTED` (synthetic pilot) | `results/v2/dynamic_pilot/summary.json` | Within-revision reuse; not vs selective/demand |
-| Dynamic cert lifecycle beats selective/demand baselines | `NOT_EVALUATED` / negative on median | same | G3/G4=`ITERATE` |
-| Gate G3/G4 go for major dynamic campaign | `ITERATE` | `G3G4_DECISION.md` | 11B not authorized |
+| Dynamic cert lifecycle beats static cert ablation | `SUPPORTED` (synthetic pilot) | `results/v2/dynamic_pilot/`; `revised_pilot/` | Within-revision reuse; not vs selective/demand |
+| Dynamic cert lifecycle beats selective/demand baselines | `NOT_EVALUATED` / negative on median | `G3G4_DECISION_v2.md` | Revised equal-service still negative |
+| Gate G3/G4 go for major dynamic campaign | `ITERATE` | `G3G4_DECISION.md` (hist) / `G3G4_DECISION_v2.md` | 11B not authorized |
 | Isolated per-method memory methodology | `SUPPORTED` | `results/v2/memory_eval/` | Fresh processes; RSS + tracemalloc |
 | Inverse interning reduces algorithmic complexity | `NOT_EVALUATED` / rejected as claim | D12-1 | Representation sharing only |
 | Safe inactive-state garbage collection | `NOT_EVALUATED` | deferred | Needs live-reference proof |

@@ -344,6 +344,18 @@ Pilot summary JSON files preserved; timing claims `REQUIRES_RERUN`.
 | `results/v2/step_14rf/` | Limited deposit |
 | `docs/research_v2/NETWORK_DATASET_MANIFEST.md` | §6 acquisition plan |
 
+### STEP 14R-G
+
+| Path | Role |
+|---|---|
+| `docs/research_v2/PILOT_PROTOCOL_v2.md` | Frozen revised pilot protocol |
+| `configs/cert_revised_pilot_v2.yaml` | Predeclared campaign config |
+| `src/dart_ev/certified/revised_pilot.py` | Equal-service revised harness |
+| `tests/test_14rg.py` | Protocol + deposit smoke |
+| `results/v2/revised_pilot/` | Rows / summary / REPORT |
+| `docs/research_v2/G2_DECISION_v2.md` | Revised Gate G2 |
+| `docs/research_v2/G3G4_DECISION_v2.md` | Revised Gates G3/G4 |
+
 ## `tmp/` scratch (gitignored)
 
 Local directories observed: `decisive_fresh`, `fair_campaign`, `final-release`, `menu-diagnostic`, `package2_campaign`, `package3-physical`, `step8-physical`. **Not** copied into `archive/`. Compact deposits and external ZIPs are the durable evidence; treat `tmp/` as disposable unless the researcher confirms a sole raw copy.

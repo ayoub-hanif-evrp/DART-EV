@@ -1,0 +1,93 @@
+{
+  "step": "14R-G",
+  "config": "cert-revised-pilot-v2",
+  "timing_contract": "dart-ev-timing-v2",
+  "g2": {
+    "validity_mandatory": "PASS",
+    "n_validity_failures": 0,
+    "median_materialized_fraction_cert_chrono_incr": 0.3333333333333333,
+    "median_materialized_fraction_index": 1.0,
+    "median_states_cert_chrono_incr": 2.0,
+    "median_states_demand": 3.0,
+    "median_total_service_ms_cert": 2.11515,
+    "median_total_solver_ms_cert": 1.09105,
+    "median_total_service_ms_index": 0.07235,
+    "median_total_service_ms_demand": 0.050199999999999995,
+    "median_checker_ms": 0.9656,
+    "median_paired_ratio_demand_over_cert_service": 0.02525421632352373,
+    "median_paired_ratio_demand_over_cert_solver": 0.04738028748441403,
+    "median_paired_ratio_chrono_over_certdir_solver": 0.9702459786251694,
+    "n_known_charge_certified": 120,
+    "n_tolerance_met": 96,
+    "n_capped_early_decisions": 114,
+    "n_cert_exact_rows": 80,
+    "fraction_improved_vs_index": true,
+    "states_below_demand_median": true,
+    "service_faster_than_demand_median": false,
+    "casablanca": {
+      "status": "RAN",
+      "path": "C:\\Users\\AYOUB\\AppData\\Local\\DART-EV-archives\\realism-correction-31218479fe16\\raw\\network.json",
+      "root": "1308568107",
+      "n_rows": 4,
+      "disclosure": "Neighborhood smoke only; not city-scale reduction."
+    },
+    "n_static_rows": 627,
+    "config": "cert-revised-pilot-v2",
+    "timing_contract": "dart-ev-timing-v2",
+    "decision": "ITERATE",
+    "rationale": "14R repairs preserve correctness and equal-service accounting, and known-charge / tolerance / capped probes still show early-decision value, but exact-mode certified refinement does not yet demonstrate a clear median advance over demand-driven under total_service_ms. Meaningful scientific advance for a top-tier *performance* paper is not established; certification-service contribution remains the stronger framing.",
+    "proposed_redesign": "Tighten envelopes / certificate-directed gains on realistic sizes; keep exact-mode speedup claims banned until a holdout confirmatory shows paired service ratios > 1 with independent scenario count."
+  },
+  "g3g4": {
+    "validity_mandatory": "PASS",
+    "n_validity_failures": 0,
+    "n_rows": 54,
+    "median_T_ms": {
+      "index-topk": 0.0715,
+      "demand-driven": 0.1073,
+      "selective-demand": 0.1225,
+      "snapshot-cache": 0.41180000000000005,
+      "cert-static": 2.4068,
+      "cert-dynamic": 1.7871000000000004
+    },
+    "paired_median_ratios": {
+      "cert-static_over_cert_dynamic": 1.3085124978150673,
+      "selective-demand_over_cert_dynamic": 0.061273743016759794,
+      "demand-driven_over_cert_dynamic": 0.05513359760341331
+    },
+    "dyn_beats_static": true,
+    "dyn_beats_selective": false,
+    "dyn_beats_demand": false,
+    "casablanca": {
+      "status": "RAN",
+      "path": "C:\\Users\\AYOUB\\AppData\\Local\\DART-EV-archives\\realism-correction-31218479fe16\\raw\\network.json",
+      "root": "1308568107",
+      "n_rows": 4,
+      "disclosure": "Neighborhood smoke only; not city-scale reduction."
+    },
+    "decision": "ITERATE",
+    "rationale": "Genuine seeded reuse improves on cold static certified ablation, but does not yet beat selective-demand / demand-driven lifecycle medians. Dynamic certification remains scientifically useful as a correctness/maintenance contribution; not yet a top-tier performance campaign.",
+    "proposed_redesign": "Measure witness survival and seeded expand savings on larger revisions; do not authorize 11B controller without separate request.",
+    "config": "cert-revised-pilot-v2",
+    "g2_decision_v2": "ITERATE",
+    "substep_11B": "NOT_AUTHORIZED",
+    "timing_contract": "dart-ev-timing-v2",
+    "origin_diversification": "implemented"
+  },
+  "casablanca": {
+    "status": "RAN",
+    "path": "C:\\Users\\AYOUB\\AppData\\Local\\DART-EV-archives\\realism-correction-31218479fe16\\raw\\network.json",
+    "root": "1308568107",
+    "n_rows": 4,
+    "disclosure": "Neighborhood smoke only; not city-scale reduction."
+  },
+  "n_rows_total": 685,
+  "n_static_rows": 627,
+  "n_dynamic_rows": 54,
+  "n_casablanca_rows": 4,
+  "independent_city_networks": "PENDING_USER_DOWNLOAD_AUTH",
+  "historical_pilots_preserved": [
+    "results/v2/static_pilot/",
+    "results/v2/dynamic_pilot/"
+  ]
+}

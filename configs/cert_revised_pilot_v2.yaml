@@ -1,0 +1,136 @@
+# STEP 14R-G — Revised scientific pilots (Gate G2/G3/G4 reevaluation).
+# Frozen before execution. Changing cells requires amendment + new campaign id.
+schema: 1
+name: cert-revised-pilot-v2
+status: frozen-for-step-14rg
+parent_pilots:
+  - cert-static-pilot-v1
+  - cert-dynamic-pilot-v1
+ratio_direction: baseline_elapsed / method_elapsed
+primary_question: >
+  After 14R-A–F repairs (identity, implicit model, incremental bounds,
+  evidence checker, seeded dynamic reuse, local Casablanca neighborhood),
+  does certified adaptive refinement show a meaningful scientific advance
+  under equal-service timing versus strong matched baselines?
+non_claims:
+  - No mandatory exact-mode speedup over demand-driven.
+  - No city-scale Casablanca campaign.
+  - No InTAS/MoST download.
+  - No confirmatory-v1 execution.
+
+timing_contract: dart-ev-timing-v2
+oracle_outside_timers: true
+conventional_median: true
+
+panels:
+  A_tiny_correctness:
+    enabled: true
+    description: Tiny exhaustive DAGs; oracle + evidence checker
+    seeds: [14001, 14002, 14003, 14004, 14005, 14006]
+    sources: [0, 1]
+    k_values: [1, 2]
+    graph:
+      layers: [2, 3]
+      width: [2]
+      capacity_choices: [16, 24]
+      reserve_max: 2
+    modes:
+      - {id: exact, mode: exact}
+      - {id: kc_j1, mode: known_charge, battery_frac: 0.75, j: 1}
+      - {id: tol_2, mode: tolerance, epsilon_ticks: 2}
+    methods:
+      - index-topk
+      - demand-driven
+      - forward
+      - cert-chrono-full
+      - cert-chrono-incr
+      - cert-certdir-incr
+
+  B_medium_characterization:
+    enabled: true
+    description: Medium structured graphs; equal-service static characterization
+    seeds: [14101, 14102, 14103, 14104]
+    sources: [0, 1]
+    k_values: [1, 2]
+    graph:
+      layers: [4, 5]
+      width: [3]
+      capacity_choices: [24, 32]
+      reserve_max: 3
+    modes:
+      - {id: exact, mode: exact}
+      - {id: kc_j1, mode: known_charge, battery_frac: 0.5, j: 1}
+      - {id: tol_5, mode: tolerance, epsilon_ticks: 5}
+    methods:
+      - index-topk
+      - demand-driven
+      - selective-demand
+      - cert-chrono-incr
+      - cert-certdir-incr
+      - cert-site_time-incr
+    resource_caps:
+      cert_max_expansions: [null, 3]
+
+  C_dynamic_lifecycle:
+    enabled: true
+    description: Non-repeating revisions with genuine seeded reuse vs cold static
+    seeds: [14201, 14202, 14203]
+    source: 0
+    k: 2
+    revision_counts: [1, 5, 10]
+    queries_per_revision: 2
+    # Actually diversify: first half same origin; second half alternate origin if present
+    repeated_query_fraction: 0.5
+    graph:
+      layers: [3, 4]
+      width: [2, 3]
+      capacity_choices: [20, 28]
+      reserve_max: 2
+    methods:
+      - index-topk
+      - demand-driven
+      - selective-demand
+      - snapshot-cache
+      - cert-static
+      - cert-dynamic
+    edit_kinds:
+      - upsert_samples
+      - delete_restore
+      - terminal_toggle
+      - mixed
+
+  D_external_synthetic:
+    enabled: true
+    description: synthetic_external_v1 semantic hold
+    network: synthetic_external_v1
+    sources: [0]
+    k_values: [2]
+    modes:
+      - {id: exact, mode: exact}
+    methods:
+      - index-topk
+      - demand-driven
+      - cert-chrono-incr
+
+  E_casablanca_neighborhood:
+    enabled: true
+    description: Local archive neighborhood; no download; not city campaign
+    resolve: casablanca_local
+    depth: 1
+    horizon_s: 30
+    max_expansions: [null, 6]
+    k_values: [1]
+    modes:
+      - {id: exact, mode: exact}
+    methods:
+      - cert-implicit-chrono-incr
+      - cert-implicit-certdir-incr
+    note: neighborhood_only_not_city_scale
+
+outputs:
+  rows: results/v2/revised_pilot/rows.json
+  summary: results/v2/revised_pilot/summary.json
+  report: results/v2/revised_pilot/REPORT.md
+  g2: docs/research_v2/G2_DECISION_v2.md
+  g3g4: docs/research_v2/G3G4_DECISION_v2.md
+  protocol: docs/research_v2/PILOT_PROTOCOL_v2.md
