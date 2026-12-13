@@ -37,3 +37,6 @@ Status values: `HISTORICAL`, `HISTORICAL_MIXED_HORIZON`, `CORRECTED_V2`, `PROPOS
 | Independent checker accepts honest tiny certificates | `SUPPORTED` | `test_certificate_checker.py`, `checker_smoke/summary.json` | Shared energy TCB; oracle cross-check |
 | Tampered / false EXACT / false known-charge certificates rejected | `SUPPORTED` | mutation + adversarial corpus seed 808 | — |
 | Sublinear independent checking of large certificates | `NOT_EVALUATED` | `proofs/certificate_checker.md` | Enumerative coverage; no claim |
+| Certified lazy exact mode faster/leaner than demand-driven on pilot | `NOT_EVALUATED` / negative on median states | `results/v2/static_pilot/summary.json` | Median states 4=4; cert+checker slower on tiny DAGs |
+| Useful early known-charge / tolerance / capped certificates | `SUPPORTED` (pilot) | static pilot KC=24, tol=72, capped=123 | Synthetic only; Casablanca SKIPPED |
+| Gate G2 go for major certified performance campaign | `ITERATE` | `G2_DECISION.md` | User must choose iterate/pivot/override |

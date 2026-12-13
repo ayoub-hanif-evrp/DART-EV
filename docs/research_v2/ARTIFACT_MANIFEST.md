@@ -197,6 +197,21 @@ Default `bound_policy` remains `baseline`. No sealed deposits modified.
 
 No sealed `results/source/**` or archive members modified.
 
+### STEP 09 static pilot / G2
+
+| Path | Role |
+|---|---|
+| `configs/cert_static_pilot_v1.yaml` | Predeclared pilot manifest |
+| `src/dart_ev/certified/static_pilot.py` | Pilot runner + summary/G2 logic |
+| `scripts/run_cert_static_pilot.py` | CLI entry |
+| `results/v2/static_pilot/rows.json` | All instance rows (528) |
+| `results/v2/static_pilot/summary.json` | Aggregates + decision |
+| `results/v2/static_pilot/REPORT.md` | Human report |
+| `docs/research_v2/G2_DECISION.md` | Gate G2 ledger decision |
+| `tests/test_static_pilot.py` | Config/artifact smoke |
+
+No sealed `results/source/**` or archive members modified; no Casablanca download.
+
 ## `tmp/` scratch (gitignored)
 
 Local directories observed: `decisive_fresh`, `fair_campaign`, `final-release`, `menu-diagnostic`, `package2_campaign`, `package3-physical`, `step8-physical`. **Not** copied into `archive/`. Compact deposits and external ZIPs are the durable evidence; treat `tmp/` as disposable unless the researcher confirms a sole raw copy.

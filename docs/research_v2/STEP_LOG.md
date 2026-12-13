@@ -1,5 +1,30 @@
 # Step log
 
+## 2026-12-13 — STEP 09
+
+**Status:** `PASS` — Gate G2 = `ITERATE`
+
+### Actions
+
+1. Froze `configs/cert_static_pilot_v1.yaml` (predeclared cells).
+2. Implemented `static_pilot.py` + `scripts/run_cert_static_pilot.py`.
+3. Ran synthetic panel: 528 rows; validity 0 failures; Casablanca `SKIPPED` (no `DART_EV_TEST_NETWORK_JSON`, no download).
+4. Wrote `results/v2/static_pilot/{rows,summary,REPORT}` and `docs/research_v2/G2_DECISION.md`.
+5. Archive verify; ledger; commit.
+
+### Headline measurements (exact, uncapped cert)
+
+- Median materialized fraction cert/index: 0.375 / 1.0
+- Median states cert/demand: 4 / 4
+- Median total ms cert(+checker)/index/demand: ~2.45 / ~0.16 / ~0.10
+- Known-charge certified: 24; tolerance-met: 72; capped early decisions: 123
+
+### Not started
+
+Step 10 blocked pending user G2 choice.
+
+---
+
 ## 2026-12-12 — STEP 08
 
 **Status:** `PASS`

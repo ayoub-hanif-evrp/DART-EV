@@ -4,7 +4,7 @@
 
 | Gate | Step | Status | Evidence |
 |---|---|---|---|
-| Archive integrity and provenance | 00 | `PASS` | Re-verified through Step 08; manifest SHA unchanged |
+| Archive integrity and provenance | 00 | `PASS` | Re-verified through Step 09; manifest SHA unchanged |
 | Mixed horizons separated in corrected consumers | 01A | `PASS` | v2 panels + regression tests |
 | Origin-scaling timing confirmed/fixed or rejected | 01B | `PASS` (historical timings `REQUIRES_RERUN`) | Defect confirmed; harness fixed; no fabricated timings |
 | Multi-k evidence with transparent denominators | 01C | `PASS` | `multi_k_analysis.json`; per-state identity not verifiable |
@@ -17,7 +17,7 @@
 | Minimal certified lazy solver | 06 | `PASS` | `src/dart_ev/certified/`; oracle sandwiches; capped unresolved |
 | Admissible envelopes / site_time | 07 | `PASS` | Proof E1–E2; baseline default retained; site_time opt-in |
 | Independent certificate checker | 08 | `PASS` | `dart-ev-cert-v1`; mutations rejected; corpus seed 808 |
-| G2 static pilot go/no-go | 09 | `NOT_STARTED` | — |
+| G2 static pilot go/no-go | 09 | `ITERATE` | Synthetic 528 rows; exact ≈ demand; early KC/tol value; Casablanca SKIPPED |
 | G3a dynamic certificates | 10 | `NOT_STARTED` | — |
 | G3/G4 dynamic pilot | 11 | `NOT_STARTED` | — |
 | G5 confirmatory campaign | 14 | `NOT_STARTED` | — |
@@ -42,6 +42,8 @@
 | Site-time filter omits reachable site | High | E2 + oracle tests; only layer-necessary condition |
 | False accepted certificate | Critical | Mutation + adversarial suite; blocks performance claims if found |
 | Checker cost dominates end-to-end | Medium | Measure `checker_ms` separately; no sublinear claim |
+| Proceeding to Step 10 as speedup claim after G2 ITERATE | High | Ledger blocks performance claims without user override / redesign |
+| Missing Casablanca fine-grid pilot evidence | Medium | SKIPPED honestly; authorize later smoke with caps |
 
 ## Overall STEP 01 acceptance
 

@@ -1,0 +1,62 @@
+# STEP 09 — Static scalability pilot (Gate G2). Predeclared before execution.
+# Changing cells requires a new schema version + ledger amendment.
+schema: 1
+name: cert-static-pilot-v1
+status: frozen-for-step-09
+ratio_direction: baseline_elapsed / certified_elapsed
+primary_question: >
+  After checker cost, does lazy certified refinement reduce materialized
+  states/movements or enable useful early exact/known-charge/tolerance
+  decisions vs full fine Index / demand / forward on the same G*?
+
+panels:
+  synthetic:
+    enabled: true
+    description: Tractable random DAGs with known state denominators
+    seeds: [9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008]
+    source: 0
+    k_values: [1, 2]
+    graph:
+      layers: [3, 4]
+      width: [2, 3]
+      capacity_choices: [16, 24, 32]
+      reserve_max: 3
+    modes:
+      - {id: exact, mode: exact}
+      - {id: known_j1_mid, mode: known_charge, battery_frac: 0.5, j: 1}
+      - {id: tol_0, mode: tolerance, epsilon_ticks: 0}
+      - {id: tol_5, mode: tolerance, epsilon_ticks: 5}
+      - {id: tol_10, mode: tolerance, epsilon_ticks: 10}
+    methods:
+      - index-topk
+      - demand-driven
+      - forward
+      - cert-baseline
+      - cert-site_time
+    resource_caps:
+      # Optional early-stop probes for certified methods only
+      cert_max_expansions: [null, 2, 4]
+
+  casablanca:
+    enabled: true
+    description: >
+      Small Casablanca fine-grid requests (300s/600s, step 1s) only when a local
+      network fixture is available. No download in this pilot.
+    require_env: DART_EV_TEST_NETWORK_JSON
+    budgets_s: [300, 600]
+    step_s: [1]
+    k_values: [2]
+    origins: [1]
+    note: skipped_if_env_missing
+
+services: [rank_thresholds, known_charge]
+units_note: >
+  Synthetic graphs use opaque integer Wh ticks (1 unit = 1 tick).
+  Casablanca panel would use 0.1 Wh ticks (10 ticks/Wh); convert Wh
+  tolerances explicitly if that panel runs.
+
+outputs:
+  rows: results/v2/static_pilot/rows.json
+  summary: results/v2/static_pilot/summary.json
+  report: results/v2/static_pilot/REPORT.md
+  g2: docs/research_v2/G2_DECISION.md

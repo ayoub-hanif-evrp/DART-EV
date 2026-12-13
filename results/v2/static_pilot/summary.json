@@ -1,0 +1,26 @@
+{
+  "validity_mandatory": "PASS",
+  "n_validity_failures": 0,
+  "median_materialized_fraction_cert_exact": 0.375,
+  "median_materialized_fraction_index_exact": 1.0,
+  "median_states_cert_exact": 4,
+  "median_states_demand_exact": 4,
+  "median_total_ms_cert_exact_with_checker": 2.4466,
+  "median_total_ms_index_exact": 0.15769999999999998,
+  "median_total_ms_demand_exact": 0.0995,
+  "median_checker_ms_cert_exact": 1.026,
+  "n_known_charge_certified": 24,
+  "n_tolerance_met": 72,
+  "n_capped_early_decisions": 123,
+  "fraction_improved_vs_index": true,
+  "states_below_demand_median": false,
+  "casablanca": {
+    "status": "SKIPPED",
+    "reason": "missing env DART_EV_TEST_NETWORK_JSON; no download performed"
+  },
+  "decision": "ITERATE",
+  "rationale": "Exact mode often matches full reachable expansion (limited state savings vs demand-driven), but known-charge/tolerance/capped probes show early-decision value. Focus redesign on tighter envelopes / early-stop policies before a major campaign; dynamic repair (Step 10) is optional only if user accepts narrower static certified-decision scope.",
+  "proposed_redesign": "Strengthen frontier bounds (site_time default trial in pilot only; Prop. F2 spatial exclusions); prioritize known-charge/tolerance service panels; avoid claiming exact-mode speedups over demand-driven without new evidence.",
+  "n_rows": 528,
+  "config": "cert-static-pilot-v1"
+}

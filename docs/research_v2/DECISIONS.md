@@ -131,3 +131,10 @@
 - **Alternatives:** Trust solver digests/status alone.
 - **Rationale:** Master prompt forbids self-issued receipts as sole evidence.
 - **Reversibility:** Low (methodology).
+
+## D09-1 — Gate G2 = ITERATE (no forced speedup)
+
+- **Decision:** Record G2 as `ITERATE`: validity PASS; exact-mode state work matches demand-driven median; early known-charge/tolerance/capped decisions show research value; do not promote certified-lazy exact speedups; Casablanca panel skipped without local network env.
+- **Alternatives:** GO_CONDITIONAL / NO_GO_NARROW.
+- **Rationale:** Honest pilot measurements; master prompt forbids hiding negative exact-mode comparisons.
+- **Reversibility:** Re-run pilot after envelope redesign or with authorized Casablanca smoke.
