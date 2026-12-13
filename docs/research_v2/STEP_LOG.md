@@ -1,5 +1,13 @@
 # Step log
 
+## 2026-12-13 — STEP 15A (outage-resilient accessibility)
+
+**Status:** `PASS` (15B DEFERRED)
+
+User `next` after G5 STOP interpreted as authorize STEP 15A only. Implemented `R_outage(k,f)=R_(k+f)` and `ΔR` with explicit ∞ / undefined premium rules; certified premium intervals from `L_j`/`U_j`. Validated by enumerating outage sets on demo, `synthetic_external_v1`, and an 8-site fixture (all cases match identity). Application distributions on synthetic + fixture; Casablanca primary inventory (4 snapped sites) recorded without city-scale Index campaign. Figures deposited. **No physical safety / correlated-outage claims. No STEP 15B. No STEP 16.**
+
+---
+
 ## 2026-12-13 — STEP 14R-H2 (conditional confirmatory execution)
 
 **Status:** `COMPLETE` (campaign); gates `ITERATE` / `ITERATE` / `COMPLETE_NO_GO_CLAIM`

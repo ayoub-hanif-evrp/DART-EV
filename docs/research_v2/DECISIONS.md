@@ -265,6 +265,12 @@
 - **Rationale:** Validity PASS but equal-service exact performance remains behind demand/index; dynamic helps only vs static cert.
 - **Reversibility:** N/A — evidence deposited.
 
+## D15-1 — Authorize STEP 15A only; defer 15B
+
+- **Decision:** User `next` after G5 STOP authorizes STEP 15A (outage identity + tiny validation + scoped application). Mark 15B physical reliability `DEFERRED`. Do not start STEP 16. Do not claim operational safety or correlated outages.
+- **Rationale:** RQ6 was pre-registered to STEP 15; application value does not require a performance GO; 15B needs separate data/auth.
+- **Reversibility:** High — 15B can be authorized later.
+
 ## D14R-10 — Genuine dynamic reuse is seeded continuation, not cache-clear
 
 - **Decision:** After nonempty revisions, refresh previous expanded states and surviving witness paths, then continue `refine`. Classify batches before apply. Envelope membership uses `inverse_requirement_le`. `reuse=False` remains a cold solve. G3/G4 stay ITERATE.

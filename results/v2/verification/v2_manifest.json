@@ -1,5 +1,5 @@
 {
-  "count": 79,
+  "count": 87,
   "files": {
     "results/v2/README.md": {
       "bytes": 547,
@@ -316,9 +316,41 @@
     "results/v2/step_14rh2/preflight/preflight_rows.jsonl": {
       "bytes": 197039,
       "sha256": "90c3a09af29be765f7e193f0298d5517e7679d72cfca51668a33dfbdc240de13"
+    },
+    "results/v2/step_15a_outage/REPORT.md": {
+      "bytes": 1557,
+      "sha256": "08ba751fee5c6ab750c8e8fdcf35ca9ebe37919ec4da02ad7a9103bd272b3367"
+    },
+    "results/v2/step_15a_outage/STATUS.md": {
+      "bytes": 74,
+      "sha256": "45066773c9d6c77d0b2159a10cea11d701a1230a3de25c05a86f0e9574ff12b7"
+    },
+    "results/v2/step_15a_outage/THEORY.md": {
+      "bytes": 1301,
+      "sha256": "aeba9cc5ca2cdec32cd0f4e3aeaa713dab9ada0e42db1002fc49dfa53983500b"
+    },
+    "results/v2/step_15a_outage/figures/F15A_premium_vs_f.png": {
+      "bytes": 47000,
+      "sha256": "53728ecb6cc1e77d1d52996dd1fdd6b6820e3e5f3e0185754b50b1e741687a9a"
+    },
+    "results/v2/step_15a_outage/figures/F15A_rank_ladder.png": {
+      "bytes": 24141,
+      "sha256": "47218138eb0da2ed4842ff6e665ad373b856eaaf97b40e387f4a26c07ac510a1"
+    },
+    "results/v2/step_15a_outage/rows.json": {
+      "bytes": 19974,
+      "sha256": "811bebe6bb12d75bc544b813153a0fd5eae3398545c30bdd11fdf2c053fb8063"
+    },
+    "results/v2/step_15a_outage/summary.json": {
+      "bytes": 31778,
+      "sha256": "7cf7a2f8ea3000e60d0bf45441ebe4317cc1a58a5766e614409bc9bddfc676f0"
+    },
+    "results/v2/step_15a_outage/validation.json": {
+      "bytes": 4036,
+      "sha256": "47e5af156dd475adee7f5070b5920af33f26b68eb005cd63596c728aaa47b3eb"
     }
   },
   "kind": "v2_outputs_manifest",
   "policy": "SHA-256 over raw file bytes",
-  "sealed_utc": "2026-12-13T23:04:59Z"
+  "sealed_utc": "2026-12-13T23:42:53Z"
 }

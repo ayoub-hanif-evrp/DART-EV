@@ -393,6 +393,15 @@ Pilot summary JSON files preserved; timing claims `REQUIRES_RERUN`.
 | `results/v2/confirmatory/confirmatory-v2-amendment-02/campaign/` | rows/summary/report/analysis/figures |
 | `docs/research_v2/G5_DECISION.md` | G5 COMPLETE_NO_GO_CLAIM |
 
+### STEP 15A
+
+| Path | Role |
+|---|---|
+| `src/dart_ev/certified/outage_resilience.py` | `R_outage` / `ΔR` / premium intervals / enumeration |
+| `src/dart_ev/certified/outage_study.py` | Application study runner |
+| `tests/test_15a_outage.py` | Identity + deposit tests |
+| `results/v2/step_15a_outage/` | STATUS, REPORT, rows, validation, figures |
+
 ## `tmp/` scratch (gitignored)
 
 Local directories observed: `decisive_fresh`, `fair_campaign`, `final-release`, `menu-diagnostic`, `package2_campaign`, `package3-physical`, `step8-physical`. **Not** copied into `archive/`. Compact deposits and external ZIPs are the durable evidence; treat `tmp/` as disposable unless the researcher confirms a sole raw copy.

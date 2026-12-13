@@ -18,4 +18,6 @@
 | **14R-H1** amendments + runner readiness | `PASS` | Accounting repairs; dry-run 4334; smoke only; no launch |
 | **14R-H2** conditional campaign execution | `PASS` | amendment-02; 1138 rows; G5 COMPLETE_NO_GO_CLAIM |
 
+**After 14R:** STEP **15A** `PASS` (`results/v2/step_15a_outage/`); STEP **15B** deferred; STEP **16** not started.
+
 See `INDEPENDENT_AUDIT_RESPONSE.md` for 14R-A findings. Do not merge to `main` or alter historical tags/archive without explicit authorization.

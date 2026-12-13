@@ -83,3 +83,7 @@ Status values: `HISTORICAL`, `HISTORICAL_MIXED_HORIZON`, `CORRECTED_V2`, `PROPOS
 | Bound compression default | `NOT_EVALUATED` / disabled | `bound_compression.md` | Opt-in blocked until C2 closed |
 | site_time on implicit via n_states scan | `INVALIDATED` | C0.1 | Requires discovery-independent index |
 | Mandatory certified exact speedup vs demand | `NOT_EVALUATED` / rejected as gate | D14-2; G2/G3/G4 ITERATE | Characterization only |
+| Outage identity `R_outage(k,f)=R_(k+f)` under known site deletions | `SUPPORTED` | `outage_resilience.py`, `test_15a_outage.py`, `step_15a_outage/validation.json` | Deterministic known-outage model only |
+| Resilience premium distributions (synthetic + fixture) | `SUPPORTED` (scoped) | `step_15a_outage/` rows + figures | Not city-scale; not live availability |
+| Casablanca city-scale outage maps | `NOT_EVALUATED` | inventory note only (4 primary sites) | Neighborhoods lack k+f stations |
+| Physical reliability / reserve buffers (15B) | `NOT_EVALUATED` / deferred | — | Separate auth + calibration data |

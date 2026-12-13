@@ -1,0 +1,198 @@
+{
+  "panel": "V_enumeration",
+  "n_cases": 19,
+  "n_match": 19,
+  "all_match": true,
+  "cases": [
+    {
+      "graph": "demo",
+      "source": 0,
+      "k": 1,
+      "f": 0,
+      "worst_R_k": 8,
+      "R_outage_identity": 8,
+      "match": true,
+      "n_outage_sets": 1
+    },
+    {
+      "graph": "demo",
+      "source": 0,
+      "k": 1,
+      "f": 1,
+      "worst_R_k": 9,
+      "R_outage_identity": 9,
+      "match": true,
+      "n_outage_sets": 3
+    },
+    {
+      "graph": "demo",
+      "source": 0,
+      "k": 2,
+      "f": 0,
+      "worst_R_k": 9,
+      "R_outage_identity": 9,
+      "match": true,
+      "n_outage_sets": 1
+    },
+    {
+      "graph": "synthetic_external_v1",
+      "source": 0,
+      "k": 1,
+      "f": 0,
+      "worst_R_k": 13,
+      "R_outage_identity": 13,
+      "match": true,
+      "n_outage_sets": 1
+    },
+    {
+      "graph": "synthetic_external_v1",
+      "source": 0,
+      "k": 1,
+      "f": 1,
+      "worst_R_k": 14,
+      "R_outage_identity": 14,
+      "match": true,
+      "n_outage_sets": 4
+    },
+    {
+      "graph": "synthetic_external_v1",
+      "source": 0,
+      "k": 1,
+      "f": 2,
+      "worst_R_k": 15,
+      "R_outage_identity": 15,
+      "match": true,
+      "n_outage_sets": 7
+    },
+    {
+      "graph": "synthetic_external_v1",
+      "source": 0,
+      "k": 2,
+      "f": 1,
+      "worst_R_k": 15,
+      "R_outage_identity": 15,
+      "match": true,
+      "n_outage_sets": 4
+    },
+    {
+      "graph": "synthetic_external_v1",
+      "source": 1,
+      "k": 1,
+      "f": 0,
+      "worst_R_k": 10,
+      "R_outage_identity": 10,
+      "match": true,
+      "n_outage_sets": 1
+    },
+    {
+      "graph": "synthetic_external_v1",
+      "source": 1,
+      "k": 1,
+      "f": 1,
+      "worst_R_k": 11,
+      "R_outage_identity": 11,
+      "match": true,
+      "n_outage_sets": 4
+    },
+    {
+      "graph": "synthetic_external_v1",
+      "source": 1,
+      "k": 1,
+      "f": 2,
+      "worst_R_k": 12,
+      "R_outage_identity": 12,
+      "match": true,
+      "n_outage_sets": 7
+    },
+    {
+      "graph": "synthetic_external_v1",
+      "source": 1,
+      "k": 2,
+      "f": 1,
+      "worst_R_k": 12,
+      "R_outage_identity": 12,
+      "match": true,
+      "n_outage_sets": 4
+    },
+    {
+      "graph": "synthetic_external_v1",
+      "source": 2,
+      "k": 1,
+      "f": 0,
+      "worst_R_k": 7,
+      "R_outage_identity": 7,
+      "match": true,
+      "n_outage_sets": 1
+    },
+    {
+      "graph": "synthetic_external_v1",
+      "source": 2,
+      "k": 1,
+      "f": 1,
+      "worst_R_k": 8,
+      "R_outage_identity": 8,
+      "match": true,
+      "n_outage_sets": 4
+    },
+    {
+      "graph": "synthetic_external_v1",
+      "source": 2,
+      "k": 1,
+      "f": 2,
+      "worst_R_k": 9,
+      "R_outage_identity": 9,
+      "match": true,
+      "n_outage_sets": 7
+    },
+    {
+      "graph": "synthetic_external_v1",
+      "source": 2,
+      "k": 2,
+      "f": 1,
+      "worst_R_k": 9,
+      "R_outage_identity": 9,
+      "match": true,
+      "n_outage_sets": 4
+    },
+    {
+      "graph": "resilience_fixture_S6",
+      "source": 0,
+      "k": 1,
+      "f": 1,
+      "worst_R_k": 8,
+      "R_outage_identity": 8,
+      "match": true,
+      "n_outage_sets": 7
+    },
+    {
+      "graph": "resilience_fixture_S6",
+      "source": 0,
+      "k": 2,
+      "f": 1,
+      "worst_R_k": 10,
+      "R_outage_identity": 10,
+      "match": true,
+      "n_outage_sets": 7
+    },
+    {
+      "graph": "resilience_fixture_S6",
+      "source": 0,
+      "k": 2,
+      "f": 2,
+      "worst_R_k": 12,
+      "R_outage_identity": 12,
+      "match": true,
+      "n_outage_sets": 22
+    },
+    {
+      "graph": "resilience_fixture_S6",
+      "source": 0,
+      "k": 3,
+      "f": 2,
+      "worst_R_k": 14,
+      "R_outage_identity": 14,
+      "match": true,
+      "n_outage_sets": 22
+    }
+  ]
+}
