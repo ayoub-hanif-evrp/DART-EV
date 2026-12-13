@@ -1,5 +1,22 @@
 # Step log
 
+## 2026-12-13 — STEP 10
+
+**Status:** `PASS` (G3a) — narrowed under G2 `ITERATE`
+
+### Actions
+
+1. User `next` after G2 interpreted as authorize narrowed dynamic maintenance (correctness, not speedup).
+2. Implemented `DynamicCertifiedSession`: versioned cache, noop keep, nonempty → invalidate + witness salvage, envelope membership probe, static ablation, UNSUPPORTED grid semantics.
+3. Wrote `proofs/dynamic_repair.md`; adversarial suite `tests/test_dynamic_repair.py` (17 tests) covering mandatory 10D cases.
+4. Archive verify; ledger; commit. No performance claims.
+
+### Not started
+
+STEP 11 (dynamic pilot) — still no certified speedup claims without redesign evidence.
+
+---
+
 ## 2026-12-13 — STEP 09
 
 **Status:** `PASS` — Gate G2 = `ITERATE`

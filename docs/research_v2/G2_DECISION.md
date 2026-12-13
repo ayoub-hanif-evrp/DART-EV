@@ -30,3 +30,7 @@ Strengthen frontier bounds (site_time default trial in pilot only; Prop. F2 spat
 ## User choice (next)
 
 Per master prompt: the user decides whether to iterate Step 07/09, pivot, or retain a narrower exact algorithm paper. Step 10 (dynamic maintenance) should not proceed as a performance claim if this gate is `NO_GO` / `NO_GO_NARROW` without an explicit user override.
+
+### Follow-up (2026-12-13)
+
+User sent `next` after G2 `ITERATE`. Interpreted as authorize **narrowed Step 10** (certificate safety / conservative invalidation only). Certified-lazy **speedup** claims remain disallowed until envelope redesign or a new pilot overturns G2.

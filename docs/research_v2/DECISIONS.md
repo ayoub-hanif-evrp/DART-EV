@@ -138,3 +138,16 @@
 - **Alternatives:** GO_CONDITIONAL / NO_GO_NARROW.
 - **Rationale:** Honest pilot measurements; master prompt forbids hiding negative exact-mode comparisons.
 - **Reversibility:** Re-run pilot after envelope redesign or with authorized Casablanca smoke.
+
+## D10-1 — Narrowed Step 10 after G2 via user `next`
+
+- **Decision:** Implement dynamic maintenance for **stale-certificate safety** and conservative invalidation; treat nonempty revisions as mixed/unknown; no certified-lazy speedup claims.
+- **Alternatives:** Block Step 10 entirely until envelope redesign; aggressive reuse.
+- **Rationale:** User continued with `next`; G2 allows optional dynamic work under narrowed scope.
+- **Reversibility:** High.
+
+## D10-2 — Conservative invalidate default; envelope membership investigative
+
+- **Decision:** On nonempty `dirty`, clear cached certificates; salvage witnesses only via independent replay; envelope family membership may fail closed.
+- **Rationale:** G3a forbids stale acceptance; omitted improving routes must invalidate lowers.
+- **Reversibility:** Tighter reuse later with stronger proofs.

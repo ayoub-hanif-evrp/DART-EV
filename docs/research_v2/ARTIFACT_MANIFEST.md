@@ -212,6 +212,16 @@ No sealed `results/source/**` or archive members modified.
 
 No sealed `results/source/**` or archive members modified; no Casablanca download.
 
+### STEP 10 dynamic maintenance
+
+| Path | Role |
+|---|---|
+| `src/dart_ev/certified/dynamic_repair.py` | `DynamicCertifiedSession` + envelope membership |
+| `proofs/dynamic_repair.md` | Invalidation obligations / 10C notes |
+| `tests/test_dynamic_repair.py` | G3a adversarial suite |
+
+No sealed deposits modified; no speedup campaign.
+
 ## `tmp/` scratch (gitignored)
 
 Local directories observed: `decisive_fresh`, `fair_campaign`, `final-release`, `menu-diagnostic`, `package2_campaign`, `package3-physical`, `step8-physical`. **Not** copied into `archive/`. Compact deposits and external ZIPs are the durable evidence; treat `tmp/` as disposable unless the researcher confirms a sole raw copy.

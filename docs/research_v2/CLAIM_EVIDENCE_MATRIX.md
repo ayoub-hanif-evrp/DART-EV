@@ -40,3 +40,5 @@ Status values: `HISTORICAL`, `HISTORICAL_MIXED_HORIZON`, `CORRECTED_V2`, `PROPOS
 | Certified lazy exact mode faster/leaner than demand-driven on pilot | `NOT_EVALUATED` / negative on median states | `results/v2/static_pilot/summary.json` | Median states 4=4; cert+checker slower on tiny DAGs |
 | Useful early known-charge / tolerance / capped certificates | `SUPPORTED` (pilot) | static pilot KC=24, tol=72, capped=123 | Synthetic only; Casablanca SKIPPED |
 | Gate G2 go for major certified performance campaign | `ITERATE` | `G2_DECISION.md` | User must choose iterate/pivot/override |
+| Dynamic certificates remain valid after revisions; no stale accept | `SUPPORTED` | `test_dynamic_repair.py`, `dynamic_repair.py` | Conservative full invalidate; not a reuse speedup claim |
+| Revision-stable envelope reuse across non-repeating forecasts | `NOT_EVALUATED` / investigative | `ForecastFamilyEnvelope` membership | Fail-closed; no survival-rate performance claim |
