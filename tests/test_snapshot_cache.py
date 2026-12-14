@@ -98,3 +98,33 @@ def test_no_future_revision_prefill():
     # Apply a future edit without querying — cache must not grow with speculative fills.
     graph.apply(Batch(delete=(3,)))
     assert len(cache._store) == entries_before
+
+
+def test_memo_checked_before_payload_and_batch_shares_backend():
+    graph = demo_graph()
+    d1 = semantic_graph_digest(graph)
+    d2 = semantic_graph_digest(graph)
+    assert d1 == d2
+    assert getattr(graph, "_semantic_digest_memo")[0] == graph.revision
+    cache = BoundedSnapshotCache(max_entries=16)
+    out = cache.query_batch(graph, {"a": 0, "b": 0}, 2)
+    assert out["a"] == out["b"]
+    # Same source key in one batch: one shared miss compute, no duplicate work
+    assert cache.costs.misses == 1
+    assert cache.costs.hits == 0
+    out2 = cache.query_batch(graph, {"a": 0}, 2)
+    assert cache.costs.hits == 1
+    assert out2["a"] == out["a"]
+
+
+def test_append_isolates_invalidates_digest_memo():
+    from dart_ev.realism.online import OnlineGraph
+    from dart_ev.incremental import Grid
+
+    g = OnlineGraph(Grid(0, 2, 1, 10, 1), [("o", 0), ("a", 1)], [], [])
+    d0 = semantic_graph_digest(g)
+    rev0 = g.revision
+    g.append_isolates([("b", 2)])
+    assert g.revision > rev0
+    d1 = semantic_graph_digest(g)
+    assert d0 != d1

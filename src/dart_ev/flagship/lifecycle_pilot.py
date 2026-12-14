@@ -12,7 +12,8 @@ from pathlib import Path
 from time import perf_counter_ns
 
 from dart_ev.comparators.selective_demand import SelectiveDemandCache
-from dart_ev.comparators.snapshot_cache import BoundedSnapshotCache
+from dart_ev.comparators.snapshot_cache import BoundedSnapshotCache  # query_batch preferred
+from dart_ev.flagship.scenario_digest import scenario_content_digest
 from dart_ev.incremental.forward_search import DemandDrivenBackward
 from dart_ev.realism.benchmark_boundaries import paired_ratio
 from dart_ev.realism.expansion import IndexLimit
@@ -124,7 +125,7 @@ def run_strong_baseline_long_revision(
         started = perf_counter_ns()
         snap_graph = OnlineGraphMaintainer(
             footprint, field0, origins, budget, step, limits, traffic="historical")
-        snapshot = BoundedSnapshotCache(max_entries=snapshot_budget)
+        snapshot = BoundedSnapshotCache(max_entries=max(32, int(snapshot_budget)))
         snapshot_cold = _ms(started)
     except IndexLimit as error:
         return {"status": "resource_limit", "workload_id": workload_id,
@@ -143,6 +144,13 @@ def run_strong_baseline_long_revision(
     prefix_marks = {1, 5, 10, 25, 50, revisions}
     prefix_rows = []
     snap_hits = snap_misses = 0
+    current_field = field0
+
+    def _content_digest(field):
+        return scenario_content_digest(
+            topology=topo, field=field, origins=origins,
+            budget=budget, step=step, k=k, traffic="historical",
+        )
 
     def query_all():
         nonlocal snap_hits, snap_misses
@@ -165,10 +173,10 @@ def run_strong_baseline_long_revision(
         }
         q_s = _ms(started)
         started = perf_counter_ns()
-        snap_out = {}
-        for origin, source in snap_graph.sources.items():
-            rows, _ = snapshot.query_thresholds(snap_graph.graph, source, k)
-            snap_out[origin] = [row["threshold_wh"] for row in rows]
+        snap_out = snapshot.query_batch(
+            snap_graph.graph, snap_graph.sources, k,
+            content_digest=_content_digest(current_field),
+        )
         q_snap = _ms(started)
         snap_hits = snapshot.costs.hits
         snap_misses = snapshot.costs.misses
@@ -192,6 +200,7 @@ def run_strong_baseline_long_revision(
 
     for i in range(revisions):
         field = _field_for(ctx, topo, pattern, i, field0, condition, issue, budget)
+        current_field = field
         started = perf_counter_ns()
         st_r = repair_idx.update(field, traffic="historical", rebuild=False)
         totals["index-topk"]["update"] += _ms(started)
@@ -278,7 +287,10 @@ def run_strong_baseline_long_revision(
             "dirty_marks": selective.costs.dirty_marks,
         },
         "peak_rss_mib": _peak_mib(),
-        "digest_fix": "semantic_graph_digest excludes graph.revision",
+        "digest_fix": (
+            "scenario_content_digest(field,topology,origins,budget,step) for snapshot; "
+            "graph.revision excluded from semantic graph digest"
+        ),
     }
 
 

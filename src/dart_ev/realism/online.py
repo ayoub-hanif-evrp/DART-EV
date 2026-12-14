@@ -41,7 +41,13 @@ class OnlineGraph(Graph):
         return result
 
     def append_isolates(self, keys):
-        """An isolated nonterminal has an empty threshold row in every index."""
+        """An isolated nonterminal has an empty threshold row in every index.
+
+        Bumps ``revision`` whenever states are registered so semantic digests
+        and memoized snapshot identities cannot silently reuse a stale graph.
+        """
+        if not keys:
+            return
         count = len(keys)
         self.states += tuple(keys)
         self.outgoing.extend({} for _ in keys)
@@ -51,6 +57,12 @@ class OnlineGraph(Graph):
         self.rank.extend([0]*count)
         for rank,state in enumerate(self.order):
             self.rank[state] = rank
+        self.revision += 1
+        if hasattr(self, "_semantic_digest_memo"):
+            try:
+                delattr(self, "_semantic_digest_memo")
+            except Exception:
+                self._semantic_digest_memo = None
 
 
 class OnlineFootprint(Footprint):
