@@ -1,0 +1,1858 @@
+[
+  {
+    "source": "1499518741",
+    "k": 1,
+    "f": 0,
+    "rank_needed": 1,
+    "R_k": 16517,
+    "R_outage": 16517,
+    "Delta_R": 0,
+    "status": "ok",
+    "n_reachable_sites": 1,
+    "note": "",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499518741",
+    "k": 1,
+    "f": 1,
+    "rank_needed": 2,
+    "R_k": 16517,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "insufficient_sites",
+    "n_reachable_sites": 1,
+    "note": "R_(k+f) infinite; outage requirement / premium infinite",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499518741",
+    "k": 2,
+    "f": 0,
+    "rank_needed": 2,
+    "R_k": null,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "infinite_baseline",
+    "n_reachable_sites": 1,
+    "note": "baseline R_k infinite; do not subtract infinities",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499518741",
+    "k": 2,
+    "f": 1,
+    "rank_needed": 3,
+    "R_k": null,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "infinite_baseline",
+    "n_reachable_sites": 1,
+    "note": "baseline R_k infinite; do not subtract infinities",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499520886",
+    "k": 1,
+    "f": 0,
+    "rank_needed": 1,
+    "R_k": 15828,
+    "R_outage": 15828,
+    "Delta_R": 0,
+    "status": "ok",
+    "n_reachable_sites": 2,
+    "note": "",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499520886",
+    "k": 1,
+    "f": 1,
+    "rank_needed": 2,
+    "R_k": 15828,
+    "R_outage": 16446,
+    "Delta_R": 618,
+    "status": "ok",
+    "n_reachable_sites": 2,
+    "note": "",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499520886",
+    "k": 2,
+    "f": 0,
+    "rank_needed": 2,
+    "R_k": 16446,
+    "R_outage": 16446,
+    "Delta_R": 0,
+    "status": "ok",
+    "n_reachable_sites": 2,
+    "note": "",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499520886",
+    "k": 2,
+    "f": 1,
+    "rank_needed": 3,
+    "R_k": 16446,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "insufficient_sites",
+    "n_reachable_sites": 2,
+    "note": "R_(k+f) infinite; outage requirement / premium infinite",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499522986",
+    "k": 1,
+    "f": 0,
+    "rank_needed": 1,
+    "R_k": 14567,
+    "R_outage": 14567,
+    "Delta_R": 0,
+    "status": "ok",
+    "n_reachable_sites": 1,
+    "note": "",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499522986",
+    "k": 1,
+    "f": 1,
+    "rank_needed": 2,
+    "R_k": 14567,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "insufficient_sites",
+    "n_reachable_sites": 1,
+    "note": "R_(k+f) infinite; outage requirement / premium infinite",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499522986",
+    "k": 2,
+    "f": 0,
+    "rank_needed": 2,
+    "R_k": null,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "infinite_baseline",
+    "n_reachable_sites": 1,
+    "note": "baseline R_k infinite; do not subtract infinities",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499522986",
+    "k": 2,
+    "f": 1,
+    "rank_needed": 3,
+    "R_k": null,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "infinite_baseline",
+    "n_reachable_sites": 1,
+    "note": "baseline R_k infinite; do not subtract infinities",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499531309",
+    "k": 1,
+    "f": 0,
+    "rank_needed": 1,
+    "R_k": 15835,
+    "R_outage": 15835,
+    "Delta_R": 0,
+    "status": "ok",
+    "n_reachable_sites": 2,
+    "note": "",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499531309",
+    "k": 1,
+    "f": 1,
+    "rank_needed": 2,
+    "R_k": 15835,
+    "R_outage": 17360,
+    "Delta_R": 1525,
+    "status": "ok",
+    "n_reachable_sites": 2,
+    "note": "",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499531309",
+    "k": 2,
+    "f": 0,
+    "rank_needed": 2,
+    "R_k": 17360,
+    "R_outage": 17360,
+    "Delta_R": 0,
+    "status": "ok",
+    "n_reachable_sites": 2,
+    "note": "",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499531309",
+    "k": 2,
+    "f": 1,
+    "rank_needed": 3,
+    "R_k": 17360,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "insufficient_sites",
+    "n_reachable_sites": 2,
+    "note": "R_(k+f) infinite; outage requirement / premium infinite",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499532548",
+    "k": 1,
+    "f": 0,
+    "rank_needed": 1,
+    "R_k": 15256,
+    "R_outage": 15256,
+    "Delta_R": 0,
+    "status": "ok",
+    "n_reachable_sites": 2,
+    "note": "",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499532548",
+    "k": 1,
+    "f": 1,
+    "rank_needed": 2,
+    "R_k": 15256,
+    "R_outage": 16754,
+    "Delta_R": 1498,
+    "status": "ok",
+    "n_reachable_sites": 2,
+    "note": "",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499532548",
+    "k": 2,
+    "f": 0,
+    "rank_needed": 2,
+    "R_k": 16754,
+    "R_outage": 16754,
+    "Delta_R": 0,
+    "status": "ok",
+    "n_reachable_sites": 2,
+    "note": "",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499532548",
+    "k": 2,
+    "f": 1,
+    "rank_needed": 3,
+    "R_k": 16754,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "insufficient_sites",
+    "n_reachable_sites": 2,
+    "note": "R_(k+f) infinite; outage requirement / premium infinite",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499535070",
+    "k": 1,
+    "f": 0,
+    "rank_needed": 1,
+    "R_k": 15666,
+    "R_outage": 15666,
+    "Delta_R": 0,
+    "status": "ok",
+    "n_reachable_sites": 1,
+    "note": "",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499535070",
+    "k": 1,
+    "f": 1,
+    "rank_needed": 2,
+    "R_k": 15666,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "insufficient_sites",
+    "n_reachable_sites": 1,
+    "note": "R_(k+f) infinite; outage requirement / premium infinite",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499535070",
+    "k": 2,
+    "f": 0,
+    "rank_needed": 2,
+    "R_k": null,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "infinite_baseline",
+    "n_reachable_sites": 1,
+    "note": "baseline R_k infinite; do not subtract infinities",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499535070",
+    "k": 2,
+    "f": 1,
+    "rank_needed": 3,
+    "R_k": null,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "infinite_baseline",
+    "n_reachable_sites": 1,
+    "note": "baseline R_k infinite; do not subtract infinities",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499538401",
+    "k": 1,
+    "f": 0,
+    "rank_needed": 1,
+    "R_k": 17136,
+    "R_outage": 17136,
+    "Delta_R": 0,
+    "status": "ok",
+    "n_reachable_sites": 2,
+    "note": "",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499538401",
+    "k": 1,
+    "f": 1,
+    "rank_needed": 2,
+    "R_k": 17136,
+    "R_outage": 17503,
+    "Delta_R": 367,
+    "status": "ok",
+    "n_reachable_sites": 2,
+    "note": "",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499538401",
+    "k": 2,
+    "f": 0,
+    "rank_needed": 2,
+    "R_k": 17503,
+    "R_outage": 17503,
+    "Delta_R": 0,
+    "status": "ok",
+    "n_reachable_sites": 2,
+    "note": "",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499538401",
+    "k": 2,
+    "f": 1,
+    "rank_needed": 3,
+    "R_k": 17503,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "insufficient_sites",
+    "n_reachable_sites": 2,
+    "note": "R_(k+f) infinite; outage requirement / premium infinite",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "392582856",
+    "k": 1,
+    "f": 0,
+    "rank_needed": 1,
+    "R_k": 15962,
+    "R_outage": 15962,
+    "Delta_R": 0,
+    "status": "ok",
+    "n_reachable_sites": 1,
+    "note": "",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "392582856",
+    "k": 1,
+    "f": 1,
+    "rank_needed": 2,
+    "R_k": 15962,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "insufficient_sites",
+    "n_reachable_sites": 1,
+    "note": "R_(k+f) infinite; outage requirement / premium infinite",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "392582856",
+    "k": 2,
+    "f": 0,
+    "rank_needed": 2,
+    "R_k": null,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "infinite_baseline",
+    "n_reachable_sites": 1,
+    "note": "baseline R_k infinite; do not subtract infinities",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "392582856",
+    "k": 2,
+    "f": 1,
+    "rank_needed": 3,
+    "R_k": null,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "infinite_baseline",
+    "n_reachable_sites": 1,
+    "note": "baseline R_k infinite; do not subtract infinities",
+    "scenario": "normal",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499518741",
+    "k": 1,
+    "f": 0,
+    "rank_needed": 1,
+    "R_k": 17220,
+    "R_outage": 17220,
+    "Delta_R": 0,
+    "status": "ok",
+    "n_reachable_sites": 1,
+    "note": "",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499518741",
+    "k": 1,
+    "f": 1,
+    "rank_needed": 2,
+    "R_k": 17220,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "insufficient_sites",
+    "n_reachable_sites": 1,
+    "note": "R_(k+f) infinite; outage requirement / premium infinite",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499518741",
+    "k": 2,
+    "f": 0,
+    "rank_needed": 2,
+    "R_k": null,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "infinite_baseline",
+    "n_reachable_sites": 1,
+    "note": "baseline R_k infinite; do not subtract infinities",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499518741",
+    "k": 2,
+    "f": 1,
+    "rank_needed": 3,
+    "R_k": null,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "infinite_baseline",
+    "n_reachable_sites": 1,
+    "note": "baseline R_k infinite; do not subtract infinities",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499520886",
+    "k": 1,
+    "f": 0,
+    "rank_needed": 1,
+    "R_k": 15664,
+    "R_outage": 15664,
+    "Delta_R": 0,
+    "status": "ok",
+    "n_reachable_sites": 2,
+    "note": "",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499520886",
+    "k": 1,
+    "f": 1,
+    "rank_needed": 2,
+    "R_k": 15664,
+    "R_outage": 17649,
+    "Delta_R": 1985,
+    "status": "ok",
+    "n_reachable_sites": 2,
+    "note": "",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499520886",
+    "k": 2,
+    "f": 0,
+    "rank_needed": 2,
+    "R_k": 17649,
+    "R_outage": 17649,
+    "Delta_R": 0,
+    "status": "ok",
+    "n_reachable_sites": 2,
+    "note": "",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499520886",
+    "k": 2,
+    "f": 1,
+    "rank_needed": 3,
+    "R_k": 17649,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "insufficient_sites",
+    "n_reachable_sites": 2,
+    "note": "R_(k+f) infinite; outage requirement / premium infinite",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499522986",
+    "k": 1,
+    "f": 0,
+    "rank_needed": 1,
+    "R_k": 15263,
+    "R_outage": 15263,
+    "Delta_R": 0,
+    "status": "ok",
+    "n_reachable_sites": 1,
+    "note": "",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499522986",
+    "k": 1,
+    "f": 1,
+    "rank_needed": 2,
+    "R_k": 15263,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "insufficient_sites",
+    "n_reachable_sites": 1,
+    "note": "R_(k+f) infinite; outage requirement / premium infinite",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499522986",
+    "k": 2,
+    "f": 0,
+    "rank_needed": 2,
+    "R_k": null,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "infinite_baseline",
+    "n_reachable_sites": 1,
+    "note": "baseline R_k infinite; do not subtract infinities",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499522986",
+    "k": 2,
+    "f": 1,
+    "rank_needed": 3,
+    "R_k": null,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "infinite_baseline",
+    "n_reachable_sites": 1,
+    "note": "baseline R_k infinite; do not subtract infinities",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499531309",
+    "k": 1,
+    "f": 0,
+    "rank_needed": 1,
+    "R_k": 15779,
+    "R_outage": 15779,
+    "Delta_R": 0,
+    "status": "ok",
+    "n_reachable_sites": 2,
+    "note": "",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499531309",
+    "k": 1,
+    "f": 1,
+    "rank_needed": 2,
+    "R_k": 15779,
+    "R_outage": 17613,
+    "Delta_R": 1834,
+    "status": "ok",
+    "n_reachable_sites": 2,
+    "note": "",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499531309",
+    "k": 2,
+    "f": 0,
+    "rank_needed": 2,
+    "R_k": 17613,
+    "R_outage": 17613,
+    "Delta_R": 0,
+    "status": "ok",
+    "n_reachable_sites": 2,
+    "note": "",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499531309",
+    "k": 2,
+    "f": 1,
+    "rank_needed": 3,
+    "R_k": 17613,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "insufficient_sites",
+    "n_reachable_sites": 2,
+    "note": "R_(k+f) infinite; outage requirement / premium infinite",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499532548",
+    "k": 1,
+    "f": 0,
+    "rank_needed": 1,
+    "R_k": 15164,
+    "R_outage": 15164,
+    "Delta_R": 0,
+    "status": "ok",
+    "n_reachable_sites": 2,
+    "note": "",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499532548",
+    "k": 1,
+    "f": 1,
+    "rank_needed": 2,
+    "R_k": 15164,
+    "R_outage": 17648,
+    "Delta_R": 2484,
+    "status": "ok",
+    "n_reachable_sites": 2,
+    "note": "",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499532548",
+    "k": 2,
+    "f": 0,
+    "rank_needed": 2,
+    "R_k": 17648,
+    "R_outage": 17648,
+    "Delta_R": 0,
+    "status": "ok",
+    "n_reachable_sites": 2,
+    "note": "",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499532548",
+    "k": 2,
+    "f": 1,
+    "rank_needed": 3,
+    "R_k": 17648,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "insufficient_sites",
+    "n_reachable_sites": 2,
+    "note": "R_(k+f) infinite; outage requirement / premium infinite",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499535070",
+    "k": 1,
+    "f": 0,
+    "rank_needed": 1,
+    "R_k": 15595,
+    "R_outage": 15595,
+    "Delta_R": 0,
+    "status": "ok",
+    "n_reachable_sites": 1,
+    "note": "",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499535070",
+    "k": 1,
+    "f": 1,
+    "rank_needed": 2,
+    "R_k": 15595,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "insufficient_sites",
+    "n_reachable_sites": 1,
+    "note": "R_(k+f) infinite; outage requirement / premium infinite",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499535070",
+    "k": 2,
+    "f": 0,
+    "rank_needed": 2,
+    "R_k": null,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "infinite_baseline",
+    "n_reachable_sites": 1,
+    "note": "baseline R_k infinite; do not subtract infinities",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499535070",
+    "k": 2,
+    "f": 1,
+    "rank_needed": 3,
+    "R_k": null,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "infinite_baseline",
+    "n_reachable_sites": 1,
+    "note": "baseline R_k infinite; do not subtract infinities",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499538401",
+    "k": 1,
+    "f": 0,
+    "rank_needed": 1,
+    "R_k": 17215,
+    "R_outage": 17215,
+    "Delta_R": 0,
+    "status": "ok",
+    "n_reachable_sites": 2,
+    "note": "",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499538401",
+    "k": 1,
+    "f": 1,
+    "rank_needed": 2,
+    "R_k": 17215,
+    "R_outage": 17849,
+    "Delta_R": 634,
+    "status": "ok",
+    "n_reachable_sites": 2,
+    "note": "",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499538401",
+    "k": 2,
+    "f": 0,
+    "rank_needed": 2,
+    "R_k": 17849,
+    "R_outage": 17849,
+    "Delta_R": 0,
+    "status": "ok",
+    "n_reachable_sites": 2,
+    "note": "",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "1499538401",
+    "k": 2,
+    "f": 1,
+    "rank_needed": 3,
+    "R_k": 17849,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "insufficient_sites",
+    "n_reachable_sites": 2,
+    "note": "R_(k+f) infinite; outage requirement / premium infinite",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "392582856",
+    "k": 1,
+    "f": 0,
+    "rank_needed": 1,
+    "R_k": 15893,
+    "R_outage": 15893,
+    "Delta_R": 0,
+    "status": "ok",
+    "n_reachable_sites": 1,
+    "note": "",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "392582856",
+    "k": 1,
+    "f": 1,
+    "rank_needed": 2,
+    "R_k": 15893,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "insufficient_sites",
+    "n_reachable_sites": 1,
+    "note": "R_(k+f) infinite; outage requirement / premium infinite",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "392582856",
+    "k": 2,
+    "f": 0,
+    "rank_needed": 2,
+    "R_k": null,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "infinite_baseline",
+    "n_reachable_sites": 1,
+    "note": "baseline R_k infinite; do not subtract infinities",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  },
+  {
+    "source": "392582856",
+    "k": 2,
+    "f": 1,
+    "rank_needed": 3,
+    "R_k": null,
+    "R_outage": null,
+    "Delta_R": null,
+    "status": "infinite_baseline",
+    "n_reachable_sites": 1,
+    "note": "baseline R_k infinite; do not subtract infinities",
+    "scenario": "rush_hour",
+    "network": "casablanca",
+    "inventory": {
+      "placement_seed": 2026120401,
+      "added_edges": [
+        "1499533392"
+      ],
+      "site_ids": [
+        "curated/fastvolt_afriquia_panoramique",
+        "curated/fastvolt_marina_shopping",
+        "curated/plugshare_massira_corner",
+        "hypothetical/H001"
+      ],
+      "total": 4,
+      "hypothetical": true,
+      "rule": "spatial_cells_seeded"
+    }
+  }
+]

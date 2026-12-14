@@ -1,22 +1,20 @@
-# Flagship decisions
+# Flagship decisions log
 
-## F0-1 — Snapshot digest excludes revision counter
+## Phase 0–1
 
-- **Decision:** Remove `graph.revision` from `semantic_graph_digest` so A→B→A content cycles can hit the bounded snapshot cache.
-- **Rationale:** Revision is provenance, not semantics; including it structurally disadvantages the cache baseline.
-- **Tests:** `test_aba_content_hits_across_revision_counter`.
+- Flagship contribution: original exact incremental DART-EV index (not Cert redesign).
+- Decision after pilot: **`GO_TO_CONFIRMATORY`** (commit `6fae89e`).
 
-## F0-2 — Outage too-few ranks = `not_computed`
+## Phase 2 authorization
 
-- **Decision:** `premium_interval_from_rank_intervals` returns `not_computed` when fewer intervals are supplied than `k+f`, not `insufficient_sites`.
-- **Rationale:** Missing inputs ≠ proved site-cardinality failure.
+- Confirmatory campaign authorized; 6 h compute; InTAS + public charging inventory; free datasets only.
+- Minor correctness / comparator / measurement repairs authorized.
+- No Phase 3 manuscript; no DART-EV-Cert redesign; no Monaco / extra cities.
 
-## F0-3 — Expose dirty set from OnlineGraphMaintainer
+## Phase 2 scientific decision
 
-- **Decision:** Return sorted `dirty` state IDs from `OnlineGraphMaintainer.update` for selective-demand `observe_apply`.
-- **Rationale:** Fair selective invalidation requires the actual dirty set.
+**`POSITIVE_SCOPED`**
 
-## F0-4 — Archive integrity wrapper
+Exact index-topk retains multi-trace advantages against demand-maintained and selective-demand on repeating, non-repeating, short, and origin-sensitivity strata. Corrected snapshot-cache and rebuild eliminate universal dominance (snapshot wins mixed; rebuild ties repeating). Publish workload-scoped claims only.
 
-- **Decision:** `scripts/verify_archive_integrity_v2.py` reports `ARCHIVE_INTEGRITY` and `LIVE_DIVERGENCE` separately.
-- **Rationale:** Prompt requirement; sealed bytes vs intentional live evolution.
+Await independent scientific review before Phase 3.

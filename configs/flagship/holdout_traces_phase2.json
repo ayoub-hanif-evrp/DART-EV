@@ -1,0 +1,464 @@
+[
+  {
+    "trace_id": "flagship-h2-repeating_local-00",
+    "stratum": "repeating_local",
+    "seed": 77791822,
+    "pattern": "repeating_local",
+    "corridor": "U1",
+    "restriction_duration_s": 60,
+    "restriction_speed": 1.5,
+    "conditions": [
+      "normal"
+    ],
+    "origins": 4,
+    "revisions": 100,
+    "note": "Alternating restriction/clear on varied corridor/duration/severity"
+  },
+  {
+    "trace_id": "flagship-h2-repeating_local-01",
+    "stratum": "repeating_local",
+    "seed": 77129963,
+    "pattern": "repeating_local",
+    "corridor": "U2",
+    "restriction_duration_s": 120,
+    "restriction_speed": 2.0,
+    "conditions": [
+      "normal"
+    ],
+    "origins": 4,
+    "revisions": 100,
+    "note": "Alternating restriction/clear on varied corridor/duration/severity"
+  },
+  {
+    "trace_id": "flagship-h2-repeating_local-02",
+    "stratum": "repeating_local",
+    "seed": 80150848,
+    "pattern": "repeating_local",
+    "corridor": "U1",
+    "restriction_duration_s": 60,
+    "restriction_speed": 1.5,
+    "conditions": [
+      "normal"
+    ],
+    "origins": 4,
+    "revisions": 100,
+    "note": "Alternating restriction/clear on varied corridor/duration/severity"
+  },
+  {
+    "trace_id": "flagship-h2-repeating_local-03",
+    "stratum": "repeating_local",
+    "seed": 79882233,
+    "pattern": "repeating_local",
+    "corridor": "U2",
+    "restriction_duration_s": 60,
+    "restriction_speed": 2.0,
+    "conditions": [
+      "normal"
+    ],
+    "origins": 4,
+    "revisions": 100,
+    "note": "Alternating restriction/clear on varied corridor/duration/severity"
+  },
+  {
+    "trace_id": "flagship-h2-repeating_local-04",
+    "stratum": "repeating_local",
+    "seed": 79352365,
+    "pattern": "repeating_local",
+    "corridor": "U1",
+    "restriction_duration_s": 60,
+    "restriction_speed": 2.0,
+    "conditions": [
+      "normal"
+    ],
+    "origins": 4,
+    "revisions": 100,
+    "note": "Alternating restriction/clear on varied corridor/duration/severity"
+  },
+  {
+    "trace_id": "flagship-h2-repeating_local-05",
+    "stratum": "repeating_local",
+    "seed": 80160911,
+    "pattern": "repeating_local",
+    "corridor": "U2",
+    "restriction_duration_s": 150,
+    "restriction_speed": 1.0,
+    "conditions": [
+      "normal"
+    ],
+    "origins": 4,
+    "revisions": 100,
+    "note": "Alternating restriction/clear on varied corridor/duration/severity"
+  },
+  {
+    "trace_id": "flagship-h2-nonrepeating_local-00",
+    "stratum": "nonrepeating_local",
+    "seed": 74673561,
+    "pattern": "nonrepeating_local",
+    "corridor": "U2",
+    "restriction_duration_s": 150,
+    "restriction_speed": 2.0,
+    "conditions": [
+      "normal"
+    ],
+    "origins": 4,
+    "revisions": 100,
+    "note": "Progressive on-window and severity; expect distinct movement graphs",
+    "diversity_check": "progressive_on_off_speed_by_revision_index"
+  },
+  {
+    "trace_id": "flagship-h2-nonrepeating_local-01",
+    "stratum": "nonrepeating_local",
+    "seed": 78539485,
+    "pattern": "nonrepeating_local",
+    "corridor": "U1",
+    "restriction_duration_s": 90,
+    "restriction_speed": 1.0,
+    "conditions": [
+      "normal"
+    ],
+    "origins": 4,
+    "revisions": 100,
+    "note": "Progressive on-window and severity; expect distinct movement graphs",
+    "diversity_check": "progressive_on_off_speed_by_revision_index"
+  },
+  {
+    "trace_id": "flagship-h2-nonrepeating_local-02",
+    "stratum": "nonrepeating_local",
+    "seed": 73020066,
+    "pattern": "nonrepeating_local",
+    "corridor": "U2",
+    "restriction_duration_s": 60,
+    "restriction_speed": 1.5,
+    "conditions": [
+      "normal"
+    ],
+    "origins": 4,
+    "revisions": 100,
+    "note": "Progressive on-window and severity; expect distinct movement graphs",
+    "diversity_check": "progressive_on_off_speed_by_revision_index"
+  },
+  {
+    "trace_id": "flagship-h2-nonrepeating_local-03",
+    "stratum": "nonrepeating_local",
+    "seed": 78584366,
+    "pattern": "nonrepeating_local",
+    "corridor": "U1",
+    "restriction_duration_s": 120,
+    "restriction_speed": 2.0,
+    "conditions": [
+      "normal"
+    ],
+    "origins": 4,
+    "revisions": 100,
+    "note": "Progressive on-window and severity; expect distinct movement graphs",
+    "diversity_check": "progressive_on_off_speed_by_revision_index"
+  },
+  {
+    "trace_id": "flagship-h2-nonrepeating_local-04",
+    "stratum": "nonrepeating_local",
+    "seed": 76215891,
+    "pattern": "nonrepeating_local",
+    "corridor": "U2",
+    "restriction_duration_s": 60,
+    "restriction_speed": 1.5,
+    "conditions": [
+      "normal"
+    ],
+    "origins": 4,
+    "revisions": 100,
+    "note": "Progressive on-window and severity; expect distinct movement graphs",
+    "diversity_check": "progressive_on_off_speed_by_revision_index"
+  },
+  {
+    "trace_id": "flagship-h2-nonrepeating_local-05",
+    "stratum": "nonrepeating_local",
+    "seed": 75795134,
+    "pattern": "nonrepeating_local",
+    "corridor": "U1",
+    "restriction_duration_s": 120,
+    "restriction_speed": 2.0,
+    "conditions": [
+      "normal"
+    ],
+    "origins": 4,
+    "revisions": 100,
+    "note": "Progressive on-window and severity; expect distinct movement graphs",
+    "diversity_check": "progressive_on_off_speed_by_revision_index"
+  },
+  {
+    "trace_id": "flagship-h2-mixed_local_broad-00",
+    "stratum": "mixed_local_broad",
+    "seed": 80585932,
+    "pattern": "mixed_local_broad",
+    "corridor": "U1",
+    "restriction_duration_s": 60,
+    "restriction_speed": 1.5,
+    "conditions": [
+      "normal",
+      "rush_hour"
+    ],
+    "origins": 4,
+    "revisions": 100,
+    "note": "Local restriction, clear, rush, clear cycle"
+  },
+  {
+    "trace_id": "flagship-h2-mixed_local_broad-01",
+    "stratum": "mixed_local_broad",
+    "seed": 74779136,
+    "pattern": "mixed_local_broad",
+    "corridor": "U2",
+    "restriction_duration_s": 60,
+    "restriction_speed": 2.0,
+    "conditions": [
+      "normal",
+      "rush_hour"
+    ],
+    "origins": 4,
+    "revisions": 100,
+    "note": "Local restriction, clear, rush, clear cycle"
+  },
+  {
+    "trace_id": "flagship-h2-mixed_local_broad-02",
+    "stratum": "mixed_local_broad",
+    "seed": 75972763,
+    "pattern": "mixed_local_broad",
+    "corridor": "U1",
+    "restriction_duration_s": 120,
+    "restriction_speed": 1.0,
+    "conditions": [
+      "normal",
+      "rush_hour"
+    ],
+    "origins": 4,
+    "revisions": 100,
+    "note": "Local restriction, clear, rush, clear cycle"
+  },
+  {
+    "trace_id": "flagship-h2-mixed_local_broad-03",
+    "stratum": "mixed_local_broad",
+    "seed": 77476132,
+    "pattern": "mixed_local_broad",
+    "corridor": "U2",
+    "restriction_duration_s": 90,
+    "restriction_speed": 2.0,
+    "conditions": [
+      "normal",
+      "rush_hour"
+    ],
+    "origins": 4,
+    "revisions": 100,
+    "note": "Local restriction, clear, rush, clear cycle"
+  },
+  {
+    "trace_id": "flagship-h2-mixed_local_broad-04",
+    "stratum": "mixed_local_broad",
+    "seed": 72664448,
+    "pattern": "mixed_local_broad",
+    "corridor": "U1",
+    "restriction_duration_s": 120,
+    "restriction_speed": 1.0,
+    "conditions": [
+      "normal",
+      "rush_hour"
+    ],
+    "origins": 4,
+    "revisions": 100,
+    "note": "Local restriction, clear, rush, clear cycle"
+  },
+  {
+    "trace_id": "flagship-h2-mixed_local_broad-05",
+    "stratum": "mixed_local_broad",
+    "seed": 80318357,
+    "pattern": "mixed_local_broad",
+    "corridor": "U2",
+    "restriction_duration_s": 150,
+    "restriction_speed": 1.0,
+    "conditions": [
+      "normal",
+      "rush_hour"
+    ],
+    "origins": 4,
+    "revisions": 100,
+    "note": "Local restriction, clear, rush, clear cycle"
+  },
+  {
+    "trace_id": "flagship-h2-short_reopen_noop-00",
+    "stratum": "short_reopen_noop",
+    "seed": 74576463,
+    "pattern": "short_reopen_noop",
+    "corridor": "U2",
+    "restriction_duration_s": 150,
+    "restriction_speed": 1.5,
+    "conditions": [
+      "normal"
+    ],
+    "origins": 4,
+    "revisions": 20,
+    "note": "Short contrast: restrict / clear / far-edge noop-like"
+  },
+  {
+    "trace_id": "flagship-h2-short_reopen_noop-01",
+    "stratum": "short_reopen_noop",
+    "seed": 72625479,
+    "pattern": "short_reopen_noop",
+    "corridor": "U1",
+    "restriction_duration_s": 120,
+    "restriction_speed": 2.0,
+    "conditions": [
+      "normal"
+    ],
+    "origins": 4,
+    "revisions": 20,
+    "note": "Short contrast: restrict / clear / far-edge noop-like"
+  },
+  {
+    "trace_id": "flagship-h2-short_reopen_noop-02",
+    "stratum": "short_reopen_noop",
+    "seed": 73979290,
+    "pattern": "short_reopen_noop",
+    "corridor": "U2",
+    "restriction_duration_s": 150,
+    "restriction_speed": 2.0,
+    "conditions": [
+      "normal"
+    ],
+    "origins": 4,
+    "revisions": 20,
+    "note": "Short contrast: restrict / clear / far-edge noop-like"
+  },
+  {
+    "trace_id": "flagship-h2-short_reopen_noop-03",
+    "stratum": "short_reopen_noop",
+    "seed": 72120918,
+    "pattern": "short_reopen_noop",
+    "corridor": "U1",
+    "restriction_duration_s": 90,
+    "restriction_speed": 2.0,
+    "conditions": [
+      "normal"
+    ],
+    "origins": 4,
+    "revisions": 20,
+    "note": "Short contrast: restrict / clear / far-edge noop-like"
+  },
+  {
+    "trace_id": "flagship-h2-short_reopen_noop-04",
+    "stratum": "short_reopen_noop",
+    "seed": 78491053,
+    "pattern": "short_reopen_noop",
+    "corridor": "U2",
+    "restriction_duration_s": 120,
+    "restriction_speed": 1.5,
+    "conditions": [
+      "normal"
+    ],
+    "origins": 4,
+    "revisions": 20,
+    "note": "Short contrast: restrict / clear / far-edge noop-like"
+  },
+  {
+    "trace_id": "flagship-h2-short_reopen_noop-05",
+    "stratum": "short_reopen_noop",
+    "seed": 73232091,
+    "pattern": "short_reopen_noop",
+    "corridor": "U1",
+    "restriction_duration_s": 90,
+    "restriction_speed": 2.0,
+    "conditions": [
+      "normal"
+    ],
+    "origins": 4,
+    "revisions": 20,
+    "note": "Short contrast: restrict / clear / far-edge noop-like"
+  },
+  {
+    "trace_id": "flagship-h2-origin_sensitivity-00",
+    "stratum": "origin_sensitivity",
+    "seed": 80234796,
+    "pattern": "repeating_local",
+    "corridor": "U1",
+    "restriction_duration_s": 120,
+    "restriction_speed": 1.0,
+    "conditions": [
+      "normal"
+    ],
+    "origins": 1,
+    "revisions": 50,
+    "note": "Bounded origin-count sensitivity; origins taken from origins_sensitivity"
+  },
+  {
+    "trace_id": "flagship-h2-origin_sensitivity-01",
+    "stratum": "origin_sensitivity",
+    "seed": 78237358,
+    "pattern": "repeating_local",
+    "corridor": "U2",
+    "restriction_duration_s": 60,
+    "restriction_speed": 2.0,
+    "conditions": [
+      "normal"
+    ],
+    "origins": 4,
+    "revisions": 50,
+    "note": "Bounded origin-count sensitivity; origins taken from origins_sensitivity"
+  },
+  {
+    "trace_id": "flagship-h2-origin_sensitivity-02",
+    "stratum": "origin_sensitivity",
+    "seed": 73408682,
+    "pattern": "repeating_local",
+    "corridor": "U1",
+    "restriction_duration_s": 150,
+    "restriction_speed": 1.0,
+    "conditions": [
+      "normal"
+    ],
+    "origins": 8,
+    "revisions": 50,
+    "note": "Bounded origin-count sensitivity; origins taken from origins_sensitivity"
+  },
+  {
+    "trace_id": "flagship-h2-origin_sensitivity-03",
+    "stratum": "origin_sensitivity",
+    "seed": 79441014,
+    "pattern": "repeating_local",
+    "corridor": "U2",
+    "restriction_duration_s": 60,
+    "restriction_speed": 1.0,
+    "conditions": [
+      "normal"
+    ],
+    "origins": 1,
+    "revisions": 50,
+    "note": "Bounded origin-count sensitivity; origins taken from origins_sensitivity"
+  },
+  {
+    "trace_id": "flagship-h2-origin_sensitivity-04",
+    "stratum": "origin_sensitivity",
+    "seed": 72759011,
+    "pattern": "repeating_local",
+    "corridor": "U1",
+    "restriction_duration_s": 90,
+    "restriction_speed": 2.0,
+    "conditions": [
+      "normal"
+    ],
+    "origins": 4,
+    "revisions": 50,
+    "note": "Bounded origin-count sensitivity; origins taken from origins_sensitivity"
+  },
+  {
+    "trace_id": "flagship-h2-origin_sensitivity-05",
+    "stratum": "origin_sensitivity",
+    "seed": 76814844,
+    "pattern": "repeating_local",
+    "corridor": "U2",
+    "restriction_duration_s": 120,
+    "restriction_speed": 1.5,
+    "conditions": [
+      "normal"
+    ],
+    "origins": 8,
+    "revisions": 50,
+    "note": "Bounded origin-count sensitivity; origins taken from origins_sensitivity"
+  }
+]

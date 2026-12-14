@@ -1,0 +1,105 @@
+{
+  "id": "flagship-confirmatory-phase2-v1",
+  "status": "frozen",
+  "seed_namespace_base": 72014000,
+  "budget_s": 300,
+  "step_s": 5,
+  "k": 2,
+  "origins_primary": 4,
+  "origins_sensitivity": [
+    1,
+    4,
+    8
+  ],
+  "timing_repeats": 2,
+  "traces_per_stratum": 6,
+  "snapshot_max_entries": 32,
+  "methods": [
+    "index-topk",
+    "index-rebuild",
+    "demand-maintained",
+    "selective-demand",
+    "snapshot-cache"
+  ],
+  "corridor_pool": [
+    "U1",
+    "U2"
+  ],
+  "restriction_durations_s": [
+    60,
+    90,
+    120,
+    150
+  ],
+  "restriction_speeds": [
+    1.0,
+    1.5,
+    2.0
+  ],
+  "worker_timeout_s": 180,
+  "soft_rss_mib_target": 2048,
+  "fail_closed_on_mismatch": true,
+  "strata": [
+    {
+      "id": "repeating_local",
+      "pattern": "repeating_local",
+      "revisions": 100,
+      "origins": 4,
+      "corridor_offset": 0,
+      "conditions": [
+        "normal"
+      ],
+      "note": "Alternating restriction/clear on varied corridor/duration/severity"
+    },
+    {
+      "id": "nonrepeating_local",
+      "pattern": "nonrepeating_local",
+      "revisions": 100,
+      "origins": 4,
+      "corridor_offset": 1,
+      "conditions": [
+        "normal"
+      ],
+      "note": "Progressive on-window and severity; expect distinct movement graphs"
+    },
+    {
+      "id": "mixed_local_broad",
+      "pattern": "mixed_local_broad",
+      "revisions": 100,
+      "origins": 4,
+      "corridor_offset": 0,
+      "conditions": [
+        "normal",
+        "rush_hour"
+      ],
+      "note": "Local restriction, clear, rush, clear cycle"
+    },
+    {
+      "id": "short_reopen_noop",
+      "pattern": "short_reopen_noop",
+      "revisions": 20,
+      "origins": 4,
+      "corridor_offset": 1,
+      "conditions": [
+        "normal"
+      ],
+      "note": "Short contrast: restrict / clear / far-edge noop-like"
+    },
+    {
+      "id": "origin_sensitivity",
+      "pattern": "repeating_local",
+      "revisions": 50,
+      "origins": 4,
+      "corridor_offset": 0,
+      "conditions": [
+        "normal"
+      ],
+      "note": "Bounded origin-count sensitivity; origins taken from origins_sensitivity"
+    }
+  ],
+  "stopping_rules": [
+    "stop_on_threshold_mismatch_fail_closed",
+    "stop_on_global_wall_budget_6h",
+    "resource_limit_rows_retained"
+  ]
+}

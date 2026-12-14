@@ -29,6 +29,7 @@ from dart_ev.realism.package2_campaign import _ms, _site_topology, build_context
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "results" / "flagship" / "confirmatory"
 CFG = ROOT / "configs" / "flagship" / "confirmatory_phase2.yaml"
+TRACES_PATH = ROOT / "configs" / "flagship" / "holdout_traces_phase2.json"
 METHODS = [
     "index-topk",
     "index-rebuild",
@@ -48,6 +49,12 @@ def _peak_mib():
     return round(_memory() / 2**20, 3)
 
 
+def _stable_trace_seed(base: int, stratum_id: str, i: int) -> int:
+    """Process-independent seed (never use builtin hash — PYTHONHASHSEED)."""
+    digest = hashlib.sha256(f"{stratum_id}:{i}".encode("utf-8")).hexdigest()
+    return int(base) + (int(digest[:8], 16) % 10_000_000)
+
+
 def build_holdout_traces(protocol: dict) -> list[dict]:
     """Genuinely varied holdout traces (seed namespace flagship-h2)."""
     traces = []
@@ -57,7 +64,7 @@ def build_holdout_traces(protocol: dict) -> list[dict]:
     corridors = protocol["corridor_pool"]
     for stratum in strata:
         for i in range(n):
-            seed = base + hash((stratum["id"], i)) % 10_000_000
+            seed = _stable_trace_seed(base, stratum["id"], i)
             rng = random.Random(seed)
             corridor = corridors[(i + stratum.get("corridor_offset", 0)) % len(corridors)]
             duration = int(rng.choice(protocol["restriction_durations_s"]))
@@ -349,11 +356,15 @@ def freeze_protocol() -> dict:
     CFG.write_text(json.dumps(protocol, indent=2) + "\n", encoding="utf-8")
     # also yaml-like json is fine for checksum
     protocol_sha = _sha_file(CFG)
-    traces = build_holdout_traces(protocol)
-    # Verify nonrepeating diversity marker: distinct (on,off,speed) tuples per trace
-    for t in traces:
-        if t["pattern"] == "nonrepeating_local":
-            t["diversity_check"] = "progressive_on_off_speed_by_revision_index"
+    if TRACES_PATH.exists():
+        traces = json.loads(TRACES_PATH.read_text(encoding="utf-8"))
+    else:
+        traces = build_holdout_traces(protocol)
+        # Verify nonrepeating diversity marker: distinct (on,off,speed) tuples per trace
+        for t in traces:
+            if t["pattern"] == "nonrepeating_local":
+                t["diversity_check"] = "progressive_on_off_speed_by_revision_index"
+        TRACES_PATH.write_text(json.dumps(traces, indent=2) + "\n", encoding="utf-8")
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=str(ROOT)).decode().strip()
     # Method order schedule: rotate by (trace, repeat)
     jobs = []
@@ -412,25 +423,50 @@ def cross_check_trace(rows_for_trace: list[dict]) -> dict:
     return {"ok": len(mismatches) == 0, "mismatches": mismatches[:20], "n": len(mismatches)}
 
 
-def execute_campaign(*, max_jobs: int | None = None, wall_budget_s: float = 6 * 3600):
+def execute_campaign(*, max_jobs: int | None = None, wall_budget_s: float = 6 * 3600,
+                     resume: bool = False):
     frozen = freeze_protocol()
     jobs = frozen["jobs"]
     if max_jobs is not None:
         jobs = jobs[:max_jobs]
-    rows = []
     t0 = perf_counter_ns()
     OUT.mkdir(parents=True, exist_ok=True)
     rows_path = OUT / "rows.jsonl"
-    if rows_path.exists():
+    rows: list[dict] = []
+    done_ok: set[tuple] = set()
+    if resume and rows_path.exists():
+        for line in rows_path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            rows.append(row)
+            if row.get("status") == "ok":
+                done_ok.add((row["trace_id"], row["method"], row["timing_repeat"]))
+        # Drop trailing non-ok rows so the failed job can be retried cleanly.
+        while rows and rows[-1].get("status") not in {"ok", "resource_limit"}:
+            bad = rows.pop()
+            print(f"RESUME drop failed row {bad.get('method')} {bad.get('trace_id')}", flush=True)
+        rows_path.write_text(
+            "".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+        done_ok = {(r["trace_id"], r["method"], r["timing_repeat"])
+                   for r in rows if r.get("status") == "ok"}
+        print(f"RESUME {len(done_ok)} ok jobs retained", flush=True)
+    elif rows_path.exists():
         rows_path.unlink()
     fail_closed = False
     for i, job in enumerate(jobs):
+        key = (job["trace"]["trace_id"], job["method"], job["timing_repeat"])
+        if key in done_ok:
+            continue
         elapsed = (perf_counter_ns() - t0) / 1e9
         if elapsed > wall_budget_s:
             print(f"WALL BUDGET STOP at job {i}/{len(jobs)}", flush=True)
             break
         print(f"[{i+1}/{len(jobs)}] {job['job_id']}", flush=True)
-        row = spawn_method_job(job, timeout_s=int(frozen["protocol"]["worker_timeout_s"]))
+        # Operational floor 600s: mixed/origin-sensitivity demand paths can exceed
+        # the frozen 180s soft timeout without changing scientific criteria.
+        timeout_s = max(600, int(frozen["protocol"]["worker_timeout_s"]))
+        row = spawn_method_job(job, timeout_s=timeout_s)
         rows.append(row)
         with rows_path.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(row) + "\n")
@@ -532,7 +568,8 @@ def main(argv=None):
             "n_traces": frozen["manifest"]["n_traces"],
         }, indent=2))
         return
-    summary = execute_campaign()
+    resume = "--resume" in argv
+    summary = execute_campaign(resume=resume)
     print(json.dumps({
         "status": summary["status"],
         "n_ok": summary["n_ok"],

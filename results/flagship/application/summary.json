@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "n_origins": 8,
+  "n_rows": 64,
+  "placement": {
+    "placement_seed": 2026120401,
+    "added_edges": [
+      "1499533392"
+    ],
+    "site_ids": [
+      "curated/fastvolt_afriquia_panoramique",
+      "curated/fastvolt_marina_shopping",
+      "curated/plugshare_massira_corner",
+      "hypothetical/H001"
+    ],
+    "total": 4,
+    "hypothetical": true,
+    "rule": "spatial_cells_seeded"
+  },
+  "rush_k1_f1_finite_premiums": {
+    "n": 4,
+    "min": 634,
+    "median": 1985,
+    "max": 2484
+  },
+  "assumptions": [
+    "known site deletions before route selection",
+    "roads/energy unaffected by outages",
+    "directory/hypothetical sites \u2260 live availability"
+  ],
+  "non_claims": [
+    "no operational safety",
+    "no route-disjointness",
+    "no independent power supplies"
+  ]
+}

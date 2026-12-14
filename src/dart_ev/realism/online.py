@@ -296,6 +296,9 @@ class OnlineIndex:
         if keys:
             graph.append_isolates(keys)
             self.index.rows.extend({} for _ in keys)
+            # Isolate registration bumps graph.revision for digest invalidation;
+            # keep Index revision aligned before the subsequent batch apply.
+            self.index._revision = graph.revision
 
     def _delta(self, view, changed):
         graph = self.index.graph

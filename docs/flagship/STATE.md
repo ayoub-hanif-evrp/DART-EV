@@ -1,12 +1,8 @@
-# Flagship research state
+# Flagship state
 
-| Field | Value |
-|---|---|
-| Branch | `research/dart-ev-flagship` |
-| Base checkpoint | `6371292` |
-| Phase 0 | **PASS** |
-| Phase 1 | **PASS** (dev pilot); decision **GO_TO_CONFIRMATORY** |
-| Phase 2 | NOT AUTHORIZED — stop |
-| Cert flagship | No — secondary / future |
+**Branch:** `research/dart-ev-flagship`  
+**Phase:** 2 COMPLETE — STOP for independent review  
+**Protocol:** `flagship-confirmatory-phase2-v1` sha `74b37b75…`  
+**Decision:** `POSITIVE_SCOPED`
 
-See `ACCEPTANCE_REPORT_PHASE1.md`.
+Do not begin Phase 3 manuscript preparation until review.

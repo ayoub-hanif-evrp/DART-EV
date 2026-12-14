@@ -1,25 +1,37 @@
-# Proposed Phase 2 confirmatory protocol (NOT FROZEN — awaiting auth)
+# Flagship Phase 2 confirmatory protocol — FROZEN
 
-## Scientific decision from Phase 1
+**ID:** `flagship-confirmatory-phase2-v1`  
+**Protocol SHA-256:** `74b37b7590db74701e014c13e9bfb0d351cca146c61d606db28827b1d2e77de4`  
+**Holdout traces:** `configs/flagship/holdout_traces_phase2.json` (SHA-256-stable seeds; not builtin `hash`)  
+**Status:** executed — see `results/flagship/confirmatory/`
 
-**`GO_TO_CONFIRMATORY`** — with workload-scoped claims (not universal speedup).
+## Design (as frozen)
 
-Rationale: repeating localized U2 retains a large, threshold-exact advantage over maintained demand **and** selective demand. Mixed/broad and non-repeating regimes show rebuild/selective closing or reversing the gap — exactly the characterization a journal paper needs. Snapshot cache is not a competitive primary baseline until digest cost is controlled (memoization added; not re-piloted).
-
-## Proposed compact design (adjust before holdout access)
-
-| Item | Proposal |
+| Item | Value |
 |---|---|
-| Networks | Casablanca only unless InTAS download authorized |
-| Strata | (1) repeating local U2-like; (2) non-repeating local; (3) mixed local/broad; (4) short/reopen-noop contrast |
-| Traces | 6 independent holdout traces/stratum (seed namespace `flagship-h2-*`) |
-| Revisions | 100 for long strata; prefix curves 1/5/10/25/50/100 |
-| Methods | index-topk, index-rebuild, demand-maintained, selective-demand, snapshot-cache (budget 8; revision-memoized digest) |
-| k / horizon / grid | 2 / 300 s / 5 s |
-| Origins | 4 primary; sensitivity 1 and 8 on subset |
-| Timing repeats | 2 fresh-process (acknowledge limit) |
-| Est. jobs | 1 net × 3 long strata × 6 traces × 5 methods × 2 reps ≈ 180 long + short contrast ≈ **≤220** lifecycle executions |
-| Est. wall | ~3–5 h on this machine (Phase 1 U2 ~1.2 min/rep with 5 methods); refine after auth |
-| Caps | 2 GiB soft RSS target; 180 s city lifecycle timeout; fail closed on threshold mismatch |
+| Networks | Casablanca confirmatory (isolated process); InTAS compact matched panel |
+| Strata | repeating_local; nonrepeating_local; mixed_local_broad; short_reopen_noop; origin_sensitivity |
+| Traces | 6 independent holdouts/stratum (`flagship-h2-*`) |
+| Revisions | 100 long; 20 short; 50 origin-sensitivity; prefixes 1/5/10/25/50/100 |
+| Methods | index-topk, index-rebuild, demand-maintained, selective-demand, snapshot-cache |
+| Service | identical threshold-only queries; k=2; budget 300 s; step 5 s |
+| Origins | 4 primary; sensitivity {1,4,8} |
+| Timing reps | 2 isolated processes; method order shuffled per (trace,rep) |
+| Jobs | 30 traces × 5 methods × 2 reps = **300** |
+| Fail-closed | threshold mismatch vs rebuild reference; worker failure stops campaign |
+| Wall budget | 6 h authorized |
 
-Exact freeze checksums, manifests and seeds produced only after author authorization — not at launch.
+## Stopping / integrity notes
+
+1. OnlineIndex revision sync after `append_isolates` (mixed state expansion) — bounded correctness repair.
+2. Builtin `hash` seed bug discovered mid-campaign; contaminated partial archived under `archive_partial_hash_incident/`; full restart with SHA-256 seeds.
+3. Operational worker timeout floor 600 s (frozen soft timeout remains 180 s in protocol YAML).
+4. Scientific criteria not changed after observing holdout results.
+
+## Deposits
+
+- Raw: `results/flagship/confirmatory/rows.jsonl`
+- Manifest: `execution_manifest.json`, `protocol.sha256`
+- Analysis: `ANALYSIS.json`, `SCIENTIFIC_DECISION.md`, `T_confirmatory_ratios.md`
+- InTAS: `results/flagship/confirmatory/intas/`
+- Application: `results/flagship/application/`
