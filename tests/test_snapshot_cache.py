@@ -24,7 +24,7 @@ def test_hit_miss_and_digest_changes():
     assert rows1 == expected
 
 
-def test_revision_changes_digest_and_misses():
+def test_semantic_edit_changes_digest_and_misses():
     graph = demo_graph()
     cache = BoundedSnapshotCache(max_entries=8)
     d0 = semantic_graph_digest(graph)
@@ -38,6 +38,34 @@ def test_revision_changes_digest_and_misses():
     rows, _ = cache.query_thresholds(graph, 0, 2)
     for row in rows:
         assert direct[row["site"]] == row["threshold_wh"]
+
+
+def test_aba_content_hits_across_revision_counter():
+    """A→B→A with identical content must hit despite rising graph.revision."""
+    from dart_ev.incremental import Arc
+
+    graph = demo_graph()
+    cache = BoundedSnapshotCache(max_entries=8)
+    d_a = semantic_graph_digest(graph)
+    rev0 = graph.revision
+    rows_a, _ = cache.query_thresholds(graph, 0, 2)
+    assert cache.costs.misses == 1 and cache.costs.hits == 0
+    # B: different samples
+    graph.apply(Batch(upsert=(Arc(0, 0, 1, (9, -1)),)))
+    assert graph.revision > rev0
+    assert semantic_graph_digest(graph) != d_a
+    cache.query_thresholds(graph, 0, 2)
+    assert cache.costs.misses == 2
+    # A again: restore original samples; revision advanced but content = A
+    graph.apply(Batch(upsert=(Arc(0, 0, 1, (4, -2)),)))
+    assert semantic_graph_digest(graph) == d_a
+    rows_again, _ = cache.query_thresholds(graph, 0, 2)
+    assert rows_again == rows_a
+    assert cache.costs.hits == 1
+    # Fresh exact check
+    demand = DemandDrivenBackward(graph, 2)
+    expected = [{"site": lab.site, "threshold_wh": lab.need_wh} for lab in demand.labels(0)]
+    assert rows_again == expected
 
 
 def test_identical_looking_forecast_not_same_without_full_digest():

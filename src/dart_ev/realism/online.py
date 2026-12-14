@@ -585,4 +585,6 @@ class OnlineGraphMaintainer:
             "changed_arcs": changed_arcs,
             "changed_terminals": changed_terminals,
             "dirty_states": len(dirty),
+            # Exact dirty source set for selective baselines (flagship Phase 0.3).
+            "dirty": sorted(dirty),
         }

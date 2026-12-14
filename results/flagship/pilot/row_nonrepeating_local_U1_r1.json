@@ -1,0 +1,193 @@
+{
+  "status": "ok",
+  "panel": "flagship_phase1_strong_baseline_pilot",
+  "development_only": true,
+  "not_holdout": true,
+  "workload_id": "nonrepeating_local_U1",
+  "pattern": "nonrepeating_local_U1",
+  "repeat": 1,
+  "revisions": 100,
+  "origins": 4,
+  "budget_s": 300,
+  "step_s": 5,
+  "k": 2,
+  "S": 3,
+  "snapshot_max_entries": 8,
+  "placement": {
+    "placement_seed": 2026120401,
+    "added_edges": [],
+    "site_ids": [
+      "curated/fastvolt_afriquia_panoramique",
+      "curated/fastvolt_marina_shopping",
+      "curated/plugshare_massira_corner"
+    ],
+    "total": 3,
+    "hypothetical": false
+  },
+  "lifecycle_total_ms": {
+    "index-topk": 746.041,
+    "index-rebuild": 494.519,
+    "demand-maintained": 10785.592,
+    "selective-demand": 652.228,
+    "snapshot-cache": 57138.228
+  },
+  "cold_ms": {
+    "index-topk": 708.959,
+    "index-rebuild": 472.108,
+    "demand-maintained": 580.257,
+    "selective-demand": 233.941,
+    "snapshot-cache": 409.01
+  },
+  "update_total_ms": {
+    "index-topk": 34.269,
+    "index-rebuild": 20.96,
+    "demand-maintained": 19.907,
+    "selective-demand": 25.717,
+    "snapshot-cache": 19.226
+  },
+  "query_total_ms": {
+    "index-topk": 2.813,
+    "index-rebuild": 1.451,
+    "demand-maintained": 10185.428,
+    "selective-demand": 392.57,
+    "snapshot-cache": 56709.992
+  },
+  "ratios_vs_index_topk_lifecycle": {
+    "index-rebuild": 0.6629,
+    "demand-maintained": 14.4571,
+    "selective-demand": 0.8743,
+    "snapshot-cache": 76.5886
+  },
+  "threshold_mismatch_count": 0,
+  "mismatches": [],
+  "prefix_curves": [
+    {
+      "prefix": 1,
+      "lifecycle_ms": {
+        "index-topk": 709.965,
+        "index-rebuild": 472.857,
+        "demand-maintained": 711.141,
+        "selective-demand": 625.563,
+        "snapshot-cache": 1377.354
+      },
+      "ratios_vs_index_topk": {
+        "index-rebuild": 0.666,
+        "demand-maintained": 1.0017,
+        "selective-demand": 0.8811,
+        "snapshot-cache": 1.94
+      },
+      "changed_arcs": 0,
+      "snapshot_hits": 4,
+      "snapshot_misses": 4
+    },
+    {
+      "prefix": 5,
+      "lifecycle_ms": {
+        "index-topk": 711.965,
+        "index-rebuild": 473.971,
+        "demand-maintained": 1065.925,
+        "selective-demand": 626.784,
+        "snapshot-cache": 4030.744
+      },
+      "ratios_vs_index_topk": {
+        "index-rebuild": 0.6657,
+        "demand-maintained": 1.4972,
+        "selective-demand": 0.8804,
+        "snapshot-cache": 5.6614
+      },
+      "changed_arcs": 0,
+      "snapshot_hits": 20,
+      "snapshot_misses": 4
+    },
+    {
+      "prefix": 10,
+      "lifecycle_ms": {
+        "index-topk": 714.147,
+        "index-rebuild": 475.288,
+        "demand-maintained": 1834.585,
+        "selective-demand": 628.664,
+        "snapshot-cache": 7108.747
+      },
+      "ratios_vs_index_topk": {
+        "index-rebuild": 0.6655,
+        "demand-maintained": 2.5689,
+        "selective-demand": 0.8803,
+        "snapshot-cache": 9.9542
+      },
+      "changed_arcs": 0,
+      "snapshot_hits": 40,
+      "snapshot_misses": 4
+    },
+    {
+      "prefix": 25,
+      "lifecycle_ms": {
+        "index-topk": 719.535,
+        "index-rebuild": 478.568,
+        "demand-maintained": 3492.731,
+        "selective-demand": 633.166,
+        "snapshot-cache": 16668.334
+      },
+      "ratios_vs_index_topk": {
+        "index-rebuild": 0.6651,
+        "demand-maintained": 4.8542,
+        "selective-demand": 0.88,
+        "snapshot-cache": 23.1654
+      },
+      "changed_arcs": 0,
+      "snapshot_hits": 100,
+      "snapshot_misses": 4
+    },
+    {
+      "prefix": 50,
+      "lifecycle_ms": {
+        "index-topk": 728.984,
+        "index-rebuild": 484.274,
+        "demand-maintained": 5516.915,
+        "selective-demand": 640.158,
+        "snapshot-cache": 31559.849
+      },
+      "ratios_vs_index_topk": {
+        "index-rebuild": 0.6643,
+        "demand-maintained": 7.568,
+        "selective-demand": 0.8782,
+        "snapshot-cache": 43.2929
+      },
+      "changed_arcs": 0,
+      "snapshot_hits": 200,
+      "snapshot_misses": 4
+    },
+    {
+      "prefix": 100,
+      "lifecycle_ms": {
+        "index-topk": 746.041,
+        "index-rebuild": 494.519,
+        "demand-maintained": 10785.592,
+        "selective-demand": 652.228,
+        "snapshot-cache": 57138.228
+      },
+      "ratios_vs_index_topk": {
+        "index-rebuild": 0.6629,
+        "demand-maintained": 14.4571,
+        "selective-demand": 0.8743,
+        "snapshot-cache": 76.5886
+      },
+      "changed_arcs": 0,
+      "snapshot_hits": 400,
+      "snapshot_misses": 4
+    }
+  ],
+  "snapshot_costs": {
+    "hits": 400,
+    "misses": 4,
+    "evictions": 0,
+    "digest_ms": 56630.027
+  },
+  "selective_costs": {
+    "cache_hits": 400,
+    "lazy_recomputes": 27027,
+    "full_clears": 0,
+    "dirty_marks": 0
+  },
+  "peak_rss_mib": 478.785,
+  "digest_fix": "semantic_graph_digest excludes graph.revision"
+}

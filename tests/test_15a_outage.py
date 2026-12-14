@@ -67,6 +67,10 @@ def test_premium_interval_nonnegative_and_undefined():
     assert prem2.lower == max(0, 8 - 5) == 3
     assert prem2.upper == 10 - 4 == 6
 
+    # Too few supplied ranks → not_computed (not insufficient_sites)
+    prem_short = premium_interval_from_rank_intervals(ranks2[:1], 1, 1)
+    assert prem_short.status == "not_computed"
+
     # Baseline missing
     ranks3 = [
         RankInterval(1, INF, INF, exact=True),
@@ -74,6 +78,10 @@ def test_premium_interval_nonnegative_and_undefined():
     ]
     prem3 = premium_interval_from_rank_intervals(ranks3, 1, 1)
     assert prem3.status == "undefined"
+
+    # f=0 exact premium is zero when exact
+    prem0 = premium_interval_from_rank_intervals(ranks, 1, 0)
+    assert prem0.status == "exact_proxy" and prem0.lower == prem0.upper == 0
 
 
 def test_demo_enumeration_matches_identity():

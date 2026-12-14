@@ -146,8 +146,10 @@ def premium_interval_from_rank_intervals(
         raise ValueError("require k≥1 and f≥0")
     need = k + f
     if len(ranks) < need:
+        # Too few supplied intervals is a computation/input gap, not a proved
+        # site-cardinality insufficiency on the underlying inventory.
         return PremiumInterval(
-            k=k, f=f, lower=None, upper=None, status="insufficient_sites",
+            k=k, f=f, lower=None, upper=None, status="not_computed",
             note=f"only {len(ranks)} ranks provided; need {need}",
         )
     base = ranks[k - 1]

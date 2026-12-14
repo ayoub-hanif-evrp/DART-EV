@@ -17,7 +17,12 @@ from dart_ev.incremental.forward_search import DemandDrivenBackward
 
 
 def semantic_graph_digest(graph):
-    """Canonical digest of every semantic input affecting exact thresholds."""
+    """Canonical digest of every semantic input affecting exact thresholds.
+
+    Deliberately excludes ``graph.revision`` (monotonic provenance counter).
+    Semantically identical snapshots that arise at different revision numbers
+    (e.g. A→B→A content cycles) must share a digest so the cache can hit.
+    """
     grid = graph.grid
     payload = {
         "grid": [
@@ -34,10 +39,18 @@ def semantic_graph_digest(graph):
             for state, sites in enumerate(graph.terminals)
             if sites
         ],
-        "revision": graph.revision,
     }
+    # Memoize per graph.revision: content is immutable between applies.
+    cached = getattr(graph, "_semantic_digest_memo", None)
+    if cached is not None and cached[0] == graph.revision:
+        return cached[1]
     blob = json.dumps(payload, separators=(",", ":"), ensure_ascii=True)
-    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+    digest = hashlib.sha256(blob.encode("utf-8")).hexdigest()
+    try:
+        graph._semantic_digest_memo = (graph.revision, digest)
+    except Exception:
+        pass
+    return digest
 
 
 def request_digest(graph, source, k, *, witnesses: bool):
