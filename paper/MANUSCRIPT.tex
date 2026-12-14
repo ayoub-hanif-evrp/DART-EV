@@ -1,115 +1,119 @@
-\documentclass[10pt,a4paper]{article}
-\usepackage[margin=20mm]{geometry}
-\usepackage{amsmath,amssymb,graphicx,booktabs}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,microtype}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
-\graphicspath{{../results/figures/main/}}
-\input{../results/source/manuscript_values.tex}
-\title{Exact Incremental Indexing of Energy-Feasible Charging Accessibility in Time-Dependent Road Networks}
+\graphicspath{{../results/figures/main/}{../results/v2/step_15a_outage/figures/}}
+\input{../results/source/manuscript_values_v2.tex}
+\title{Certified Top-$k$ Charging Accessibility Services in Finite Time-Expanded Networks}
 \author{}
-\date{DTA 2027 short-paper draft}
+\date{Research v2 manuscript draft (artifact on \texttt{main})}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-An electric vehicle with limited battery charge may need to reconsider its accessible charging destinations as traffic forecasts change. DART-EV indexes the minimum starting charge for up to $k$ distinct sites under a fixed deadline, signed energy use and battery saturation. A forward reachability update discovers time states as the current forecast changes. The backward index then repairs the affected threshold labels and route witnesses. On five independent Casablanca forecast sequences, the full compressed rebuild to DART-EV ratio was \LocalRatio$\times$ [\LocalLow, \LocalHigh] for localized changes and \BroadRatio$\times$ for broad changes. In independent SUMO runs of \NewValid{} paths selected by the index at a ten-minute horizon, median absolute arrival and reserve-margin errors were \NewArrival{} seconds and \NewMargin{} Wh. A pre-registered decisive panel against strong exact on-demand alternatives shows the maintained index pays off once one revision serves several origins or repeated threshold queries, and that a small fixed route menu can overstate the required starting charge (median \DecisiveMenuGap{} Wh) or miss a reachable site; for a single query after a broad revision, rebuilding or searching on demand remains competitive. The findings quantify the trade-off among input validity, clock resolution and update scope.
+We study minimum starting-charge thresholds for up to $k$ distinct charging sites under a finite time-expanded road model with signed energy samples, battery saturation and a fixed reserve.
+Building on the archived DART-EV incremental index, we specify \emph{certification services}---exact, known-charge and tolerance modes---with reconstructible witnesses and an independent evidence checker.
+A pre-registered equal-service confirmatory campaign (\CampaignID{}, \CampaignRows{} method invocations, \CampaignValidityFails{} certificate-validity failures) shows that certified exact service does \emph{not} beat strong demand-driven / top-$k$ index baselines on the tested holdouts (paired median demand/cert service ratio $\approx$\MedianDemandCertServiceRatio{}); seeded dynamic certificate reuse beats cold static certification only.
+An elementary outage identity $R_{\mathrm{outage}}(k,f)=R_{(k+f)}$ yields modeled redundancy premiums under known site deletions.
+We report historical SUMO predictor-error panels without converting them into operational safety guarantees, and we mark independently calibrated physical reliability (STEP~15B) as blocked pending sealed calibration data.
 \end{abstract}
 
-\section{Problem and related work}
-Traffic forecasts affect both travel time and the electrical work of reaching a charger. Updating an accessibility index once can serve many departure-battery queries and reveal when the same conditions leave one or several distinct destinations within reach. DART-EV assigns each modeled site a minimum departure charge under an absolute deadline. Each witness travels from the same starting state on its own. Alternative destinations can share roads. Site eligibility refers to a legal, directed street approach.
+\section{Introduction and scope}
+Traffic forecasts change which chargers remain reachable before a deadline at a given departure charge.
+DART-EV~\citep{attioui2026} indexes exact thresholds for distinct sites and repairs them after graph edits.
+Research v2 asks what can be \emph{certified} in the same finite reference model: interval or exact rank answers, checked evidence, and revision-safe reuse---without requiring a top-tier speedup claim.
 
-Consumption profiles represent electric-vehicle resource use with saturation and negative costs \citep{baum2017}. Starting-charge maps express travel time as a function of available energy, whose generalized inverse gives a deadline threshold for a single site in the overlapping class of models \citep{rajan2021}. Time-resource hyper-prisms characterize opportunities under fixed anchors and resource budgets \citep{mahmoudi2019}. Time-dependent nearest-object indexes rank destinations by travel time \citep{yang2019,li2023}. General incremental path algorithms propagate changes through dependency graphs, and DAG reoptimization is established in additive resource-constrained routing \citep{ramalingam1996,zhu2013}. The contribution here is the integration of signed reserve-preserving threshold inversion, distinct-site truncation and exact batch repair on a causal time expansion, with matched computational and physical evidence. The exogenous forecasts define route inputs for a dynamic traffic application. Dynamic assignment with endogenous charging and congested flows has a different mathematical scope \citep{graf2022,graf2025}.
+\paragraph{Evidence posture.}
+Gate G5 is \GateGFive{}: confirmatory execution completed with validity PASS, but performance GO for exact-mode speedups is refused~\citep{dartEvCertG5}.
+Gates G2/G3/G4 remain \texttt{ITERATE}.
+This manuscript therefore centers certification services, equal-service accounting, negative computational results, and a scoped outage application.
 
-\section{Exact threshold index}
-Let a state $x=(v,t)$ specify a road position and a grid time before the fixed deadline $D$. Each arc leads to a later time state. A site $s$ can be accepted at designated terminal states. Every arc has an ordered integer sequence $d=(d_1,\ldots,d_m)$ of signed battery demands. Positive values consume electricity. For capacity $C$ and reserve $r$, a sample sends battery $b$ to $\min(C,b-d_i)$ whenever $b-d_i\ge r$.
+\section{Model and services}
+A state $x=(v,t)$ is a location on a discrete time grid before deadline $D$.
+Arcs carry ordered integer energy samples with capacity $C$ and reserve $r$; the Inverse algebra of~\citet{baum2017,rajan2021} yields monotone predecessor requirements.
+Sites are distinct physical destinations (not connectors).
+The $j$-th order statistic $R_{(j)}(x)$ is the minimum departure charge to retain $j$ distinct reachable sites.
 
-The feasible predecessor set for a finite downstream requirement $q\in[r,C]$ is an upper interval. Its endpoint is $g_i(q)=\max(r,q+d_i)$ if that value is at most $C$, and $\infty$ otherwise. Saturation is already accounted for since $q\le C$. Compose these monotone maps in reverse sample order to get $g_a$ for an arc. Composition is represented by a floor, a shift and the largest admissible downstream requirement. The signed sequence must retain its order because intermediate reserve failure and clipping can occur before the net demand is accumulated. The all-site recurrence is
-\[
-R_s(x)=\min\left(\tau_s(x),\min_{a=(x,y)}g_a(R_s(y))\right),
-\qquad
-\tau_s(x)=
-\begin{cases}r&x\text{ eligible for }s,\\ \infty&\text{otherwise.}\end{cases}
-\]
-It is exact by induction in decreasing time. At each state we merge transformed candidates by site and keep the $k$ smallest finite thresholds. An omitted child site has $k$ distinct competitors whose thresholds transform to values no greater than its own. Thus it cannot improve the $k$ retained threshold values. If an omitted contribution strictly improved a retained site's own value, those competitors would exclude that site. Every retained site therefore has its correct threshold and a reconstructible witness via retained child labels. Non-strict ties can admit multiple correct site choices.
+\paragraph{Services.}
+\begin{itemize}
+\item \textbf{Exact:} return $R_{(1)},\ldots,R_{(k)}$ with witnesses when finite, or certified missing ranks.
+\item \textbf{Known-charge:} decide feasibility of battery $b$ for $j\le k$ alternatives using rank intervals $[L_j,U_j]$.
+\item \textbf{Tolerance:} accept ranks when $U_j-L_j$ meets a declared $\varepsilon$.
+\end{itemize}
+Certificates bind model digests and are checked by an evidence verifier; exhaustive path oracles remain a development cross-check, not the default service path.
 
-For an edit, validate the graph batch first and process its changed sources and terminal states in decreasing time. Recompute each row with final successor values. If the retained site-threshold signature changes, schedule its current predecessors. A witness-only change at a child is resolved at traversal by following the current child record for that site. The finite DAG ensures each dirty state is processed at most once. Label storage is $O(kN)$ for $N$ states. A row scans at most $k d_x+t_x$ candidates for out-degree $d_x$ and terminal count $t_x$. Rebuilding scans all rows. Repair costs also include mutation, priority scheduling and discovery of time-arc changes, which can dominate the recurrence.
+\section{Related work}
+Consumption profiles and robust EV path generalizations~\citep{baum2017,rajan2021}, resource-constrained accessibility~\citep{mahmoudi2019}, time-dependent nearest-object indexes~\citep{yang2019,li2023}, and incremental shortest paths~\citep{ramalingam1996,zhu2013} inform the setting.
+We do not claim literature-first priority; the contribution is integrated finite-model certification with equal-service experimental discipline and honest negatives.
 
-\begin{figure}[htbp]
-\centering\includegraphics[width=\linewidth]{F01_method.png}
-\caption{Hypothetical edit on a time-ordered graph. One movement to B changes. The thresholds at the terminals remain equal to reserve and the two ancestors recompute their distinct-site labels.}
-\end{figure}
+\section{Algorithms (summary)}
+The archived incremental index retains at most $k$ labels per state and repairs dirty ancestors after validated batches.
+Research v2 adds lazy fine-grid refinement with admissible lower bounds, optional site-time frontiers, seeded dynamic continuation after revisions (without claiming persistent bound-table retention), and evidence-oriented certificate formats.
+Bound compression remains disabled by default.
+Scalability panels characterize certified \emph{refinement over preconstructed} graphs---not avoidance of full construction.
 
-\section{Causal construction and updates}
-For a fixed request, we initially generate reachability from its origins using the current field. Reverse lower bounds to any candidate station use the minimum free-flow external time and the legal connector floor. Rounding each lower arc conservatively preserves the lower-bound inequality on the model grid. A state whose optimistic remaining time exceeds its deadline slack cannot occur in a feasible route. The construction reuses static geometry, turn options and grid-dependent lower bounds. Within a field, a movement template is determined by road and legal successor, the time bin, causal recent-use and event status, and the origin and terminal rules. Repeated state visits reuse its integer duration and signed samples. A graph caches validated inverses for identical immutable sample tuples.
-
-For a supplied local restriction, mark all currently reachable source states on roads where its event input may differ. Traverse the resulting queue in increasing time. If a source loses or gains reachability, remove or regenerate its outgoing row. Each inserted, deleted or rewired arc changes the incoming counts at its endpoints. Since every arc advances time, all updated predecessor counts are final when a marked state is processed. Unmarked reachable states have unchanged local input and reachability. This proves equivalence to a fresh forward enumeration by time induction. Register newly reached states with stable IDs and empty rows before applying the backward batch. An isolated nonterminal has an empty row in the earlier graph, so extending the state order preserves the premises of repair. Unused registered states can remain as isolates within the resource cap. A broad change re-enumerates reachability within the same request and reconciles with the registered graph. A new issued time or deadline requires construction for a fresh request.
-
-\section{Casablanca application and validation}
-Casablanca-SUMO v2.2 provides observed road geometry \citep{attioui2026}. The study includes 6,268 passenger roads, 16,203 legal turns, eight origins and three compatible charging street proxies. All simulation controls and probes run from zero on the full legal network. The index uses the geographical study footprint. The matched arms share externally supplied demand, route insertion and the observed pre-decision background prefix. Their subsequent traffic and EV trajectory can diverge.
-
-Historical forecast fields use completed external plus internal movement records from eight fitting draws. The physical motion surrogate preserves shared boundary speeds, separates junction delay from external travel and keeps signed gross and regenerated energy. Virtual clock padding adds no physical auxiliary consumption. The 26.8 kWh vehicle uses a 5\% reserve and samples quantized to 0.1 Wh. The battery readback reconciles separate SUMO gross and recovered counters with the terminal increment \citep{koch2021,sumobattery,sumotripinfo}. Four disjoint tuning draws preceded the earlier 144-case fixed-route holdout. The earlier matched timing comparison uses the 1 s fixed-route forecast. The new witness experiment uses the actual search grid.
-
-\begin{figure}[htbp]
-\centering\includegraphics[width=.74\linewidth]{F02_study_area.png}
-\caption{Legal passenger footprint in Casablanca, eight origins, three compatible street proxies and two speed-restriction corridors. The grid is metric and derived from the pinned OpenStreetMap-based SUMO geometry.}
-\end{figure}
-
-The fresh physical panel covers eight independently seeded normal or rush scenarios, each in recurring and scheduled restriction arms. For each arm, a 600 s query attempts a 2 s grid with a 5 s fallback after a resource limit. Before any physical outcomes, the minimum-charge route at full capacity was selected and sealed, then replayed at a signed 80 Wh displacement around its forecast threshold. A separate, preassigned legal alternative used a rotated starting charge and a deadline close to its forecast arrival to probe both deadline classes. The legal route menu provides a model-side baseline at the same origin, grid and 600 s horizon. Because the on-demand reference searches the same graph, it evaluates exact thresholds; the menu considers only its listed paths.
+\section{Experimental protocol}
+Historical DART-EV compact deposits use Casablanca-SUMO geometry~\citep{attioui2026} with pinned protocols under \texttt{configs/}.
+Corrected compression panels separate 300\,s and 600\,s horizons~\texttt{results/v2/baseline\_corrected/}.
+The confirmatory campaign \CampaignID{} uses timing contract \texttt{dart-ev-timing-v2-h1}, protocol SHA-256 \ProtocolSHA{}, implementation commit \ImplCommit{}, hard worker limits, and matched services across panels A--F (correctness, static characterization, dynamic lifecycle, synthetic external network, Casablanca neighborhoods, scalability).
 
 \section{Results}
-\paragraph{Physical prediction and access.}
-On the same 144 earlier fixed routes, the updated input model reduced median absolute arrival error from \BaselineArrival{} to \CorrectedArrival{} seconds and reserve error from \BaselineMargin{} to \CorrectedMargin{} Wh. The corrected predictor classified 80 joint-feasible cases and 62 joint-infeasible cases correctly. Two forecasts had a positive reserve margin of about 89 Wh and a realized margin around $-133$ Wh. The two failures share one draw and one route, with paired traffic arms. The independently checked counters show underestimates of both gross battery consumption and regeneration. The errors partly cancel in net energy.
-
-\begin{table}[htbp]
-\centering\small
-\caption{Physical validation by cohort. Counts are true feasible, false feasible, true infeasible and false infeasible. The matched cohort compares predictions on identical drives.}
-\begin{tabular}{lrrrl}
-\toprule
-Forecast and route cohort & Routes & Arrival (s) & Margin (Wh) & Joint counts\\
-\midrule
-Earlier forecast, fixed & \PriorValid & \BaselineArrival & \BaselineMargin & \OldJoint\\
-Corrected forecast, fixed & \PriorValid & \CorrectedArrival & \CorrectedMargin & \CorrectedJoint\\
-Fresh index witnesses & \NewValid & \NewArrival & \NewMargin & \NewTP, \NewFP, \NewTN, \NewFN\\
-\bottomrule
-\end{tabular}
-\end{table}
-
+\paragraph{Historical accessibility and compression.}
 \begin{figure}[htbp]
-\centering\includegraphics[width=\linewidth]{F03_prediction_accuracy.png}
-\caption{Empirical absolute errors for the two predictors on the matched holdout, and a separate distribution for new index-selected paths forecast at their actual search grid.}
+\centering\includegraphics[width=0.82\linewidth]{F01_study_area.png}
+\caption{Study footprint (historical package): legal passenger roads, origins and charging street proxies. Geographic generalization of confirmatory neighborhoods is \emph{not} claimed.}
+\end{figure}
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.92\linewidth]{F02_charging_accessibility.png}
+\caption{Historical first/second-site starting-charge profiles (compact release). Statuses distinguish missing thresholds and resource limits.}
+\end{figure}
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.92\linewidth]{F03_compression.png}
+\caption{Label-reduction evidence from the corrected horizon-separated panels (not mixed-horizon aggregates).}
+\end{figure}
+\begin{figure}[htbp]
+\centering\includegraphics[width=0.92\linewidth]{F04_computational_performance.png}
+\caption{Historical computational package figure. Confirmatory equal-service timing supersedes any unequal-service speedup narrative.}
 \end{figure}
 
-The new index completed all selected-route probes and achieved the prespecified 60 s and 268 Wh median goals. Selected witness arrivals were on time. The distinct alternative-route stress cases exercise the deadline boundary. The primary classifications and draw intervals appear in the result tables. Zero observed fresh selected-route errors provide limited precision about low failure rates outside these intentionally sampled paths.
+\paragraph{Confirmatory certification campaign.}
+All \CampaignRows{} rows completed; validity failures \CampaignValidityFails{}; \CampaignResourceLimits{} capped \texttt{RESOURCE\_LIMIT} probe statuses remain deposited.
+Median exact certified service $\approx$\MedianCertServiceMs{}~ms (solver $\approx$\MedianCertSolverMs{}~ms).
+Paired demand/cert service ratio median $\approx$\MedianDemandCertServiceRatio{} (cert slower).
+Dynamic lifecycle medians: index \IndexMedianMs{}, demand \DemandMedianMs{}, cert-dynamic \DynCertMedianMs{}, cert-static \StaticCertMedianMs{}~ms.
+Casablanca evidence is neighborhood-scoped (depth 1--2), not city-scale.
 
+\paragraph{Simulated feasibility (historical, not safety).}
 \begin{figure}[htbp]
-\centering\includegraphics[width=\linewidth]{F04_charging_access.png}
-\caption{First and second distinct-site starting charge by origin at a 600 s horizon. Two forecasts are joined only for the same grid under the paired scenario arms. Missing thresholds and resource limits have distinct reporting statuses.}
+\centering\includegraphics[width=0.92\linewidth]{F05_feasibility_validation.png}
+\caption{Historical Package~3 feasibility cohorts (\PkgThreeTrips{} SUMO trips). Near-reserve second-alternative: \PkgThreeFP{} incorrectly feasible; deadline stress: \PkgThreeFN{} incorrectly infeasible. MedAE \PkgThreeMedAEOne{}/\PkgThreeMedAETwo{}~s (first/second alternative near threshold). Simulator only.}
 \end{figure}
 
-\paragraph{Update latency.}
-Five fresh simulator seeds supply independent forecast sequences. Each worker starts from its own historical field and receives a speed restriction, the reopening, and then a causal recent-observation field. Five repetitions per sequence use independent processes in randomized solver order. Four methods share the same construction, exact graph edits and measured query boundary. There were \BenchmarkJobs{} successful workers and \MatchedRows{} full-row repair/rebuild comparisons. The on-demand threshold procedure separately advances charge in forward time and agrees with the retained exact thresholds. Its query break-even is reported with graph setup and index construction distinct.
-
-The median paired local full-pipeline ratio was \LocalRatio$\times$ [\LocalLow, \LocalHigh], and the ratio after discovery was \LocalPatchRatio$\times$. The full-pipeline result \GateResult{} the 1.5-fold goal with lower interval endpoint above one. Median local end-to-end times were \LocalRepairMs{} and \LocalFullMs{} ms for DART-EV and full rebuild. The local interval is wide. In \NoOpPairs{} of \LocalPairs{} paired measurements the corridor revision changed no reachable time arc. The largest local edit also gave enough label work for rebuild to win. Targeted small active patches favored repair. Broad changes gave a full-pipeline ratio of \BroadRatio$\times$. Each timing includes new field construction, arc discovery, mutation, threshold calculation and answer serialization. Upstream measurement acquisition and input loading are separate. The preceding \OldPipelineRatio{} ratio used a separate offline workload with both reachable universes available.
-
-A separate matched development request gave identical witnesses with both construction implementations. The median cold total fell from \ColdOld{} to \ColdNew{} s. Movement templates, stronger bounds and reuse of sample inverses contributed to lower expansion and graph construction time together. This comparison uses a fixed two-origin, five-minute request.
-
-A pre-registered decisive panel (eight sequences; design frozen in \texttt{configs/decisive\_manifest.json} with completion amendment 01) isolated solver service from field construction. Across 120 fresh-process workers (five repeats, serial), repair's median paired ratio to the fastest other exact method was \FreshRepairRatio{} [\FreshRepairLo, \FreshRepairHi], so update-service superiority over full rebuild is not claimed; rebuild remained fastest in three of eight sequences, and a work-budgeted repair variant showed no useful gain and was not retained. The maintained index pays off when one revision must serve several origins or repeated threshold queries: after a single restriction repair, eight origins were answered in 0.32~ms of index queries, against 1{,}371~ms for repeated exact on-demand search and 210~ms for demand-driven backward search; at a ten-minute horizon (\HorizonStates{} states) the same comparison was 1.7~ms against \HorizonForwardS{}~s on demand. A menu of at most two (three in a sensitivity check) earliest paths per site overstated the first-site starting charge by a median of \DecisiveMenuGap{}~Wh (largest \DecisiveMenuMax{}~Wh) and missed an exactly reachable site in \DecisiveMenuMiss{} of \DecisiveMenuCells{} battery cells. In a bounded SUMO diagnostic (four fresh paired draws at 16{,}080~Wh), both the exact witness route and the best refreshed-menu route met the deadline with the reserve intact on every draw; the menu gap is therefore a modeled-completeness risk, not a measured physical failure on these draws. Where a single origin needs a single answer after a broad revision, rebuilding or searching on demand remains competitive; we claim no advantage there.
-
+\paragraph{Outage premiums (STEP 15A).}
+Under known deletion of at most $f$ sites with unaffected roads,
+$R_{\mathrm{outage}}(k,f)=R_{(k+f)}$ and $\Delta R=R_{(k+f)}-R_{(k)}$ when both ranks are finite.
+Enumeration matched the identity on \OutageEnumMatches{}/\OutageEnumCases{} tiny cases.
 \begin{figure}[htbp]
-\centering\includegraphics[width=\linewidth]{F05_update_performance.png}
-\caption{Decisive panel. Left: total time to answer one, four or eight distinct origins after a speed restriction (solid) and before it (dotted); the maintained index pays one build and one repair, the alternatives search again per origin. Right: median update time per sequence, repair against rebuild; points below the dashed line favor repair (five of eight sequences).}
+\centering\includegraphics[width=0.85\linewidth]{F15A_premium_vs_f.png}
+\caption{Modeled resilience premium versus outage budget $f$ on an author-owned fixture (not live charger availability).}
 \end{figure}
 
-\begin{figure}[htbp]
-\centering\includegraphics[width=\linewidth]{F06_scalability.png}
-\caption{Cold construction and peak memory for complete geographic horizon--grid requests. The artifact package records every over-cap attempt.}
-\end{figure}
+\section{Transportation application and limits}
+Modeled redundancy uses site geometry inventories (\PrimarySites{} primary snapped Casablanca sites) as registered access proxies, not live occupancy.
+No claim of route-disjointness, independent power feeds, correlated outages, queues or en-route discovery.
+STEP~15B independently calibrated reserve buffers remain \textbf{blocked} (no sealed development-only calibration separate from holdout panels).
 
-\section{Limits and conclusion}
-An eight-origin ten-minute index fit on a 5 s grid in the bounded network. Tested 20- and 30-minute requests exceeded state or arc limits. On fixed paths, accumulated rounding can be material and can change downstream bin lookups. Comparing that path's forecast on a continuous clock gives a numerical diagnostic rather than a continuous-time optimum \citep{he2022}. Clock and state caps limit the practical scope. The forecast model uses synthetic demand and simplified level-road energy. Casablanca Waze summaries lack comparable dated link paths, and the separate measured VED cohort uses different vehicles and conditions \citep{oh2020}. They supply aggregate plausibility. Street proxies and simulated EV traces leave charging service, real-world reserve reliability and operational decisions unmeasured.
+\section{Reproducibility}
+Compact regeneration: \texttt{pip install -c requirements.lock.txt -e ".[dev,publication,data]"}, \texttt{pytest}, \texttt{dart-ev reproduce}, \texttt{python scripts/verify\_v2\_manifest.py}, \texttt{python scripts/verify\_dart\_ev\_v1\_archive.py}.
+Full SUMO re-runs and machine-local raw archives are optional and non-redistributable; see \texttt{docs/research\_v2/REPLICATION\_v2.md}.
+License / DOI decisions are reserved for the author.
 
-The exact index can expose multiple modeled charging destinations and repair a shared set of issued requests as localized information changes. The empirical evidence specifies the computational boundary at which that benefit matters and measures prediction error on legal, independently replayed paths. Future forecast improvements and larger graph representations can use the same finite threshold semantics.
+\section{Conclusion}
+Finite-model certification services for distinct-site charging thresholds are implemented, checked and stress-tested.
+Equal-service confirmatory evidence refuses a top-tier exact speedup claim while supporting a transparent negative result, seeded maintenance semantics and a scoped outage identity.
+Future work includes sealed physical calibration (15B), larger real external networks under download authorization and stronger dynamic reuse if envelopes improve.
 
 \bibliographystyle{plainnat}
 \bibliography{references}

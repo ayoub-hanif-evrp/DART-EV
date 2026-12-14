@@ -86,4 +86,6 @@ Status values: `HISTORICAL`, `HISTORICAL_MIXED_HORIZON`, `CORRECTED_V2`, `PROPOS
 | Outage identity `R_outage(k,f)=R_(k+f)` under known site deletions | `SUPPORTED` | `outage_resilience.py`, `test_15a_outage.py`, `step_15a_outage/validation.json` | Deterministic known-outage model only |
 | Resilience premium distributions (synthetic + fixture) | `SUPPORTED` (scoped) | `step_15a_outage/` rows + figures | Not city-scale; not live availability |
 | Casablanca city-scale outage maps | `NOT_EVALUATED` | inventory note only (4 primary sites) | Neighborhoods lack k+f stations |
-| Physical reliability / reserve buffers (15B) | `NOT_EVALUATED` / deferred | — | Separate auth + calibration data |
+| Physical reliability / reserve buffers (15B) | `BLOCKED` | `step_15b_physical_reliability/STATUS.md` | No sealed independent calib; Package3/Step8 preserved as historical only |
+| STEP 16 manuscript matches G5 evidence | `SUPPORTED` | `paper/MANUSCRIPT.tex`, `PAPER_SCOPE_v2.md` | Self-audit; TeX PDF rebuild status in STEP_LOG |
+| Ready for top-tier performance submission | `REJECTED` | `FINAL_AUDIT.md`, G5 | Certification-service paper only |

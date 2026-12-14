@@ -2,33 +2,33 @@
 
 | Field | Value |
 |---|---|
-| Immutable checkpoint | `b12b92c` (`research/dart-ev-cert-v2`) |
-| Active iteration branch | `research/dart-ev-cert-14r` |
-| Last completed substep | **15A** — outage-resilient charging accessibility |
-| Last completed status | `PASS` (metric verified; 15B DEFERRED) |
+| Immutable checkpoint commits | `b12b92c` (STEP 14A freeze); archive `8ab156a` |
+| Active branch | **`main`** (sole remote branch) |
+| Last completed substep | **16** — manuscript, replication, final audit |
+| Last completed status | `COMPLETE` (15B BLOCKED; conditional submission readiness) |
 | confirmatory-v1 | **DEFERRED** — unchanged |
-| confirmatory-v2 / amendment-01 | **PRESERVED** |
-| confirmatory-v2-amendment-02 | **EXECUTED** — 1138 rows |
-| Gate G2 / G3–G4 / G5 | `ITERATE` / `ITERATE` / `COMPLETE_NO_GO_CLAIM` |
-| STEP 15B | **DEFERRED** (needs separate auth + independent calibration data) |
-| Next eligible | STEP 16 only with **explicit** authorization (not started) |
+| confirmatory-v2-amendment-02 | **EXECUTED** — 1138 rows; G5 `COMPLETE_NO_GO_CLAIM` |
+| STEP 15A | **PASS** |
+| STEP 15B | **BLOCKED** / deferred (no sealed calib corpus) |
+| STEP 16 | **PASS** (scope + manuscript + replication + self-audit) |
+| Next eligible | Author license/DOI decisions; optional external review / 15B data |
 | Archive authority | `8ab156a` |
 
 ## Step board
 
 | Step | Status | Notes |
 |---|---|---|
-| 00–14A | `PASS` | Checkpoint `b12b92c` |
-| 14R-A–H1 | `PASS` | Through amendment readiness |
-| **14R-H2** | `PASS` | Amendment-02 campaign; G5 no performance claim |
-| **15A** | `PASS` | `R_outage=R_(k+f)` verified; application deposited |
-| 15B | `DEFERRED` | Physical reliability experiment |
-| 16 | `NOT_STARTED` | Manuscript / replication / audit |
+| 00–14A | `PASS` | — |
+| 14R-A–H2 | `PASS` | Confirmatory complete; no performance GO |
+| 15A | `PASS` | Outage identity verified |
+| 15B | `BLOCKED` | `results/v2/step_15b_physical_reliability/` |
+| **16** | `PASS` | `PAPER_SCOPE_v2`, rewritten `MANUSCRIPT.tex`, `REPLICATION_v2`, `FINAL_AUDIT` |
 
 ## Blockers / disclosures
 
-- Exact certified equal-service does not beat demand/index on confirmatory holdouts.
+- Exact certified equal-service does not beat demand/index.
 - Dynamic beats static cert only.
-- Casablanca = neighborhoods (3–7 roads), not city-scale; primary inventory 4 sites.
-- Scalability = preconstructed-graph refinement, not construction avoidance.
-- Outage metric is deterministic known-deletion only — not operational safety.
+- Casablanca confirmatory = neighborhoods, not city-scale.
+- 15B blocked without independent calibration data.
+- Self-audit is not third-party replication.
+- License / DOI reserved for author.

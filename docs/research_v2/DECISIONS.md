@@ -271,6 +271,18 @@
 - **Rationale:** RQ6 was pre-registered to STEP 15; application value does not require a performance GO; 15B needs separate data/auth.
 - **Reversibility:** High — 15B can be authorized later.
 
+## D15-2 — STEP 15B blocked despite complete-all auth
+
+- **Decision:** With user “complete all”, still mark 15B `BLOCKED` rather than fabricate a calibrated reliability study from Step 8 / Package 3.
+- **Rationale:** Master prompt forbids tune-and-test on the same failures; locks record no sealed independent residual calibration.
+- **Reversibility:** High — new calib + holdout can unlock later.
+
+## D16-1 — Certification-service manuscript; sole `main` branch
+
+- **Decision:** Lock paper scope to certification services + honest negatives + 15A; rewrite manuscript; ship replication + self-audit. Keep license/DOI author-reserved. Remote research branches already consolidated into `main`.
+- **Rationale:** G5 no performance GO; evidence supports scoped contribution only.
+- **Reversibility:** Medium — manuscript can be revised; do not rewrite sealed v1 archive.
+
 ## D14R-10 — Genuine dynamic reuse is seeded continuation, not cache-clear
 
 - **Decision:** After nonempty revisions, refresh previous expanded states and surviving witness paths, then continue `refine`. Classify batches before apply. Envelope membership uses `inverse_requirement_le`. `reuse=False` remains a cold solve. G3/G4 stay ITERATE.

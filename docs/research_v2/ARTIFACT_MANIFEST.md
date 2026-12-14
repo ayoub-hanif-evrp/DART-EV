@@ -402,6 +402,17 @@ Pilot summary JSON files preserved; timing claims `REQUIRES_RERUN`.
 | `tests/test_15a_outage.py` | Identity + deposit tests |
 | `results/v2/step_15a_outage/` | STATUS, REPORT, rows, validation, figures |
 
+### STEP 15B / 16
+
+| Path | Role |
+|---|---|
+| `results/v2/step_15b_physical_reliability/STATUS.md` | 15B BLOCKED deposit |
+| `docs/research_v2/PAPER_SCOPE_v2.md` | 16A scope lock |
+| `paper/MANUSCRIPT.tex` | Rewritten certification-service draft |
+| `results/source/manuscript_values_v2.tex` | Frozen v2 macros |
+| `docs/research_v2/REPLICATION_v2.md` | 16C replication paths |
+| `docs/research_v2/FINAL_AUDIT.md` | 16D skeptical self-audit |
+
 ## `tmp/` scratch (gitignored)
 
 Local directories observed: `decisive_fresh`, `fair_campaign`, `final-release`, `menu-diagnostic`, `package2_campaign`, `package3-physical`, `step8-physical`. **Not** copied into `archive/`. Compact deposits and external ZIPs are the durable evidence; treat `tmp/` as disposable unless the researcher confirms a sole raw copy.

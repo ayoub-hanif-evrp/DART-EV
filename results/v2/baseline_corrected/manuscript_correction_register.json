@@ -1,62 +1,18 @@
 {
-  "action": "quarantine_only_no_rewrite",
-  "issues": [
-    {
-      "match": "F01_method.png",
-      "note": "Obsolete method figure path; file removed from results/figures/main/",
-      "status": "STALE_OR_OBSOLETE"
-    },
-    {
-      "match": "F02_study_area.png",
-      "note": "Obsolete study-area filename; current map is F01_study_area.png",
-      "status": "STALE_OR_OBSOLETE"
-    },
-    {
-      "match": "F03_prediction_accuracy.png",
-      "note": "Obsolete figure name relative to results-final-v1 package",
-      "status": "STALE_OR_OBSOLETE"
-    },
-    {
-      "match": "F04_charging_access.png",
-      "note": "Obsolete figure name; current is F02_charging_accessibility.png",
-      "status": "STALE_OR_OBSOLETE"
-    },
-    {
-      "match": "F05_update_performance.png",
-      "note": "Obsolete figure name; superseded by F04_computational_performance.png",
-      "status": "STALE_OR_OBSOLETE"
-    },
-    {
-      "match": "F06_scalability.png",
-      "note": "Obsolete figure; not in results-final-v1 five-figure package",
-      "status": "STALE_OR_OBSOLETE"
-    },
-    {
-      "match": "LocalRatio",
-      "note": "Macro-bound timing claims from earlier decisive/release panels; verify before reuse",
-      "status": "STALE_OR_OBSOLETE"
-    },
-    {
-      "match": "OldPipelineRatio",
-      "note": "Historical unequal-service / old pipeline ratio macro; invalidated lineage",
-      "status": "STALE_OR_OBSOLETE"
-    },
-    {
-      "match": "GateResult",
-      "note": "Historical gate wording tied to older timing contract",
-      "status": "STALE_OR_OBSOLETE"
-    },
-    {
-      "match": "mixed-horizon compression in RESULTS/T01/F03",
-      "note": "Historical RESULTS/T01/F03 used sealed mixed-horizon aggregation. Corrected 300 s / 600 s panels are under results/v2/baseline_corrected/.",
-      "status": "CORRECTED_IN_V2"
-    },
-    {
-      "match": "short-panel 1.239\u00d7 / 2.119\u00d7 unequal-service speedups",
-      "note": "Preserved as historical invalidations; must not be carried into v2 claims.",
-      "status": "INVALIDATED_HISTORICAL_ONLY"
-    }
-  ],
+  "action": "rewritten_in_step_16",
   "manuscript_path": "paper/MANUSCRIPT.tex",
-  "manuscript_sha256": "9f1dba7df6b341706e387d69fe4dda1f95c24f525369ddcad9278833cb33a83d"
+  "values_macros": "results/source/manuscript_values_v2.tex",
+  "scope": "docs/research_v2/PAPER_SCOPE_v2.md",
+  "prior_action": "quarantine_only_no_rewrite",
+  "issues_resolved": [
+    "Removed obsolete F01_method / F02_study_area / F03_prediction_accuracy / F04_charging_access / F05_update_performance / F06_scalability paths",
+    "Point figures to results/figures/main/F01–F05 and results/v2/step_15a_outage/figures/",
+    "Removed LocalRatio / OldPipelineRatio / GateResult unequal-service macros from active draft",
+    "Framed G5 COMPLETE_NO_GO_CLAIM and confirmatory-v2-amendment-02 negatives",
+    "Marked 15B blocked; no operational safety claim"
+  ],
+  "remaining": [
+    "pdflatex not available in authoring environment — PDF not rebuilt",
+    "Historical sealed paper/MANUSCRIPT.tex remains inside archive/dart-ev-v1/8ab156a/"
+  ]
 }

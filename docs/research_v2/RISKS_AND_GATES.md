@@ -39,8 +39,8 @@
 | STEP 14R-F network integration | 14R-F | `PASS` | Local archive; neighborhood smoke; no download |
 | STEP 14R-G revised pilots | 14R-G | `PASS` | `results/v2/revised_pilot/`; gates remain ITERATE |
 | STEP 15A outage accessibility | 15A | `PASS` | `R_outage=R_(k+f)` enumerated; `results/v2/step_15a_outage/` |
-| STEP 15B physical reliability | 15B | `DEFERRED` | Needs independent calibration data + auth |
-| STEP 16 manuscript / audit | 16 | `NOT_STARTED` | Explicit authorization required |
+| STEP 15B physical reliability | 15B | `BLOCKED` | No sealed independent calibration; historical panels preserved |
+| STEP 16 manuscript / audit | 16 | `PASS` | Scope + manuscript rewrite + replication + FINAL_AUDIT |
 
 ## Risks
 

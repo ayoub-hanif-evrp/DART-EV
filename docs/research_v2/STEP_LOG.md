@@ -1,5 +1,13 @@
 # Step log
 
+## 2026-12-14 — STEP 15B + STEP 16 (complete remaining track)
+
+**Status:** 15B `BLOCKED`; 16 `PASS` (conditional submission readiness)
+
+User authorized complete remaining steps. 15B marked blocked: locks forbid tuning on Step 8 / Package 3; no sealed development-only residual calibration. Preserved historical 56-trip / Step 8 records without safety claims. STEP 16A locked certification-service scope (`PAPER_SCOPE_v2.md`) under G5 `COMPLETE_NO_GO_CLAIM`. Rewrote `paper/MANUSCRIPT.tex` to current figures + v2 macros; removed stale figure paths and invalidated speedup macros. Deposited `REPLICATION_v2.md` and `FINAL_AUDIT.md` (self-audit disclosed). Archive members 146/146 hash-match after CRLF repair; live compare FAIL only on evolved originals (manuscript, bib, prompt, gitattributes). `pdflatex` not on PATH — PDF compilation not performed. Sole branch `main`. No DOI/license chosen.
+
+---
+
 ## 2026-12-13 — STEP 15A (outage-resilient accessibility)
 
 **Status:** `PASS` (15B DEFERRED)

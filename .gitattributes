@@ -1,3 +1,6 @@
+# Preserve sealed archive bytes (no EOL conversion / smudge drift).
+/archive/** -text
+
 /configs/experiment.yaml text eol=lf
 /datasets/casablanca_sumo/geometry.json text eol=crlf
 /datasets/charging_stations/processed/sites_primary_snapped.csv text eol=crlf
