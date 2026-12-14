@@ -1,8 +1,10 @@
 # Flagship state
 
 **Branch:** `research/dart-ev-flagship`  
-**Phase:** 2 COMPLETE — STOP for independent review  
-**Protocol:** `flagship-confirmatory-phase2-v1` sha `74b37b75…`  
-**Decision:** `POSITIVE_SCOPED`
+**Phase:** Final publication deposit — STOP  
+**Phase 2 decision:** `POSITIVE_SCOPED` @ `0e2eb4a`  
+**Evidence closure:** PASS (`results/flagship/evidence_closure/`)  
+**Manuscript decision:** `SUBMISSION_CANDIDATE_WITH_LIMITATIONS`  
+**Primary venue target:** INFORMS Journal on Computing  
 
-Do not begin Phase 3 manuscript preparation until review.
+Do not start another research direction, Cert redesign, or city acquisition without new authorization.

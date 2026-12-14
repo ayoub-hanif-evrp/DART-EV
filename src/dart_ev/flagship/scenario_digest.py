@@ -12,6 +12,13 @@ import json
 
 
 def topology_token(topology: dict) -> str:
+    """Campaign-restricted topology fingerprint.
+
+    Validity (Phase 2 confirmatory): topology geometry/turns/vehicle/config/fit
+    are fixed campaign constants; only Field condition/event vary. Under those
+    restrictions a compact token plus field payload is sufficient. Prefer
+    ``topology_token_v2`` or ``semantic_graph_digest`` outside that regime.
+    """
     roads = topology.get("roads") or {}
     stations = topology.get("stations") or []
     payload = {
@@ -25,6 +32,24 @@ def topology_token(topology: dict) -> str:
     return hashlib.sha256(
         json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
     ).hexdigest()[:32]
+
+
+def topology_token_v2(topology: dict) -> str:
+    """Stronger immutable topology identity (supplementary; not Phase-2 timing)."""
+    roads = topology.get("roads") or {}
+    turns = topology.get("turns") or {}
+    stations = topology.get("stations") or []
+    payload = {
+        "road_ids": sorted(roads),
+        "n_turns": len(turns),
+        "stations": [
+            (s.get("edge"), s.get("site"), s.get("arrival_pos_m"))
+            for s in stations
+        ],
+    }
+    return hashlib.sha256(
+        json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
 
 
 def field_to_payload(field) -> dict:

@@ -1,0 +1,337 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,microtype,enumitem,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\input{manuscript_values.tex}
+
+\newtheorem{assumption}{Assumption}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\title{Exact Incremental Indexing of Energy-Feasible Charging Accessibility\\
+in Time-Dependent Road Networks}
+\author{}
+\date{Flagship manuscript draft (artifact on \texttt{research/dart-ev-flagship})}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study exact minimum starting-charge thresholds that retain up to $k$ distinct charging sites
+before a fixed deadline in a finite time-expanded road network whose arcs carry ordered signed
+energy samples with battery saturation and a reserve.
+We develop a compressed backward index that retains the $k$ best distinct-site labels at each
+state and an incremental dirty-source repair after validated graph batches.
+On a pre-registered confirmatory campaign with five equal-service exact methods
+(\NJobs{} isolated-process lifecycle jobs; \NTraces{} holdout traces),
+the incremental index is \emph{not} universally fastest:
+corrected snapshot caching wins on mixed local/broad revisions, and rebuild ties repeating and short
+workloads where effective graph diversity collapses.
+Its strongest confirmed advantage is on non-repeating local revisions, with median paired ratios
+$\approx$\NonrepRebuild{} vs.\ rebuild, $\approx$\NonrepSelective{} vs.\ selective demand,
+$\approx$\NonrepDemand{} vs.\ maintained demand, and $\approx$\NonrepFastest{} vs.\ the per-trace
+fastest baseline (\NonrepWinsFast{} wins).
+We report amortization, effective revision locality, memory, a bounded external-network panel,
+and a scoped accessibility/outage application on Casablanca-SUMO geometry.
+We do not claim operational safety, fleet EV routing, or universal dominance.
+\end{abstract}
+
+\section{Introduction}
+Traffic and restriction forecasts change which chargers remain reachable at a given departure charge.
+Planning and operations research therefore need \emph{exact} accessibility ranks under deterministic
+time-dependent energy models, together with an honest account of when incremental maintenance helps.
+
+\paragraph{Contribution.}
+We treat the original exact incremental DART-EV index as the flagship algorithm:
+(i)~compact inverse transforms for ordered signed samples;
+(ii)~exact distinct-site top-$k$ truncation;
+(iii)~incremental reverse-time repair with signature stopping;
+(iv)~workload-scoped computational evidence against rebuild, demand-driven search,
+selective demand caching, and a corrected semantic snapshot cache.
+Casablanca-SUMO~\citep{attioui2026} supplies geometry and calibrated traffic inputs; it is
+\emph{not} the algorithm citation.
+
+\paragraph{Non-claims.}
+No continuous-time exactness; no live charger availability; no route-disjointness or independent
+failures; no universal speedup; certification-service variants (DART-EV-Cert) are secondary and
+retain their negative equal-service timing result~\citep{dartEvCertG5}.
+
+\section{Related work}
+\textbf{EV consumption profiles and feasibility.}
+Baum et al.~\citep{baum2017} develop consumption-profile routing with signed energy;
+Rajan et al.~\citep{rajan2021} study robust/starting-charge map generalizations.
+We inherit integer sample algebra and reserve semantics, but target multi-terminal
+\emph{order statistics} under finite expansion and incremental repair rather than single-path
+profile queries alone.
+
+\textbf{Resource-constrained accessibility.}
+Mahmoudi et al.~\citep{mahmoudi2019} compute time--resource accessibility prisms for planning.
+Our ranks are exact discrete thresholds for distinct physical sites with saturation and reserve,
+not continuous prism volumes.
+
+\textbf{Dynamic nearest neighbors on road networks.}
+Time-dependent $k$NN indexes~\citep{yang2019,li2023} and dynamic top-$k$ NN
+families~\citep{zhang2026} optimize spatial neighbor retrieval under moving queries or edge updates.
+Objectives, labels, and exactness notions differ from reserve-preserving multi-site charge thresholds
+on a finite energy DAG; Zhang et al.\ is cited at metadata level only (full text unavailable).
+
+\textbf{Incremental shortest paths.}
+Classical incremental SSSP dependency repair~\citep{ramalingam1996} is a structural metaphor.
+Our repair operates on truncated multi-label rows with signature stopping on a time-increasing DAG.
+
+\textbf{Time-dependent resources and partial expansion.}
+Dynamic discretization for time-dependent shortest paths~\citep{he2022} and
+time-dependent resource scheduling~\citep{pottel2022} share temporal structure but not our
+exact top-$k$ site-threshold index.
+We do not claim literature-first priority.
+
+\section{Model}
+\begin{definition}[States and arcs]
+A state is $x=(v,t)$ with discrete times $t$ up to absolute deadline $D$.
+Each arc advances time strictly and carries an ordered tuple of signed integer energy samples.
+\end{definition}
+
+\begin{assumption}[Battery update]
+Capacity $C$ and reserve $r$ are integers.
+Updating battery $b$ by sample $d$ yields $b'=\min(C,b-d)$ iff $b-d\ge r$; otherwise the transition is infeasible.
+Allowed initial energy lies in $[r,C]$.
+Infinity ($\mathrm{INF}$) denotes impossibility.
+\end{assumption}
+
+\begin{definition}[Distinct-site ranks]
+Physical site IDs label terminal eligibility.
+$R_{(j)}(x)$ is the $j$-th smallest finite distinct-site starting-charge threshold at $x$, else $\mathrm{INF}$.
+\end{definition}
+
+\section{Exact algebra and index}
+\subsection{Inverse transforms}
+\begin{lemma}[One-sample inverse]
+For finite $q\in[r,C]$, $\min(C,b-d)\ge q$ iff $b\ge\max(r,q+d)$ and that value is $\le C$; else $\mathrm{INF}$.
+\end{lemma}
+
+\begin{proposition}[Compact composition]
+There exist parameters $(\mathrm{shift},\mathrm{floor},\mathrm{cutoff})$ such that
+$\mathrm{requirement}(q)=\max(\mathrm{floor},q+\mathrm{shift})$ if $q\le\mathrm{cutoff}$, else $\mathrm{INF}$.
+Composition prepends samples in reverse order.
+Empty domains satisfy $\mathrm{cutoff}<r$.
+\end{proposition}
+
+\subsection{Backward recurrence and top-$k$ truncation}
+\begin{theorem}[Exact per-site recurrence]
+Processing states in decreasing time, the terminal value is $r$ if site $s$ is eligible and $\mathrm{INF}$ otherwise;
+nonterminals take the minimum over outgoing inverse transforms of child labels for each site.
+The recurrence is exact for every finite site threshold on the finite DAG.
+\end{theorem}
+
+\begin{theorem}[Distinct-terminal top-$k$ truncation]
+Retaining the $k$ smallest distinct-site labels at each state preserves $R_{(1)},\ldots,R_{(k)}$ and exact values for retained sites.
+Omitted finite candidates cannot improve the $k$ order statistics.
+Equal-threshold ties are broken by site ID among current candidates; omitted IDs are not certified unreachable beyond the retained set.
+\end{theorem}
+
+\subsection{Incremental repair}
+\begin{theorem}[Dirty-source repair with signature stopping]
+After a validated batch (upsert/delete arcs; terminal flags) and registration of newly reachable states,
+mark dirty sources and changed terminals; recompute rows in decreasing time; stop propagating when a row signature is unchanged.
+No-op batches leave labels unchanged.
+Witnesses reconstruct against \emph{current} child labels by site.
+\end{theorem}
+
+\begin{remark}[Complexity]
+Rebuild costs $O(\sum_x B_x\log(1+k))$ with $B_x\le k\cdot d_x+t_x$ candidate work.
+Repair work tracks recomputed rows and outgoing movements; worst case equals rebuild.
+Update discovery may scan a causal region or reconcile broadly and is \emph{not} claimed
+output-sensitive end-to-end.
+Label storage is $O(Nk)$ retained labels, excluding graph metadata.
+Peak RSS, retained labels, and cache entries are not interchangeable.
+\end{remark}
+
+\subsection{Outage identity}
+\begin{proposition}[Known site deletions]
+If at most $f$ distinct sites are deleted with roads/costs unchanged, then
+$R_{\mathrm{outage}}(k,f)=R_{(k+f)}$ when the $(k+f)$-th rank exists; premiums are
+$\Delta R=R_{(k+f)}-R_{(k)}$ when both are finite.
+Statuses distinguish finite premiums, insufficient sites, and resource-limited /
+not-computed outcomes.
+\end{proposition}
+
+\section{Algorithms compared}
+All methods answer identical threshold-only services on the same immutable scenario inputs.
+\begin{itemize}[leftmargin=*]
+\item \textbf{index-topk:} incremental repair.
+\item \textbf{index-rebuild:} full label rebuild after each batch.
+\item \textbf{demand-maintained:} maintain the reachable graph; query by demand-driven backward search.
+\item \textbf{selective-demand:} demand search with dirty observation.
+\item \textbf{snapshot-cache:} bounded exact cache keyed by scenario/content digest (revision counter excluded).
+\end{itemize}
+Figure~\ref{fig:arch} sketches the incremental pipeline.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.95\linewidth]{F01_architecture.png}
+\caption{Incremental repair architecture: forecast view, causal discovery, graph mutation, signature-stopping repair, query/witness.}
+\label{fig:arch}
+\end{figure}
+
+\section{Experimental design}
+\subsection{Historical and development evidence}
+Corrected compression and long-revision package deposits remain historical/developmental evidence
+and are cited separately from confirmatory holdouts.
+Development U2 pilots after fair snapshot digests showed snapshot faster than the index on repeating U2;
+that finding is retained and motivates treating snapshot as a first-class baseline.
+
+\subsection{Phase~2 confirmatory protocol}
+Frozen protocol \texttt{flagship-confirmatory-phase2-v1} (SHA-256 \texttt{\ProtocolSHA{}}):
+Casablanca geometry~\citep{attioui2026}; $k{=}2$; budget $300$\,s; step $5$\,s;
+\NTraces{} holdouts across five strata; two isolated timing repetitions; shuffled method order;
+fail-closed threshold cross-checks.
+Energy ticks use \EnergyTicksPerWh{} ticks/Wh in the active model.
+Operational worker timeout used a $600$\,s floor although the frozen YAML lists $180$\,s;
+we do not claim the $180$\,s limit was strictly enforced.
+Principal experimental units are \emph{independent traces}, not timing repetitions or queries.
+
+\paragraph{Provenance.}
+Rows stamp implementation commit \ImplStamp{}, but the clean restart executed a repaired tree
+(OnlineIndex revision sync after isolate registration; SHA-256-stable holdout seeds).
+Results publication commit \ResultsCommit{}; executing source hash deposited under evidence closure.
+Two incidents are preserved (revision desync; hash-seed contamination restart).
+
+\paragraph{Scenario digest fairness.}
+The cheap scenario identity omits full topology geometry and vehicle/fit coefficients.
+It is valid under the restricted campaign assumption that those quantities are fixed and only
+field condition/event varies; cross-checks found no scenario-key collisions with divergent graphs/outputs
+on a repeating audit window.
+A stronger \texttt{topology\_token\_v2} is deposited for use outside that regime; Phase~2 timing rows are unchanged.
+
+\section{Results}
+\subsection{Correctness}
+Evidence closure replayed all frozen traces, recording per-revision threshold digests for all five methods.
+Cross-method equality vs.\ rebuild: $30/30$ traces, $0$ mismatches.
+Independent demand-driven oracles on a predeclared tractable subset: $4/4$ ok.
+Phase~2 timing records were not modified.
+
+\subsection{Confirmatory timing (trace-level)}
+Table~\ref{tab:ratios} reproduces medians from deposited raw rows.
+The principal positive result on non-repeating local holdouts matches the authorized Phase~2 summary
+(rebuild $\approx$\NonrepRebuild{}; demand $\approx$\NonrepDemand{}; selective $\approx$\NonrepSelective{};
+snapshot $\approx$\NonrepSnapshot{}; fastest baseline $\approx$\NonrepFastest{}; wins vs.\ fastest \NonrepWinsFast{};
+wins vs.\ selective \NonrepWinsSel{}).
+Figure~\ref{fig:ratios}--\ref{fig:fast} show stratum medians and per-trace fastest-baseline ratios.
+\begin{table}[t]
+\centering\scriptsize
+\caption{Median paired ratios (baseline / index-topk). Ratio $>1$ means the baseline is slower.}
+\label{tab:ratios}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Stratum & rebuild & demand & selective & snapshot & fastest \\
+\midrule
+nonrepeating\_local & \NonrepRebuild{} & \NonrepDemand{} & \NonrepSelective{} & \NonrepSnapshot{} & \NonrepFastest{} \\
+repeating\_local & \RepeatRebuild{} & \RepeatDemand{} & \RepeatSelective{} & \RepeatSnapshot{} & $\approx$1 \\
+mixed\_local\_broad & \MixedRebuild{} & 1.268 & \MixedSelective{} & \MixedSnapshot{} & \MixedSnapshot{} \\
+short\_reopen\_noop & 1.008 & 5.100 & 1.425 & 1.570 & $\approx$1 \\
+origin\_sensitivity & 1.080 & 10.658 & 1.460 & 1.303 & $\approx$1.08 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.95\linewidth]{F03_trace_ratios.png}
+\caption{Median baseline/index ratios by confirmatory stratum.}
+\label{fig:ratios}
+\end{figure}
+\begin{figure}[t]
+\centering\includegraphics[width=0.85\linewidth]{F04_fastest_baseline.png}
+\caption{Per-trace fastest-baseline ratios on non-repeating local (wins when $>1$).}
+\label{fig:fast}
+\end{figure}
+
+\paragraph{Diversity caveat.}
+Six trace IDs per stratum do not imply six distinct parameter configurations:
+non-repeating local has $4$ distinct (corridor, duration, severity, origins, conditions) keys among $6$ IDs.
+Seeds still differ; we report both $n_{\mathrm{ID}}$ and effective parameter diversity.
+
+\paragraph{Interpretation of negatives.}
+Repeating and short strata show rebuild parity because effective graph diversity collapses:
+characterization finds a single distinct semantic graph digest and many no-op revisions for those
+nominal patterns under the tested origins---cold construction dominates.
+Mixed workloads favor the corrected snapshot cache (median ratio \MixedSnapshot{}), which must be
+reported as a loss for the index, not hidden.
+Large demand ratios ($\approx$20$\times$) are stratum-specific and must not be framed as universal.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.9\linewidth]{F05_amortization.png}
+\caption{Prefix amortization on non-repeating local.}
+\label{fig:amort}
+\end{figure}
+\begin{figure}[t]
+\centering\includegraphics[width=0.95\linewidth]{F06_effective_revisions.png}
+\caption{Effective graph diversity and no-op revisions by stratum (evidence closure).}
+\label{fig:eff}
+\end{figure}
+
+\subsection{Memory}
+A supplementary isolated-process panel on three frozen traces records peak RSS separately from
+retained label counts and snapshot entry counts (Figure~\ref{fig:mem}).
+Typical index-topk peaks were on the order of $10^2$\,MiB on the tested Casablanca footprints with
+tens of thousands of states; exact rows are in the artifact.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.85\linewidth]{F07_memory.png}
+\caption{Supplementary peak RSS by method (not Phase~2 timing).}
+\label{fig:mem}
+\end{figure}
+
+\subsection{External network (InTAS)}
+A bounded Ingolstadt-derived topology~\citep{intas} (synthetic stations; free-flow fit;
+no Casablanca calibration transfer) provides limited algorithmic generalization.
+The original same-process panel is retained as compatibility evidence only.
+A supplementary separately timed complete-lifecycle panel (cold+update+query; three patterns $\times$ two reps)
+shows workload-dependent ratios consistent with the Casablanca narrative at small scale;
+we claim neither field validation nor large geographic generalization.
+GPL-3.0 upstream assets are not redistributed; only derived bounded topology and provenance are deposited.
+
+\subsection{Application}
+On Casablanca with disclosed hypothetical site inflation, we compute starting-charge ranks and
+outage premiums $\Delta R=R_{(k+f)}-R_{(k)}$ in Wh (ticks$/$\EnergyTicksPerWh{}).
+Figure~\ref{fig:app} illustrates rush-hour $k{=}1,f{=}1$ finite premiums for a subset of origins.
+We do not claim live availability, operational safety, route-disjointness, or independent power supplies.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.7\linewidth]{F08_accessibility_premium.png}
+\caption{Casablanca application: finite outage premiums (disclosed hypothetical placements).}
+\label{fig:app}
+\end{figure}
+
+\section{Secondary note on certification services}
+Equal-service confirmatory work on DART-EV-Cert did not establish a performance GO against strong
+demand/index baselines~\citep{dartEvCertG5}.
+Certification remains a complementary reliability discussion, not the flagship contribution.
+
+\section{Limitations}
+Sample sizes are small ($n{=}6$ trace IDs/stratum; fewer distinct parameter keys).
+Uncertainty intervals are descriptive, not manufactured significance tests.
+Snapshot identity validity is campaign-restricted.
+InTAS evidence is compact and synthetic at stations.
+PDF compilation may be environment-blocked; the \LaTeX{} source and figures are the authoritative draft.
+
+\section{Conclusion}
+Exact incremental distinct-site threshold indexing is a coherent computational object for
+time-dependent energy accessibility.
+Its benefits are workload-dependent: strongest on progressive local revisions against rebuild and
+selective demand; absent or reversed when effective graphs barely change or when fair snapshot
+reuse applies.
+We recommend publication claims scoped to those regimes.
+
+\section*{Artifact}
+Protocol, raw rows, evidence closure, figures, and regeneration scripts:
+\texttt{paper/flagship/}, \texttt{results/flagship/}, branch \texttt{research/dart-ev-flagship}~\citep{dartevFlagship}.
+DOI minting and license choice require author authorization.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

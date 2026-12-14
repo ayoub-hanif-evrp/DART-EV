@@ -18,3 +18,5 @@
 | `src/dart_ev/flagship/` | Confirmatory, InTAS, application, analyze |
 | `src/dart_ev/comparators/snapshot_cache.py` | Fair digest / memo |
 | `prompts/DART_EV_Flagship_Focused_Cursor_Prompt.md` | Controlling prompt |
+| `results/flagship/evidence_closure/` | Part A evidence closure |
+| `paper/flagship/` | Journal manuscript, figures, artifact, final audit |

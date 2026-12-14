@@ -1,0 +1,23 @@
+{
+  "protocol_freeze_commit": "f8e0fd9 (preflight runner + protocol YAML content)",
+  "deposited_implementation_commit_in_rows": "f8e0fd913c2bd288f0a1017b2f26c69002ad413f",
+  "results_publication_commit": "0e2eb4a1283c3e31e5a7c88d581036fc56d84991",
+  "execution_note": "Clean Phase 2 restart ran after the OnlineIndex._append revision-sync repair and SHA-256 seed stability fix, which were not yet committed when implementation_commit was stamped as f8e0fd9 by freeze_protocol. Timing semantics match the repaired tree; do not equate stamp with exclusive f8e0fd9 source.",
+  "executing_source_hash_sha256": "b300c427af4c341fb1d232f715b1795246a9165f0e2b78cb8fbb8c50070c0bd7",
+  "executing_source_hash_covers": [
+    "src/dart_ev/realism/online.py",
+    "src/dart_ev/flagship/confirmatory.py",
+    "src/dart_ev/comparators/snapshot_cache.py",
+    "src/dart_ev/flagship/scenario_digest.py"
+  ],
+  "protocol_sha256": "74b37b7590db74701e014c13e9bfb0d351cca146c61d606db28827b1d2e77de4",
+  "holdout_traces_sha256": "4ffacee91fb810f3cce7fd749781bde9eef7da2c484e94958ed2597194b54668",
+  "rows_jsonl_sha256": "d85cc3918b5ca807628c7a1e966b648275f89ae8b40b3772c90890870e934818",
+  "worker_timeout_configured_s": 180,
+  "worker_timeout_operational_floor_s": 600,
+  "timeout_disclosure": "Frozen protocol lists worker_timeout_s=180; clean restart used max(600, protocol) operational floor. Do not claim 180s was strictly enforced.",
+  "incidents_preserved": [
+    "results/flagship/confirmatory/CORRECTNESS_INCIDENT_mixed_revision.md",
+    "results/flagship/confirmatory/archive_partial_hash_incident/"
+  ]
+}

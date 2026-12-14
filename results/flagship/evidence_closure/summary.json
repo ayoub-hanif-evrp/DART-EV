@@ -1,0 +1,1440 @@
+{
+  "status": "PASS",
+  "elapsed_s": 1585.4,
+  "correctness": {
+    "n_traces": 30,
+    "all_ok": true,
+    "oracle": [
+      {
+        "trace_id": "flagship-h2-short_reopen_noop-00",
+        "ok": true,
+        "n_phases_checked": 21,
+        "mismatches": [],
+        "oracle": "DemandDrivenBackward on independently maintained graph vs index-rebuild queries"
+      },
+      {
+        "trace_id": "flagship-h2-short_reopen_noop-01",
+        "ok": true,
+        "n_phases_checked": 21,
+        "mismatches": [],
+        "oracle": "DemandDrivenBackward on independently maintained graph vs index-rebuild queries"
+      },
+      {
+        "trace_id": "flagship-h2-short_reopen_noop-02",
+        "ok": true,
+        "n_phases_checked": 21,
+        "mismatches": [],
+        "oracle": "DemandDrivenBackward on independently maintained graph vs index-rebuild queries"
+      },
+      {
+        "trace_id": "flagship-h2-nonrepeating_local-00",
+        "ok": true,
+        "n_phases_checked": 101,
+        "mismatches": [],
+        "oracle": "DemandDrivenBackward on independently maintained graph vs index-rebuild queries"
+      }
+    ]
+  },
+  "characterization_index": [
+    {
+      "trace_id": "flagship-h2-repeating_local-00",
+      "stratum": "repeating_local",
+      "nominal_revisions": 100,
+      "distinct_scenario_keys": 2,
+      "distinct_graph_digests": 1,
+      "revisions_with_arc_or_terminal_change": 0,
+      "noop_revisions": 100,
+      "sum_changed_arcs": 0,
+      "sum_added_states": 0,
+      "sum_recomputed": 0,
+      "sum_changed_signatures": 0
+    },
+    {
+      "trace_id": "flagship-h2-repeating_local-01",
+      "stratum": "repeating_local",
+      "nominal_revisions": 100,
+      "distinct_scenario_keys": 2,
+      "distinct_graph_digests": 1,
+      "revisions_with_arc_or_terminal_change": 0,
+      "noop_revisions": 100,
+      "sum_changed_arcs": 0,
+      "sum_added_states": 0,
+      "sum_recomputed": 0,
+      "sum_changed_signatures": 0
+    },
+    {
+      "trace_id": "flagship-h2-repeating_local-02",
+      "stratum": "repeating_local",
+      "nominal_revisions": 100,
+      "distinct_scenario_keys": 2,
+      "distinct_graph_digests": 1,
+      "revisions_with_arc_or_terminal_change": 0,
+      "noop_revisions": 100,
+      "sum_changed_arcs": 0,
+      "sum_added_states": 0,
+      "sum_recomputed": 0,
+      "sum_changed_signatures": 0
+    },
+    {
+      "trace_id": "flagship-h2-repeating_local-03",
+      "stratum": "repeating_local",
+      "nominal_revisions": 100,
+      "distinct_scenario_keys": 2,
+      "distinct_graph_digests": 1,
+      "revisions_with_arc_or_terminal_change": 0,
+      "noop_revisions": 100,
+      "sum_changed_arcs": 0,
+      "sum_added_states": 0,
+      "sum_recomputed": 0,
+      "sum_changed_signatures": 0
+    },
+    {
+      "trace_id": "flagship-h2-repeating_local-04",
+      "stratum": "repeating_local",
+      "nominal_revisions": 100,
+      "distinct_scenario_keys": 2,
+      "distinct_graph_digests": 1,
+      "revisions_with_arc_or_terminal_change": 0,
+      "noop_revisions": 100,
+      "sum_changed_arcs": 0,
+      "sum_added_states": 0,
+      "sum_recomputed": 0,
+      "sum_changed_signatures": 0
+    },
+    {
+      "trace_id": "flagship-h2-repeating_local-05",
+      "stratum": "repeating_local",
+      "nominal_revisions": 100,
+      "distinct_scenario_keys": 2,
+      "distinct_graph_digests": 1,
+      "revisions_with_arc_or_terminal_change": 0,
+      "noop_revisions": 100,
+      "sum_changed_arcs": 0,
+      "sum_added_states": 0,
+      "sum_recomputed": 0,
+      "sum_changed_signatures": 0
+    },
+    {
+      "trace_id": "flagship-h2-nonrepeating_local-00",
+      "stratum": "nonrepeating_local",
+      "nominal_revisions": 100,
+      "distinct_scenario_keys": 40,
+      "distinct_graph_digests": 14,
+      "revisions_with_arc_or_terminal_change": 44,
+      "noop_revisions": 56,
+      "sum_changed_arcs": 478,
+      "sum_added_states": 0,
+      "sum_recomputed": 2684,
+      "sum_changed_signatures": 2547
+    },
+    {
+      "trace_id": "flagship-h2-nonrepeating_local-01",
+      "stratum": "nonrepeating_local",
+      "nominal_revisions": 100,
+      "distinct_scenario_keys": 40,
+      "distinct_graph_digests": 1,
+      "revisions_with_arc_or_terminal_change": 0,
+      "noop_revisions": 100,
+      "sum_changed_arcs": 0,
+      "sum_added_states": 0,
+      "sum_recomputed": 0,
+      "sum_changed_signatures": 0
+    },
+    {
+      "trace_id": "flagship-h2-nonrepeating_local-02",
+      "stratum": "nonrepeating_local",
+      "nominal_revisions": 100,
+      "distinct_scenario_keys": 40,
+      "distinct_graph_digests": 1,
+      "revisions_with_arc_or_terminal_change": 0,
+      "noop_revisions": 100,
+      "sum_changed_arcs": 0,
+      "sum_added_states": 0,
+      "sum_recomputed": 0,
+      "sum_changed_signatures": 0
+    },
+    {
+      "trace_id": "flagship-h2-nonrepeating_local-03",
+      "stratum": "nonrepeating_local",
+      "nominal_revisions": 100,
+      "distinct_scenario_keys": 40,
+      "distinct_graph_digests": 10,
+      "revisions_with_arc_or_terminal_change": 33,
+      "noop_revisions": 67,
+      "sum_changed_arcs": 2676,
+      "sum_added_states": 0,
+      "sum_recomputed": 2174,
+      "sum_changed_signatures": 2079
+    },
+    {
+      "trace_id": "flagship-h2-nonrepeating_local-04",
+      "stratum": "nonrepeating_local",
+      "nominal_revisions": 100,
+      "distinct_scenario_keys": 40,
+      "distinct_graph_digests": 1,
+      "revisions_with_arc_or_terminal_change": 0,
+      "noop_revisions": 100,
+      "sum_changed_arcs": 0,
+      "sum_added_states": 0,
+      "sum_recomputed": 0,
+      "sum_changed_signatures": 0
+    },
+    {
+      "trace_id": "flagship-h2-nonrepeating_local-05",
+      "stratum": "nonrepeating_local",
+      "nominal_revisions": 100,
+      "distinct_scenario_keys": 40,
+      "distinct_graph_digests": 10,
+      "revisions_with_arc_or_terminal_change": 33,
+      "noop_revisions": 67,
+      "sum_changed_arcs": 2562,
+      "sum_added_states": 0,
+      "sum_recomputed": 2052,
+      "sum_changed_signatures": 1962
+    },
+    {
+      "trace_id": "flagship-h2-mixed_local_broad-00",
+      "stratum": "mixed_local_broad",
+      "nominal_revisions": 100,
+      "distinct_scenario_keys": 3,
+      "distinct_graph_digests": 3,
+      "revisions_with_arc_or_terminal_change": 50,
+      "noop_revisions": 50,
+      "sum_changed_arcs": 1540900,
+      "sum_added_states": 572,
+      "sum_recomputed": 1236800,
+      "sum_changed_signatures": 1076400
+    },
+    {
+      "trace_id": "flagship-h2-mixed_local_broad-01",
+      "stratum": "mixed_local_broad",
+      "nominal_revisions": 100,
+      "distinct_scenario_keys": 3,
+      "distinct_graph_digests": 3,
+      "revisions_with_arc_or_terminal_change": 50,
+      "noop_revisions": 50,
+      "sum_changed_arcs": 1540900,
+      "sum_added_states": 572,
+      "sum_recomputed": 1236800,
+      "sum_changed_signatures": 1076400
+    },
+    {
+      "trace_id": "flagship-h2-mixed_local_broad-02",
+      "stratum": "mixed_local_broad",
+      "nominal_revisions": 100,
+      "distinct_scenario_keys": 3,
+      "distinct_graph_digests": 3,
+      "revisions_with_arc_or_terminal_change": 50,
+      "noop_revisions": 50,
+      "sum_changed_arcs": 1540900,
+      "sum_added_states": 572,
+      "sum_recomputed": 1236800,
+      "sum_changed_signatures": 1076400
+    },
+    {
+      "trace_id": "flagship-h2-mixed_local_broad-03",
+      "stratum": "mixed_local_broad",
+      "nominal_revisions": 100,
+      "distinct_scenario_keys": 3,
+      "distinct_graph_digests": 3,
+      "revisions_with_arc_or_terminal_change": 50,
+      "noop_revisions": 50,
+      "sum_changed_arcs": 1540900,
+      "sum_added_states": 572,
+      "sum_recomputed": 1236800,
+      "sum_changed_signatures": 1076400
+    },
+    {
+      "trace_id": "flagship-h2-mixed_local_broad-04",
+      "stratum": "mixed_local_broad",
+      "nominal_revisions": 100,
+      "distinct_scenario_keys": 3,
+      "distinct_graph_digests": 3,
+      "revisions_with_arc_or_terminal_change": 50,
+      "noop_revisions": 50,
+      "sum_changed_arcs": 1540900,
+      "sum_added_states": 572,
+      "sum_recomputed": 1236800,
+      "sum_changed_signatures": 1076400
+    },
+    {
+      "trace_id": "flagship-h2-mixed_local_broad-05",
+      "stratum": "mixed_local_broad",
+      "nominal_revisions": 100,
+      "distinct_scenario_keys": 3,
+      "distinct_graph_digests": 3,
+      "revisions_with_arc_or_terminal_change": 50,
+      "noop_revisions": 50,
+      "sum_changed_arcs": 1540900,
+      "sum_added_states": 572,
+      "sum_recomputed": 1236800,
+      "sum_changed_signatures": 1076400
+    },
+    {
+      "trace_id": "flagship-h2-short_reopen_noop-00",
+      "stratum": "short_reopen_noop",
+      "nominal_revisions": 20,
+      "distinct_scenario_keys": 3,
+      "distinct_graph_digests": 1,
+      "revisions_with_arc_or_terminal_change": 0,
+      "noop_revisions": 20,
+      "sum_changed_arcs": 0,
+      "sum_added_states": 0,
+      "sum_recomputed": 0,
+      "sum_changed_signatures": 0
+    },
+    {
+      "trace_id": "flagship-h2-short_reopen_noop-01",
+      "stratum": "short_reopen_noop",
+      "nominal_revisions": 20,
+      "distinct_scenario_keys": 3,
+      "distinct_graph_digests": 1,
+      "revisions_with_arc_or_terminal_change": 0,
+      "noop_revisions": 20,
+      "sum_changed_arcs": 0,
+      "sum_added_states": 0,
+      "sum_recomputed": 0,
+      "sum_changed_signatures": 0
+    },
+    {
+      "trace_id": "flagship-h2-short_reopen_noop-02",
+      "stratum": "short_reopen_noop",
+      "nominal_revisions": 20,
+      "distinct_scenario_keys": 3,
+      "distinct_graph_digests": 1,
+      "revisions_with_arc_or_terminal_change": 0,
+      "noop_revisions": 20,
+      "sum_changed_arcs": 0,
+      "sum_added_states": 0,
+      "sum_recomputed": 0,
+      "sum_changed_signatures": 0
+    },
+    {
+      "trace_id": "flagship-h2-short_reopen_noop-03",
+      "stratum": "short_reopen_noop",
+      "nominal_revisions": 20,
+      "distinct_scenario_keys": 3,
+      "distinct_graph_digests": 1,
+      "revisions_with_arc_or_terminal_change": 0,
+      "noop_revisions": 20,
+      "sum_changed_arcs": 0,
+      "sum_added_states": 0,
+      "sum_recomputed": 0,
+      "sum_changed_signatures": 0
+    },
+    {
+      "trace_id": "flagship-h2-short_reopen_noop-04",
+      "stratum": "short_reopen_noop",
+      "nominal_revisions": 20,
+      "distinct_scenario_keys": 3,
+      "distinct_graph_digests": 1,
+      "revisions_with_arc_or_terminal_change": 0,
+      "noop_revisions": 20,
+      "sum_changed_arcs": 0,
+      "sum_added_states": 0,
+      "sum_recomputed": 0,
+      "sum_changed_signatures": 0
+    },
+    {
+      "trace_id": "flagship-h2-short_reopen_noop-05",
+      "stratum": "short_reopen_noop",
+      "nominal_revisions": 20,
+      "distinct_scenario_keys": 3,
+      "distinct_graph_digests": 1,
+      "revisions_with_arc_or_terminal_change": 0,
+      "noop_revisions": 20,
+      "sum_changed_arcs": 0,
+      "sum_added_states": 0,
+      "sum_recomputed": 0,
+      "sum_changed_signatures": 0
+    },
+    {
+      "trace_id": "flagship-h2-origin_sensitivity-00",
+      "stratum": "origin_sensitivity",
+      "nominal_revisions": 50,
+      "distinct_scenario_keys": 2,
+      "distinct_graph_digests": 1,
+      "revisions_with_arc_or_terminal_change": 0,
+      "noop_revisions": 50,
+      "sum_changed_arcs": 0,
+      "sum_added_states": 0,
+      "sum_recomputed": 0,
+      "sum_changed_signatures": 0
+    },
+    {
+      "trace_id": "flagship-h2-origin_sensitivity-01",
+      "stratum": "origin_sensitivity",
+      "nominal_revisions": 50,
+      "distinct_scenario_keys": 2,
+      "distinct_graph_digests": 1,
+      "revisions_with_arc_or_terminal_change": 0,
+      "noop_revisions": 50,
+      "sum_changed_arcs": 0,
+      "sum_added_states": 0,
+      "sum_recomputed": 0,
+      "sum_changed_signatures": 0
+    },
+    {
+      "trace_id": "flagship-h2-origin_sensitivity-02",
+      "stratum": "origin_sensitivity",
+      "nominal_revisions": 50,
+      "distinct_scenario_keys": 2,
+      "distinct_graph_digests": 2,
+      "revisions_with_arc_or_terminal_change": 50,
+      "noop_revisions": 0,
+      "sum_changed_arcs": 100,
+      "sum_added_states": 0,
+      "sum_recomputed": 1000,
+      "sum_changed_signatures": 1000
+    },
+    {
+      "trace_id": "flagship-h2-origin_sensitivity-03",
+      "stratum": "origin_sensitivity",
+      "nominal_revisions": 50,
+      "distinct_scenario_keys": 2,
+      "distinct_graph_digests": 1,
+      "revisions_with_arc_or_terminal_change": 0,
+      "noop_revisions": 50,
+      "sum_changed_arcs": 0,
+      "sum_added_states": 0,
+      "sum_recomputed": 0,
+      "sum_changed_signatures": 0
+    },
+    {
+      "trace_id": "flagship-h2-origin_sensitivity-04",
+      "stratum": "origin_sensitivity",
+      "nominal_revisions": 50,
+      "distinct_scenario_keys": 2,
+      "distinct_graph_digests": 1,
+      "revisions_with_arc_or_terminal_change": 0,
+      "noop_revisions": 50,
+      "sum_changed_arcs": 0,
+      "sum_added_states": 0,
+      "sum_recomputed": 0,
+      "sum_changed_signatures": 0
+    },
+    {
+      "trace_id": "flagship-h2-origin_sensitivity-05",
+      "stratum": "origin_sensitivity",
+      "nominal_revisions": 50,
+      "distinct_scenario_keys": 2,
+      "distinct_graph_digests": 1,
+      "revisions_with_arc_or_terminal_change": 0,
+      "noop_revisions": 50,
+      "sum_changed_arcs": 0,
+      "sum_added_states": 0,
+      "sum_recomputed": 0,
+      "sum_changed_signatures": 0
+    }
+  ],
+  "scenario_digest_audit": {
+    "omissions": [
+      "topology_token hashes only n_roads, road_ids_head[:32], and station (edge,site,arrival); not full road geometry, speeds, turns, corridors, or connectors",
+      "field payload uses recent meta (n, head keys) not full recent aggregates",
+      "fit/calibration object not hashed beyond what Field.condition/event encode",
+      "vehicle dynamics beyond capacity_wh omitted (mass, drag, etc.)",
+      "energy model coefficients (distance_wh_per_m, ticks_per_wh) omitted"
+    ],
+    "validity_assumptions": [
+      "Within a frozen confirmatory campaign, topology is fixed except origin attachment",
+      "Vehicle, config, fit, budget, step, k, traffic mode are campaign constants",
+      "Only Field.condition / Field.event (restriction) vary across revisions of a trace",
+      "Under those restrictions, scenario_content_digest distinguishes forecast inputs that deterministically induce the reachable CostView graph for the campaign",
+      "Outside those restrictions, scenario keys may collide; use semantic_graph_digest"
+    ],
+    "cross_check_repeating_local_00_first_20": {
+      "distinct_scenario_keys": 2,
+      "distinct_graph_digests": 1,
+      "distinct_output_digests": 1,
+      "scenario_key_collisions_with_divergent_graph_or_output": {},
+      "ok": true
+    },
+    "correction": "topology_token_v2 adds n_turns, full sorted road_ids (not head-only), and station list; campaign constants remain external. Phase 2 timing rows unchanged; supplementary snapshot timing optional."
+  },
+  "provenance": {
+    "protocol_freeze_commit": "f8e0fd9 (preflight runner + protocol YAML content)",
+    "deposited_implementation_commit_in_rows": "f8e0fd913c2bd288f0a1017b2f26c69002ad413f",
+    "results_publication_commit": "0e2eb4a1283c3e31e5a7c88d581036fc56d84991",
+    "execution_note": "Clean Phase 2 restart ran after the OnlineIndex._append revision-sync repair and SHA-256 seed stability fix, which were not yet committed when implementation_commit was stamped as f8e0fd9 by freeze_protocol. Timing semantics match the repaired tree; do not equate stamp with exclusive f8e0fd9 source.",
+    "executing_source_hash_sha256": "b300c427af4c341fb1d232f715b1795246a9165f0e2b78cb8fbb8c50070c0bd7",
+    "executing_source_hash_covers": [
+      "src/dart_ev/realism/online.py",
+      "src/dart_ev/flagship/confirmatory.py",
+      "src/dart_ev/comparators/snapshot_cache.py",
+      "src/dart_ev/flagship/scenario_digest.py"
+    ],
+    "protocol_sha256": "74b37b7590db74701e014c13e9bfb0d351cca146c61d606db28827b1d2e77de4",
+    "holdout_traces_sha256": "4ffacee91fb810f3cce7fd749781bde9eef7da2c484e94958ed2597194b54668",
+    "rows_jsonl_sha256": "d85cc3918b5ca807628c7a1e966b648275f89ae8b40b3772c90890870e934818",
+    "worker_timeout_configured_s": 180,
+    "worker_timeout_operational_floor_s": 600,
+    "timeout_disclosure": "Frozen protocol lists worker_timeout_s=180; clean restart used max(600, protocol) operational floor. Do not claim 180s was strictly enforced.",
+    "incidents_preserved": [
+      "results/flagship/confirmatory/CORRECTNESS_INCIDENT_mixed_revision.md",
+      "results/flagship/confirmatory/archive_partial_hash_incident/"
+    ]
+  },
+  "stats": {
+    "strata_tables": [
+      {
+        "stratum": "mixed_local_broad",
+        "n_traces": 6,
+        "median_index_ms": 24756.60675,
+        "median_ratio_baseline_over_index": {
+          "index-rebuild": 0.9595871199105004,
+          "demand-maintained": 1.2677925010002118,
+          "selective-demand": 1.6048453604609112,
+          "snapshot-cache": 0.7683632600491146
+        },
+        "ratio_ranges": {
+          "index-rebuild": {
+            "min": 0.8811503846357654,
+            "max": 1.0883942665665418
+          },
+          "demand-maintained": {
+            "min": 1.2394174318167617,
+            "max": 1.3041949942545477
+          },
+          "selective-demand": {
+            "min": 1.5431553949818413,
+            "max": 1.6894781559179914
+          },
+          "snapshot-cache": {
+            "min": 0.7040308500385065,
+            "max": 0.7807566988745028
+          }
+        },
+        "wins_losses": {
+          "index-rebuild": {
+            "wins": 1,
+            "losses": 5,
+            "n": 6
+          },
+          "demand-maintained": {
+            "wins": 6,
+            "losses": 0,
+            "n": 6
+          },
+          "selective-demand": {
+            "wins": 6,
+            "losses": 0,
+            "n": 6
+          },
+          "snapshot-cache": {
+            "wins": 0,
+            "losses": 6,
+            "n": 6
+          }
+        },
+        "median_fastest_baseline_over_index": 0.7683632600491146,
+        "wins_vs_fastest": {
+          "wins": 0,
+          "losses": 6,
+          "n": 6
+        }
+      },
+      {
+        "stratum": "nonrepeating_local",
+        "n_traces": 6,
+        "median_index_ms": 572.16125,
+        "median_ratio_baseline_over_index": {
+          "index-rebuild": 2.292786965796784,
+          "demand-maintained": 19.473523109293133,
+          "selective-demand": 1.831044694233913,
+          "snapshot-cache": 19.28385834199048
+        },
+        "ratio_ranges": {
+          "index-rebuild": {
+            "min": 0.9373792931585365,
+            "max": 4.270825923146189
+          },
+          "demand-maintained": {
+            "min": 16.15433025404157,
+            "max": 22.630600614386513
+          },
+          "selective-demand": {
+            "min": 1.3063448410897214,
+            "max": 2.706574082018381
+          },
+          "snapshot-cache": {
+            "min": 17.05889227977565,
+            "max": 21.763435913096057
+          }
+        },
+        "wins_losses": {
+          "index-rebuild": {
+            "wins": 5,
+            "losses": 1,
+            "n": 6
+          },
+          "demand-maintained": {
+            "wins": 6,
+            "losses": 0,
+            "n": 6
+          },
+          "selective-demand": {
+            "wins": 6,
+            "losses": 0,
+            "n": 6
+          },
+          "snapshot-cache": {
+            "wins": 6,
+            "losses": 0,
+            "n": 6
+          }
+        },
+        "median_fastest_baseline_over_index": 1.594718671504471,
+        "wins_vs_fastest": {
+          "wins": 5,
+          "losses": 1,
+          "n": 6
+        }
+      },
+      {
+        "stratum": "origin_sensitivity",
+        "n_traces": 6,
+        "median_index_ms": 436.5435,
+        "median_ratio_baseline_over_index": {
+          "index-rebuild": 1.0801674705107587,
+          "demand-maintained": 10.657554085782385,
+          "selective-demand": 1.459824530809672,
+          "snapshot-cache": 1.3027330028354838
+        },
+        "ratio_ranges": {
+          "index-rebuild": {
+            "min": 0.9848937919431009,
+            "max": 4.474344608139162
+          },
+          "demand-maintained": {
+            "min": 9.135961684071985,
+            "max": 11.69823963740397
+          },
+          "selective-demand": {
+            "min": 1.349622392596983,
+            "max": 2.586853709427415
+          },
+          "snapshot-cache": {
+            "min": 1.1144943884672007,
+            "max": 1.4931915556962205
+          }
+        },
+        "wins_losses": {
+          "index-rebuild": {
+            "wins": 5,
+            "losses": 1,
+            "n": 6
+          },
+          "demand-maintained": {
+            "wins": 6,
+            "losses": 0,
+            "n": 6
+          },
+          "selective-demand": {
+            "wins": 6,
+            "losses": 0,
+            "n": 6
+          },
+          "snapshot-cache": {
+            "wins": 6,
+            "losses": 0,
+            "n": 6
+          }
+        },
+        "median_fastest_baseline_over_index": 1.0801674705107587,
+        "wins_vs_fastest": {
+          "wins": 5,
+          "losses": 1,
+          "n": 6
+        }
+      },
+      {
+        "stratum": "repeating_local",
+        "n_traces": 6,
+        "median_index_ms": 434.72299999999996,
+        "median_ratio_baseline_over_index": {
+          "index-rebuild": 0.9975291439457634,
+          "demand-maintained": 20.272844870263903,
+          "selective-demand": 1.3778558288475353,
+          "snapshot-cache": 1.4325930867160932
+        },
+        "ratio_ranges": {
+          "index-rebuild": {
+            "min": 0.9511158599083331,
+            "max": 1.0449954051590797
+          },
+          "demand-maintained": {
+            "min": 19.9773407433909,
+            "max": 23.99680441104729
+          },
+          "selective-demand": {
+            "min": 1.2709862233860867,
+            "max": 1.4796082027324096
+          },
+          "snapshot-cache": {
+            "min": 1.2606872367072754,
+            "max": 1.5254667290705537
+          }
+        },
+        "wins_losses": {
+          "index-rebuild": {
+            "wins": 3,
+            "losses": 3,
+            "n": 6
+          },
+          "demand-maintained": {
+            "wins": 6,
+            "losses": 0,
+            "n": 6
+          },
+          "selective-demand": {
+            "wins": 6,
+            "losses": 0,
+            "n": 6
+          },
+          "snapshot-cache": {
+            "wins": 6,
+            "losses": 0,
+            "n": 6
+          }
+        },
+        "median_fastest_baseline_over_index": 0.9975291439457634,
+        "wins_vs_fastest": {
+          "wins": 3,
+          "losses": 3,
+          "n": 6
+        }
+      },
+      {
+        "stratum": "short_reopen_noop",
+        "n_traces": 6,
+        "median_index_ms": 487.66425,
+        "median_ratio_baseline_over_index": {
+          "index-rebuild": 1.0081785709218418,
+          "demand-maintained": 5.09964913885231,
+          "selective-demand": 1.4252891688461231,
+          "snapshot-cache": 1.5697648338774768
+        },
+        "ratio_ranges": {
+          "index-rebuild": {
+            "min": 0.9346976157417491,
+            "max": 1.0867072811883562
+          },
+          "demand-maintained": {
+            "min": 4.704822312429322,
+            "max": 5.269857527949188
+          },
+          "selective-demand": {
+            "min": 1.272936670448798,
+            "max": 1.5563826193096988
+          },
+          "snapshot-cache": {
+            "min": 1.408562076522813,
+            "max": 1.6198807245673557
+          }
+        },
+        "wins_losses": {
+          "index-rebuild": {
+            "wins": 4,
+            "losses": 2,
+            "n": 6
+          },
+          "demand-maintained": {
+            "wins": 6,
+            "losses": 0,
+            "n": 6
+          },
+          "selective-demand": {
+            "wins": 6,
+            "losses": 0,
+            "n": 6
+          },
+          "snapshot-cache": {
+            "wins": 6,
+            "losses": 0,
+            "n": 6
+          }
+        },
+        "median_fastest_baseline_over_index": 1.0081785709218418,
+        "wins_vs_fastest": {
+          "wins": 4,
+          "losses": 2,
+          "n": 6
+        }
+      }
+    ],
+    "per_trace": [
+      {
+        "stratum": "mixed_local_broad",
+        "trace_id": "flagship-h2-mixed_local_broad-00",
+        "index_ms": 24108.197500000002,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 0.8811503846357654,
+          "demand-maintained": 1.3041949942545477,
+          "selective-demand": 1.6366295116007739,
+          "snapshot-cache": 0.7704993291182386
+        },
+        "fastest_baseline": "snapshot-cache",
+        "fastest_baseline_over_index": 0.7704993291182386
+      },
+      {
+        "stratum": "mixed_local_broad",
+        "trace_id": "flagship-h2-mixed_local_broad-01",
+        "index_ms": 25501.5565,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 0.9243773218313165,
+          "demand-maintained": 1.264457053827283,
+          "selective-demand": 1.594615077711041,
+          "snapshot-cache": 0.7040308500385065
+        },
+        "fastest_baseline": "snapshot-cache",
+        "fastest_baseline_over_index": 0.7040308500385065
+      },
+      {
+        "stratum": "mixed_local_broad",
+        "trace_id": "flagship-h2-mixed_local_broad-02",
+        "index_ms": 25552.339500000002,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 0.9592531243567737,
+          "demand-maintained": 1.2394174318167617,
+          "selective-demand": 1.584149075664872,
+          "snapshot-cache": 0.768045622593579
+        },
+        "fastest_baseline": "snapshot-cache",
+        "fastest_baseline_over_index": 0.768045622593579
+      },
+      {
+        "stratum": "mixed_local_broad",
+        "trace_id": "flagship-h2-mixed_local_broad-03",
+        "index_ms": 25405.016,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 0.971447075648368,
+          "demand-maintained": 1.2905317595548849,
+          "selective-demand": 1.5431553949818413,
+          "snapshot-cache": 0.7686808975046503
+        },
+        "fastest_baseline": "snapshot-cache",
+        "fastest_baseline_over_index": 0.7686808975046503
+      },
+      {
+        "stratum": "mixed_local_broad",
+        "trace_id": "flagship-h2-mixed_local_broad-04",
+        "index_ms": 22039.15,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 1.0883942665665418,
+          "demand-maintained": 1.2521904202294554,
+          "selective-demand": 1.6894781559179914,
+          "snapshot-cache": 0.7807566988745028
+        },
+        "fastest_baseline": "snapshot-cache",
+        "fastest_baseline_over_index": 0.7807566988745028
+      },
+      {
+        "stratum": "mixed_local_broad",
+        "trace_id": "flagship-h2-mixed_local_broad-05",
+        "index_ms": 23994.817000000003,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 0.959921115464227,
+          "demand-maintained": 1.2711279481731406,
+          "selective-demand": 1.6150756432107813,
+          "snapshot-cache": 0.7659812742060087
+        },
+        "fastest_baseline": "snapshot-cache",
+        "fastest_baseline_over_index": 0.7659812742060087
+      },
+      {
+        "stratum": "nonrepeating_local",
+        "trace_id": "flagship-h2-nonrepeating_local-00",
+        "index_ms": 600.2435,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 4.270825923146189,
+          "demand-maintained": 18.13116593515798,
+          "selective-demand": 2.706574082018381,
+          "snapshot-cache": 18.206863547876818
+        },
+        "fastest_baseline": "selective-demand",
+        "fastest_baseline_over_index": 2.706574082018381
+      },
+      {
+        "stratum": "nonrepeating_local",
+        "trace_id": "flagship-h2-nonrepeating_local-01",
+        "index_ms": 494.47700000000003,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 1.0957547064878648,
+          "demand-maintained": 22.630600614386513,
+          "selective-demand": 1.5733876398700037,
+          "snapshot-cache": 21.763435913096057
+        },
+        "fastest_baseline": "index-rebuild",
+        "fastest_baseline_over_index": 1.0957547064878648
+      },
+      {
+        "stratum": "nonrepeating_local",
+        "trace_id": "flagship-h2-nonrepeating_local-02",
+        "index_ms": 525.2215,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 1.10073559441112,
+          "demand-maintained": 20.869303712814503,
+          "selective-demand": 1.3768333931493666,
+          "snapshot-cache": 20.5122334100946
+        },
+        "fastest_baseline": "index-rebuild",
+        "fastest_baseline_over_index": 1.10073559441112
+      },
+      {
+        "stratum": "nonrepeating_local",
+        "trace_id": "flagship-h2-nonrepeating_local-03",
+        "index_ms": 582.5275,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 3.9201102093892564,
+          "demand-maintained": 19.338414066288713,
+          "selective-demand": 2.542852483359155,
+          "snapshot-cache": 19.03794069807863
+        },
+        "fastest_baseline": "selective-demand",
+        "fastest_baseline_over_index": 2.542852483359155
+      },
+      {
+        "stratum": "nonrepeating_local",
+        "trace_id": "flagship-h2-nonrepeating_local-04",
+        "index_ms": 561.795,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 0.9373792931585365,
+          "demand-maintained": 19.60863215229755,
+          "selective-demand": 1.3063448410897214,
+          "snapshot-cache": 19.529775985902337
+        },
+        "fastest_baseline": "index-rebuild",
+        "fastest_baseline_over_index": 0.9373792931585365
+      },
+      {
+        "stratum": "nonrepeating_local",
+        "trace_id": "flagship-h2-nonrepeating_local-05",
+        "index_ms": 606.2,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 3.4848383371824476,
+          "demand-maintained": 16.15433025404157,
+          "selective-demand": 2.0887017485978223,
+          "snapshot-cache": 17.05889227977565
+        },
+        "fastest_baseline": "selective-demand",
+        "fastest_baseline_over_index": 2.0887017485978223
+      },
+      {
+        "stratum": "origin_sensitivity",
+        "trace_id": "flagship-h2-origin_sensitivity-00",
+        "index_ms": 261.515,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 0.9848937919431009,
+          "demand-maintained": 10.408255740588494,
+          "selective-demand": 1.349622392596983,
+          "snapshot-cache": 1.1144943884672007
+        },
+        "fastest_baseline": "index-rebuild",
+        "fastest_baseline_over_index": 0.9848937919431009
+      },
+      {
+        "stratum": "origin_sensitivity",
+        "trace_id": "flagship-h2-origin_sensitivity-01",
+        "index_ms": 483.1305,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 1.0341874503886632,
+          "demand-maintained": 11.199281560572144,
+          "selective-demand": 1.5266154796685367,
+          "snapshot-cache": 1.4193411510968568
+        },
+        "fastest_baseline": "index-rebuild",
+        "fastest_baseline_over_index": 1.0341874503886632
+      },
+      {
+        "stratum": "origin_sensitivity",
+        "trace_id": "flagship-h2-origin_sensitivity-02",
+        "index_ms": 756.761,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 4.474344608139162,
+          "demand-maintained": 9.135961684071985,
+          "selective-demand": 2.586853709427415,
+          "snapshot-cache": 1.2065249134138782
+        },
+        "fastest_baseline": "snapshot-cache",
+        "fastest_baseline_over_index": 1.2065249134138782
+      },
+      {
+        "stratum": "origin_sensitivity",
+        "trace_id": "flagship-h2-origin_sensitivity-03",
+        "index_ms": 204.30450000000002,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 1.1261474906328544,
+          "demand-maintained": 11.69823963740397,
+          "selective-demand": 1.6736635756921652,
+          "snapshot-cache": 1.2457630644454722
+        },
+        "fastest_baseline": "index-rebuild",
+        "fastest_baseline_over_index": 1.1261474906328544
+      },
+      {
+        "stratum": "origin_sensitivity",
+        "trace_id": "flagship-h2-origin_sensitivity-04",
+        "index_ms": 389.9565,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 1.0273004809510804,
+          "demand-maintained": 10.906852430976276,
+          "selective-demand": 1.3930335819508073,
+          "snapshot-cache": 1.3597029412254955
+        },
+        "fastest_baseline": "index-rebuild",
+        "fastest_baseline_over_index": 1.0273004809510804
+      },
+      {
+        "stratum": "origin_sensitivity",
+        "trace_id": "flagship-h2-origin_sensitivity-05",
+        "index_ms": 529.2325,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 1.2143301856934334,
+          "demand-maintained": 10.094217569782657,
+          "selective-demand": 1.3634650177379508,
+          "snapshot-cache": 1.4931915556962205
+        },
+        "fastest_baseline": "index-rebuild",
+        "fastest_baseline_over_index": 1.2143301856934334
+      },
+      {
+        "stratum": "repeating_local",
+        "trace_id": "flagship-h2-repeating_local-00",
+        "index_ms": 548.9375,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 0.993934646476147,
+          "demand-maintained": 19.996606171012182,
+          "selective-demand": 1.2709862233860867,
+          "snapshot-cache": 1.2606872367072754
+        },
+        "fastest_baseline": "index-rebuild",
+        "fastest_baseline_over_index": 0.993934646476147
+      },
+      {
+        "stratum": "repeating_local",
+        "trace_id": "flagship-h2-repeating_local-01",
+        "index_ms": 538.428,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 1.0011236414153797,
+          "demand-maintained": 20.241735199506714,
+          "selective-demand": 1.3838191921668264,
+          "snapshot-cache": 1.5254667290705537
+        },
+        "fastest_baseline": "index-rebuild",
+        "fastest_baseline_over_index": 1.0011236414153797
+      },
+      {
+        "stratum": "repeating_local",
+        "trace_id": "flagship-h2-repeating_local-02",
+        "index_ms": 396.6405,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 1.0449954051590797,
+          "demand-maintained": 23.99680441104729,
+          "selective-demand": 1.4062898266818444,
+          "snapshot-cache": 1.4769570933880933
+        },
+        "fastest_baseline": "index-rebuild",
+        "fastest_baseline_over_index": 1.0449954051590797
+      },
+      {
+        "stratum": "repeating_local",
+        "trace_id": "flagship-h2-repeating_local-03",
+        "index_ms": 413.672,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 0.9511158599083331,
+          "demand-maintained": 19.9773407433909,
+          "selective-demand": 1.3718924655282445,
+          "snapshot-cache": 1.388229080044093
+        },
+        "fastest_baseline": "index-rebuild",
+        "fastest_baseline_over_index": 0.9511158599083331
+      },
+      {
+        "stratum": "repeating_local",
+        "trace_id": "flagship-h2-repeating_local-04",
+        "index_ms": 415.2315,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 0.9710245971223282,
+          "demand-maintained": 20.303954541021092,
+          "selective-demand": 1.3240553763382599,
+          "snapshot-cache": 1.3727378582790566
+        },
+        "fastest_baseline": "index-rebuild",
+        "fastest_baseline_over_index": 0.9710245971223282
+      },
+      {
+        "stratum": "repeating_local",
+        "trace_id": "flagship-h2-repeating_local-05",
+        "index_ms": 454.2145,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 1.0265150055755596,
+          "demand-maintained": 20.802998363108177,
+          "selective-demand": 1.4796082027324096,
+          "snapshot-cache": 1.4999234942961972
+        },
+        "fastest_baseline": "index-rebuild",
+        "fastest_baseline_over_index": 1.0265150055755596
+      },
+      {
+        "stratum": "short_reopen_noop",
+        "trace_id": "flagship-h2-short_reopen_noop-00",
+        "index_ms": 481.765,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 1.0024399863003746,
+          "demand-maintained": 5.166652828661277,
+          "selective-demand": 1.4526356211015743,
+          "snapshot-cache": 1.6181748362790986
+        },
+        "fastest_baseline": "index-rebuild",
+        "fastest_baseline_over_index": 1.0024399863003746
+      },
+      {
+        "stratum": "short_reopen_noop",
+        "trace_id": "flagship-h2-short_reopen_noop-01",
+        "index_ms": 475.953,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 1.056127390729757,
+          "demand-maintained": 5.269857527949188,
+          "selective-demand": 1.4937945553447505,
+          "snapshot-cache": 1.5658132210533395
+        },
+        "fastest_baseline": "index-rebuild",
+        "fastest_baseline_over_index": 1.056127390729757
+      },
+      {
+        "stratum": "short_reopen_noop",
+        "trace_id": "flagship-h2-short_reopen_noop-02",
+        "index_ms": 503.865,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 0.9808480446151251,
+          "demand-maintained": 5.030706637690651,
+          "selective-demand": 1.3399094995683367,
+          "snapshot-cache": 1.5534637254026376
+        },
+        "fastest_baseline": "index-rebuild",
+        "fastest_baseline_over_index": 0.9808480446151251
+      },
+      {
+        "stratum": "short_reopen_noop",
+        "trace_id": "flagship-h2-short_reopen_noop-03",
+        "index_ms": 527.921,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 0.9346976157417491,
+          "demand-maintained": 4.704822312429322,
+          "selective-demand": 1.272936670448798,
+          "snapshot-cache": 1.408562076522813
+        },
+        "fastest_baseline": "index-rebuild",
+        "fastest_baseline_over_index": 0.9346976157417491
+      },
+      {
+        "stratum": "short_reopen_noop",
+        "trace_id": "flagship-h2-short_reopen_noop-04",
+        "index_ms": 493.5635,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 1.013917155543309,
+          "demand-maintained": 5.134420393728466,
+          "selective-demand": 1.397942716590672,
+          "snapshot-cache": 1.6198807245673557
+        },
+        "fastest_baseline": "index-rebuild",
+        "fastest_baseline_over_index": 1.013917155543309
+      },
+      {
+        "stratum": "short_reopen_noop",
+        "trace_id": "flagship-h2-short_reopen_noop-05",
+        "index_ms": 458.78499999999997,
+        "ratios_baseline_over_index": {
+          "index-rebuild": 1.0867072811883562,
+          "demand-maintained": 5.064877883976155,
+          "selective-demand": 1.5563826193096988,
+          "snapshot-cache": 1.573716446701614
+        },
+        "fastest_baseline": "index-rebuild",
+        "fastest_baseline_over_index": 1.0867072811883562
+      }
+    ],
+    "diversity": {
+      "repeating_local": {
+        "n_trace_ids": 6,
+        "n_distinct_param_keys": 5,
+        "duplicate_param_groups": [
+          [
+            "flagship-h2-repeating_local-00",
+            "flagship-h2-repeating_local-02"
+          ]
+        ]
+      },
+      "nonrepeating_local": {
+        "n_trace_ids": 6,
+        "n_distinct_param_keys": 4,
+        "duplicate_param_groups": [
+          [
+            "flagship-h2-nonrepeating_local-02",
+            "flagship-h2-nonrepeating_local-04"
+          ],
+          [
+            "flagship-h2-nonrepeating_local-03",
+            "flagship-h2-nonrepeating_local-05"
+          ]
+        ]
+      },
+      "mixed_local_broad": {
+        "n_trace_ids": 6,
+        "n_distinct_param_keys": 5,
+        "duplicate_param_groups": [
+          [
+            "flagship-h2-mixed_local_broad-02",
+            "flagship-h2-mixed_local_broad-04"
+          ]
+        ]
+      },
+      "short_reopen_noop": {
+        "n_trace_ids": 6,
+        "n_distinct_param_keys": 5,
+        "duplicate_param_groups": [
+          [
+            "flagship-h2-short_reopen_noop-03",
+            "flagship-h2-short_reopen_noop-05"
+          ]
+        ]
+      },
+      "origin_sensitivity": {
+        "n_trace_ids": 6,
+        "n_distinct_param_keys": 6,
+        "duplicate_param_groups": []
+      }
+    },
+    "principal_positive_result": {
+      "stratum": "nonrepeating_local",
+      "median_vs_rebuild": 2.292786965796784,
+      "median_vs_demand": 19.473523109293133,
+      "median_vs_selective": 1.831044694233913,
+      "median_vs_snapshot": 19.28385834199048,
+      "median_vs_fastest": 1.594718671504471,
+      "wins_vs_fastest": {
+        "wins": 5,
+        "losses": 1,
+        "n": 6
+      },
+      "wins_vs_selective": {
+        "wins": 6,
+        "losses": 0,
+        "n": 6
+      },
+      "matches_phase2_approx": true
+    },
+    "notes": [
+      "Timing repetitions are not independent experimental units; medians over reps then paired by trace.",
+      "Fastest baseline = min competitor time per trace, then median of those ratios.",
+      "Do not present ~20\u00d7 demand ratios as universal advantages."
+    ]
+  },
+  "memory_panel": {
+    "status": "ok",
+    "disclosure": "Peak RSS from isolated workers with measure_memory; retained_labels are index row cardinalities; cache_entries are snapshot map sizes; not interchangeable.",
+    "rows": [
+      {
+        "trace_id": "flagship-h2-repeating_local-00",
+        "method": "index-topk",
+        "status": "ok",
+        "peak_rss_mib": 158.191,
+        "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+        "states": 27027,
+        "arcs": 54307,
+        "retained_labels": 21037,
+        "cache_entries": null
+      },
+      {
+        "trace_id": "flagship-h2-repeating_local-00",
+        "method": "index-rebuild",
+        "status": "ok",
+        "peak_rss_mib": 158.133,
+        "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+        "states": 27027,
+        "arcs": 54307,
+        "retained_labels": 21037,
+        "cache_entries": null
+      },
+      {
+        "trace_id": "flagship-h2-repeating_local-00",
+        "method": "demand-maintained",
+        "status": "ok",
+        "peak_rss_mib": 158.273,
+        "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+        "states": 27027,
+        "arcs": 54307,
+        "retained_labels": null,
+        "cache_entries": null
+      },
+      {
+        "trace_id": "flagship-h2-repeating_local-00",
+        "method": "selective-demand",
+        "status": "ok",
+        "peak_rss_mib": 184.152,
+        "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+        "states": 27027,
+        "arcs": 54307,
+        "retained_labels": null,
+        "cache_entries": null
+      },
+      {
+        "trace_id": "flagship-h2-repeating_local-00",
+        "method": "snapshot-cache",
+        "status": "ok",
+        "peak_rss_mib": 158.285,
+        "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+        "states": 27027,
+        "arcs": 54307,
+        "retained_labels": null,
+        "cache_entries": 8
+      },
+      {
+        "trace_id": "flagship-h2-nonrepeating_local-00",
+        "method": "index-topk",
+        "status": "ok",
+        "peak_rss_mib": 158.305,
+        "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+        "states": 27027,
+        "arcs": 54307,
+        "retained_labels": 21037,
+        "cache_entries": null
+      },
+      {
+        "trace_id": "flagship-h2-nonrepeating_local-00",
+        "method": "index-rebuild",
+        "status": "ok",
+        "peak_rss_mib": 158.043,
+        "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+        "states": 27027,
+        "arcs": 54307,
+        "retained_labels": 21037,
+        "cache_entries": null
+      },
+      {
+        "trace_id": "flagship-h2-nonrepeating_local-00",
+        "method": "demand-maintained",
+        "status": "ok",
+        "peak_rss_mib": 159.379,
+        "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+        "states": 27027,
+        "arcs": 54307,
+        "retained_labels": null,
+        "cache_entries": null
+      },
+      {
+        "trace_id": "flagship-h2-nonrepeating_local-00",
+        "method": "selective-demand",
+        "status": "ok",
+        "peak_rss_mib": 184.496,
+        "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+        "states": 27027,
+        "arcs": 54307,
+        "retained_labels": null,
+        "cache_entries": null
+      },
+      {
+        "trace_id": "flagship-h2-nonrepeating_local-00",
+        "method": "snapshot-cache",
+        "status": "ok",
+        "peak_rss_mib": 159.406,
+        "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+        "states": 27027,
+        "arcs": 54307,
+        "retained_labels": null,
+        "cache_entries": 32
+      },
+      {
+        "trace_id": "flagship-h2-short_reopen_noop-00",
+        "method": "index-topk",
+        "status": "ok",
+        "peak_rss_mib": 157.68,
+        "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+        "states": 27027,
+        "arcs": 54307,
+        "retained_labels": 21037,
+        "cache_entries": null
+      },
+      {
+        "trace_id": "flagship-h2-short_reopen_noop-00",
+        "method": "index-rebuild",
+        "status": "ok",
+        "peak_rss_mib": 157.324,
+        "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+        "states": 27027,
+        "arcs": 54307,
+        "retained_labels": 21037,
+        "cache_entries": null
+      },
+      {
+        "trace_id": "flagship-h2-short_reopen_noop-00",
+        "method": "demand-maintained",
+        "status": "ok",
+        "peak_rss_mib": 158.938,
+        "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+        "states": 27027,
+        "arcs": 54307,
+        "retained_labels": null,
+        "cache_entries": null
+      },
+      {
+        "trace_id": "flagship-h2-short_reopen_noop-00",
+        "method": "selective-demand",
+        "status": "ok",
+        "peak_rss_mib": 184.141,
+        "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+        "states": 27027,
+        "arcs": 54307,
+        "retained_labels": null,
+        "cache_entries": null
+      },
+      {
+        "trace_id": "flagship-h2-short_reopen_noop-00",
+        "method": "snapshot-cache",
+        "status": "ok",
+        "peak_rss_mib": 157.707,
+        "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+        "states": 27027,
+        "arcs": 54307,
+        "retained_labels": null,
+        "cache_entries": 12
+      }
+    ]
+  },
+  "intas_supplementary": {
+    "status": "ok",
+    "disclosure": "Supplementary separately timed complete lifecycles. Prior intas/summary.json retained as compatibility evidence (shared query attribution). Bounded network n_roads=400; synthetic stations; free-flow fit; legal-turn topology; no Casablanca calibration transfer; not field validation.",
+    "per_trace_ratios": [
+      {
+        "trace_id": "intas-supp-repeating",
+        "median_index_ms": 58.68,
+        "ratios": {
+          "index-rebuild": 4.049369461486026,
+          "demand-maintained": 6.034134287661894,
+          "selective-demand": 1.1787832310838444,
+          "snapshot-cache": 0.9730146557600546
+        }
+      },
+      {
+        "trace_id": "intas-supp-nonrepeating",
+        "median_index_ms": 59.040000000000006,
+        "ratios": {
+          "index-rebuild": 1.0694190379403794,
+          "demand-maintained": 5.7721375338753385,
+          "selective-demand": 1.044190379403794,
+          "snapshot-cache": 5.973467140921408
+        }
+      },
+      {
+        "trace_id": "intas-supp-mixed",
+        "median_index_ms": 407.27099999999996,
+        "ratios": {
+          "index-rebuild": 0.8853539780637464,
+          "demand-maintained": 1.7084079151228546,
+          "selective-demand": 0.7630410709331134,
+          "snapshot-cache": 0.8507099695288888
+        }
+      }
+    ]
+  }
+}

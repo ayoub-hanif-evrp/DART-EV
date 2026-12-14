@@ -1,0 +1,24 @@
+{
+  "omissions": [
+    "topology_token hashes only n_roads, road_ids_head[:32], and station (edge,site,arrival); not full road geometry, speeds, turns, corridors, or connectors",
+    "field payload uses recent meta (n, head keys) not full recent aggregates",
+    "fit/calibration object not hashed beyond what Field.condition/event encode",
+    "vehicle dynamics beyond capacity_wh omitted (mass, drag, etc.)",
+    "energy model coefficients (distance_wh_per_m, ticks_per_wh) omitted"
+  ],
+  "validity_assumptions": [
+    "Within a frozen confirmatory campaign, topology is fixed except origin attachment",
+    "Vehicle, config, fit, budget, step, k, traffic mode are campaign constants",
+    "Only Field.condition / Field.event (restriction) vary across revisions of a trace",
+    "Under those restrictions, scenario_content_digest distinguishes forecast inputs that deterministically induce the reachable CostView graph for the campaign",
+    "Outside those restrictions, scenario keys may collide; use semantic_graph_digest"
+  ],
+  "cross_check_repeating_local_00_first_20": {
+    "distinct_scenario_keys": 2,
+    "distinct_graph_digests": 1,
+    "distinct_output_digests": 1,
+    "scenario_key_collisions_with_divergent_graph_or_output": {},
+    "ok": true
+  },
+  "correction": "topology_token_v2 adds n_turns, full sorted road_ids (not head-only), and station list; campaign constants remain external. Phase 2 timing rows unchanged; supplementary snapshot timing optional."
+}
