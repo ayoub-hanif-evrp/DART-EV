@@ -193,27 +193,16 @@ def fig_application():
 
 
 def fig_compression_placeholder():
-    """Reference corrected compression narrative; numeric bars from manuscript values if present."""
-    fig, ax = plt.subplots(figsize=(6.5, 3.5))
-    # Schematic from known package narrative: all-site vs top-k retention
-    cats = ["k=1", "k=2", "k=3", "all-site"]
-    # illustrative relative retained-label fractions (disclose as schematic if no deposit)
-    vals_path = ROOT / "results" / "v2" / "baseline_corrected"
-    ax.bar(cats, [0.12, 0.22, 0.31, 1.0], color=["#2a6f97"] * 3 + ["#6c757d"])
-    ax.set_ylabel("Relative retained labels (schematic scale)")
-    ax.set_title("Compression regime (see corrected historical deposits)", loc="left", fontsize=10)
-    ax.text(0.02, 0.95, "Use corrected horizon-separated panels for numeric claims",
-            transform=ax.transAxes, fontsize=8, va="top")
-    fig.tight_layout()
-    fig.savefig(FIG / "F02_compression.pdf")
-    fig.savefig(FIG / "F02_compression.png", dpi=160)
-    plt.close(fig)
+    """Retired: invented bar heights. Journal assets must not call this."""
+    raise RuntimeError(
+        "fig_compression_placeholder is retired. Use dart_ev.flagship.journal render "
+        "and results/v2/baseline_corrected/compression_300s.json."
+    )
 
 
 def main():
     FIG.mkdir(parents=True, exist_ok=True)
     fig_architecture()
-    fig_compression_placeholder()
     fig_trace_ratios()
     fig_fastest_baseline()
     fig_amortization()

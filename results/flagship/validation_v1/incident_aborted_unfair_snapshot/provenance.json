@@ -1,0 +1,28 @@
+{
+  "run_id": "run_validation_v1",
+  "source": {
+    "git_commit": "ac500b68ab6a4d32c8cb74aae63c85b653594121",
+    "dirty_tree": true,
+    "implementation_content_hash": "48c5333f17ea9a96e6a2f79d175f67df55b461e2072c8e8e9096d0f13f9d9d35",
+    "files": {
+      "src/dart_ev/flagship/validation_campaign.py": "fa04d88e9bd10df84c91ccb1df2f723264d2f3ee8f5641e44242bc1606bb404f",
+      "src/dart_ev/flagship/scenario_fingerprint.py": "308fe5eadb824e38b814e8c06608d1e5e7d53fdb0de8b5dc7c78364fd86419c5",
+      "src/dart_ev/flagship/independent_forward.py": "4b2d72c251f8011a6c772bd911c925259654f95ae047c920a2a5fe4aa0e4c0ae",
+      "src/dart_ev/realism/online.py": "902f2b9ffcd4cd6565906d679297dd5ebd902338e6b60c71f37e6ca51fbad308",
+      "src/dart_ev/incremental/index.py": "deaead39ca37e1481f4221cbc7a8719be0ef56a4995c6df01159ac80e9f3af77",
+      "src/dart_ev/comparators/snapshot_cache.py": "f719cc35fb4ba81d6eb0b96e190c2d62263b64b7e9c6776a94e3fb3f2bb06498",
+      "src/dart_ev/comparators/selective_demand.py": "cce3aba24b5f239718af1d9e11cf18c51668ae9b1d656507fc9b3b06bd68e2ff"
+    }
+  },
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "machine": "AMD64",
+    "command": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\src\\dart_ev\\flagship\\journal.py run --study validation_v1 --resume --run-id run_validation_v1"
+  },
+  "protocol_sha256": "1406c2db7975e704c29b6afa4ac8896c59bcfeabc41dfb7c3134b87388d1db6c",
+  "traces_sha256": "4785e779edd84dd3141a5c43f7f6c9150d0ec461c3e2034e3eee0247477b597c",
+  "worker_timeout_s": 600,
+  "resume": true
+}

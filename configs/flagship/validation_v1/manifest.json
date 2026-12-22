@@ -1,0 +1,2357 @@
+{
+  "protocol_sha256": "1406c2db7975e704c29b6afa4ac8896c59bcfeabc41dfb7c3134b87388d1db6c",
+  "traces_sha256": "4785e779edd84dd3141a5c43f7f6c9150d0ec461c3e2034e3eee0247477b597c",
+  "n_jobs": 389,
+  "jobs": [
+    {
+      "job_id": "val1-primary-00__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-primary-00",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-00__selective-demand__r0",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-00",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-00__demand-maintained__r0",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-00",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-00__snapshot-cache__r0",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-00",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-00__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-00",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-00__demand-maintained__r1",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-00",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-00__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-primary-00",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-00__snapshot-cache__r1",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-00",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-00__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-00",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-00__selective-demand__r1",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-00",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-00__selective-demand__r2",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-00",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-00__snapshot-cache__r2",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-00",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-00__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-primary-00",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-00__demand-maintained__r2",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-00",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-00__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-00",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-01__demand-maintained__r0",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-01",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-01__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-primary-01",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-01__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-01",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-01__selective-demand__r0",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-01",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-01__snapshot-cache__r0",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-01",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-01__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-01",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-01__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-primary-01",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-01__selective-demand__r1",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-01",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-01__snapshot-cache__r1",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-01",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-01__demand-maintained__r1",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-01",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-01__selective-demand__r2",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-01",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-01__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-primary-01",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-01__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-01",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-01__demand-maintained__r2",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-01",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-01__snapshot-cache__r2",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-01",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-02__selective-demand__r0",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-02",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-02__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-02",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-02__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-primary-02",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-02__snapshot-cache__r0",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-02",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-02__demand-maintained__r0",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-02",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-02__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-primary-02",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-02__demand-maintained__r1",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-02",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-02__snapshot-cache__r1",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-02",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-02__selective-demand__r1",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-02",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-02__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-02",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-02__demand-maintained__r2",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-02",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-02__snapshot-cache__r2",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-02",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-02__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-02",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-02__selective-demand__r2",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-02",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-02__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-primary-02",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-03__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-03",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-03__demand-maintained__r0",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-03",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-03__snapshot-cache__r0",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-03",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-03__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-primary-03",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-03__selective-demand__r0",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-03",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-03__selective-demand__r1",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-03",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-03__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-03",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-03__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-primary-03",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-03__demand-maintained__r1",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-03",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-03__snapshot-cache__r1",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-03",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-03__snapshot-cache__r2",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-03",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-03__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-03",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-03__selective-demand__r2",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-03",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-03__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-primary-03",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-03__demand-maintained__r2",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-03",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-04__snapshot-cache__r0",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-04",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-04__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-primary-04",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-04__selective-demand__r0",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-04",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-04__demand-maintained__r0",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-04",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-04__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-04",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-04__demand-maintained__r1",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-04",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-04__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-primary-04",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-04__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-04",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-04__snapshot-cache__r1",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-04",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-04__selective-demand__r1",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-04",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-04__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-04",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-04__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-primary-04",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-04__snapshot-cache__r2",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-04",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-04__selective-demand__r2",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-04",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-04__demand-maintained__r2",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-04",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-05__snapshot-cache__r0",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-05",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-05__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-05",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-05__selective-demand__r0",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-05",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-05__demand-maintained__r0",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-05",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-05__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-primary-05",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-05__selective-demand__r1",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-05",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-05__demand-maintained__r1",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-05",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-05__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-primary-05",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-05__snapshot-cache__r1",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-05",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-05__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-05",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-05__snapshot-cache__r2",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-05",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-05__selective-demand__r2",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-05",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-05__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-primary-05",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-05__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-05",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-05__demand-maintained__r2",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-05",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-06__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-primary-06",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-06__selective-demand__r0",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-06",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-06__snapshot-cache__r0",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-06",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-06__demand-maintained__r0",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-06",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-06__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-06",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-06__snapshot-cache__r1",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-06",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-06__selective-demand__r1",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-06",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-06__demand-maintained__r1",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-06",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-06__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-primary-06",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-06__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-06",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-06__snapshot-cache__r2",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-06",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-06__selective-demand__r2",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-06",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-06__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-06",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-06__demand-maintained__r2",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-06",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-06__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-primary-06",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-07__snapshot-cache__r0",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-07",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-07__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-primary-07",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-07__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-07",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-07__demand-maintained__r0",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-07",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-07__selective-demand__r0",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-07",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-07__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-primary-07",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-07__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-07",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-07__selective-demand__r1",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-07",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-07__snapshot-cache__r1",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-07",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-07__demand-maintained__r1",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-07",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-07__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-07",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-07__selective-demand__r2",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-07",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-07__snapshot-cache__r2",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-07",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-07__demand-maintained__r2",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-07",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-07__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-primary-07",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-08__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-08",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-08__snapshot-cache__r0",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-08",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-08__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-primary-08",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-08__demand-maintained__r0",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-08",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-08__selective-demand__r0",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-08",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-08__demand-maintained__r1",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-08",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-08__selective-demand__r1",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-08",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-08__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-primary-08",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-08__snapshot-cache__r1",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-08",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-08__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-08",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-08__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-primary-08",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-08__demand-maintained__r2",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-08",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-08__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-08",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-08__snapshot-cache__r2",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-08",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-08__selective-demand__r2",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-08",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-09__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-primary-09",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-09__demand-maintained__r0",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-09",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-09__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-09",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-09__selective-demand__r0",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-09",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-09__snapshot-cache__r0",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-09",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-09__demand-maintained__r1",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-09",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-09__selective-demand__r1",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-09",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-09__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-09",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-09__snapshot-cache__r1",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-09",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-09__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-primary-09",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-09__demand-maintained__r2",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-09",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-09__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-09",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-09__snapshot-cache__r2",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-09",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-09__selective-demand__r2",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-09",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-09__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-primary-09",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-10__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-primary-10",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-10__selective-demand__r0",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-10",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-10__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-10",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-10__snapshot-cache__r0",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-10",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-10__demand-maintained__r0",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-10",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-10__selective-demand__r1",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-10",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-10__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-primary-10",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-10__snapshot-cache__r1",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-10",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-10__demand-maintained__r1",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-10",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-10__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-10",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-10__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-primary-10",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-10__demand-maintained__r2",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-10",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-10__selective-demand__r2",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-10",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-10__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-10",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-10__snapshot-cache__r2",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-10",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-11__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-11",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-11__snapshot-cache__r0",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-11",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-11__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-primary-11",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-11__selective-demand__r0",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-11",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-11__demand-maintained__r0",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-11",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-11__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-primary-11",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-11__selective-demand__r1",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-11",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-11__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-11",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-11__snapshot-cache__r1",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-11",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-11__demand-maintained__r1",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-11",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-11__snapshot-cache__r2",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-11",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-11__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-primary-11",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-11__selective-demand__r2",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-11",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-11__demand-maintained__r2",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-11",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-11__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-11",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-12__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-primary-12",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-12__demand-maintained__r0",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-12",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-12__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-12",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-12__selective-demand__r0",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-12",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-12__snapshot-cache__r0",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-12",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-12__demand-maintained__r1",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-12",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-12__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-12",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-12__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-primary-12",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-12__selective-demand__r1",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-12",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-12__snapshot-cache__r1",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-12",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-12__selective-demand__r2",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-12",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-12__demand-maintained__r2",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-12",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-12__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-12",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-12__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-primary-12",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-12__snapshot-cache__r2",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-12",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-13__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-primary-13",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-13__snapshot-cache__r0",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-13",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-13__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-13",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-13__demand-maintained__r0",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-13",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-13__selective-demand__r0",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-13",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-13__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-primary-13",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-13__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-13",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-13__selective-demand__r1",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-13",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-13__demand-maintained__r1",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-13",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-13__snapshot-cache__r1",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-13",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-13__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-13",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-13__snapshot-cache__r2",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-13",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-13__demand-maintained__r2",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-13",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-13__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-primary-13",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-13__selective-demand__r2",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-13",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-14__snapshot-cache__r0",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-14",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-14__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-primary-14",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-14__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-14",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-14__selective-demand__r0",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-14",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-14__demand-maintained__r0",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-14",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-14__demand-maintained__r1",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-14",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-14__snapshot-cache__r1",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-14",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-14__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-14",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-14__selective-demand__r1",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-14",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-14__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-primary-14",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-14__demand-maintained__r2",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-14",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-14__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-14",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-14__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-primary-14",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-14__selective-demand__r2",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-14",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-14__snapshot-cache__r2",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-14",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-15__demand-maintained__r0",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-15",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-15__selective-demand__r0",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-15",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-15__snapshot-cache__r0",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-15",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-15__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-15",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-15__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-primary-15",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-primary-15__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-primary-15",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-15__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-15",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-15__demand-maintained__r1",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-15",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-15__selective-demand__r1",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-15",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-15__snapshot-cache__r1",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-15",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-primary-15__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-primary-15",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-15__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-primary-15",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-15__selective-demand__r2",
+      "method": "selective-demand",
+      "trace_id": "val1-primary-15",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-15__snapshot-cache__r2",
+      "method": "snapshot-cache",
+      "trace_id": "val1-primary-15",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-primary-15__demand-maintained__r2",
+      "method": "demand-maintained",
+      "trace_id": "val1-primary-15",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-repeat-00__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-repeat-00",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-repeat-00__selective-demand__r0",
+      "method": "selective-demand",
+      "trace_id": "val1-repeat-00",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-repeat-00__demand-maintained__r0",
+      "method": "demand-maintained",
+      "trace_id": "val1-repeat-00",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-repeat-00__snapshot-cache__r0",
+      "method": "snapshot-cache",
+      "trace_id": "val1-repeat-00",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-repeat-00__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-repeat-00",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-repeat-00__demand-maintained__r1",
+      "method": "demand-maintained",
+      "trace_id": "val1-repeat-00",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-repeat-00__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-repeat-00",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-repeat-00__snapshot-cache__r1",
+      "method": "snapshot-cache",
+      "trace_id": "val1-repeat-00",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-repeat-00__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-repeat-00",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-repeat-00__selective-demand__r1",
+      "method": "selective-demand",
+      "trace_id": "val1-repeat-00",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-repeat-00__selective-demand__r2",
+      "method": "selective-demand",
+      "trace_id": "val1-repeat-00",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-repeat-00__snapshot-cache__r2",
+      "method": "snapshot-cache",
+      "trace_id": "val1-repeat-00",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-repeat-00__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-repeat-00",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-repeat-00__demand-maintained__r2",
+      "method": "demand-maintained",
+      "trace_id": "val1-repeat-00",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-repeat-00__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-repeat-00",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-mixed-00__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-mixed-00",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-mixed-00__selective-demand__r0",
+      "method": "selective-demand",
+      "trace_id": "val1-mixed-00",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-mixed-00__demand-maintained__r0",
+      "method": "demand-maintained",
+      "trace_id": "val1-mixed-00",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-mixed-00__snapshot-cache__r0",
+      "method": "snapshot-cache",
+      "trace_id": "val1-mixed-00",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-mixed-00__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-mixed-00",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-mixed-00__demand-maintained__r1",
+      "method": "demand-maintained",
+      "trace_id": "val1-mixed-00",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-mixed-00__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-mixed-00",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-mixed-00__snapshot-cache__r1",
+      "method": "snapshot-cache",
+      "trace_id": "val1-mixed-00",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-mixed-00__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-mixed-00",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-mixed-00__selective-demand__r1",
+      "method": "selective-demand",
+      "trace_id": "val1-mixed-00",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-mixed-00__selective-demand__r2",
+      "method": "selective-demand",
+      "trace_id": "val1-mixed-00",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-mixed-00__snapshot-cache__r2",
+      "method": "snapshot-cache",
+      "trace_id": "val1-mixed-00",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-mixed-00__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-mixed-00",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-mixed-00__demand-maintained__r2",
+      "method": "demand-maintained",
+      "trace_id": "val1-mixed-00",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-mixed-00__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-mixed-00",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-repeat-01__demand-maintained__r0",
+      "method": "demand-maintained",
+      "trace_id": "val1-repeat-01",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-repeat-01__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-repeat-01",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-repeat-01__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-repeat-01",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-repeat-01__selective-demand__r0",
+      "method": "selective-demand",
+      "trace_id": "val1-repeat-01",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-repeat-01__snapshot-cache__r0",
+      "method": "snapshot-cache",
+      "trace_id": "val1-repeat-01",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-repeat-01__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-repeat-01",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-repeat-01__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-repeat-01",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-repeat-01__selective-demand__r1",
+      "method": "selective-demand",
+      "trace_id": "val1-repeat-01",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-repeat-01__snapshot-cache__r1",
+      "method": "snapshot-cache",
+      "trace_id": "val1-repeat-01",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-repeat-01__demand-maintained__r1",
+      "method": "demand-maintained",
+      "trace_id": "val1-repeat-01",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-repeat-01__selective-demand__r2",
+      "method": "selective-demand",
+      "trace_id": "val1-repeat-01",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-repeat-01__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-repeat-01",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-repeat-01__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-repeat-01",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-repeat-01__demand-maintained__r2",
+      "method": "demand-maintained",
+      "trace_id": "val1-repeat-01",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-repeat-01__snapshot-cache__r2",
+      "method": "snapshot-cache",
+      "trace_id": "val1-repeat-01",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-mixed-01__demand-maintained__r0",
+      "method": "demand-maintained",
+      "trace_id": "val1-mixed-01",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-mixed-01__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-mixed-01",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-mixed-01__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-mixed-01",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-mixed-01__selective-demand__r0",
+      "method": "selective-demand",
+      "trace_id": "val1-mixed-01",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-mixed-01__snapshot-cache__r0",
+      "method": "snapshot-cache",
+      "trace_id": "val1-mixed-01",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-mixed-01__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-mixed-01",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-mixed-01__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-mixed-01",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-mixed-01__selective-demand__r1",
+      "method": "selective-demand",
+      "trace_id": "val1-mixed-01",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-mixed-01__snapshot-cache__r1",
+      "method": "snapshot-cache",
+      "trace_id": "val1-mixed-01",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-mixed-01__demand-maintained__r1",
+      "method": "demand-maintained",
+      "trace_id": "val1-mixed-01",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-mixed-01__selective-demand__r2",
+      "method": "selective-demand",
+      "trace_id": "val1-mixed-01",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-mixed-01__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-mixed-01",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-mixed-01__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-mixed-01",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-mixed-01__demand-maintained__r2",
+      "method": "demand-maintained",
+      "trace_id": "val1-mixed-01",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-mixed-01__snapshot-cache__r2",
+      "method": "snapshot-cache",
+      "trace_id": "val1-mixed-01",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-repeat-02__selective-demand__r0",
+      "method": "selective-demand",
+      "trace_id": "val1-repeat-02",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-repeat-02__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-repeat-02",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-repeat-02__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-repeat-02",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-repeat-02__snapshot-cache__r0",
+      "method": "snapshot-cache",
+      "trace_id": "val1-repeat-02",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-repeat-02__demand-maintained__r0",
+      "method": "demand-maintained",
+      "trace_id": "val1-repeat-02",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-repeat-02__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-repeat-02",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-repeat-02__demand-maintained__r1",
+      "method": "demand-maintained",
+      "trace_id": "val1-repeat-02",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-repeat-02__snapshot-cache__r1",
+      "method": "snapshot-cache",
+      "trace_id": "val1-repeat-02",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-repeat-02__selective-demand__r1",
+      "method": "selective-demand",
+      "trace_id": "val1-repeat-02",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-repeat-02__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-repeat-02",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-repeat-02__demand-maintained__r2",
+      "method": "demand-maintained",
+      "trace_id": "val1-repeat-02",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-repeat-02__snapshot-cache__r2",
+      "method": "snapshot-cache",
+      "trace_id": "val1-repeat-02",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-repeat-02__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-repeat-02",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-repeat-02__selective-demand__r2",
+      "method": "selective-demand",
+      "trace_id": "val1-repeat-02",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-repeat-02__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-repeat-02",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-mixed-02__selective-demand__r0",
+      "method": "selective-demand",
+      "trace_id": "val1-mixed-02",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-mixed-02__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-mixed-02",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-mixed-02__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-mixed-02",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-mixed-02__snapshot-cache__r0",
+      "method": "snapshot-cache",
+      "trace_id": "val1-mixed-02",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-mixed-02__demand-maintained__r0",
+      "method": "demand-maintained",
+      "trace_id": "val1-mixed-02",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-mixed-02__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-mixed-02",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-mixed-02__demand-maintained__r1",
+      "method": "demand-maintained",
+      "trace_id": "val1-mixed-02",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-mixed-02__snapshot-cache__r1",
+      "method": "snapshot-cache",
+      "trace_id": "val1-mixed-02",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-mixed-02__selective-demand__r1",
+      "method": "selective-demand",
+      "trace_id": "val1-mixed-02",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-mixed-02__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-mixed-02",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-mixed-02__demand-maintained__r2",
+      "method": "demand-maintained",
+      "trace_id": "val1-mixed-02",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-mixed-02__snapshot-cache__r2",
+      "method": "snapshot-cache",
+      "trace_id": "val1-mixed-02",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-mixed-02__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-mixed-02",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-mixed-02__selective-demand__r2",
+      "method": "selective-demand",
+      "trace_id": "val1-mixed-02",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-mixed-02__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-mixed-02",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-repeat-03__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-repeat-03",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-repeat-03__demand-maintained__r0",
+      "method": "demand-maintained",
+      "trace_id": "val1-repeat-03",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-repeat-03__snapshot-cache__r0",
+      "method": "snapshot-cache",
+      "trace_id": "val1-repeat-03",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-repeat-03__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-repeat-03",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-repeat-03__selective-demand__r0",
+      "method": "selective-demand",
+      "trace_id": "val1-repeat-03",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-repeat-03__selective-demand__r1",
+      "method": "selective-demand",
+      "trace_id": "val1-repeat-03",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-repeat-03__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-repeat-03",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-repeat-03__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-repeat-03",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-repeat-03__demand-maintained__r1",
+      "method": "demand-maintained",
+      "trace_id": "val1-repeat-03",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-repeat-03__snapshot-cache__r1",
+      "method": "snapshot-cache",
+      "trace_id": "val1-repeat-03",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-repeat-03__snapshot-cache__r2",
+      "method": "snapshot-cache",
+      "trace_id": "val1-repeat-03",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-repeat-03__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-repeat-03",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-repeat-03__selective-demand__r2",
+      "method": "selective-demand",
+      "trace_id": "val1-repeat-03",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-repeat-03__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-repeat-03",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-repeat-03__demand-maintained__r2",
+      "method": "demand-maintained",
+      "trace_id": "val1-repeat-03",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-mixed-03__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-mixed-03",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-mixed-03__demand-maintained__r0",
+      "method": "demand-maintained",
+      "trace_id": "val1-mixed-03",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-mixed-03__snapshot-cache__r0",
+      "method": "snapshot-cache",
+      "trace_id": "val1-mixed-03",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-mixed-03__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-mixed-03",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-mixed-03__selective-demand__r0",
+      "method": "selective-demand",
+      "trace_id": "val1-mixed-03",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-mixed-03__selective-demand__r1",
+      "method": "selective-demand",
+      "trace_id": "val1-mixed-03",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-mixed-03__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-mixed-03",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-mixed-03__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-mixed-03",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-mixed-03__demand-maintained__r1",
+      "method": "demand-maintained",
+      "trace_id": "val1-mixed-03",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-mixed-03__snapshot-cache__r1",
+      "method": "snapshot-cache",
+      "trace_id": "val1-mixed-03",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-mixed-03__snapshot-cache__r2",
+      "method": "snapshot-cache",
+      "trace_id": "val1-mixed-03",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-mixed-03__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-mixed-03",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-mixed-03__selective-demand__r2",
+      "method": "selective-demand",
+      "trace_id": "val1-mixed-03",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-mixed-03__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-mixed-03",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-mixed-03__demand-maintained__r2",
+      "method": "demand-maintained",
+      "trace_id": "val1-mixed-03",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-noop-smoke__demand-maintained__r0",
+      "method": "demand-maintained",
+      "trace_id": "val1-noop-smoke",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-noop-smoke__snapshot-cache__r0",
+      "method": "snapshot-cache",
+      "trace_id": "val1-noop-smoke",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-noop-smoke__selective-demand__r0",
+      "method": "selective-demand",
+      "trace_id": "val1-noop-smoke",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-noop-smoke__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-noop-smoke",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-noop-smoke__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-noop-smoke",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-sites10-00__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-sites10-00",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-sites10-00__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-sites10-00",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-sites10-00__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-sites10-00",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-sites10-00__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-sites10-00",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-sites10-00__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-sites10-00",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-sites10-00__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-sites10-00",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-sites10-01__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-sites10-01",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-sites10-01__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-sites10-01",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-sites10-01__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-sites10-01",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-sites10-01__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-sites10-01",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-sites10-01__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-sites10-01",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-sites10-01__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-sites10-01",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-sites10-02__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-sites10-02",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-sites10-02__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-sites10-02",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-sites10-02__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-sites10-02",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-sites10-02__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-sites10-02",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-sites10-02__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-sites10-02",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-sites10-02__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-sites10-02",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-sites10-03__index-topk__r0",
+      "method": "index-topk",
+      "trace_id": "val1-sites10-03",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-sites10-03__index-rebuild__r0",
+      "method": "index-rebuild",
+      "trace_id": "val1-sites10-03",
+      "timing_repeat": 0
+    },
+    {
+      "job_id": "val1-sites10-03__index-topk__r1",
+      "method": "index-topk",
+      "trace_id": "val1-sites10-03",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-sites10-03__index-rebuild__r1",
+      "method": "index-rebuild",
+      "trace_id": "val1-sites10-03",
+      "timing_repeat": 1
+    },
+    {
+      "job_id": "val1-sites10-03__index-topk__r2",
+      "method": "index-topk",
+      "trace_id": "val1-sites10-03",
+      "timing_repeat": 2
+    },
+    {
+      "job_id": "val1-sites10-03__index-rebuild__r2",
+      "method": "index-rebuild",
+      "trace_id": "val1-sites10-03",
+      "timing_repeat": 2
+    }
+  ],
+  "source": {
+    "git_commit": "ac500b68ab6a4d32c8cb74aae63c85b653594121",
+    "dirty_tree": true,
+    "implementation_content_hash": "48c5333f17ea9a96e6a2f79d175f67df55b461e2072c8e8e9096d0f13f9d9d35",
+    "files": {
+      "src/dart_ev/flagship/validation_campaign.py": "fa04d88e9bd10df84c91ccb1df2f723264d2f3ee8f5641e44242bc1606bb404f",
+      "src/dart_ev/flagship/scenario_fingerprint.py": "308fe5eadb824e38b814e8c06608d1e5e7d53fdb0de8b5dc7c78364fd86419c5",
+      "src/dart_ev/flagship/independent_forward.py": "4b2d72c251f8011a6c772bd911c925259654f95ae047c920a2a5fe4aa0e4c0ae",
+      "src/dart_ev/realism/online.py": "902f2b9ffcd4cd6565906d679297dd5ebd902338e6b60c71f37e6ca51fbad308",
+      "src/dart_ev/incremental/index.py": "deaead39ca37e1481f4221cbc7a8719be0ef56a4995c6df01159ac80e9f3af77",
+      "src/dart_ev/comparators/snapshot_cache.py": "f719cc35fb4ba81d6eb0b96e190c2d62263b64b7e9c6776a94e3fb3f2bb06498",
+      "src/dart_ev/comparators/selective_demand.py": "cce3aba24b5f239718af1d9e11cf18c51668ae9b1d656507fc9b3b06bd68e2ff"
+    }
+  },
+  "frozen_at": "2026-12-22T20:58:51.143487+00:00",
+  "analysis_script": "src/dart_ev/flagship/validation_campaign.py"
+}

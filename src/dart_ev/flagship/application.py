@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import statistics
 from pathlib import Path
 
 from dart_ev.certified.outage_resilience import (
@@ -65,7 +66,7 @@ def run_casablanca_application(*, n_origins: int = 8, k: int = 2, budget: int = 
         "rush_k1_f1_finite_premiums": {
             "n": len(premiums),
             "min": min(premiums) if premiums else None,
-            "median": sorted(premiums)[len(premiums) // 2] if premiums else None,
+            "median": statistics.median(premiums) if premiums else None,
             "max": max(premiums) if premiums else None,
         },
         "assumptions": [

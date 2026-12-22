@@ -1,0 +1,666 @@
+{
+  "n_rows": 389,
+  "n_ok": 389,
+  "mismatches": [],
+  "status": "OK",
+  "family_stats": [
+    {
+      "family": "mixed_local_broad",
+      "n": 4,
+      "median_fastest_over_index": 0.8930629221636932,
+      "wins": 0,
+      "losses": 4,
+      "ties": 0,
+      "range": [
+        0.8559557755015573,
+        0.9110090021508219
+      ]
+    },
+    {
+      "family": "noop",
+      "n": 1,
+      "median_fastest_over_index": 1.0039386484678565,
+      "wins": 1,
+      "losses": 0,
+      "ties": 0,
+      "range": [
+        1.0039386484678565,
+        1.0039386484678565
+      ]
+    },
+    {
+      "family": "unique_local",
+      "n": 16,
+      "median_fastest_over_index": 1.7786685839166871,
+      "wins": 15,
+      "losses": 1,
+      "ties": 0,
+      "range": [
+        0.9720078277423002,
+        6.669890358797381
+      ],
+      "bootstrap_median_95": [
+        1.1544544593182868,
+        3.4112180034598625
+      ],
+      "bootstrap_note": "Paired trace-level resample of the primary ratio. Traces share corridors and origin pools; interval is descriptive.",
+      "leave_one_trace_out_median_range": [
+        1.2300302397634313,
+        2.327306928069943
+      ]
+    },
+    {
+      "family": "repeated_input",
+      "n": 4,
+      "median_fastest_over_index": 1.0857141333828282,
+      "wins": 3,
+      "losses": 1,
+      "ties": 0,
+      "range": [
+        0.9699459640937625,
+        1.1101532567049808
+      ]
+    },
+    {
+      "family": "inventory_10",
+      "n": 4,
+      "median_fastest_over_index": 1.1940241811674834,
+      "wins": 4,
+      "losses": 0,
+      "ties": 0,
+      "range": [
+        1.0527552202165062,
+        9.738851146794547
+      ]
+    }
+  ],
+  "per_trace": [
+    {
+      "trace_id": "val1-mixed-00",
+      "family": "mixed_local_broad",
+      "role": "control",
+      "index_ms": 28845.633,
+      "fastest_method": "snapshot-cache",
+      "fastest_over_index": 0.9015782042293888,
+      "named": {
+        "index-rebuild": 1.082161587509624,
+        "demand-maintained": 1.2518371151709515,
+        "selective-demand": 1.5596157310883072,
+        "snapshot-cache": 0.9015782042293888
+      },
+      "method_ms": {
+        "index-rebuild": 31215.636,
+        "demand-maintained": 36110.034,
+        "selective-demand": 44988.103,
+        "snapshot-cache": 26006.594,
+        "index-topk": 28845.633
+      }
+    },
+    {
+      "trace_id": "val1-mixed-01",
+      "family": "mixed_local_broad",
+      "role": "control",
+      "index_ms": 26576.22,
+      "fastest_method": "snapshot-cache",
+      "fastest_over_index": 0.8559557755015573,
+      "named": {
+        "index-rebuild": 1.062499256854436,
+        "demand-maintained": 1.2330201209953862,
+        "selective-demand": 1.6376041438549198,
+        "snapshot-cache": 0.8559557755015573
+      },
+      "method_ms": {
+        "index-rebuild": 28237.214,
+        "demand-maintained": 32769.014,
+        "selective-demand": 43521.328,
+        "snapshot-cache": 22748.069,
+        "index-topk": 26576.22
+      }
+    },
+    {
+      "trace_id": "val1-mixed-02",
+      "family": "mixed_local_broad",
+      "role": "control",
+      "index_ms": 20947.48,
+      "fastest_method": "snapshot-cache",
+      "fastest_over_index": 0.8845476400979976,
+      "named": {
+        "index-rebuild": 1.0398331923458095,
+        "demand-maintained": 1.190442478045092,
+        "selective-demand": 1.58796580782032,
+        "snapshot-cache": 0.8845476400979976
+      },
+      "method_ms": {
+        "index-rebuild": 21781.885,
+        "demand-maintained": 24936.77,
+        "selective-demand": 33263.882,
+        "snapshot-cache": 18529.044,
+        "index-topk": 20947.48
+      }
+    },
+    {
+      "trace_id": "val1-mixed-03",
+      "family": "mixed_local_broad",
+      "role": "control",
+      "index_ms": 13162.41,
+      "fastest_method": "snapshot-cache",
+      "fastest_over_index": 0.9110090021508219,
+      "named": {
+        "index-rebuild": 1.0501649773863602,
+        "demand-maintained": 1.1306810075054643,
+        "selective-demand": 1.608726669356144,
+        "snapshot-cache": 0.9110090021508219
+      },
+      "method_ms": {
+        "index-rebuild": 13822.702,
+        "demand-maintained": 14882.487,
+        "selective-demand": 21174.72,
+        "snapshot-cache": 11991.074,
+        "index-topk": 13162.41
+      }
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "family": "noop",
+      "role": "control",
+      "index_ms": 547.142,
+      "fastest_method": "index-rebuild",
+      "fastest_over_index": 1.0039386484678565,
+      "named": {
+        "index-rebuild": 1.0039386484678565,
+        "demand-maintained": 1.2920028073151026,
+        "selective-demand": 1.5122966250077676,
+        "snapshot-cache": 1.2258499621670425
+      },
+      "method_ms": {
+        "index-rebuild": 549.297,
+        "demand-maintained": 706.909,
+        "selective-demand": 827.441,
+        "snapshot-cache": 670.714,
+        "index-topk": 547.142
+      }
+    },
+    {
+      "trace_id": "val1-primary-00",
+      "family": "unique_local",
+      "role": "primary",
+      "index_ms": 661.058,
+      "fastest_method": "index-rebuild",
+      "fastest_over_index": 1.0075863237416385,
+      "named": {
+        "index-rebuild": 1.0075863237416385,
+        "demand-maintained": 1.108395935001165,
+        "selective-demand": 1.449909085133226,
+        "snapshot-cache": 18.54165443879357
+      },
+      "method_ms": {
+        "index-rebuild": 666.073,
+        "demand-maintained": 732.714,
+        "selective-demand": 958.474,
+        "snapshot-cache": 12257.109,
+        "index-topk": 661.058
+      }
+    },
+    {
+      "trace_id": "val1-primary-01",
+      "family": "unique_local",
+      "role": "primary",
+      "index_ms": 599.49,
+      "fastest_method": "index-rebuild",
+      "fastest_over_index": 1.0034779562628235,
+      "named": {
+        "index-rebuild": 1.0034779562628235,
+        "demand-maintained": 1.2522060418021985,
+        "selective-demand": 1.3680411683264107,
+        "snapshot-cache": 16.965752556339556
+      },
+      "method_ms": {
+        "index-rebuild": 601.575,
+        "demand-maintained": 750.685,
+        "selective-demand": 820.127,
+        "snapshot-cache": 10170.799,
+        "index-topk": 599.49
+      }
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "family": "unique_local",
+      "role": "primary",
+      "index_ms": 627.89,
+      "fastest_method": "selective-demand",
+      "fastest_over_index": 3.2006625364315404,
+      "named": {
+        "index-rebuild": 6.314013601108474,
+        "demand-maintained": 11.959798690853495,
+        "selective-demand": 3.2006625364315404,
+        "snapshot-cache": 11.44556530602494
+      },
+      "method_ms": {
+        "index-rebuild": 3964.506,
+        "demand-maintained": 7509.438,
+        "selective-demand": 2009.664,
+        "snapshot-cache": 7186.556,
+        "index-topk": 627.89
+      }
+    },
+    {
+      "trace_id": "val1-primary-03",
+      "family": "unique_local",
+      "role": "primary",
+      "index_ms": 337.717,
+      "fastest_method": "selective-demand",
+      "fastest_over_index": 2.6370422572745817,
+      "named": {
+        "index-rebuild": 3.5701489708839063,
+        "demand-maintained": 6.318076969770549,
+        "selective-demand": 2.6370422572745817,
+        "snapshot-cache": 12.075234589908119
+      },
+      "method_ms": {
+        "index-rebuild": 1205.7,
+        "demand-maintained": 2133.722,
+        "selective-demand": 890.574,
+        "snapshot-cache": 4078.012,
+        "index-topk": 337.717
+      }
+    },
+    {
+      "trace_id": "val1-primary-04",
+      "family": "unique_local",
+      "role": "primary",
+      "index_ms": 170.425,
+      "fastest_method": "index-rebuild",
+      "fastest_over_index": 1.2120874284876044,
+      "named": {
+        "index-rebuild": 1.2120874284876044,
+        "demand-maintained": 1.4299369223998826,
+        "selective-demand": 1.6359278274900981,
+        "snapshot-cache": 3.147149772627255
+      },
+      "method_ms": {
+        "index-rebuild": 206.57,
+        "demand-maintained": 243.697,
+        "selective-demand": 278.803,
+        "snapshot-cache": 536.353,
+        "index-topk": 170.425
+      }
+    },
+    {
+      "trace_id": "val1-primary-05",
+      "family": "unique_local",
+      "role": "primary",
+      "index_ms": 329.288,
+      "fastest_method": "index-rebuild",
+      "fastest_over_index": 1.1544544593182868,
+      "named": {
+        "index-rebuild": 1.1544544593182868,
+        "demand-maintained": 1.2929289861762348,
+        "selective-demand": 1.4826929617842133,
+        "snapshot-cache": 13.536114282937731
+      },
+      "method_ms": {
+        "index-rebuild": 380.148,
+        "demand-maintained": 425.746,
+        "selective-demand": 488.233,
+        "snapshot-cache": 4457.28,
+        "index-topk": 329.288
+      }
+    },
+    {
+      "trace_id": "val1-primary-06",
+      "family": "unique_local",
+      "role": "primary",
+      "index_ms": 469.193,
+      "fastest_method": "selective-demand",
+      "fastest_over_index": 6.533526715019193,
+      "named": {
+        "index-rebuild": 7.972806499670711,
+        "demand-maintained": 15.63341524703054,
+        "selective-demand": 6.533526715019193,
+        "snapshot-cache": 15.840805382859507
+      },
+      "method_ms": {
+        "index-rebuild": 3740.785,
+        "demand-maintained": 7335.089,
+        "selective-demand": 3065.485,
+        "snapshot-cache": 7432.395,
+        "index-topk": 469.193
+      }
+    },
+    {
+      "trace_id": "val1-primary-07",
+      "family": "unique_local",
+      "role": "primary",
+      "index_ms": 521.241,
+      "fastest_method": "selective-demand",
+      "fastest_over_index": 4.900602600332668,
+      "named": {
+        "index-rebuild": 7.953138759230376,
+        "demand-maintained": 16.035024105931804,
+        "selective-demand": 4.900602600332668,
+        "snapshot-cache": 16.36278228305141
+      },
+      "method_ms": {
+        "index-rebuild": 4145.502,
+        "demand-maintained": 8358.112,
+        "selective-demand": 2554.395,
+        "snapshot-cache": 8528.953,
+        "index-topk": 521.241
+      }
+    },
+    {
+      "trace_id": "val1-primary-08",
+      "family": "unique_local",
+      "role": "primary",
+      "index_ms": 486.136,
+      "fastest_method": "demand-maintained",
+      "fastest_over_index": 1.2237131173169646,
+      "named": {
+        "index-rebuild": 1.2536101008771205,
+        "demand-maintained": 1.2237131173169646,
+        "selective-demand": 1.3853592410354303,
+        "snapshot-cache": 21.803735991574374
+      },
+      "method_ms": {
+        "index-rebuild": 609.425,
+        "demand-maintained": 594.891,
+        "selective-demand": 673.473,
+        "snapshot-cache": 10599.581,
+        "index-topk": 486.136
+      }
+    },
+    {
+      "trace_id": "val1-primary-09",
+      "family": "unique_local",
+      "role": "primary",
+      "index_ms": 566.347,
+      "fastest_method": "index-rebuild",
+      "fastest_over_index": 1.0965891935509502,
+      "named": {
+        "index-rebuild": 1.0965891935509502,
+        "demand-maintained": 1.4599123858694405,
+        "selective-demand": 1.4841837248188832,
+        "snapshot-cache": 18.08411097789871
+      },
+      "method_ms": {
+        "index-rebuild": 621.05,
+        "demand-maintained": 826.817,
+        "selective-demand": 840.563,
+        "snapshot-cache": 10241.882,
+        "index-topk": 566.347
+      }
+    },
+    {
+      "trace_id": "val1-primary-10",
+      "family": "unique_local",
+      "role": "primary",
+      "index_ms": 591.353,
+      "fastest_method": "selective-demand",
+      "fastest_over_index": 3.4112180034598625,
+      "named": {
+        "index-rebuild": 6.308057961995628,
+        "demand-maintained": 13.21999211976603,
+        "selective-demand": 3.4112180034598625,
+        "snapshot-cache": 13.475408089584395
+      },
+      "method_ms": {
+        "index-rebuild": 3730.289,
+        "demand-maintained": 7817.682,
+        "selective-demand": 2017.234,
+        "snapshot-cache": 7968.723,
+        "index-topk": 591.353
+      }
+    },
+    {
+      "trace_id": "val1-primary-11",
+      "family": "unique_local",
+      "role": "primary",
+      "index_ms": 377.45,
+      "fastest_method": "selective-demand",
+      "fastest_over_index": 2.327306928069943,
+      "named": {
+        "index-rebuild": 3.264991389588025,
+        "demand-maintained": 5.8384978142800374,
+        "selective-demand": 2.327306928069943,
+        "snapshot-cache": 10.224628427606305
+      },
+      "method_ms": {
+        "index-rebuild": 1232.371,
+        "demand-maintained": 2203.741,
+        "selective-demand": 878.442,
+        "snapshot-cache": 3859.286,
+        "index-topk": 377.45
+      }
+    },
+    {
+      "trace_id": "val1-primary-12",
+      "family": "unique_local",
+      "role": "primary",
+      "index_ms": 134.591,
+      "fastest_method": "index-rebuild",
+      "fastest_over_index": 1.2300302397634313,
+      "named": {
+        "index-rebuild": 1.2300302397634313,
+        "demand-maintained": 1.4892451947009828,
+        "selective-demand": 1.3398592773662428,
+        "snapshot-cache": 3.0888320912988236
+      },
+      "method_ms": {
+        "index-rebuild": 165.551,
+        "demand-maintained": 200.439,
+        "selective-demand": 180.333,
+        "snapshot-cache": 415.729,
+        "index-topk": 134.591
+      }
+    },
+    {
+      "trace_id": "val1-primary-13",
+      "family": "unique_local",
+      "role": "primary",
+      "index_ms": 337.773,
+      "fastest_method": "index-rebuild",
+      "fastest_over_index": 0.9720078277423002,
+      "named": {
+        "index-rebuild": 0.9720078277423002,
+        "demand-maintained": 1.0674831913740885,
+        "selective-demand": 1.359794891835641,
+        "snapshot-cache": 12.668007804057755
+      },
+      "method_ms": {
+        "index-rebuild": 328.318,
+        "demand-maintained": 360.567,
+        "selective-demand": 459.302,
+        "snapshot-cache": 4278.911,
+        "index-topk": 337.773
+      }
+    },
+    {
+      "trace_id": "val1-primary-14",
+      "family": "unique_local",
+      "role": "primary",
+      "index_ms": 448.554,
+      "fastest_method": "selective-demand",
+      "fastest_over_index": 6.669890358797381,
+      "named": {
+        "index-rebuild": 8.213693334581789,
+        "demand-maintained": 15.887199757442806,
+        "selective-demand": 6.669890358797381,
+        "snapshot-cache": 15.611362288598475
+      },
+      "method_ms": {
+        "index-rebuild": 3684.285,
+        "demand-maintained": 7126.267,
+        "selective-demand": 2991.806,
+        "snapshot-cache": 7002.539,
+        "index-topk": 448.554
+      }
+    },
+    {
+      "trace_id": "val1-primary-15",
+      "family": "unique_local",
+      "role": "primary",
+      "index_ms": 642.17,
+      "fastest_method": "selective-demand",
+      "fastest_over_index": 3.9311989037170845,
+      "named": {
+        "index-rebuild": 6.337105439369638,
+        "demand-maintained": 14.235183829826992,
+        "selective-demand": 3.9311989037170845,
+        "snapshot-cache": 14.403816746344427
+      },
+      "method_ms": {
+        "index-rebuild": 4069.499,
+        "demand-maintained": 9141.408,
+        "selective-demand": 2524.498,
+        "snapshot-cache": 9249.699,
+        "index-topk": 642.17
+      }
+    },
+    {
+      "trace_id": "val1-repeat-00",
+      "family": "repeated_input",
+      "role": "control",
+      "index_ms": 671.15,
+      "fastest_method": "index-rebuild",
+      "fastest_over_index": 1.1029799597705432,
+      "named": {
+        "index-rebuild": 1.1029799597705432,
+        "demand-maintained": 1.2332652909185726,
+        "selective-demand": 1.4326260895477911,
+        "snapshot-cache": 1.3778350592267006
+      },
+      "method_ms": {
+        "index-rebuild": 740.265,
+        "demand-maintained": 827.706,
+        "selective-demand": 961.507,
+        "snapshot-cache": 924.734,
+        "index-topk": 671.15
+      }
+    },
+    {
+      "trace_id": "val1-repeat-01",
+      "family": "repeated_input",
+      "role": "control",
+      "index_ms": 691.022,
+      "fastest_method": "index-rebuild",
+      "fastest_over_index": 0.9699459640937625,
+      "named": {
+        "index-rebuild": 0.9699459640937625,
+        "demand-maintained": 1.4060869263207247,
+        "selective-demand": 1.3885042733805868,
+        "snapshot-cache": 1.3130913342845814
+      },
+      "method_ms": {
+        "index-rebuild": 670.254,
+        "demand-maintained": 971.637,
+        "selective-demand": 959.487,
+        "snapshot-cache": 907.375,
+        "index-topk": 691.022
+      }
+    },
+    {
+      "trace_id": "val1-repeat-02",
+      "family": "repeated_input",
+      "role": "control",
+      "index_ms": 547.056,
+      "fastest_method": "snapshot-cache",
+      "fastest_over_index": 1.1101532567049808,
+      "named": {
+        "index-rebuild": 6.567254540668596,
+        "demand-maintained": 13.583437527419495,
+        "selective-demand": 3.531941885291451,
+        "snapshot-cache": 1.1101532567049808
+      },
+      "method_ms": {
+        "index-rebuild": 3592.656,
+        "demand-maintained": 7430.901,
+        "selective-demand": 1932.17,
+        "snapshot-cache": 607.316,
+        "index-topk": 547.056
+      }
+    },
+    {
+      "trace_id": "val1-repeat-03",
+      "family": "repeated_input",
+      "role": "control",
+      "index_ms": 343.354,
+      "fastest_method": "index-rebuild",
+      "fastest_over_index": 1.068448306995113,
+      "named": {
+        "index-rebuild": 1.068448306995113,
+        "demand-maintained": 1.0784671213965762,
+        "selective-demand": 1.1470290137875196,
+        "snapshot-cache": 1.227834829359786
+      },
+      "method_ms": {
+        "index-rebuild": 366.856,
+        "demand-maintained": 370.296,
+        "selective-demand": 393.837,
+        "snapshot-cache": 421.582,
+        "index-topk": 343.354
+      }
+    },
+    {
+      "trace_id": "val1-sites10-00",
+      "family": "inventory_10",
+      "role": "sensitivity",
+      "index_ms": 822.518,
+      "fastest_method": "index-rebuild",
+      "fastest_over_index": 1.2464712018460384,
+      "named": {
+        "index-rebuild": 1.2464712018460384
+      },
+      "method_ms": {
+        "index-rebuild": 1025.245,
+        "index-topk": 822.518
+      }
+    },
+    {
+      "trace_id": "val1-sites10-01",
+      "family": "inventory_10",
+      "role": "sensitivity",
+      "index_ms": 1153.592,
+      "fastest_method": "index-rebuild",
+      "fastest_over_index": 1.0527552202165062,
+      "named": {
+        "index-rebuild": 1.0527552202165062
+      },
+      "method_ms": {
+        "index-rebuild": 1214.45,
+        "index-topk": 1153.592
+      }
+    },
+    {
+      "trace_id": "val1-sites10-02",
+      "family": "inventory_10",
+      "role": "sensitivity",
+      "index_ms": 1651.56,
+      "fastest_method": "index-rebuild",
+      "fastest_over_index": 9.738851146794547,
+      "named": {
+        "index-rebuild": 9.738851146794547
+      },
+      "method_ms": {
+        "index-rebuild": 16084.297,
+        "index-topk": 1651.56
+      }
+    },
+    {
+      "trace_id": "val1-sites10-03",
+      "family": "inventory_10",
+      "role": "sensitivity",
+      "index_ms": 1260.062,
+      "fastest_method": "index-rebuild",
+      "fastest_over_index": 1.1415771604889284,
+      "named": {
+        "index-rebuild": 1.1415771604889284
+      },
+      "method_ms": {
+        "index-rebuild": 1438.458,
+        "index-topk": 1260.062
+      }
+    }
+  ],
+  "fail_closed": false,
+  "run_id": "run_validation_v1_fair"
+}

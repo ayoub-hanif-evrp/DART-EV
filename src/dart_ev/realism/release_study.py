@@ -36,10 +36,46 @@ def read_yaml(file):
     return yaml.safe_load(file.read_text(encoding="utf-8"))
 
 
+def archive_root():
+    """Resolve the Casablanca simulation archive.
+
+    Precedence:
+    1. ``DART_EV_ARCHIVES`` — if set, this directory is the archive root
+       containing ``network.json`` (portable, documented override).
+    2. ``LOCALAPPDATA`` / ``release.yaml`` ``archive`` relative path
+       (historical Windows fallback).
+    """
+    override = os.environ.get("DART_EV_ARCHIVES")
+    if override:
+        root = Path(override)
+        if not (root / "network.json").is_file():
+            raise FileNotFoundError(
+                f"DART_EV_ARCHIVES={override!r} is set but {root / 'network.json'} "
+                "is missing. Point DART_EV_ARCHIVES at the directory that contains "
+                "network.json (the realism-correction raw archive)."
+            )
+        return root
+    local = os.environ.get("LOCALAPPDATA")
+    release = read_yaml(DESIGN)
+    if not local:
+        raise FileNotFoundError(
+            "Casablanca archive not found. Set DART_EV_ARCHIVES to the directory "
+            "containing network.json, or on Windows restore "
+            f"%LOCALAPPDATA%/{release['archive']}."
+        )
+    archived = Path(local) / release["archive"]
+    if not (archived / "network.json").is_file():
+        raise FileNotFoundError(
+            f"Expected archive at {archived} (network.json missing). "
+            "Set DART_EV_ARCHIVES to a reconstructed archive directory."
+        )
+    return archived
+
+
 def inputs():
     release = read_yaml(DESIGN)
     prior = read_yaml(ROOT/"configs/corrected_protocol.yaml")
-    archived = Path(os.environ["LOCALAPPDATA"])/release["archive"]
+    archived = archive_root()
     topology = read(archived/"network.json")
     full = read(ROOT/"datasets/casablanca_sumo/geometry.json")
     full["study"] = topology

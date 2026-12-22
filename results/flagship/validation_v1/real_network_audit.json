@@ -1,0 +1,1164 @@
+{
+  "status": "PASS",
+  "n_records": 48,
+  "mismatches": [],
+  "unresolved_independent_enumeration": [
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 0,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 23505
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 0,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 23505
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 0,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 23505
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 0,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 23505
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 1,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 23505
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 1,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 23505
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 1,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 23505
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 1,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 23505
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 5,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 23505
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 5,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 23505
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 5,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 23505
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 5,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 23505
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 100,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 23505
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 100,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 23505
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 100,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 23505
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 100,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 23505
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 0,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 29765
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 0,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 29765
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 0,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 29765
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 0,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 29765
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 1,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 29765
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 1,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 29765
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 1,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 29765
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 1,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 29765
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 5,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 30583
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 5,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 30583
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 5,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 30583
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 5,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 30583
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 100,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 30583
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 100,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 30583
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 100,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 30583
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 100,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 30583
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 0,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 29765
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 0,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 29765
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 0,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 29765
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 0,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 29765
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 1,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 29765
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 1,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 29765
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 1,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 29765
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 1,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 29765
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 5,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 29765
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 5,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 29765
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 5,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 29765
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 5,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 29765
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 10,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 29765
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 10,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 29765
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 10,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 29765
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 10,
+      "reason": "graph too large for exhaustive forward enumeration",
+      "n_states": 29765
+    }
+  ],
+  "coverage": {
+    "traces": [
+      "val1-primary-02",
+      "val1-mixed-00",
+      "val1-noop-smoke"
+    ],
+    "phases": "cold, first revision, first effective local change when observed, mid, final",
+    "methods": [
+      "index-topk",
+      "demand-forward",
+      "forward-search"
+    ],
+    "witness_replay": true,
+    "limit": "exhaustive independent enumeration only when the expanded graph has <= 80 states"
+  },
+  "records": [
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 0,
+      "origin": "1499520886",
+      "index": [
+        16446
+      ],
+      "demand": [
+        16446
+      ],
+      "forward": [
+        16446
+      ],
+      "n_states": 23505,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 0,
+      "origin": "1499531309",
+      "index": [
+        17360
+      ],
+      "demand": [
+        17360
+      ],
+      "forward": [
+        17360
+      ],
+      "n_states": 23505,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 0,
+      "origin": "1499538401",
+      "index": [
+        17136,
+        17503
+      ],
+      "demand": [
+        17136,
+        17503
+      ],
+      "forward": [
+        17136,
+        17503
+      ],
+      "n_states": 23505,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 0,
+      "origin": "392582856",
+      "index": [
+        15962
+      ],
+      "demand": [
+        15962
+      ],
+      "forward": [
+        15962
+      ],
+      "n_states": 23505,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 1,
+      "origin": "1499520886",
+      "index": [
+        16637
+      ],
+      "demand": [
+        16637
+      ],
+      "forward": [
+        16637
+      ],
+      "n_states": 23505,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 1,
+      "origin": "1499531309",
+      "index": [
+        17360
+      ],
+      "demand": [
+        17360
+      ],
+      "forward": [
+        17360
+      ],
+      "n_states": 23505,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 1,
+      "origin": "1499538401",
+      "index": [
+        17136,
+        17503
+      ],
+      "demand": [
+        17136,
+        17503
+      ],
+      "forward": [
+        17136,
+        17503
+      ],
+      "n_states": 23505,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 1,
+      "origin": "392582856",
+      "index": [
+        15962
+      ],
+      "demand": [
+        15962
+      ],
+      "forward": [
+        15962
+      ],
+      "n_states": 23505,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 5,
+      "origin": "1499520886",
+      "index": [
+        16612
+      ],
+      "demand": [
+        16612
+      ],
+      "forward": [
+        16612
+      ],
+      "n_states": 23505,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 5,
+      "origin": "1499531309",
+      "index": [
+        17360
+      ],
+      "demand": [
+        17360
+      ],
+      "forward": [
+        17360
+      ],
+      "n_states": 23505,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 5,
+      "origin": "1499538401",
+      "index": [
+        17136,
+        17503
+      ],
+      "demand": [
+        17136,
+        17503
+      ],
+      "forward": [
+        17136,
+        17503
+      ],
+      "n_states": 23505,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 5,
+      "origin": "392582856",
+      "index": [
+        15962
+      ],
+      "demand": [
+        15962
+      ],
+      "forward": [
+        15962
+      ],
+      "n_states": 23505,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 100,
+      "origin": "1499520886",
+      "index": [
+        16617
+      ],
+      "demand": [
+        16617
+      ],
+      "forward": [
+        16617
+      ],
+      "n_states": 23505,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 100,
+      "origin": "1499531309",
+      "index": [
+        17360
+      ],
+      "demand": [
+        17360
+      ],
+      "forward": [
+        17360
+      ],
+      "n_states": 23505,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 100,
+      "origin": "1499538401",
+      "index": [
+        17136,
+        17503
+      ],
+      "demand": [
+        17136,
+        17503
+      ],
+      "forward": [
+        17136,
+        17503
+      ],
+      "n_states": 23505,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-primary-02",
+      "phase": 100,
+      "origin": "392582856",
+      "index": [
+        15962
+      ],
+      "demand": [
+        15962
+      ],
+      "forward": [
+        15962
+      ],
+      "n_states": 23505,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 0,
+      "origin": "1499522986",
+      "index": [
+        14567
+      ],
+      "demand": [
+        14567
+      ],
+      "forward": [
+        14567
+      ],
+      "n_states": 29765,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 0,
+      "origin": "1499535070",
+      "index": [
+        15666
+      ],
+      "demand": [
+        15666
+      ],
+      "forward": [
+        15666
+      ],
+      "n_states": 29765,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 0,
+      "origin": "1499538401",
+      "index": [
+        17136,
+        17503
+      ],
+      "demand": [
+        17136,
+        17503
+      ],
+      "forward": [
+        17136,
+        17503
+      ],
+      "n_states": 29765,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 0,
+      "origin": "392582856",
+      "index": [
+        15962
+      ],
+      "demand": [
+        15962
+      ],
+      "forward": [
+        15962
+      ],
+      "n_states": 29765,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 1,
+      "origin": "1499522986",
+      "index": [
+        14567
+      ],
+      "demand": [
+        14567
+      ],
+      "forward": [
+        14567
+      ],
+      "n_states": 29765,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 1,
+      "origin": "1499535070",
+      "index": [
+        15666
+      ],
+      "demand": [
+        15666
+      ],
+      "forward": [
+        15666
+      ],
+      "n_states": 29765,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 1,
+      "origin": "1499538401",
+      "index": [
+        17136,
+        17503
+      ],
+      "demand": [
+        17136,
+        17503
+      ],
+      "forward": [
+        17136,
+        17503
+      ],
+      "n_states": 29765,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 1,
+      "origin": "392582856",
+      "index": [
+        15962
+      ],
+      "demand": [
+        15962
+      ],
+      "forward": [
+        15962
+      ],
+      "n_states": 29765,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 5,
+      "origin": "1499522986",
+      "index": [
+        14567
+      ],
+      "demand": [
+        14567
+      ],
+      "forward": [
+        14567
+      ],
+      "n_states": 30583,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 5,
+      "origin": "1499535070",
+      "index": [
+        15666
+      ],
+      "demand": [
+        15666
+      ],
+      "forward": [
+        15666
+      ],
+      "n_states": 30583,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 5,
+      "origin": "1499538401",
+      "index": [
+        17136,
+        17503
+      ],
+      "demand": [
+        17136,
+        17503
+      ],
+      "forward": [
+        17136,
+        17503
+      ],
+      "n_states": 30583,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 5,
+      "origin": "392582856",
+      "index": [
+        15962
+      ],
+      "demand": [
+        15962
+      ],
+      "forward": [
+        15962
+      ],
+      "n_states": 30583,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 100,
+      "origin": "1499522986",
+      "index": [
+        14567
+      ],
+      "demand": [
+        14567
+      ],
+      "forward": [
+        14567
+      ],
+      "n_states": 30583,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 100,
+      "origin": "1499535070",
+      "index": [
+        15666
+      ],
+      "demand": [
+        15666
+      ],
+      "forward": [
+        15666
+      ],
+      "n_states": 30583,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 100,
+      "origin": "1499538401",
+      "index": [
+        17136,
+        17503
+      ],
+      "demand": [
+        17136,
+        17503
+      ],
+      "forward": [
+        17136,
+        17503
+      ],
+      "n_states": 30583,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-mixed-00",
+      "phase": 100,
+      "origin": "392582856",
+      "index": [
+        15962
+      ],
+      "demand": [
+        15962
+      ],
+      "forward": [
+        15962
+      ],
+      "n_states": 30583,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 0,
+      "origin": "1499522986",
+      "index": [
+        14567
+      ],
+      "demand": [
+        14567
+      ],
+      "forward": [
+        14567
+      ],
+      "n_states": 29765,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 0,
+      "origin": "1499535070",
+      "index": [
+        15666
+      ],
+      "demand": [
+        15666
+      ],
+      "forward": [
+        15666
+      ],
+      "n_states": 29765,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 0,
+      "origin": "1499538401",
+      "index": [
+        17136,
+        17503
+      ],
+      "demand": [
+        17136,
+        17503
+      ],
+      "forward": [
+        17136,
+        17503
+      ],
+      "n_states": 29765,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 0,
+      "origin": "392582856",
+      "index": [
+        15962
+      ],
+      "demand": [
+        15962
+      ],
+      "forward": [
+        15962
+      ],
+      "n_states": 29765,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 1,
+      "origin": "1499522986",
+      "index": [
+        14567
+      ],
+      "demand": [
+        14567
+      ],
+      "forward": [
+        14567
+      ],
+      "n_states": 29765,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 1,
+      "origin": "1499535070",
+      "index": [
+        15666
+      ],
+      "demand": [
+        15666
+      ],
+      "forward": [
+        15666
+      ],
+      "n_states": 29765,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 1,
+      "origin": "1499538401",
+      "index": [
+        17136,
+        17503
+      ],
+      "demand": [
+        17136,
+        17503
+      ],
+      "forward": [
+        17136,
+        17503
+      ],
+      "n_states": 29765,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 1,
+      "origin": "392582856",
+      "index": [
+        15962
+      ],
+      "demand": [
+        15962
+      ],
+      "forward": [
+        15962
+      ],
+      "n_states": 29765,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 5,
+      "origin": "1499522986",
+      "index": [
+        14567
+      ],
+      "demand": [
+        14567
+      ],
+      "forward": [
+        14567
+      ],
+      "n_states": 29765,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 5,
+      "origin": "1499535070",
+      "index": [
+        15666
+      ],
+      "demand": [
+        15666
+      ],
+      "forward": [
+        15666
+      ],
+      "n_states": 29765,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 5,
+      "origin": "1499538401",
+      "index": [
+        17136,
+        17503
+      ],
+      "demand": [
+        17136,
+        17503
+      ],
+      "forward": [
+        17136,
+        17503
+      ],
+      "n_states": 29765,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 5,
+      "origin": "392582856",
+      "index": [
+        15962
+      ],
+      "demand": [
+        15962
+      ],
+      "forward": [
+        15962
+      ],
+      "n_states": 29765,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 10,
+      "origin": "1499522986",
+      "index": [
+        14567
+      ],
+      "demand": [
+        14567
+      ],
+      "forward": [
+        14567
+      ],
+      "n_states": 29765,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 10,
+      "origin": "1499535070",
+      "index": [
+        15666
+      ],
+      "demand": [
+        15666
+      ],
+      "forward": [
+        15666
+      ],
+      "n_states": 29765,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 10,
+      "origin": "1499538401",
+      "index": [
+        17136,
+        17503
+      ],
+      "demand": [
+        17136,
+        17503
+      ],
+      "forward": [
+        17136,
+        17503
+      ],
+      "n_states": 29765,
+      "independent": null,
+      "witness_ok": true
+    },
+    {
+      "trace_id": "val1-noop-smoke",
+      "phase": 10,
+      "origin": "392582856",
+      "index": [
+        15962
+      ],
+      "demand": [
+        15962
+      ],
+      "forward": [
+        15962
+      ],
+      "n_states": 29765,
+      "independent": null,
+      "witness_ok": true
+    }
+  ]
+}
