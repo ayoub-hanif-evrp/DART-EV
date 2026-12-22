@@ -1,0 +1,32 @@
+{
+  "scope": "scratch copy of the working tree; remote CI was not run",
+  "pytest": {
+    "status": "FAIL",
+    "failed": [
+      "tests/test_timing_contract.py::test_release_active_lock_amendment_is_explicit_and_narrow"
+    ],
+    "cause": "active_locked reports unapproved frozen release input changed: src/dart_ev/incremental/energy.py",
+    "locked_sha256": "7fe4fe23672d807dcdbc7e2b29af2fa32579f9d9cd66385cc4bcb9517ec5acac",
+    "current_sha256": "7115b2c047f9623209d455d5059b11caca88ad5f764e5af6c7da6783347ddb91",
+    "hashes_regenerated": false
+  },
+  "dart_ev_demo": "PASS",
+  "dart_ev_reproduce": {
+    "status": "FAIL",
+    "cause": "package canonical checksum mismatch: paper/MANUSCRIPT.tex",
+    "current_manuscript_bytes": 9445
+  },
+  "verify_final_release": {
+    "status": "FAIL",
+    "errors": [
+      "canonical checksum mismatch: paper/MANUSCRIPT.tex",
+      "canonical checksum mismatch: paper/references.bib"
+    ]
+  },
+  "verify_archive_integrity_v2": {
+    "ARCHIVE_INTEGRITY": "PASS",
+    "LIVE_DIVERGENCE": "PRESENT"
+  },
+  "manuscript_edited_this_phase": false,
+  "note": "Historical release seals were left unchanged. These failures are separate from the validation_v2 scientific checks."
+}

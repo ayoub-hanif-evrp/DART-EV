@@ -717,14 +717,31 @@ def run_study(*, resume: bool = False, run_id: str | None = None, max_jobs: int 
                 print(" FAIL threshold mismatch", row["trace_id"], row["method"], flush=True)
                 fail_closed = True
                 break
-    summary = analyze_rows(rows)
-    summary["fail_closed"] = fail_closed
+    summary = analyze_rows(rows, expected_jobs=frozen["manifest"]["jobs"], traces=frozen["design"]["traces"])
+    summary["fail_closed"] = fail_closed or summary.get("status") != "OK"
     summary["run_id"] = run_id
     (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     return summary
 
 
-def analyze_rows(rows):
+def analyze_rows(rows, expected_jobs=None, traces=None):
+    from dart_ev.flagship.v2_audit import verify_campaign_rows
+
+    if expected_jobs is None and (CFG_DIR / "manifest.json").is_file():
+        expected_jobs = json.loads((CFG_DIR / "manifest.json").read_text(encoding="utf-8"))["jobs"]
+    if traces is None and (CFG_DIR / "traces.json").is_file():
+        traces = json.loads((CFG_DIR / "traces.json").read_text(encoding="utf-8"))["traces"]
+    verify = None
+    if expected_jobs is not None and traces is not None:
+        verify = verify_campaign_rows(
+            rows,
+            jobs=expected_jobs,
+            traces=traces,
+            methods_for_trace=lambda trace: (
+                ["index-topk", "index-rebuild"] if trace.get("role") == "sensitivity" else list(METHODS)
+            ),
+            expected_revisions=lambda trace: int(trace.get("revisions") or len(trace.get("events") or [])),
+        )
     ok = [r for r in rows if r.get("status") == "ok"]
     # cross-check finals
     groups = defaultdict(list)
@@ -734,6 +751,7 @@ def analyze_rows(rows):
     for key, grp in groups.items():
         by_m = {r["method"]: r for r in grp}
         if "index-rebuild" not in by_m:
+            mismatches.append({"trace_id": key[0], "rep": key[1], "method": "missing-rebuild"})
             continue
         ref = by_m["index-rebuild"]
         for m, row in by_m.items():
@@ -751,7 +769,10 @@ def analyze_rows(rows):
         if (tid, "index-topk") not in life_med:
             continue
         t_idx = life_med[(tid, "index-topk")]
-        others = {m: life_med[(tid, m)] for m in METHODS if m != "index-topk" and (tid, m) in life_med}
+        expected_methods = METHODS if sample.get("role") != "sensitivity" else ["index-topk", "index-rebuild"]
+        if any((tid, m) not in life_med for m in expected_methods):
+            continue
+        others = {m: life_med[(tid, m)] for m in expected_methods if m != "index-topk"}
         if not others:
             continue
         fastest_m = min(others, key=others.get)
@@ -799,11 +820,13 @@ def analyze_rows(rows):
                 rest = ratios[:i] + ratios[i + 1:]
                 loo.append(statistics.median(rest))
             family_stats[-1]["leave_one_trace_out_median_range"] = [min(loo), max(loo)]
+    verify_failed = bool(verify and verify["status"] != "VERIFIED")
     return {
         "n_rows": len(rows),
         "n_ok": len(ok),
         "mismatches": mismatches,
-        "status": "FAIL_CLOSED" if mismatches else "OK",
+        "status": "FAIL_CLOSED" if mismatches or verify_failed else "OK",
+        "verify": None if verify is None else {"status": verify["status"], "errors": verify["errors"][:20]},
         "family_stats": family_stats,
         "per_trace": per_trace,
     }

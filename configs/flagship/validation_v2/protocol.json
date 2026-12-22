@@ -1,0 +1,54 @@
+{
+  "id": "flagship-validation-v2",
+  "status": "frozen",
+  "study": "matched_after_validation_v1_review",
+  "does_not_relabel_v1": true,
+  "seed_namespace": 2026122311,
+  "budget_s": 300,
+  "step_s": 5,
+  "k": 2,
+  "origins": 4,
+  "sites_primary": 3,
+  "revisions": 100,
+  "timing_repeats": 3,
+  "methods": [
+    "index-topk",
+    "index-rebuild",
+    "demand-maintained",
+    "selective-demand",
+    "cached-demand",
+    "cached-topk"
+  ],
+  "cache_source_entries": 32,
+  "worker_timeout_s": 600,
+  "wall_budget_s": 21600,
+  "n_blocks": 8,
+  "roads": [
+    "1499532893",
+    "1499532894",
+    "1499532895",
+    "1499534836"
+  ],
+  "primary_mixed_endpoint": "median_over_blocks(median_cached_demand / median_cached_topk)",
+  "mechanism_endpoint": "within_block_change_in_log(rebuild/uncached_topk) from low to high",
+  "low_target_effective": [
+    10,
+    25
+  ],
+  "high_target_effective": [
+    70,
+    90
+  ],
+  "reduced": false,
+  "line_endings": "LF",
+  "hypotheses": [
+    "High-change local revisions favor uncached top-k repair over rebuild more than low-change revisions in the same block.",
+    "Direct exact answer reuse can reduce mixed recurring-scenario cost for both demand and repair.",
+    "Cached repair is not assumed to beat equally cached demand."
+  ],
+  "failure_rules": [
+    "stop_on_threshold_mismatch",
+    "retain_timeouts_and_failures",
+    "no_post_timing_trace_replacement"
+  ]
+}

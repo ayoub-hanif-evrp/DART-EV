@@ -1,0 +1,895 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "verify": {
+    "status": "VERIFIED",
+    "errors": [],
+    "unresolved": [],
+    "n_rows": 389,
+    "n_ok": 389,
+    "n_expected_jobs": 389,
+    "n_groups": 85
+  },
+  "coverage": {
+    "jobs": 389,
+    "ok": 389,
+    "groups": 85,
+    "endpoints": 778,
+    "inventory_panel_separate": true,
+    "noop_separate": true
+  },
+  "primary": {
+    "n": 16,
+    "median_fastest_over_index": 1.7786685839166871,
+    "wins": 15,
+    "note": "Descriptive estimate for these schedules, not an independent traffic sample.",
+    "per_trace": [
+      {
+        "trace_id": "val1-primary-00",
+        "edge": "1499534836",
+        "origins": [
+          "1499535070",
+          "1499522986",
+          "392582856",
+          "1499538401"
+        ],
+        "index_ms": 661.058,
+        "fastest_method": "index-rebuild",
+        "fastest_over_index": 1.0075863237416385,
+        "named": {
+          "index-rebuild": 1.0075863237416385,
+          "demand-maintained": 1.108395935001165,
+          "selective-demand": 1.449909085133226,
+          "snapshot-cache": 18.54165443879357
+        }
+      },
+      {
+        "trace_id": "val1-primary-01",
+        "edge": "1499532893",
+        "origins": [
+          "1499522986",
+          "392582856",
+          "1499538401",
+          "1499520886"
+        ],
+        "index_ms": 599.49,
+        "fastest_method": "index-rebuild",
+        "fastest_over_index": 1.0034779562628235,
+        "named": {
+          "index-rebuild": 1.0034779562628235,
+          "demand-maintained": 1.2522060418021985,
+          "selective-demand": 1.3680411683264107,
+          "snapshot-cache": 16.965752556339556
+        }
+      },
+      {
+        "trace_id": "val1-primary-02",
+        "edge": "1499532894",
+        "origins": [
+          "392582856",
+          "1499538401",
+          "1499520886",
+          "1499531309"
+        ],
+        "index_ms": 627.89,
+        "fastest_method": "selective-demand",
+        "fastest_over_index": 3.2006625364315404,
+        "named": {
+          "index-rebuild": 6.314013601108474,
+          "demand-maintained": 11.959798690853495,
+          "selective-demand": 3.2006625364315404,
+          "snapshot-cache": 11.44556530602494
+        }
+      },
+      {
+        "trace_id": "val1-primary-03",
+        "edge": "1499532895",
+        "origins": [
+          "1499538401",
+          "1499520886",
+          "1499531309",
+          "1499518741"
+        ],
+        "index_ms": 337.717,
+        "fastest_method": "selective-demand",
+        "fastest_over_index": 2.6370422572745817,
+        "named": {
+          "index-rebuild": 3.5701489708839063,
+          "demand-maintained": 6.318076969770549,
+          "selective-demand": 2.6370422572745817,
+          "snapshot-cache": 12.075234589908119
+        }
+      },
+      {
+        "trace_id": "val1-primary-04",
+        "edge": "1499534836",
+        "origins": [
+          "1499520886",
+          "1499531309",
+          "1499518741",
+          "1499532548"
+        ],
+        "index_ms": 170.425,
+        "fastest_method": "index-rebuild",
+        "fastest_over_index": 1.2120874284876044,
+        "named": {
+          "index-rebuild": 1.2120874284876044,
+          "demand-maintained": 1.4299369223998826,
+          "selective-demand": 1.6359278274900981,
+          "snapshot-cache": 3.147149772627255
+        }
+      },
+      {
+        "trace_id": "val1-primary-05",
+        "edge": "1499532893",
+        "origins": [
+          "1499531309",
+          "1499518741",
+          "1499532548",
+          "1499535070"
+        ],
+        "index_ms": 329.288,
+        "fastest_method": "index-rebuild",
+        "fastest_over_index": 1.1544544593182868,
+        "named": {
+          "index-rebuild": 1.1544544593182868,
+          "demand-maintained": 1.2929289861762348,
+          "selective-demand": 1.4826929617842133,
+          "snapshot-cache": 13.536114282937731
+        }
+      },
+      {
+        "trace_id": "val1-primary-06",
+        "edge": "1499532894",
+        "origins": [
+          "1499518741",
+          "1499532548",
+          "1499535070",
+          "1499522986"
+        ],
+        "index_ms": 469.193,
+        "fastest_method": "selective-demand",
+        "fastest_over_index": 6.533526715019193,
+        "named": {
+          "index-rebuild": 7.972806499670711,
+          "demand-maintained": 15.63341524703054,
+          "selective-demand": 6.533526715019193,
+          "snapshot-cache": 15.840805382859507
+        }
+      },
+      {
+        "trace_id": "val1-primary-07",
+        "edge": "1499532895",
+        "origins": [
+          "1499532548",
+          "1499535070",
+          "1499522986",
+          "392582856"
+        ],
+        "index_ms": 521.241,
+        "fastest_method": "selective-demand",
+        "fastest_over_index": 4.900602600332668,
+        "named": {
+          "index-rebuild": 7.953138759230376,
+          "demand-maintained": 16.035024105931804,
+          "selective-demand": 4.900602600332668,
+          "snapshot-cache": 16.36278228305141
+        }
+      },
+      {
+        "trace_id": "val1-primary-08",
+        "edge": "1499534836",
+        "origins": [
+          "1499535070",
+          "1499522986",
+          "392582856",
+          "1499538401"
+        ],
+        "index_ms": 486.136,
+        "fastest_method": "demand-maintained",
+        "fastest_over_index": 1.2237131173169646,
+        "named": {
+          "index-rebuild": 1.2536101008771205,
+          "demand-maintained": 1.2237131173169646,
+          "selective-demand": 1.3853592410354303,
+          "snapshot-cache": 21.803735991574374
+        }
+      },
+      {
+        "trace_id": "val1-primary-09",
+        "edge": "1499532893",
+        "origins": [
+          "1499522986",
+          "392582856",
+          "1499538401",
+          "1499520886"
+        ],
+        "index_ms": 566.347,
+        "fastest_method": "index-rebuild",
+        "fastest_over_index": 1.0965891935509502,
+        "named": {
+          "index-rebuild": 1.0965891935509502,
+          "demand-maintained": 1.4599123858694405,
+          "selective-demand": 1.4841837248188832,
+          "snapshot-cache": 18.08411097789871
+        }
+      },
+      {
+        "trace_id": "val1-primary-10",
+        "edge": "1499532894",
+        "origins": [
+          "392582856",
+          "1499538401",
+          "1499520886",
+          "1499531309"
+        ],
+        "index_ms": 591.353,
+        "fastest_method": "selective-demand",
+        "fastest_over_index": 3.4112180034598625,
+        "named": {
+          "index-rebuild": 6.308057961995628,
+          "demand-maintained": 13.21999211976603,
+          "selective-demand": 3.4112180034598625,
+          "snapshot-cache": 13.475408089584395
+        }
+      },
+      {
+        "trace_id": "val1-primary-11",
+        "edge": "1499532895",
+        "origins": [
+          "1499538401",
+          "1499520886",
+          "1499531309",
+          "1499518741"
+        ],
+        "index_ms": 377.45,
+        "fastest_method": "selective-demand",
+        "fastest_over_index": 2.327306928069943,
+        "named": {
+          "index-rebuild": 3.264991389588025,
+          "demand-maintained": 5.8384978142800374,
+          "selective-demand": 2.327306928069943,
+          "snapshot-cache": 10.224628427606305
+        }
+      },
+      {
+        "trace_id": "val1-primary-12",
+        "edge": "1499534836",
+        "origins": [
+          "1499520886",
+          "1499531309",
+          "1499518741",
+          "1499532548"
+        ],
+        "index_ms": 134.591,
+        "fastest_method": "index-rebuild",
+        "fastest_over_index": 1.2300302397634313,
+        "named": {
+          "index-rebuild": 1.2300302397634313,
+          "demand-maintained": 1.4892451947009828,
+          "selective-demand": 1.3398592773662428,
+          "snapshot-cache": 3.0888320912988236
+        }
+      },
+      {
+        "trace_id": "val1-primary-13",
+        "edge": "1499532893",
+        "origins": [
+          "1499531309",
+          "1499518741",
+          "1499532548",
+          "1499535070"
+        ],
+        "index_ms": 337.773,
+        "fastest_method": "index-rebuild",
+        "fastest_over_index": 0.9720078277423002,
+        "named": {
+          "index-rebuild": 0.9720078277423002,
+          "demand-maintained": 1.0674831913740885,
+          "selective-demand": 1.359794891835641,
+          "snapshot-cache": 12.668007804057755
+        }
+      },
+      {
+        "trace_id": "val1-primary-14",
+        "edge": "1499532894",
+        "origins": [
+          "1499518741",
+          "1499532548",
+          "1499535070",
+          "1499522986"
+        ],
+        "index_ms": 448.554,
+        "fastest_method": "selective-demand",
+        "fastest_over_index": 6.669890358797381,
+        "named": {
+          "index-rebuild": 8.213693334581789,
+          "demand-maintained": 15.887199757442806,
+          "selective-demand": 6.669890358797381,
+          "snapshot-cache": 15.611362288598475
+        }
+      },
+      {
+        "trace_id": "val1-primary-15",
+        "edge": "1499532895",
+        "origins": [
+          "1499532548",
+          "1499535070",
+          "1499522986",
+          "392582856"
+        ],
+        "index_ms": 642.17,
+        "fastest_method": "selective-demand",
+        "fastest_over_index": 3.9311989037170845,
+        "named": {
+          "index-rebuild": 6.337105439369638,
+          "demand-maintained": 14.235183829826992,
+          "selective-demand": 3.9311989037170845,
+          "snapshot-cache": 14.403816746344427
+        }
+      }
+    ]
+  },
+  "effectiveness": {
+    "primary": [
+      {
+        "trace_id": "val1-primary-00",
+        "nominal": 100,
+        "effective": 1,
+        "answer_changes": 0,
+        "noops": 99,
+        "work": {
+          "recomputed": 45,
+          "changed_signatures": 42,
+          "changed_arcs": 4,
+          "noops": 99
+        }
+      },
+      {
+        "trace_id": "val1-primary-01",
+        "nominal": 100,
+        "effective": 1,
+        "answer_changes": 1,
+        "noops": 99,
+        "work": {
+          "recomputed": 881,
+          "changed_signatures": 824,
+          "changed_arcs": 26,
+          "noops": 99
+        }
+      },
+      {
+        "trace_id": "val1-primary-02",
+        "nominal": 100,
+        "effective": 100,
+        "answer_changes": 100,
+        "noops": 0,
+        "work": {
+          "recomputed": 19920,
+          "changed_signatures": 18180,
+          "changed_arcs": 1125,
+          "noops": 0
+        }
+      },
+      {
+        "trace_id": "val1-primary-03",
+        "nominal": 100,
+        "effective": 51,
+        "answer_changes": 51,
+        "noops": 49,
+        "work": {
+          "recomputed": 2691,
+          "changed_signatures": 2680,
+          "changed_arcs": 316,
+          "noops": 49
+        }
+      },
+      {
+        "trace_id": "val1-primary-04",
+        "nominal": 100,
+        "effective": 26,
+        "answer_changes": 26,
+        "noops": 74,
+        "work": {
+          "recomputed": 2249,
+          "changed_signatures": 2239,
+          "changed_arcs": 957,
+          "noops": 74
+        }
+      },
+      {
+        "trace_id": "val1-primary-05",
+        "nominal": 100,
+        "effective": 1,
+        "answer_changes": 1,
+        "noops": 99,
+        "work": {
+          "recomputed": 923,
+          "changed_signatures": 920,
+          "changed_arcs": 92,
+          "noops": 99
+        }
+      },
+      {
+        "trace_id": "val1-primary-06",
+        "nominal": 100,
+        "effective": 100,
+        "answer_changes": 75,
+        "noops": 0,
+        "work": {
+          "recomputed": 15741,
+          "changed_signatures": 10237,
+          "changed_arcs": 2414,
+          "noops": 0
+        }
+      },
+      {
+        "trace_id": "val1-primary-07",
+        "nominal": 100,
+        "effective": 100,
+        "answer_changes": 1,
+        "noops": 0,
+        "work": {
+          "recomputed": 10179,
+          "changed_signatures": 8382,
+          "changed_arcs": 1077,
+          "noops": 0
+        }
+      },
+      {
+        "trace_id": "val1-primary-08",
+        "nominal": 100,
+        "effective": 1,
+        "answer_changes": 0,
+        "noops": 99,
+        "work": {
+          "recomputed": 45,
+          "changed_signatures": 42,
+          "changed_arcs": 4,
+          "noops": 99
+        }
+      },
+      {
+        "trace_id": "val1-primary-09",
+        "nominal": 100,
+        "effective": 1,
+        "answer_changes": 1,
+        "noops": 99,
+        "work": {
+          "recomputed": 881,
+          "changed_signatures": 824,
+          "changed_arcs": 26,
+          "noops": 99
+        }
+      },
+      {
+        "trace_id": "val1-primary-10",
+        "nominal": 100,
+        "effective": 100,
+        "answer_changes": 100,
+        "noops": 0,
+        "work": {
+          "recomputed": 19920,
+          "changed_signatures": 18180,
+          "changed_arcs": 1125,
+          "noops": 0
+        }
+      },
+      {
+        "trace_id": "val1-primary-11",
+        "nominal": 100,
+        "effective": 51,
+        "answer_changes": 51,
+        "noops": 49,
+        "work": {
+          "recomputed": 2691,
+          "changed_signatures": 2680,
+          "changed_arcs": 316,
+          "noops": 49
+        }
+      },
+      {
+        "trace_id": "val1-primary-12",
+        "nominal": 100,
+        "effective": 26,
+        "answer_changes": 26,
+        "noops": 74,
+        "work": {
+          "recomputed": 2249,
+          "changed_signatures": 2239,
+          "changed_arcs": 957,
+          "noops": 74
+        }
+      },
+      {
+        "trace_id": "val1-primary-13",
+        "nominal": 100,
+        "effective": 1,
+        "answer_changes": 1,
+        "noops": 99,
+        "work": {
+          "recomputed": 923,
+          "changed_signatures": 920,
+          "changed_arcs": 92,
+          "noops": 99
+        }
+      },
+      {
+        "trace_id": "val1-primary-14",
+        "nominal": 100,
+        "effective": 100,
+        "answer_changes": 75,
+        "noops": 0,
+        "work": {
+          "recomputed": 15741,
+          "changed_signatures": 10237,
+          "changed_arcs": 2414,
+          "noops": 0
+        }
+      },
+      {
+        "trace_id": "val1-primary-15",
+        "nominal": 100,
+        "effective": 100,
+        "answer_changes": 1,
+        "noops": 0,
+        "work": {
+          "recomputed": 10179,
+          "changed_signatures": 8382,
+          "changed_arcs": 1077,
+          "noops": 0
+        }
+      }
+    ],
+    "effective_sum": 760,
+    "nominal_sum": 1600,
+    "median_effective": 38.5,
+    "n_ge_50": 8,
+    "answer_changes_sum": 510,
+    "superseded_claims": {
+      "old_effectiveness_md_median_51": "superseded; worker no-op median is 38.5",
+      "old_effectiveness_md_9_of_16": "superseded; 8/16 traces reach >=50",
+      "old_claim_map_9_of_16": "superseded"
+    }
+  },
+  "replication": [
+    {
+      "pair": [
+        "val1-primary-00",
+        "val1-primary-08"
+      ],
+      "same_origins": true,
+      "same_edge": true,
+      "same_events": false,
+      "same_answer_digests": true,
+      "same_work": true,
+      "edge": "1499534836",
+      "graphs_compared": false,
+      "graph_note": "Identical answer digests and work counters do not prove identical graphs."
+    },
+    {
+      "pair": [
+        "val1-primary-01",
+        "val1-primary-09"
+      ],
+      "same_origins": true,
+      "same_edge": true,
+      "same_events": false,
+      "same_answer_digests": true,
+      "same_work": true,
+      "edge": "1499532893",
+      "graphs_compared": false,
+      "graph_note": "Identical answer digests and work counters do not prove identical graphs."
+    },
+    {
+      "pair": [
+        "val1-primary-02",
+        "val1-primary-10"
+      ],
+      "same_origins": true,
+      "same_edge": true,
+      "same_events": false,
+      "same_answer_digests": true,
+      "same_work": true,
+      "edge": "1499532894",
+      "graphs_compared": false,
+      "graph_note": "Identical answer digests and work counters do not prove identical graphs."
+    },
+    {
+      "pair": [
+        "val1-primary-03",
+        "val1-primary-11"
+      ],
+      "same_origins": true,
+      "same_edge": true,
+      "same_events": false,
+      "same_answer_digests": true,
+      "same_work": true,
+      "edge": "1499532895",
+      "graphs_compared": false,
+      "graph_note": "Identical answer digests and work counters do not prove identical graphs."
+    },
+    {
+      "pair": [
+        "val1-primary-04",
+        "val1-primary-12"
+      ],
+      "same_origins": true,
+      "same_edge": true,
+      "same_events": false,
+      "same_answer_digests": true,
+      "same_work": true,
+      "edge": "1499534836",
+      "graphs_compared": false,
+      "graph_note": "Identical answer digests and work counters do not prove identical graphs."
+    },
+    {
+      "pair": [
+        "val1-primary-05",
+        "val1-primary-13"
+      ],
+      "same_origins": true,
+      "same_edge": true,
+      "same_events": false,
+      "same_answer_digests": true,
+      "same_work": true,
+      "edge": "1499532893",
+      "graphs_compared": false,
+      "graph_note": "Identical answer digests and work counters do not prove identical graphs."
+    },
+    {
+      "pair": [
+        "val1-primary-06",
+        "val1-primary-14"
+      ],
+      "same_origins": true,
+      "same_edge": true,
+      "same_events": false,
+      "same_answer_digests": true,
+      "same_work": true,
+      "edge": "1499532894",
+      "graphs_compared": false,
+      "graph_note": "Identical answer digests and work counters do not prove identical graphs."
+    },
+    {
+      "pair": [
+        "val1-primary-07",
+        "val1-primary-15"
+      ],
+      "same_origins": true,
+      "same_edge": true,
+      "same_events": false,
+      "same_answer_digests": true,
+      "same_work": true,
+      "edge": "1499532895",
+      "graphs_compared": false,
+      "graph_note": "Identical answer digests and work counters do not prove identical graphs."
+    }
+  ],
+  "sensitivity": {
+    "leave_one_pair_out": [
+      {
+        "group": 0,
+        "dropped": [
+          "val1-primary-00",
+          "val1-primary-08"
+        ],
+        "median_remaining": 2.4821745926722625,
+        "n_remaining": 14
+      },
+      {
+        "group": 1,
+        "dropped": [
+          "val1-primary-01",
+          "val1-primary-09"
+        ],
+        "median_remaining": 2.4821745926722625,
+        "n_remaining": 14
+      },
+      {
+        "group": 2,
+        "dropped": [
+          "val1-primary-02",
+          "val1-primary-10"
+        ],
+        "median_remaining": 1.2268716785401979,
+        "n_remaining": 14
+      },
+      {
+        "group": 3,
+        "dropped": [
+          "val1-primary-03",
+          "val1-primary-11"
+        ],
+        "median_remaining": 1.2268716785401979,
+        "n_remaining": 14
+      },
+      {
+        "group": 4,
+        "dropped": [
+          "val1-primary-04",
+          "val1-primary-12"
+        ],
+        "median_remaining": 2.4821745926722625,
+        "n_remaining": 14
+      },
+      {
+        "group": 5,
+        "dropped": [
+          "val1-primary-05",
+          "val1-primary-13"
+        ],
+        "median_remaining": 2.4821745926722625,
+        "n_remaining": 14
+      },
+      {
+        "group": 6,
+        "dropped": [
+          "val1-primary-06",
+          "val1-primary-14"
+        ],
+        "median_remaining": 1.2268716785401979,
+        "n_remaining": 14
+      },
+      {
+        "group": 7,
+        "dropped": [
+          "val1-primary-07",
+          "val1-primary-15"
+        ],
+        "median_remaining": 1.2268716785401979,
+        "n_remaining": 14
+      }
+    ],
+    "leave_one_pair_out_median_range": [
+      1.2268716785401979,
+      2.4821745926722625
+    ],
+    "leave_one_edge_out": [
+      {
+        "left_out_edge": "1499532893",
+        "median_remaining": 2.918852396853061,
+        "n_remaining": 12,
+        "remaining_ids": [
+          "val1-primary-00",
+          "val1-primary-02",
+          "val1-primary-03",
+          "val1-primary-04",
+          "val1-primary-06",
+          "val1-primary-07",
+          "val1-primary-08",
+          "val1-primary-10",
+          "val1-primary-11",
+          "val1-primary-12",
+          "val1-primary-14",
+          "val1-primary-15"
+        ]
+      },
+      {
+        "left_out_edge": "1499532894",
+        "median_remaining": 1.2179002729022845,
+        "n_remaining": 12,
+        "remaining_ids": [
+          "val1-primary-00",
+          "val1-primary-01",
+          "val1-primary-03",
+          "val1-primary-04",
+          "val1-primary-05",
+          "val1-primary-07",
+          "val1-primary-08",
+          "val1-primary-09",
+          "val1-primary-11",
+          "val1-primary-12",
+          "val1-primary-13",
+          "val1-primary-15"
+        ]
+      },
+      {
+        "left_out_edge": "1499532895",
+        "median_remaining": 1.2179002729022845,
+        "n_remaining": 12,
+        "remaining_ids": [
+          "val1-primary-00",
+          "val1-primary-01",
+          "val1-primary-02",
+          "val1-primary-04",
+          "val1-primary-05",
+          "val1-primary-06",
+          "val1-primary-08",
+          "val1-primary-09",
+          "val1-primary-10",
+          "val1-primary-12",
+          "val1-primary-13",
+          "val1-primary-14"
+        ]
+      },
+      {
+        "left_out_edge": "1499534836",
+        "median_remaining": 2.918852396853061,
+        "n_remaining": 12,
+        "remaining_ids": [
+          "val1-primary-01",
+          "val1-primary-02",
+          "val1-primary-03",
+          "val1-primary-05",
+          "val1-primary-06",
+          "val1-primary-07",
+          "val1-primary-09",
+          "val1-primary-10",
+          "val1-primary-11",
+          "val1-primary-13",
+          "val1-primary-14",
+          "val1-primary-15"
+        ]
+      }
+    ],
+    "leave_one_edge_out_median_range": [
+      1.2179002729022845,
+      2.918852396853061
+    ]
+  },
+  "exploratory_effectiveness_split": {
+    "note": "Exploratory split only. In v1 the four target edges separate perfectly by high versus low change frequency; effective count is confounded with road.",
+    "ge_50": {
+      "n": 8,
+      "median": 3.6712084535884735
+    },
+    "lt_50": {
+      "n": 8,
+      "median": 1.1255218264346185
+    }
+  },
+  "controls": {
+    "mixed_median": 0.8930629221636932,
+    "mixed_wins": 0,
+    "repeated_median": 1.0857141333828282,
+    "repeated_wins": 3
+  },
+  "cache_sensitivity": {
+    "rows": 16,
+    "all_392_hits_12_misses": true,
+    "identifies_capacity_crossover": false
+  },
+  "hashes": {
+    "code": [
+      {
+        "file": "src/dart_ev/flagship/validation_campaign.py",
+        "freeze_sha256": "fa04d88e9bd10df84c91ccb1df2f723264d2f3ee8f5641e44242bc1606bb404f",
+        "execution_sha256": "0b2244945c7a7c1dbed702b278d2a6c262aaee03b272f570373c637a14e748a7",
+        "current_sha256": "cf48d4194b834d0cae6a21d4148c1ae67bc0cea8f4c2650dc501a1979da7b81c",
+        "reviewed_commit": "17c7933507960e48b5439b9f9d7beccdaae1c7e0",
+        "reviewed_commit_sha256": "0b2244945c7a7c1dbed702b278d2a6c262aaee03b272f570373c637a14e748a7",
+        "freeze_differs_from_execution": true,
+        "current_matches_execution": false,
+        "executed_version_recoverable": true
+      },
+      {
+        "file": "src/dart_ev/flagship/independent_forward.py",
+        "freeze_sha256": "4b2d72c251f8011a6c772bd911c925259654f95ae047c920a2a5fe4aa0e4c0ae",
+        "execution_sha256": "1c74a1f3607d5acfaec12769c369990411ccc049c28afa4671f4b73b7cc4fc1e",
+        "current_sha256": "1c74a1f3607d5acfaec12769c369990411ccc049c28afa4671f4b73b7cc4fc1e",
+        "reviewed_commit": "17c7933507960e48b5439b9f9d7beccdaae1c7e0",
+        "reviewed_commit_sha256": "1c74a1f3607d5acfaec12769c369990411ccc049c28afa4671f4b73b7cc4fc1e",
+        "freeze_differs_from_execution": true,
+        "current_matches_execution": true,
+        "executed_version_recoverable": true
+      }
+    ],
+    "protocol_bytes_sha256": "1406c2db7975e704c29b6afa4ac8896c59bcfeabc41dfb7c3134b87388d1db6c",
+    "traces_bytes_sha256": "4785e779edd84dd3141a5c43f7f6c9150d0ec461c3e2034e3eee0247477b597c",
+    "protocol_lf_sha256": "bc5208328bc37d2c9196486d0d4f81f17ae218fe1209ddb8d3afdb24a5e01386",
+    "traces_lf_sha256": "d569fc7ffa03b22a6a73f528b554e9227336330999dafb59899c580ba5e135b6",
+    "manifest_protocol_sha256": "1406c2db7975e704c29b6afa4ac8896c59bcfeabc41dfb7c3134b87388d1db6c",
+    "manifest_traces_sha256": "4785e779edd84dd3141a5c43f7f6c9150d0ec461c3e2034e3eee0247477b597c",
+    "protocol_matches_manifest_bytes": true,
+    "traces_matches_manifest_bytes": true,
+    "protocol_has_crlf": true,
+    "traces_has_crlf": true,
+    "line_ending_note": "Saved v1 protocol and trace hashes match the current checkout bytes. LF-normalized digests differ from those saved hashes when the files are CRLF. This is a line-ending property, separate from the freeze/execution code-hash gap.",
+    "uncertainty": "The freeze recorded earlier hashes than the fair execution. The executed independent_forward.py bytes remain in the current tree. The executed validation_campaign.py bytes match reviewed commit 17c7933; later verification edits change the current file and are not the timed implementation."
+  },
+  "incident_preserved": true,
+  "protocol_id": "flagship-validation-v1",
+  "provenance_run_id": "run_validation_v1_fair",
+  "do_not_use_incident_run": true
+}

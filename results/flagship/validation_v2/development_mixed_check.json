@@ -1,0 +1,62 @@
+{
+  "status": "OK",
+  "rows": [
+    {
+      "trace_id": "val1-mixed-00",
+      "direct_batch_hits_including_cold_store": 74,
+      "direct_source_hits": 296,
+      "direct_source_misses": 108,
+      "direct_updates": 26,
+      "direct_broad_scans": 2,
+      "queued_source_hits": 296,
+      "queued_source_misses": 108,
+      "queued_updates": 97,
+      "outputs_agree": true,
+      "v1_expected_source_hits": 296,
+      "v1_expected_source_misses": 108
+    },
+    {
+      "trace_id": "val1-mixed-01",
+      "direct_batch_hits_including_cold_store": 74,
+      "direct_source_hits": 296,
+      "direct_source_misses": 108,
+      "direct_updates": 26,
+      "direct_broad_scans": 2,
+      "queued_source_hits": 296,
+      "queued_source_misses": 108,
+      "queued_updates": 97,
+      "outputs_agree": true,
+      "v1_expected_source_hits": 296,
+      "v1_expected_source_misses": 108
+    },
+    {
+      "trace_id": "val1-mixed-02",
+      "direct_batch_hits_including_cold_store": 74,
+      "direct_source_hits": 296,
+      "direct_source_misses": 108,
+      "direct_updates": 26,
+      "direct_broad_scans": 2,
+      "queued_source_hits": 296,
+      "queued_source_misses": 108,
+      "queued_updates": 97,
+      "outputs_agree": true,
+      "v1_expected_source_hits": 296,
+      "v1_expected_source_misses": 108
+    },
+    {
+      "trace_id": "val1-mixed-03",
+      "direct_batch_hits_including_cold_store": 74,
+      "direct_source_hits": 296,
+      "direct_source_misses": 108,
+      "direct_updates": 26,
+      "direct_broad_scans": 2,
+      "queued_source_hits": 296,
+      "queued_source_misses": 108,
+      "queued_updates": 97,
+      "outputs_agree": true,
+      "v1_expected_source_hits": 296,
+      "v1_expected_source_misses": 108
+    }
+  ],
+  "note": "Development check only. Not mixed with production timings."
+}
