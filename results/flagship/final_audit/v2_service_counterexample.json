@@ -1,0 +1,240 @@
+{
+  "mismatches": [
+    {
+      "case_id": "val2-b00-local_low",
+      "trace_id": "val2-b00-local_low",
+      "phase": 19,
+      "role": "first_effective_edit",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        17168,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": false,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted",
+      "graph_delta": [
+        "arcs"
+      ]
+    },
+    {
+      "case_id": "val2-b00-local_low",
+      "trace_id": "val2-b00-local_low",
+      "phase": 19,
+      "role": "first_effective_edit",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": false,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted",
+      "graph_delta": [
+        "arcs"
+      ]
+    },
+    {
+      "case_id": "val2-b00-local_low",
+      "trace_id": "val2-b00-local_low",
+      "phase": 19,
+      "role": "first_effective_edit",
+      "origin": "1499518741",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        17377,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": false,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted",
+      "graph_delta": [
+        "arcs"
+      ]
+    },
+    {
+      "case_id": "val2-b00-local_low",
+      "trace_id": "val2-b00-local_low",
+      "phase": 19,
+      "role": "first_effective_edit",
+      "origin": "392582856",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        15962,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": false,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted",
+      "graph_delta": [
+        "arcs"
+      ]
+    },
+    {
+      "case_id": "val2-b00-local_high",
+      "trace_id": "val2-b00-local_high",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        16754,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": false,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted",
+      "graph_delta": [
+        "arcs"
+      ]
+    },
+    {
+      "case_id": "val2-b00-local_high",
+      "trace_id": "val2-b00-local_high",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": false,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted",
+      "graph_delta": [
+        "arcs"
+      ]
+    },
+    {
+      "case_id": "val2-b00-local_high",
+      "trace_id": "val2-b00-local_high",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499518741",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        16517,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": false,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted",
+      "graph_delta": [
+        "arcs"
+      ]
+    },
+    {
+      "case_id": "val2-b00-local_high",
+      "trace_id": "val2-b00-local_high",
+      "phase": 0,
+      "role": "cold",
+      "origin": "392582856",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        15962,
+        null
+      ],
+      "sites": [
+        2
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": false,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted",
+      "graph_delta": [
+        "arcs"
+      ]
+    }
+  ]
+}

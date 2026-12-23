@@ -20,3 +20,4 @@ jobs:
       - run: dart-ev demo
       - run: dart-ev reproduce
       - run: python scripts/verify_final_release.py
+      - run: python -m dart_ev.flagship.journal verify --offline --study validation_v2 --run-id run_validation_v2

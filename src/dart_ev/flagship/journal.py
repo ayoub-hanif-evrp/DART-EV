@@ -48,6 +48,11 @@ def cmd_audit(offline: bool, study: str):
 
 
 def cmd_smoke(study: str):
+    if study == "final_audit":
+        from dart_ev.flagship.final_timing import smoke_corrected
+        payload = smoke_corrected()
+        print(json.dumps({"agree": payload["agree"], "n": payload["n"], "errors": payload["errors"]}, indent=2))
+        return 0 if payload["agree"] else 1
     if study == "validation_v2":
         from dart_ev.flagship.validation_v2 import smoke
         payload = smoke()
@@ -74,6 +79,17 @@ def cmd_freeze(study: str):
 
 
 def cmd_run(resume: bool, run_id: str | None, study: str):
+    if study == "final_audit":
+        from dart_ev.flagship.final_timing import run_corrected
+        summary = run_corrected(resume=resume, run_id=run_id or "run_corrected_timing")
+        print(json.dumps({
+            "run_id": summary.get("run_id"),
+            "status": summary.get("status"),
+            "n_ok": summary.get("n_ok"),
+            "n_rows": summary.get("n_rows"),
+            "primary": summary.get("primary_mixed_cached_demand_over_cached_topk"),
+        }, indent=2))
+        return 0 if summary.get("status") == "OK" and not summary.get("fail_closed") else 1
     if study == "validation_v2":
         from dart_ev.flagship.validation_v2 import run_study
         summary = run_study(resume=resume, run_id=run_id or "run_validation_v2")
@@ -93,7 +109,12 @@ def cmd_run(resume: bool, run_id: str | None, study: str):
     return 0 if summary.get("status") == "OK" and not summary.get("fail_closed") else 1
 
 
-def cmd_render(run_id: str | None, study: str):
+def cmd_render(run_id: str | None, study: str, root: str | None = None):
+    if study == "final_audit":
+        from dart_ev.flagship.figure_collection import render_collection
+        result = render_collection(run_id=run_id or "run_corrected_timing", root=root)
+        print(json.dumps(result, indent=2))
+        return 0 if result["status"] == "PASS" else 1
     if study == "validation_v2":
         from dart_ev.flagship.journal_render_v2 import render
         result = render(run_id=run_id or "run_validation_v2")
@@ -112,50 +133,12 @@ def cmd_render(run_id: str | None, study: str):
     return 0 if result["status"] == "PASS" else 1
 
 
-def cmd_verify(study: str):
-    if study == "validation_v2":
-        from dart_ev.flagship.journal_audit import audit_offline
-        from dart_ev.flagship.v2_audit import audit_v1_offline
-        from dart_ev.flagship.journal_render_v2 import ASSETS, _png_info
-        errors = []
-        historical = audit_offline()
-        v1 = audit_v1_offline()
-        if historical["status"] != "PASS":
-            errors.append("historical audit failed")
-        if v1["status"] != "PASS":
-            errors.extend(v1["errors"][:8])
-        summary_path = ROOT / "results/flagship/validation_v2/run_validation_v2/summary.json"
-        if not summary_path.is_file():
-            errors.append("missing v2 summary")
-        else:
-            summary = json.loads(summary_path.read_text(encoding="utf-8"))
-            if summary.get("status") != "OK" or (summary.get("verify") or {}).get("status") != "VERIFIED":
-                errors.append("v2 campaign not verified")
-        for name in [
-            "F01_exact_repair.png", "F02_label_compression.png", "F03_paired_performance.png",
-            "F04_effective_updates.png", "F05_amortization.png", "F06_outage_premium.png",
-        ]:
-            path = ASSETS / "figures" / name
-            if not path.is_file():
-                errors.append(f"missing {name}")
-            elif _png_info(path)["width"] < 1800:
-                errors.append(f"narrow PNG {name}")
-        for name in [
-            "T00_asset_index.md", "T01_design_and_coverage.md", "T02_lifecycle.md",
-            "T03_correctness.md", "T04_work_and_memory.md", "T05_accessibility.md",
-            "T06_matched_comparisons.md",
-        ]:
-            path = ASSETS / "tables" / name
-            if not path.is_file():
-                errors.append(f"missing {name}")
-            elif "![" in path.read_text(encoding="utf-8"):
-                errors.append(f"image in table {name}")
-        if ASSETS.exists():
-            for path in ASSETS.rglob("*"):
-                if path.is_file() and path.suffix.lower() not in {".png", ".md"}:
-                    errors.append(f"forbidden asset type {path}")
-        print(json.dumps({"status": "PASS" if not errors else "FAIL", "errors": errors[:20]}, indent=2))
-        return 0 if not errors else 1
+def cmd_verify(study: str, run_id: str | None = None, root: str | None = None):
+    if study in {"validation_v2", "final_audit"}:
+        from dart_ev.flagship.final_verify import verify_study
+        report = verify_study(study, run_id, root=root, require_collection=(study == "final_audit"))
+        print(json.dumps(report, indent=2, default=str))
+        return 0 if report["status"] == "PASS" else 1
 
     from dart_ev.flagship.journal_audit import audit_offline
     from dart_ev.flagship.journal_render import ASSETS, _png_info
@@ -219,9 +202,15 @@ def main(argv=None):
     p_ren.add_argument("--offline", action="store_true")
     p_ren.add_argument("--study", default="validation_v2")
     p_ren.add_argument("--run-id", default=None)
+    p_ren.add_argument("--root", default=None)
     p_ver = sub.add_parser("verify")
     p_ver.add_argument("--offline", action="store_true")
     p_ver.add_argument("--study", default="validation_v2")
+    p_ver.add_argument("--run-id", default=None)
+    p_ver.add_argument("--root", default=None)
+    sub.add_parser("freeze-cases")
+    sub.add_parser("certificates")
+    sub.add_parser("rank-coverage")
     args = parser.parse_args(argv)
     if args.cmd == "audit":
         return cmd_audit(args.offline, args.study)
@@ -244,9 +233,31 @@ def main(argv=None):
     if args.cmd == "run":
         return cmd_run(args.resume, args.run_id, args.study)
     if args.cmd == "render":
-        return cmd_render(args.run_id, args.study)
+        return cmd_render(args.run_id, args.study, getattr(args, "root", None))
     if args.cmd == "verify":
-        return cmd_verify(args.study)
+        return cmd_verify(args.study, args.run_id, args.root)
+    if args.cmd == "freeze-cases":
+        from dart_ev.flagship.final_service import freeze_service_cases
+        payload = freeze_service_cases()
+        print(json.dumps({"status": payload["status"], "cases": len(payload["cases"]),
+                          "expected": payload["expected_primary_origin_phases"]}, indent=2))
+        return 0
+    if args.cmd == "certificates":
+        from dart_ev.flagship.final_service import run_service_audit, run_ten_site_sensitivity
+        from dart_ev.flagship.final_service import replay_b00_timeline
+        audit = run_service_audit()
+        ten = run_ten_site_sensitivity()
+        timeline = replay_b00_timeline()
+        print(json.dumps({"service": audit["status"], "n": audit["n_records"],
+                          "ten_site": ten["status"], "ten_rows": ten["n_rows"],
+                          "timeline_rows": len(timeline["rows"])}, indent=2))
+        return 0 if audit["status"] == "PASS" and ten["status"] == "PASS" else 1
+    if args.cmd == "rank-coverage":
+        from dart_ev.flagship.final_service import replay_rank_coverage
+        payload = replay_rank_coverage()
+        print(json.dumps({"status": payload["status"], "n": payload["n_origin_phases"],
+                          "cold": payload["cold_block_origin"]}, indent=2))
+        return 0 if payload["status"] == "PASS" else 1
     return 2
 
 

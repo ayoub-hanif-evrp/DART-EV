@@ -1,0 +1,59 @@
+{
+  "run_id": "run_corrected_timing",
+  "study": "final_audit_corrected_timing",
+  "frozen_workload": "configs/flagship/validation_v2",
+  "does_not_overwrite_validation_v2": true,
+  "source": {
+    "git_commit": "947af3811734c51cfcfc0e61d1a9e9d565cdd29e",
+    "dirty_tree": true,
+    "porcelain": " M .github/workflows/verify.yml\n M src/dart_ev/flagship/journal.py\n?? configs/flagship/final_audit/\n?? docs/flagship/final_audit/\n?? prompts/DART_EV_Cursor_Final_Audit_and_Figure_Collection.md\n?? results/flagship/final_audit/\n?? src/dart_ev/flagship/figure_collection.py\n?? src/dart_ev/flagship/final_service.py\n?? src/dart_ev/flagship/final_timing.py\n?? src/dart_ev/flagship/final_verify.py\n?? tests/test_final_audit.py\n",
+    "uncommitted_diff_sha256": "a7c50fc6506ffad7d9a2fb90b2fd60094a983cc59240a94ecc1bc4de208b176e",
+    "implementation_content_hash": "30d0e2b1112aa24fa7d3f2066ac4929f1166acde1b207330abf1ae7cf3de5f41",
+    "files": {
+      "src/dart_ev/flagship/final_timing.py": "46f820acbdeca31b3050a21003d4b4672f0bb55b29fc054e4d9592b376958dc7",
+      "src/dart_ev/flagship/validation_v2.py": "9dd719387d5c74a4983679d50bab2b558bdcf5878b944fad8babede132de4890",
+      "src/dart_ev/flagship/direct_cache.py": "19ed1189feb31353f00e86ee711baf9c03f863681b1da4614583e18f399ba7ec",
+      "src/dart_ev/flagship/scenario_fingerprint.py": "308fe5eadb824e38b814e8c06608d1e5e7d53fdb0de8b5dc7c78364fd86419c5",
+      "src/dart_ev/flagship/v2_audit.py": "0da6c6d80abfb6466359bdd53467b0a488730711ae237a26b92741b34b104e92",
+      "src/dart_ev/realism/online.py": "902f2b9ffcd4cd6565906d679297dd5ebd902338e6b60c71f37e6ca51fbad308",
+      "src/dart_ev/incremental/index.py": "deaead39ca37e1481f4221cbc7a8719be0ef56a4995c6df01159ac80e9f3af77",
+      "src/dart_ev/comparators/selective_demand.py": "cce3aba24b5f239718af1d9e11cf18c51668ae9b1d656507fc9b3b06bd68e2ff"
+    }
+  },
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "executable": "C:\\Users\\AYOUB\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "machine": "AMD64",
+    "command": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\DART-EV\\src\\dart_ev\\flagship\\journal.py run --study final_audit --run-id run_corrected_timing",
+    "omp_num_threads": null
+  },
+  "inputs": {
+    "protocol_sha256": "3c501d907e8372628c0e5e77b24b90a6686e57381755f7b0af6dcf5df6d645f0",
+    "traces_sha256": "4accfc7580434954a4e9f43b09f8f879f1e0b931ca0d18ecad9ef08f17c0e8a4",
+    "protocol_file_sha256": "3c501d907e8372628c0e5e77b24b90a6686e57381755f7b0af6dcf5df6d645f0",
+    "traces_file_sha256": "4accfc7580434954a4e9f43b09f8f879f1e0b931ca0d18ecad9ef08f17c0e8a4",
+    "manifest_file_sha256": "f1817db2f2e3ce1edc11175abf54a6afb346f54efbb74ad2180e6c21f4068245",
+    "archive": {
+      "network_json": "C:\\Users\\AYOUB\\AppData\\Local\\DART-EV-archives\\realism-correction-31218479fe16\\raw\\network.json",
+      "sha256": "6417c5d4adde97ddf069fab6d95fdcd22c59ec35c19f29ca13e7b24f01bf6763"
+    }
+  },
+  "worker_timeout_s": 600,
+  "wall_budget_s": 21600,
+  "resume": false,
+  "cache_policy": "direct_reconciliation_on_miss",
+  "timer_correction": [
+    "static identity timed once for cached methods",
+    "dynamic scenario keys timed inside update",
+    "uncached methods do not compute cache keys",
+    "broad scans counted from update mode for every backend",
+    "cache hit, graph no-op, and unchanged answer recorded separately",
+    "output digests computed outside clocks"
+  ],
+  "started_at": "2026-12-23T15:56:37.629521+00:00",
+  "protocol_id": "flagship-validation-v2",
+  "n_jobs": 432,
+  "repeats": 3
+}
