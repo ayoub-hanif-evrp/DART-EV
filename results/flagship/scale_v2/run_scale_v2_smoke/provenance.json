@@ -1,0 +1,25 @@
+{
+  "run_id": "run_scale_v2_smoke",
+  "started_utc": "2026-12-24T18:34:41.089443+00:00",
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_processors": 24,
+    "ram_bytes": 16853458944,
+    "hostname": "DESKTOP-EK3SBJH"
+  },
+  "protocol_sha256": "1d420e829b3e2f85657dbd41bfa9fdd8ab33b765cc4268c55107a1404c2b7583",
+  "traces_sha256": "92a0b0cbd57633e0c4a5d28b8ee50ed2a23ef47c3f0b884df46113b7ccea5310",
+  "source_sha256": {
+    "scale_v2.py": "f36597e61a79a1f779cfa710428cb8f439169e2a47c17aee8b88a8013462869b",
+    "scale_v1.py": "295b1847deda4a89f3b9a50e5753c19298967a9ad6e1f9245f0122b610ca0708",
+    "index.py": "deaead39ca37e1481f4221cbc7a8719be0ef56a4995c6df01159ac80e9f3af77",
+    "online.py": "902f2b9ffcd4cd6565906d679297dd5ebd902338e6b60c71f37e6ca51fbad308",
+    "direct_cache.py": "19ed1189feb31353f00e86ee711baf9c03f863681b1da4614583e18f399ba7ec"
+  },
+  "git_head": "996ed1d9c5260f0dfdb06d11bb45b73f21bea732",
+  "git_status": "?? configs/flagship/scale_v1/\n?? configs/flagship/scale_v2/\n?? docs/flagship/coding_agent_review/\n?? docs/flagship/scale_v1/\n?? prompts/DART_EV_CODING_AGENT_PROMPT.md\n?? results/flagship/scale_v1/\n?? results/flagship/scale_v2/\n?? scripts/analyze_scale_v1.py\n?? src/dart_ev/flagship/scale_v1.py\n?? src/dart_ev/flagship/scale_v2.py\n?? tests/test_raw_inverse_oracle.py\n?? tests/test_review_differential.py\n?? tests/test_scale_v1.py\n?? tests/test_scale_v2.py\n",
+  "command": "python -m dart_ev.flagship.scale_v2 run",
+  "smoke": true
+}

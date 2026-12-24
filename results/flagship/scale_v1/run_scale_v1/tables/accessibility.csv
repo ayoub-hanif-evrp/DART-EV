@@ -1,0 +1,6 @@
+sites,n_origins,cold_finite_rank1,final_finite_rank1,cold_finite_rank2,final_finite_rank2
+3,4,4,4,0,0
+10,4,4,4,3,3
+25,4,4,4,4,4
+50,4,4,4,4,4
+100,4,4,4,4,4

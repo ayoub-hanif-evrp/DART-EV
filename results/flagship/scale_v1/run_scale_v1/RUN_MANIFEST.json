@@ -1,0 +1,26 @@
+{
+  "run_id": "run_scale_v1",
+  "study": "flagship-scale-v1",
+  "git_head": "996ed1d9c5260f0dfdb06d11bb45b73f21bea732",
+  "protocol_sha256": "7fba1b58bb54f689b5c12233b1cd61ce19f6008dd36ed8c48d0961aa6c6a5c0d",
+  "traces_sha256": "7048254943b90d55816f30d6cfbc8ed38075318f44b27b13836451bb08ad2f4a",
+  "scale_v1_py_sha256": "295b1847deda4a89f3b9a50e5753c19298967a9ad6e1f9245f0122b610ca0708",
+  "network_sha256": "6417c5d4adde97ddf069fab6d95fdcd22c59ec35c19f29ca13e7b24f01bf6763",
+  "n_jobs_scheduled": 394,
+  "n_ok": 388,
+  "n_resource_limit": 6,
+  "n_mismatch": 0,
+  "n_timeout": 0,
+  "rows": "results/flagship/scale_v1/run_scale_v1/rows.jsonl",
+  "jobs": "results/flagship/scale_v1/run_scale_v1/jobs/",
+  "tables": "results/flagship/scale_v1/run_scale_v1/tables/",
+  "figures": "results/flagship/scale_v1/run_scale_v1/figures/",
+  "smoke_run": "results/flagship/scale_v1/run_scale_v1_smoke/",
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700",
+    "logical_processors": 24,
+    "ram_bytes": 16853458944
+  }
+}

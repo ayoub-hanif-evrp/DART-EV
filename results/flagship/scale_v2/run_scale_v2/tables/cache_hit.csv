@@ -1,0 +1,6 @@
+target,cached-demand_hit_rate,cached-demand_lifecycle_ms,cached-topk_hit_rate,cached-topk_lifecycle_ms,demand-maintained_hit_rate,demand-maintained_lifecycle_ms,index-rebuild_hit_rate,index-rebuild_lifecycle_ms,index-topk_hit_rate,index-topk_lifecycle_ms,selective-demand_hit_rate,selective-demand_lifecycle_ms
+0.00,0.0,3093.525,0.0,1126.22,0.0,2443.797,0.0,1408.672,0.0,502.612,0.0,1209.695
+0.25,0.25,2148.648,0.25,1014.164,0.0,2109.921,0.0,1394.437,0.0,479.13,0.0,1082.441
+0.50,0.5,1893.695,0.5,934.081,0.0,2437.465,0.0,1342.465,0.0,571.091,0.0,1081.33
+0.75,0.75,1413.886,0.75,989.463,0.0,2050.695,0.0,1180.898,0.0,516.777,0.0,965.996
+1.00,1.0,957.501,1.0,921.112,0.0,471.109,0.0,500.029,0.0,514.443,0.0,667.56

@@ -1,0 +1,5 @@
+sites,allsite_cache_bytes,allsite_index_bytes,allsite_labels,allsite_peak_mib,allsite_ws_mib,cache-filled_cache_bytes,cache-filled_index_bytes,cache-filled_labels,cache-filled_peak_mib,cache-filled_ws_mib,graph-only_cache_bytes,graph-only_index_bytes,graph-only_labels,graph-only_peak_mib,graph-only_ws_mib,topk_cache_bytes,topk_index_bytes,topk_labels,topk_peak_mib,topk_ws_mib
+3,0,6263736,17124,152.609,150.605,7682,6121352,16505,181.246,170.684,0,0,0,152.07,145.34,0,6263736,17124,152.516,150.512
+25,,,,,,,,,,,,,,,,,,,,
+50,,,,,,,,,,,,,,,,,,,,
+100,,,,,,,,,,,,,,,,,,,,

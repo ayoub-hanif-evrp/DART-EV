@@ -1,0 +1,52 @@
+{
+  "study": "flagship-scale-v1",
+  "redistribution": "The Casablanca simulation archive is machine-local and is not redistributed in this repository.",
+  "archive_root_windows": "%LOCALAPPDATA%/DART-EV-archives/realism-correction-31218479fe16/raw",
+  "override": "DART_EV_ARCHIVES",
+  "files": [
+    {
+      "path": "network.json",
+      "bytes": 1799552,
+      "sha256": "6417c5d4adde97ddf069fab6d95fdcd22c59ec35c19f29ca13e7b24f01bf6763",
+      "role": "local Casablanca topology used by scale_v1"
+    },
+    {
+      "path": "tune/control/tune-01-R/movements.json",
+      "bytes": 438375,
+      "sha256": "aa74e9b58dd6866c491f306f5370f1831bf255564664cdd353f48d68410fa152",
+      "role": "loaded by package2 build_context; not a scale_v1 timing input beyond context construction"
+    },
+    {
+      "path": "tune/control/tune-02-R/movements.json",
+      "bytes": 724590,
+      "sha256": "12da2b14683dbdca70ec537d5e8248cda37e3ae5b89cdd08d07c92b37aed5096",
+      "role": "loaded by package2 build_context"
+    },
+    {
+      "path": "tune/control/tune-03-R/movements.json",
+      "bytes": 436790,
+      "sha256": "48db17765797cef2a7996455ed9cd97ad9dc0c3a781ac8320f7ee7abcbb93ae4",
+      "role": "loaded by package2 build_context"
+    },
+    {
+      "path": "tune/control/tune-04-R/movements.json",
+      "bytes": 734856,
+      "sha256": "f08e7f3fbc998bef336c33ff05abf74c6c67c9bab236b57f73c7ef715c93cb94",
+      "role": "loaded by package2 build_context"
+    },
+    {
+      "path": "datasets/casablanca_sumo/geometry.json",
+      "bytes": 72205,
+      "sha256": "f23dc536f6ee5edb8ae707fe5e3495d65f6fbb3868b89f3d0d2757ac53063205",
+      "role": "repository geometry used by release_study.inputs"
+    }
+  ],
+  "citation": {
+    "casablanca_sumo": "DOI 10.5281/zenodo.21794792",
+    "license_note": "See docs/data_provenance.md. Deposit existence does not by itself prove byte identity with every historical experiment; this run records the local network.json hash above."
+  },
+  "inventory": {
+    "curated_sites": 3,
+    "hypothetical_additions": "deterministic spatial placement, seed 2026120401, labeled hypothetical"
+  }
+}

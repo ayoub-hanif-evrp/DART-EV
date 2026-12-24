@@ -1,0 +1,108 @@
+{
+  "status": "ok",
+  "job_id": "rank__3__k3__h300__o4__topk-rebuild__r0__na",
+  "panel": "rank",
+  "kind": "cold",
+  "method": "topk-rebuild",
+  "sites": 3,
+  "k": 3,
+  "horizon": 300,
+  "n_origins": 4,
+  "repeat": 0,
+  "cache_target": null,
+  "revisions": 0,
+  "cold_ms": 343.206,
+  "update_ms": 0.0,
+  "query_ms": 0.0,
+  "lifecycle_ms": 343.252,
+  "identity_ms": 0.0,
+  "update_ms_median": null,
+  "update_ms_p95": null,
+  "query_ms_median": null,
+  "query_ms_p95": null,
+  "request_ms_median": null,
+  "request_ms_p95": null,
+  "thresholds_cold": {
+    "1499518741": [
+      16517,
+      null,
+      null
+    ],
+    "1499522986": [
+      14567,
+      null,
+      null
+    ],
+    "1499532548": [
+      16754,
+      null,
+      null
+    ],
+    "392582856": [
+      15962,
+      null,
+      null
+    ]
+  },
+  "thresholds_final": {
+    "1499518741": [
+      16517,
+      null,
+      null
+    ],
+    "1499522986": [
+      14567,
+      null,
+      null
+    ],
+    "1499532548": [
+      16754,
+      null,
+      null
+    ],
+    "392582856": [
+      15962,
+      null,
+      null
+    ]
+  },
+  "phase_digests": [
+    "745eddf4232bcb5da6a33b2888df98a249e20e4ac307171d1fda53d7e52c62c0"
+  ],
+  "agree_with_allsite": true,
+  "retained_labels": 17124,
+  "states": 22218,
+  "arcs": 47814,
+  "work": {
+    "recomputed": 0,
+    "changed_signatures": 0,
+    "changed_arcs": 0,
+    "graph_noops": 0,
+    "answer_changes": 0,
+    "broad_scans": 0,
+    "local_updates": 0,
+    "cache_hits_batches": 0,
+    "cache_miss_batches": 0,
+    "materialized_updates": 0
+  },
+  "achieved_hit_rate": null,
+  "cache_costs": null,
+  "peak_rss_bytes": 199360512,
+  "peak_rss_mib": 190.125,
+  "rss_scope": "timing_worker_peak_including_interpreter_and_graph",
+  "placement": {
+    "placement_seed": 2026120401,
+    "added_edges": [],
+    "site_ids": [
+      "curated/fastvolt_afriquia_panoramique",
+      "curated/fastvolt_marina_shopping",
+      "curated/plugshare_massira_corner"
+    ],
+    "total": 3,
+    "hypothetical": false
+  },
+  "hypothetical_sites": 0,
+  "timer": "outer_perf_counter_ns_through_materialization",
+  "units": "milliseconds",
+  "n_post_cold": 0
+}

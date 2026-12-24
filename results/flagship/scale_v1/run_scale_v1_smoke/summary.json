@@ -1,0 +1,112 @@
+{
+  "run_id": "run_scale_v1_smoke",
+  "n_rows": 8,
+  "status_counts": {
+    "ok": 8
+  },
+  "n_mismatch": 0,
+  "core_inventory": [
+    {
+      "sites": 3,
+      "methods": {
+        "allsite-rebuild": {
+          "n": 1,
+          "lifecycle_ms_median": 924.645,
+          "retained_labels_median": 16503,
+          "timing_worker_peak_rss_mib_median": 191.184
+        },
+        "allsite-repair": {
+          "n": 1,
+          "lifecycle_ms_median": 384.094,
+          "retained_labels_median": 16503,
+          "timing_worker_peak_rss_mib_median": 191.535
+        },
+        "topk-rebuild": {
+          "n": 1,
+          "lifecycle_ms_median": 935.502,
+          "retained_labels_median": 16503,
+          "timing_worker_peak_rss_mib_median": 191.648
+        },
+        "topk-repair": {
+          "n": 1,
+          "lifecycle_ms_median": 367.636,
+          "retained_labels_median": 16503,
+          "timing_worker_peak_rss_mib_median": 191.535
+        }
+      },
+      "allsite_rebuild_over_topk_rebuild": 0.9883944662865499,
+      "topk_rebuild_over_topk_repair": 2.5446419828308433,
+      "allsite_repair_over_topk_repair": 1.0447671065945663
+    },
+    {
+      "sites": 10,
+      "methods": {}
+    },
+    {
+      "sites": 25,
+      "methods": {}
+    },
+    {
+      "sites": 50,
+      "methods": {}
+    },
+    {
+      "sites": 100,
+      "methods": {}
+    }
+  ],
+  "memory": [
+    {
+      "sites": 3,
+      "mode": "graph-only",
+      "repeat": 0,
+      "peak_rss_mib": 151.691,
+      "retained_labels": 0,
+      "states": 22218,
+      "arcs": 47814
+    },
+    {
+      "sites": 3,
+      "mode": "topk",
+      "repeat": 0,
+      "peak_rss_mib": 151.18,
+      "retained_labels": 17124,
+      "states": 22218,
+      "arcs": 47814
+    },
+    {
+      "sites": 3,
+      "mode": "allsite",
+      "repeat": 0,
+      "peak_rss_mib": 151.84,
+      "retained_labels": 17124,
+      "states": 22218,
+      "arcs": 47814
+    }
+  ],
+  "cache": [
+    {
+      "target": "0.00",
+      "methods": {}
+    },
+    {
+      "target": "0.25",
+      "methods": {}
+    },
+    {
+      "target": "0.50",
+      "methods": {}
+    },
+    {
+      "target": "0.75",
+      "methods": {}
+    },
+    {
+      "target": "1.00",
+      "methods": {}
+    }
+  ],
+  "resource_limits": [],
+  "timeouts": [],
+  "failures": []
+}

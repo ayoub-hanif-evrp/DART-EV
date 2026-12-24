@@ -1,0 +1,25 @@
+# Claim-evidence ledger
+
+Numerical authority for the current timing claims is `run_corrected_timing`. The original-timer v2 ratios are historical diagnostics. `paper/flagship/MANUSCRIPT.tex` still quotes the earlier Phase 2 campaign and must not be used as the source of the corrected ratios.
+
+| Claim | Status | Evidence | Writer note |
+| --- | --- | --- | --- |
+| Compiled inverse, distinct-site truncation, and signature-stopping repair are exact under the stated DAG, reserve, clipping, and complete-edit assumptions | Supported as a conditional mathematical claim; empirically checked on a sample | `docs/flagship/THEORY.md`; certificates 280/280 | Keep the assumptions next to the theorem. Do not write that every city query was enumerated. |
+| Cache hits return the requested-field thresholds | Supported on the frozen certificate sample | `v2_service_audit.json`, 280/280 | A hit does not return a live witness. The solver remains at the last materialized field. |
+| Corrected mixed median, cached demand / cached repair | Supported | 2.0363149424332407; 8/8 wins; range 1.12798–2.35777; `run_corrected_timing` | Ratio above 1 means cached repair is faster. Absolute medians: cached repair 1.475 s, cached demand 2.728 s. |
+| Original-timer mixed median | Supported only as the earlier clock | 2.4623611469028734; range 1.317–2.867 | Do not pool with 2.0363. The correction lowered the mixed ratio. |
+| Local rebuild / uncached repair | Supported | Low 2.0118, range 1.581–2.280; high 6.2390, range 3.793–7.550 | This contrast isolates repair against rebuild. It is not a compression result. |
+| High-change repair advantage exceeds low-change advantage in every block | Supported | Natural-log contrast median 1.1682; range 0.661–1.313; all positive | This is a within-block change in a ratio, not a claim that repair itself becomes cheaper as edits increase. High-change uncached repair median is 0.427 s versus 0.463 s at low change; rebuild rises from 0.970 s to 2.694 s. |
+| Caching helps the mixed schedule | Supported for that engineered schedule | 74 hit batches and 26 misses per 100 revisions, plus the cold miss; local families have 0 hits | The mixed trace is a controlled recurrence pattern, not a measured live-service frequency. |
+| Caching helps local schedules | Unsupported; contradicted | Local hit batches 0–0. Cached repair median 0.859 s low and 0.840 s high; uncached repair 0.463 s and 0.427 s | On zero-hit local traces, cached repair is slower than uncached repair. |
+| Cached repair is the fastest method on every workload | Unsupported; contradicted | Fastest other method on local low and high is uncached repair on all 8 blocks, with fastest-other / cached-repair below 1 | Report the local losses. |
+| Primary three-site timing gains come from label compression | Unsupported | Historical k=2, 300 s placement-median label reduction at 3 sites = 0.0; La = Lk = 23384 | Compression is mathematically available and measured as zero on the primary inventory. |
+| Label reduction grows with hypothetical inventory | Supported as a historical descriptive panel | 10 sites 14.8%; 25 sites 38.0%; 50 sites 63.6%; 100 sites 78.8% | Sites above 3 are hypothetical. Label counts are not RAM and are not the timing study. |
+| Rank 2 is usually available on the primary three-site study | Unsupported | Cold rank 2 finite at 2/32 block-origin positions; later rank 2 finite at 600/9600 origin-phases | Later 600/9600 is 6.25%. Cold positions are not 32 distinct origins. |
+| Ten hypothetical sites make rank 2 common on the selected cases | Supported only for that sensitivity | Three sites: rank 2 finite 6/60 cold and final; more than two reachable sites 0/60. Ten sites: 48/60 and 42/60 | Seven added sites are hypothetical. One three-site final origin-phase has zero reachable sites. |
+| Rush-hour k=1, f=1 premiums | Supported where finite | Four finite rush premiums; median 190.95 Wh; four origins insufficient | Scale 10 ticks/Wh. Inventory is three curated sites plus one hypothetical site. |
+| Eight blocks are eight independent traffic draws | Unsupported | Four roads; B03 and B06 share a road and an unordered origin set; four blocks use road 1499532894 | Report leave-one-road sensitivity. Omitting 1499532894 leaves n=4 and mixed median 1.7289. |
+| High-change target band held for every block | Unsupported | Band 70–90: 5/8 inside; B00 and B05 have 92; B04 has 40 | Retain all eight blocks. B04 has zero local answer changes at both intensities. |
+| Scalability with horizon, rank, and network size | Pending / not established | Primary study is k=2, 300 s, 5 s step, three sites, eight blocks | Do not infer large-network or long-horizon speedups. |
+| Field safety, live charger availability, continuous-time exactness | Unsupported | Simulation inputs; unobserved station status | Keep these as non-claims. |
+| Clean-commit replication of the corrected timings | Not established | Provenance records dirty tree on base `947af38` | Internal re-verification of deposited rows passed. That is not an external replication. |

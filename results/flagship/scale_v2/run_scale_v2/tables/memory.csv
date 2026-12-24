@@ -1,0 +1,5 @@
+sites,allsite_cache_bytes,allsite_index_bytes,allsite_labels,allsite_peak_mib,allsite_ws_mib,cache-filled_cache_bytes,cache-filled_index_bytes,cache-filled_labels,cache-filled_peak_mib,cache-filled_ws_mib,graph-only_cache_bytes,graph-only_index_bytes,graph-only_labels,graph-only_peak_mib,graph-only_ws_mib,topk_cache_bytes,topk_index_bytes,topk_labels,topk_peak_mib,topk_ws_mib
+3,0,6263736,17124,152.34,150.336,7682,6121352,16505,181.324,170.754,0,0,0,151.918,145.25,0,6263736,17124,152.273,150.262
+25,0,29146516,142308,273.426,240.629,7834,24469784,95414,324.773,300.766,0,0,0,245.863,231.141,0,24460256,95685,271.273,239.766
+50,0,50707236,311767,350.562,285.242,7722,30739124,129156,369.609,344.922,0,0,0,275.781,257.195,0,30685060,129364,297.855,266.348
+100,0,90089796,623434,480.727,347.656,7722,36265304,154257,407.066,383.559,0,0,0,303.199,284.613,0,36194140,154317,326.02,293.906

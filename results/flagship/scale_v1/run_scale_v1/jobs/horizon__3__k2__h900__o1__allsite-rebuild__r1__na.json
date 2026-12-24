@@ -1,0 +1,76 @@
+{
+  "status": "ok",
+  "job_id": "horizon__3__k2__h900__o1__allsite-rebuild__r1__na",
+  "panel": "horizon",
+  "kind": "cold",
+  "method": "allsite-rebuild",
+  "sites": 3,
+  "k": 2,
+  "horizon": 900,
+  "n_origins": 1,
+  "repeat": 1,
+  "cache_target": null,
+  "revisions": 0,
+  "cold_ms": 7706.78,
+  "update_ms": 0.0,
+  "query_ms": 0.0,
+  "lifecycle_ms": 7706.824,
+  "identity_ms": 0.0,
+  "update_ms_median": null,
+  "update_ms_p95": null,
+  "query_ms_median": null,
+  "query_ms_p95": null,
+  "request_ms_median": null,
+  "request_ms_p95": null,
+  "thresholds_cold": {
+    "1499519740": [
+      15923,
+      18257
+    ]
+  },
+  "thresholds_final": {
+    "1499519740": [
+      15923,
+      18257
+    ]
+  },
+  "phase_digests": [
+    "9ffdb8c2ad00e8538dd387095525cf6ed920249be6e95d55549a471a9be9ee8d"
+  ],
+  "agree_with_allsite": true,
+  "retained_labels": 684992,
+  "states": 425343,
+  "arcs": 1018061,
+  "work": {
+    "recomputed": 0,
+    "changed_signatures": 0,
+    "changed_arcs": 0,
+    "graph_noops": 0,
+    "answer_changes": 0,
+    "broad_scans": 0,
+    "local_updates": 0,
+    "cache_hits_batches": 0,
+    "cache_miss_batches": 0,
+    "materialized_updates": 0
+  },
+  "achieved_hit_rate": null,
+  "cache_costs": null,
+  "peak_rss_bytes": 1813426176,
+  "peak_rss_mib": 1729.418,
+  "rss_scope": "timing_worker_peak_including_interpreter_and_graph",
+  "placement": {
+    "placement_seed": 2026120401,
+    "added_edges": [],
+    "site_ids": [
+      "curated/fastvolt_afriquia_panoramique",
+      "curated/fastvolt_marina_shopping",
+      "curated/plugshare_massira_corner"
+    ],
+    "total": 3,
+    "hypothetical": false
+  },
+  "hypothetical_sites": 0,
+  "timer": "outer_perf_counter_ns_through_materialization",
+  "units": "milliseconds",
+  "n_post_cold": 0
+}

@@ -1,0 +1,7881 @@
+{
+  "n_jobs": 394,
+  "jobs": [
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__3__k2__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__3__k2__h300__o4__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__3__k2__h300__o4__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-repair",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__3__k2__h300__o4__allsite-repair__r0__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-repair",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__3__k2__h300__o4__allsite-repair__r1__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-repair",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__3__k2__h300__o4__allsite-repair__r2__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__3__k2__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__3__k2__h300__o4__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__3__k2__h300__o4__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-repair",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__3__k2__h300__o4__topk-repair__r0__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-repair",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__3__k2__h300__o4__topk-repair__r1__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-repair",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__3__k2__h300__o4__topk-repair__r2__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 10,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__10__k2__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 10,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__10__k2__h300__o4__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 10,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__10__k2__h300__o4__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 10,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-repair",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__10__k2__h300__o4__allsite-repair__r0__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 10,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-repair",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__10__k2__h300__o4__allsite-repair__r1__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 10,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-repair",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__10__k2__h300__o4__allsite-repair__r2__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 10,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__10__k2__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 10,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__10__k2__h300__o4__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 10,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__10__k2__h300__o4__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 10,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-repair",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__10__k2__h300__o4__topk-repair__r0__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 10,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-repair",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__10__k2__h300__o4__topk-repair__r1__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 10,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-repair",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__10__k2__h300__o4__topk-repair__r2__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__25__k2__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__25__k2__h300__o4__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__25__k2__h300__o4__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-repair",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__25__k2__h300__o4__allsite-repair__r0__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-repair",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__25__k2__h300__o4__allsite-repair__r1__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-repair",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__25__k2__h300__o4__allsite-repair__r2__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__25__k2__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__25__k2__h300__o4__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__25__k2__h300__o4__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-repair",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__25__k2__h300__o4__topk-repair__r0__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-repair",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__25__k2__h300__o4__topk-repair__r1__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-repair",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__25__k2__h300__o4__topk-repair__r2__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 50,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__50__k2__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 50,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__50__k2__h300__o4__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 50,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__50__k2__h300__o4__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 50,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-repair",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__50__k2__h300__o4__allsite-repair__r0__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 50,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-repair",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__50__k2__h300__o4__allsite-repair__r1__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 50,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-repair",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__50__k2__h300__o4__allsite-repair__r2__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 50,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__50__k2__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 50,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__50__k2__h300__o4__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 50,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__50__k2__h300__o4__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 50,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-repair",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__50__k2__h300__o4__topk-repair__r0__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 50,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-repair",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__50__k2__h300__o4__topk-repair__r1__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 50,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-repair",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__50__k2__h300__o4__topk-repair__r2__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 100,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__100__k2__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 100,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__100__k2__h300__o4__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 100,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__100__k2__h300__o4__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 100,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-repair",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__100__k2__h300__o4__allsite-repair__r0__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 100,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-repair",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__100__k2__h300__o4__allsite-repair__r1__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 100,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-repair",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__100__k2__h300__o4__allsite-repair__r2__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 100,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__100__k2__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 100,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__100__k2__h300__o4__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 100,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__100__k2__h300__o4__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 100,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-repair",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__100__k2__h300__o4__topk-repair__r0__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 100,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-repair",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__100__k2__h300__o4__topk-repair__r1__na"
+    },
+    {
+      "panel": "core_inventory",
+      "kind": "lifecycle",
+      "sites": 100,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-repair",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 20,
+      "job_id": "core_inventory__100__k2__h300__o4__topk-repair__r2__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 3,
+      "k": 1,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "rank__3__k1__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 3,
+      "k": 1,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "job_id": "rank__3__k1__h300__o4__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 3,
+      "k": 1,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "job_id": "rank__3__k1__h300__o4__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 3,
+      "k": 1,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "rank__3__k1__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 3,
+      "k": 1,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "job_id": "rank__3__k1__h300__o4__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 3,
+      "k": 1,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "job_id": "rank__3__k1__h300__o4__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "rank__3__k2__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "job_id": "rank__3__k2__h300__o4__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "job_id": "rank__3__k2__h300__o4__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "rank__3__k2__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "job_id": "rank__3__k2__h300__o4__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "job_id": "rank__3__k2__h300__o4__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 3,
+      "k": 3,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "rank__3__k3__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 3,
+      "k": 3,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "job_id": "rank__3__k3__h300__o4__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 3,
+      "k": 3,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "job_id": "rank__3__k3__h300__o4__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 3,
+      "k": 3,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "rank__3__k3__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 3,
+      "k": 3,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "job_id": "rank__3__k3__h300__o4__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 3,
+      "k": 3,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "job_id": "rank__3__k3__h300__o4__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 1,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "rank__10__k1__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 1,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "job_id": "rank__10__k1__h300__o4__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 1,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "job_id": "rank__10__k1__h300__o4__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 1,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "rank__10__k1__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 1,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "job_id": "rank__10__k1__h300__o4__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 1,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "job_id": "rank__10__k1__h300__o4__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "rank__10__k2__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "job_id": "rank__10__k2__h300__o4__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "job_id": "rank__10__k2__h300__o4__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "rank__10__k2__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "job_id": "rank__10__k2__h300__o4__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "job_id": "rank__10__k2__h300__o4__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 3,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "rank__10__k3__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 3,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "job_id": "rank__10__k3__h300__o4__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 3,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "job_id": "rank__10__k3__h300__o4__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 3,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "rank__10__k3__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 3,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "job_id": "rank__10__k3__h300__o4__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 3,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "job_id": "rank__10__k3__h300__o4__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 5,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "rank__10__k5__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 5,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "job_id": "rank__10__k5__h300__o4__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 5,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "job_id": "rank__10__k5__h300__o4__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 5,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "rank__10__k5__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 5,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "job_id": "rank__10__k5__h300__o4__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 5,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "job_id": "rank__10__k5__h300__o4__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 10,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "rank__10__k10__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 10,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "job_id": "rank__10__k10__h300__o4__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 10,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "job_id": "rank__10__k10__h300__o4__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 10,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "rank__10__k10__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 10,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "job_id": "rank__10__k10__h300__o4__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 10,
+      "k": 10,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "job_id": "rank__10__k10__h300__o4__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 1,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "rank__25__k1__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 1,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "job_id": "rank__25__k1__h300__o4__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 1,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "job_id": "rank__25__k1__h300__o4__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 1,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "rank__25__k1__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 1,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "job_id": "rank__25__k1__h300__o4__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 1,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "job_id": "rank__25__k1__h300__o4__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "rank__25__k2__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "job_id": "rank__25__k2__h300__o4__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "job_id": "rank__25__k2__h300__o4__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "rank__25__k2__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "job_id": "rank__25__k2__h300__o4__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "job_id": "rank__25__k2__h300__o4__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 3,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "rank__25__k3__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 3,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "job_id": "rank__25__k3__h300__o4__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 3,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "job_id": "rank__25__k3__h300__o4__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 3,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "rank__25__k3__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 3,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "job_id": "rank__25__k3__h300__o4__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 3,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "job_id": "rank__25__k3__h300__o4__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 5,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "rank__25__k5__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 5,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "job_id": "rank__25__k5__h300__o4__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 5,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "job_id": "rank__25__k5__h300__o4__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 5,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "rank__25__k5__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 5,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "job_id": "rank__25__k5__h300__o4__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 5,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "job_id": "rank__25__k5__h300__o4__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 10,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "rank__25__k10__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 10,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "job_id": "rank__25__k10__h300__o4__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 10,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "job_id": "rank__25__k10__h300__o4__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 10,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "rank__25__k10__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 10,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "job_id": "rank__25__k10__h300__o4__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 25,
+      "k": 10,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "job_id": "rank__25__k10__h300__o4__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 50,
+      "k": 1,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "rank__50__k1__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 50,
+      "k": 1,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "rank__50__k1__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 50,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "rank__50__k2__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 50,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "rank__50__k2__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 50,
+      "k": 3,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "rank__50__k3__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 50,
+      "k": 3,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "rank__50__k3__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 50,
+      "k": 5,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "rank__50__k5__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 50,
+      "k": 5,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "rank__50__k5__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 50,
+      "k": 10,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "rank__50__k10__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 50,
+      "k": 10,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "rank__50__k10__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 100,
+      "k": 1,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "rank__100__k1__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 100,
+      "k": 1,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "rank__100__k1__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 100,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "rank__100__k2__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 100,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "rank__100__k2__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 100,
+      "k": 3,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "rank__100__k3__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 100,
+      "k": 3,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "rank__100__k3__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 100,
+      "k": 5,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "rank__100__k5__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 100,
+      "k": 5,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "rank__100__k5__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 100,
+      "k": 10,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "rank__100__k10__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "rank",
+      "kind": "cold",
+      "sites": 100,
+      "k": 10,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "rank__100__k10__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "horizon__3__k2__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "job_id": "horizon__3__k2__h300__o4__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "job_id": "horizon__3__k2__h300__o4__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "horizon__3__k2__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "job_id": "horizon__3__k2__h300__o4__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "job_id": "horizon__3__k2__h300__o4__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "horizon__25__k2__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "job_id": "horizon__25__k2__h300__o4__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "job_id": "horizon__25__k2__h300__o4__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "horizon__25__k2__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "job_id": "horizon__25__k2__h300__o4__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "job_id": "horizon__25__k2__h300__o4__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 600,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "horizon__3__k2__h600__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 600,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "job_id": "horizon__3__k2__h600__o4__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 600,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "job_id": "horizon__3__k2__h600__o4__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 600,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "horizon__3__k2__h600__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 600,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "job_id": "horizon__3__k2__h600__o4__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 600,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "job_id": "horizon__3__k2__h600__o4__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 25,
+      "k": 2,
+      "horizon": 600,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "horizon__25__k2__h600__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 25,
+      "k": 2,
+      "horizon": 600,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "job_id": "horizon__25__k2__h600__o4__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 25,
+      "k": 2,
+      "horizon": 600,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "job_id": "horizon__25__k2__h600__o4__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 25,
+      "k": 2,
+      "horizon": 600,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "horizon__25__k2__h600__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 25,
+      "k": 2,
+      "horizon": 600,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "job_id": "horizon__25__k2__h600__o4__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 25,
+      "k": 2,
+      "horizon": 600,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "job_id": "horizon__25__k2__h600__o4__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 900,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "horizon__3__k2__h900__o1__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 900,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "job_id": "horizon__3__k2__h900__o1__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 900,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "job_id": "horizon__3__k2__h900__o1__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 900,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "horizon__3__k2__h900__o1__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 900,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "job_id": "horizon__3__k2__h900__o1__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 900,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "job_id": "horizon__3__k2__h900__o1__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 1800,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "job_id": "horizon__3__k2__h1800__o1__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 1800,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "job_id": "horizon__3__k2__h1800__o1__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 1800,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "job_id": "horizon__3__k2__h1800__o1__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 1800,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "job_id": "horizon__3__k2__h1800__o1__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 1800,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "job_id": "horizon__3__k2__h1800__o1__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "horizon",
+      "kind": "cold",
+      "sites": 3,
+      "k": 2,
+      "horizon": 1800,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "job_id": "horizon__3__k2__h1800__o1__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o1__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o1__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o1__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o1__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o1__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o1__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "topk-repair",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o1__topk-repair__r0__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "topk-repair",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o1__topk-repair__r1__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "topk-repair",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o1__topk-repair__r2__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o1__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o1__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o1__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o1__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o1__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o1__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "topk-repair",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o1__topk-repair__r0__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "topk-repair",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o1__topk-repair__r1__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499519740"
+      ],
+      "n_origins": 1,
+      "method": "topk-repair",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o1__topk-repair__r2__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499541519",
+        "1499517525",
+        "1499518894",
+        "1499533387"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499541519",
+        "1499517525",
+        "1499518894",
+        "1499533387"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o4__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499541519",
+        "1499517525",
+        "1499518894",
+        "1499533387"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o4__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499541519",
+        "1499517525",
+        "1499518894",
+        "1499533387"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499541519",
+        "1499517525",
+        "1499518894",
+        "1499533387"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o4__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499541519",
+        "1499517525",
+        "1499518894",
+        "1499533387"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o4__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499541519",
+        "1499517525",
+        "1499518894",
+        "1499533387"
+      ],
+      "n_origins": 4,
+      "method": "topk-repair",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o4__topk-repair__r0__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499541519",
+        "1499517525",
+        "1499518894",
+        "1499533387"
+      ],
+      "n_origins": 4,
+      "method": "topk-repair",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o4__topk-repair__r1__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499541519",
+        "1499517525",
+        "1499518894",
+        "1499533387"
+      ],
+      "n_origins": 4,
+      "method": "topk-repair",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o4__topk-repair__r2__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499541519",
+        "1499517525",
+        "1499518894",
+        "1499533387"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o4__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499541519",
+        "1499517525",
+        "1499518894",
+        "1499533387"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o4__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499541519",
+        "1499517525",
+        "1499518894",
+        "1499533387"
+      ],
+      "n_origins": 4,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o4__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499541519",
+        "1499517525",
+        "1499518894",
+        "1499533387"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o4__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499541519",
+        "1499517525",
+        "1499518894",
+        "1499533387"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o4__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499541519",
+        "1499517525",
+        "1499518894",
+        "1499533387"
+      ],
+      "n_origins": 4,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o4__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499541519",
+        "1499517525",
+        "1499518894",
+        "1499533387"
+      ],
+      "n_origins": 4,
+      "method": "topk-repair",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o4__topk-repair__r0__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499541519",
+        "1499517525",
+        "1499518894",
+        "1499533387"
+      ],
+      "n_origins": 4,
+      "method": "topk-repair",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o4__topk-repair__r1__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499541519",
+        "1499517525",
+        "1499518894",
+        "1499533387"
+      ],
+      "n_origins": 4,
+      "method": "topk-repair",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o4__topk-repair__r2__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499533527",
+        "1499529954",
+        "1371159823",
+        "1499541499",
+        "1499528727",
+        "1499535006",
+        "1499535097",
+        "1499537337",
+        "1499541148",
+        "1499537645",
+        "1499519944",
+        "1499521593",
+        "1499533803",
+        "1499540150",
+        "1499533882",
+        "1499524875"
+      ],
+      "n_origins": 16,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o16__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499533527",
+        "1499529954",
+        "1371159823",
+        "1499541499",
+        "1499528727",
+        "1499535006",
+        "1499535097",
+        "1499537337",
+        "1499541148",
+        "1499537645",
+        "1499519944",
+        "1499521593",
+        "1499533803",
+        "1499540150",
+        "1499533882",
+        "1499524875"
+      ],
+      "n_origins": 16,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o16__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499533527",
+        "1499529954",
+        "1371159823",
+        "1499541499",
+        "1499528727",
+        "1499535006",
+        "1499535097",
+        "1499537337",
+        "1499541148",
+        "1499537645",
+        "1499519944",
+        "1499521593",
+        "1499533803",
+        "1499540150",
+        "1499533882",
+        "1499524875"
+      ],
+      "n_origins": 16,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o16__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499533527",
+        "1499529954",
+        "1371159823",
+        "1499541499",
+        "1499528727",
+        "1499535006",
+        "1499535097",
+        "1499537337",
+        "1499541148",
+        "1499537645",
+        "1499519944",
+        "1499521593",
+        "1499533803",
+        "1499540150",
+        "1499533882",
+        "1499524875"
+      ],
+      "n_origins": 16,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o16__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499533527",
+        "1499529954",
+        "1371159823",
+        "1499541499",
+        "1499528727",
+        "1499535006",
+        "1499535097",
+        "1499537337",
+        "1499541148",
+        "1499537645",
+        "1499519944",
+        "1499521593",
+        "1499533803",
+        "1499540150",
+        "1499533882",
+        "1499524875"
+      ],
+      "n_origins": 16,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o16__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499533527",
+        "1499529954",
+        "1371159823",
+        "1499541499",
+        "1499528727",
+        "1499535006",
+        "1499535097",
+        "1499537337",
+        "1499541148",
+        "1499537645",
+        "1499519944",
+        "1499521593",
+        "1499533803",
+        "1499540150",
+        "1499533882",
+        "1499524875"
+      ],
+      "n_origins": 16,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o16__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499533527",
+        "1499529954",
+        "1371159823",
+        "1499541499",
+        "1499528727",
+        "1499535006",
+        "1499535097",
+        "1499537337",
+        "1499541148",
+        "1499537645",
+        "1499519944",
+        "1499521593",
+        "1499533803",
+        "1499540150",
+        "1499533882",
+        "1499524875"
+      ],
+      "n_origins": 16,
+      "method": "topk-repair",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o16__topk-repair__r0__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499533527",
+        "1499529954",
+        "1371159823",
+        "1499541499",
+        "1499528727",
+        "1499535006",
+        "1499535097",
+        "1499537337",
+        "1499541148",
+        "1499537645",
+        "1499519944",
+        "1499521593",
+        "1499533803",
+        "1499540150",
+        "1499533882",
+        "1499524875"
+      ],
+      "n_origins": 16,
+      "method": "topk-repair",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o16__topk-repair__r1__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499533527",
+        "1499529954",
+        "1371159823",
+        "1499541499",
+        "1499528727",
+        "1499535006",
+        "1499535097",
+        "1499537337",
+        "1499541148",
+        "1499537645",
+        "1499519944",
+        "1499521593",
+        "1499533803",
+        "1499540150",
+        "1499533882",
+        "1499524875"
+      ],
+      "n_origins": 16,
+      "method": "topk-repair",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o16__topk-repair__r2__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499533527",
+        "1499529954",
+        "1371159823",
+        "1499541499",
+        "1499528727",
+        "1499535006",
+        "1499535097",
+        "1499537337",
+        "1499541148",
+        "1499537645",
+        "1499519944",
+        "1499521593",
+        "1499533803",
+        "1499540150",
+        "1499533882",
+        "1499524875"
+      ],
+      "n_origins": 16,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o16__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499533527",
+        "1499529954",
+        "1371159823",
+        "1499541499",
+        "1499528727",
+        "1499535006",
+        "1499535097",
+        "1499537337",
+        "1499541148",
+        "1499537645",
+        "1499519944",
+        "1499521593",
+        "1499533803",
+        "1499540150",
+        "1499533882",
+        "1499524875"
+      ],
+      "n_origins": 16,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o16__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499533527",
+        "1499529954",
+        "1371159823",
+        "1499541499",
+        "1499528727",
+        "1499535006",
+        "1499535097",
+        "1499537337",
+        "1499541148",
+        "1499537645",
+        "1499519944",
+        "1499521593",
+        "1499533803",
+        "1499540150",
+        "1499533882",
+        "1499524875"
+      ],
+      "n_origins": 16,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o16__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499533527",
+        "1499529954",
+        "1371159823",
+        "1499541499",
+        "1499528727",
+        "1499535006",
+        "1499535097",
+        "1499537337",
+        "1499541148",
+        "1499537645",
+        "1499519944",
+        "1499521593",
+        "1499533803",
+        "1499540150",
+        "1499533882",
+        "1499524875"
+      ],
+      "n_origins": 16,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o16__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499533527",
+        "1499529954",
+        "1371159823",
+        "1499541499",
+        "1499528727",
+        "1499535006",
+        "1499535097",
+        "1499537337",
+        "1499541148",
+        "1499537645",
+        "1499519944",
+        "1499521593",
+        "1499533803",
+        "1499540150",
+        "1499533882",
+        "1499524875"
+      ],
+      "n_origins": 16,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o16__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499533527",
+        "1499529954",
+        "1371159823",
+        "1499541499",
+        "1499528727",
+        "1499535006",
+        "1499535097",
+        "1499537337",
+        "1499541148",
+        "1499537645",
+        "1499519944",
+        "1499521593",
+        "1499533803",
+        "1499540150",
+        "1499533882",
+        "1499524875"
+      ],
+      "n_origins": 16,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o16__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499533527",
+        "1499529954",
+        "1371159823",
+        "1499541499",
+        "1499528727",
+        "1499535006",
+        "1499535097",
+        "1499537337",
+        "1499541148",
+        "1499537645",
+        "1499519944",
+        "1499521593",
+        "1499533803",
+        "1499540150",
+        "1499533882",
+        "1499524875"
+      ],
+      "n_origins": 16,
+      "method": "topk-repair",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o16__topk-repair__r0__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499533527",
+        "1499529954",
+        "1371159823",
+        "1499541499",
+        "1499528727",
+        "1499535006",
+        "1499535097",
+        "1499537337",
+        "1499541148",
+        "1499537645",
+        "1499519944",
+        "1499521593",
+        "1499533803",
+        "1499540150",
+        "1499533882",
+        "1499524875"
+      ],
+      "n_origins": 16,
+      "method": "topk-repair",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o16__topk-repair__r1__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499533527",
+        "1499529954",
+        "1371159823",
+        "1499541499",
+        "1499528727",
+        "1499535006",
+        "1499535097",
+        "1499537337",
+        "1499541148",
+        "1499537645",
+        "1499519944",
+        "1499521593",
+        "1499533803",
+        "1499540150",
+        "1499533882",
+        "1499524875"
+      ],
+      "n_origins": 16,
+      "method": "topk-repair",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o16__topk-repair__r2__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "708834275",
+        "1454259856",
+        "422280753",
+        "1391731897",
+        "1499520112",
+        "1499534969",
+        "1446253327",
+        "1499536168",
+        "1499544509",
+        "423231681",
+        "1499518122",
+        "1499540877",
+        "744984904",
+        "1499536844",
+        "1499518167",
+        "1499533988",
+        "1499533989",
+        "1499527431",
+        "1499542286",
+        "1499519824",
+        "1499529247",
+        "1499540602",
+        "1499537642",
+        "-1447898039",
+        "1499532247",
+        "1499518840",
+        "1499533657",
+        "319127443",
+        "1499517852",
+        "1499531018",
+        "1499533880",
+        "1499520047"
+      ],
+      "n_origins": 32,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o32__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "708834275",
+        "1454259856",
+        "422280753",
+        "1391731897",
+        "1499520112",
+        "1499534969",
+        "1446253327",
+        "1499536168",
+        "1499544509",
+        "423231681",
+        "1499518122",
+        "1499540877",
+        "744984904",
+        "1499536844",
+        "1499518167",
+        "1499533988",
+        "1499533989",
+        "1499527431",
+        "1499542286",
+        "1499519824",
+        "1499529247",
+        "1499540602",
+        "1499537642",
+        "-1447898039",
+        "1499532247",
+        "1499518840",
+        "1499533657",
+        "319127443",
+        "1499517852",
+        "1499531018",
+        "1499533880",
+        "1499520047"
+      ],
+      "n_origins": 32,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o32__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "708834275",
+        "1454259856",
+        "422280753",
+        "1391731897",
+        "1499520112",
+        "1499534969",
+        "1446253327",
+        "1499536168",
+        "1499544509",
+        "423231681",
+        "1499518122",
+        "1499540877",
+        "744984904",
+        "1499536844",
+        "1499518167",
+        "1499533988",
+        "1499533989",
+        "1499527431",
+        "1499542286",
+        "1499519824",
+        "1499529247",
+        "1499540602",
+        "1499537642",
+        "-1447898039",
+        "1499532247",
+        "1499518840",
+        "1499533657",
+        "319127443",
+        "1499517852",
+        "1499531018",
+        "1499533880",
+        "1499520047"
+      ],
+      "n_origins": 32,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o32__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "708834275",
+        "1454259856",
+        "422280753",
+        "1391731897",
+        "1499520112",
+        "1499534969",
+        "1446253327",
+        "1499536168",
+        "1499544509",
+        "423231681",
+        "1499518122",
+        "1499540877",
+        "744984904",
+        "1499536844",
+        "1499518167",
+        "1499533988",
+        "1499533989",
+        "1499527431",
+        "1499542286",
+        "1499519824",
+        "1499529247",
+        "1499540602",
+        "1499537642",
+        "-1447898039",
+        "1499532247",
+        "1499518840",
+        "1499533657",
+        "319127443",
+        "1499517852",
+        "1499531018",
+        "1499533880",
+        "1499520047"
+      ],
+      "n_origins": 32,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o32__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "708834275",
+        "1454259856",
+        "422280753",
+        "1391731897",
+        "1499520112",
+        "1499534969",
+        "1446253327",
+        "1499536168",
+        "1499544509",
+        "423231681",
+        "1499518122",
+        "1499540877",
+        "744984904",
+        "1499536844",
+        "1499518167",
+        "1499533988",
+        "1499533989",
+        "1499527431",
+        "1499542286",
+        "1499519824",
+        "1499529247",
+        "1499540602",
+        "1499537642",
+        "-1447898039",
+        "1499532247",
+        "1499518840",
+        "1499533657",
+        "319127443",
+        "1499517852",
+        "1499531018",
+        "1499533880",
+        "1499520047"
+      ],
+      "n_origins": 32,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o32__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "708834275",
+        "1454259856",
+        "422280753",
+        "1391731897",
+        "1499520112",
+        "1499534969",
+        "1446253327",
+        "1499536168",
+        "1499544509",
+        "423231681",
+        "1499518122",
+        "1499540877",
+        "744984904",
+        "1499536844",
+        "1499518167",
+        "1499533988",
+        "1499533989",
+        "1499527431",
+        "1499542286",
+        "1499519824",
+        "1499529247",
+        "1499540602",
+        "1499537642",
+        "-1447898039",
+        "1499532247",
+        "1499518840",
+        "1499533657",
+        "319127443",
+        "1499517852",
+        "1499531018",
+        "1499533880",
+        "1499520047"
+      ],
+      "n_origins": 32,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o32__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "708834275",
+        "1454259856",
+        "422280753",
+        "1391731897",
+        "1499520112",
+        "1499534969",
+        "1446253327",
+        "1499536168",
+        "1499544509",
+        "423231681",
+        "1499518122",
+        "1499540877",
+        "744984904",
+        "1499536844",
+        "1499518167",
+        "1499533988",
+        "1499533989",
+        "1499527431",
+        "1499542286",
+        "1499519824",
+        "1499529247",
+        "1499540602",
+        "1499537642",
+        "-1447898039",
+        "1499532247",
+        "1499518840",
+        "1499533657",
+        "319127443",
+        "1499517852",
+        "1499531018",
+        "1499533880",
+        "1499520047"
+      ],
+      "n_origins": 32,
+      "method": "topk-repair",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o32__topk-repair__r0__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "708834275",
+        "1454259856",
+        "422280753",
+        "1391731897",
+        "1499520112",
+        "1499534969",
+        "1446253327",
+        "1499536168",
+        "1499544509",
+        "423231681",
+        "1499518122",
+        "1499540877",
+        "744984904",
+        "1499536844",
+        "1499518167",
+        "1499533988",
+        "1499533989",
+        "1499527431",
+        "1499542286",
+        "1499519824",
+        "1499529247",
+        "1499540602",
+        "1499537642",
+        "-1447898039",
+        "1499532247",
+        "1499518840",
+        "1499533657",
+        "319127443",
+        "1499517852",
+        "1499531018",
+        "1499533880",
+        "1499520047"
+      ],
+      "n_origins": 32,
+      "method": "topk-repair",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o32__topk-repair__r1__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "708834275",
+        "1454259856",
+        "422280753",
+        "1391731897",
+        "1499520112",
+        "1499534969",
+        "1446253327",
+        "1499536168",
+        "1499544509",
+        "423231681",
+        "1499518122",
+        "1499540877",
+        "744984904",
+        "1499536844",
+        "1499518167",
+        "1499533988",
+        "1499533989",
+        "1499527431",
+        "1499542286",
+        "1499519824",
+        "1499529247",
+        "1499540602",
+        "1499537642",
+        "-1447898039",
+        "1499532247",
+        "1499518840",
+        "1499533657",
+        "319127443",
+        "1499517852",
+        "1499531018",
+        "1499533880",
+        "1499520047"
+      ],
+      "n_origins": 32,
+      "method": "topk-repair",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__3__k2__h300__o32__topk-repair__r2__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "708834275",
+        "1454259856",
+        "422280753",
+        "1391731897",
+        "1499520112",
+        "1499534969",
+        "1446253327",
+        "1499536168",
+        "1499544509",
+        "423231681",
+        "1499518122",
+        "1499540877",
+        "744984904",
+        "1499536844",
+        "1499518167",
+        "1499533988",
+        "1499533989",
+        "1499527431",
+        "1499542286",
+        "1499519824",
+        "1499529247",
+        "1499540602",
+        "1499537642",
+        "-1447898039",
+        "1499532247",
+        "1499518840",
+        "1499533657",
+        "319127443",
+        "1499517852",
+        "1499531018",
+        "1499533880",
+        "1499520047"
+      ],
+      "n_origins": 32,
+      "method": "allsite-rebuild",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o32__allsite-rebuild__r0__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "708834275",
+        "1454259856",
+        "422280753",
+        "1391731897",
+        "1499520112",
+        "1499534969",
+        "1446253327",
+        "1499536168",
+        "1499544509",
+        "423231681",
+        "1499518122",
+        "1499540877",
+        "744984904",
+        "1499536844",
+        "1499518167",
+        "1499533988",
+        "1499533989",
+        "1499527431",
+        "1499542286",
+        "1499519824",
+        "1499529247",
+        "1499540602",
+        "1499537642",
+        "-1447898039",
+        "1499532247",
+        "1499518840",
+        "1499533657",
+        "319127443",
+        "1499517852",
+        "1499531018",
+        "1499533880",
+        "1499520047"
+      ],
+      "n_origins": 32,
+      "method": "allsite-rebuild",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o32__allsite-rebuild__r1__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "708834275",
+        "1454259856",
+        "422280753",
+        "1391731897",
+        "1499520112",
+        "1499534969",
+        "1446253327",
+        "1499536168",
+        "1499544509",
+        "423231681",
+        "1499518122",
+        "1499540877",
+        "744984904",
+        "1499536844",
+        "1499518167",
+        "1499533988",
+        "1499533989",
+        "1499527431",
+        "1499542286",
+        "1499519824",
+        "1499529247",
+        "1499540602",
+        "1499537642",
+        "-1447898039",
+        "1499532247",
+        "1499518840",
+        "1499533657",
+        "319127443",
+        "1499517852",
+        "1499531018",
+        "1499533880",
+        "1499520047"
+      ],
+      "n_origins": 32,
+      "method": "allsite-rebuild",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o32__allsite-rebuild__r2__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "708834275",
+        "1454259856",
+        "422280753",
+        "1391731897",
+        "1499520112",
+        "1499534969",
+        "1446253327",
+        "1499536168",
+        "1499544509",
+        "423231681",
+        "1499518122",
+        "1499540877",
+        "744984904",
+        "1499536844",
+        "1499518167",
+        "1499533988",
+        "1499533989",
+        "1499527431",
+        "1499542286",
+        "1499519824",
+        "1499529247",
+        "1499540602",
+        "1499537642",
+        "-1447898039",
+        "1499532247",
+        "1499518840",
+        "1499533657",
+        "319127443",
+        "1499517852",
+        "1499531018",
+        "1499533880",
+        "1499520047"
+      ],
+      "n_origins": 32,
+      "method": "topk-rebuild",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o32__topk-rebuild__r0__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "708834275",
+        "1454259856",
+        "422280753",
+        "1391731897",
+        "1499520112",
+        "1499534969",
+        "1446253327",
+        "1499536168",
+        "1499544509",
+        "423231681",
+        "1499518122",
+        "1499540877",
+        "744984904",
+        "1499536844",
+        "1499518167",
+        "1499533988",
+        "1499533989",
+        "1499527431",
+        "1499542286",
+        "1499519824",
+        "1499529247",
+        "1499540602",
+        "1499537642",
+        "-1447898039",
+        "1499532247",
+        "1499518840",
+        "1499533657",
+        "319127443",
+        "1499517852",
+        "1499531018",
+        "1499533880",
+        "1499520047"
+      ],
+      "n_origins": 32,
+      "method": "topk-rebuild",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o32__topk-rebuild__r1__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "708834275",
+        "1454259856",
+        "422280753",
+        "1391731897",
+        "1499520112",
+        "1499534969",
+        "1446253327",
+        "1499536168",
+        "1499544509",
+        "423231681",
+        "1499518122",
+        "1499540877",
+        "744984904",
+        "1499536844",
+        "1499518167",
+        "1499533988",
+        "1499533989",
+        "1499527431",
+        "1499542286",
+        "1499519824",
+        "1499529247",
+        "1499540602",
+        "1499537642",
+        "-1447898039",
+        "1499532247",
+        "1499518840",
+        "1499533657",
+        "319127443",
+        "1499517852",
+        "1499531018",
+        "1499533880",
+        "1499520047"
+      ],
+      "n_origins": 32,
+      "method": "topk-rebuild",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o32__topk-rebuild__r2__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "708834275",
+        "1454259856",
+        "422280753",
+        "1391731897",
+        "1499520112",
+        "1499534969",
+        "1446253327",
+        "1499536168",
+        "1499544509",
+        "423231681",
+        "1499518122",
+        "1499540877",
+        "744984904",
+        "1499536844",
+        "1499518167",
+        "1499533988",
+        "1499533989",
+        "1499527431",
+        "1499542286",
+        "1499519824",
+        "1499529247",
+        "1499540602",
+        "1499537642",
+        "-1447898039",
+        "1499532247",
+        "1499518840",
+        "1499533657",
+        "319127443",
+        "1499517852",
+        "1499531018",
+        "1499533880",
+        "1499520047"
+      ],
+      "n_origins": 32,
+      "method": "topk-repair",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o32__topk-repair__r0__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "708834275",
+        "1454259856",
+        "422280753",
+        "1391731897",
+        "1499520112",
+        "1499534969",
+        "1446253327",
+        "1499536168",
+        "1499544509",
+        "423231681",
+        "1499518122",
+        "1499540877",
+        "744984904",
+        "1499536844",
+        "1499518167",
+        "1499533988",
+        "1499533989",
+        "1499527431",
+        "1499542286",
+        "1499519824",
+        "1499529247",
+        "1499540602",
+        "1499537642",
+        "-1447898039",
+        "1499532247",
+        "1499518840",
+        "1499533657",
+        "319127443",
+        "1499517852",
+        "1499531018",
+        "1499533880",
+        "1499520047"
+      ],
+      "n_origins": 32,
+      "method": "topk-repair",
+      "repeat": 1,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o32__topk-repair__r1__na"
+    },
+    {
+      "panel": "origin_batch",
+      "kind": "lifecycle",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "708834275",
+        "1454259856",
+        "422280753",
+        "1391731897",
+        "1499520112",
+        "1499534969",
+        "1446253327",
+        "1499536168",
+        "1499544509",
+        "423231681",
+        "1499518122",
+        "1499540877",
+        "744984904",
+        "1499536844",
+        "1499518167",
+        "1499533988",
+        "1499533989",
+        "1499527431",
+        "1499542286",
+        "1499519824",
+        "1499529247",
+        "1499540602",
+        "1499537642",
+        "-1447898039",
+        "1499532247",
+        "1499518840",
+        "1499533657",
+        "319127443",
+        "1499517852",
+        "1499531018",
+        "1499533880",
+        "1499520047"
+      ],
+      "n_origins": 32,
+      "method": "topk-repair",
+      "repeat": 2,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 8,
+      "job_id": "origin_batch__25__k2__h300__o32__topk-repair__r2__na"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-topk",
+      "repeat": 0,
+      "trace": "cache:0.00",
+      "cache_target": "0.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-topk__r0__0.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-topk",
+      "repeat": 1,
+      "trace": "cache:0.00",
+      "cache_target": "0.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-topk__r1__0.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-topk",
+      "repeat": 2,
+      "trace": "cache:0.00",
+      "cache_target": "0.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-topk__r2__0.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-rebuild",
+      "repeat": 0,
+      "trace": "cache:0.00",
+      "cache_target": "0.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-rebuild__r0__0.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-rebuild",
+      "repeat": 1,
+      "trace": "cache:0.00",
+      "cache_target": "0.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-rebuild__r1__0.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-rebuild",
+      "repeat": 2,
+      "trace": "cache:0.00",
+      "cache_target": "0.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-rebuild__r2__0.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "demand-maintained",
+      "repeat": 0,
+      "trace": "cache:0.00",
+      "cache_target": "0.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__demand-maintained__r0__0.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "demand-maintained",
+      "repeat": 1,
+      "trace": "cache:0.00",
+      "cache_target": "0.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__demand-maintained__r1__0.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "demand-maintained",
+      "repeat": 2,
+      "trace": "cache:0.00",
+      "cache_target": "0.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__demand-maintained__r2__0.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "selective-demand",
+      "repeat": 0,
+      "trace": "cache:0.00",
+      "cache_target": "0.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__selective-demand__r0__0.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "selective-demand",
+      "repeat": 1,
+      "trace": "cache:0.00",
+      "cache_target": "0.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__selective-demand__r1__0.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "selective-demand",
+      "repeat": 2,
+      "trace": "cache:0.00",
+      "cache_target": "0.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__selective-demand__r2__0.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-demand",
+      "repeat": 0,
+      "trace": "cache:0.00",
+      "cache_target": "0.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-demand__r0__0.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-demand",
+      "repeat": 1,
+      "trace": "cache:0.00",
+      "cache_target": "0.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-demand__r1__0.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-demand",
+      "repeat": 2,
+      "trace": "cache:0.00",
+      "cache_target": "0.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-demand__r2__0.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-topk",
+      "repeat": 0,
+      "trace": "cache:0.00",
+      "cache_target": "0.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-topk__r0__0.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-topk",
+      "repeat": 1,
+      "trace": "cache:0.00",
+      "cache_target": "0.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-topk__r1__0.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-topk",
+      "repeat": 2,
+      "trace": "cache:0.00",
+      "cache_target": "0.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-topk__r2__0.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-topk",
+      "repeat": 0,
+      "trace": "cache:0.25",
+      "cache_target": "0.25",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-topk__r0__0.25"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-topk",
+      "repeat": 1,
+      "trace": "cache:0.25",
+      "cache_target": "0.25",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-topk__r1__0.25"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-topk",
+      "repeat": 2,
+      "trace": "cache:0.25",
+      "cache_target": "0.25",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-topk__r2__0.25"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-rebuild",
+      "repeat": 0,
+      "trace": "cache:0.25",
+      "cache_target": "0.25",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-rebuild__r0__0.25"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-rebuild",
+      "repeat": 1,
+      "trace": "cache:0.25",
+      "cache_target": "0.25",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-rebuild__r1__0.25"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-rebuild",
+      "repeat": 2,
+      "trace": "cache:0.25",
+      "cache_target": "0.25",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-rebuild__r2__0.25"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "demand-maintained",
+      "repeat": 0,
+      "trace": "cache:0.25",
+      "cache_target": "0.25",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__demand-maintained__r0__0.25"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "demand-maintained",
+      "repeat": 1,
+      "trace": "cache:0.25",
+      "cache_target": "0.25",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__demand-maintained__r1__0.25"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "demand-maintained",
+      "repeat": 2,
+      "trace": "cache:0.25",
+      "cache_target": "0.25",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__demand-maintained__r2__0.25"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "selective-demand",
+      "repeat": 0,
+      "trace": "cache:0.25",
+      "cache_target": "0.25",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__selective-demand__r0__0.25"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "selective-demand",
+      "repeat": 1,
+      "trace": "cache:0.25",
+      "cache_target": "0.25",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__selective-demand__r1__0.25"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "selective-demand",
+      "repeat": 2,
+      "trace": "cache:0.25",
+      "cache_target": "0.25",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__selective-demand__r2__0.25"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-demand",
+      "repeat": 0,
+      "trace": "cache:0.25",
+      "cache_target": "0.25",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-demand__r0__0.25"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-demand",
+      "repeat": 1,
+      "trace": "cache:0.25",
+      "cache_target": "0.25",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-demand__r1__0.25"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-demand",
+      "repeat": 2,
+      "trace": "cache:0.25",
+      "cache_target": "0.25",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-demand__r2__0.25"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-topk",
+      "repeat": 0,
+      "trace": "cache:0.25",
+      "cache_target": "0.25",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-topk__r0__0.25"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-topk",
+      "repeat": 1,
+      "trace": "cache:0.25",
+      "cache_target": "0.25",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-topk__r1__0.25"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-topk",
+      "repeat": 2,
+      "trace": "cache:0.25",
+      "cache_target": "0.25",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-topk__r2__0.25"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-topk",
+      "repeat": 0,
+      "trace": "cache:0.50",
+      "cache_target": "0.50",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-topk__r0__0.50"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-topk",
+      "repeat": 1,
+      "trace": "cache:0.50",
+      "cache_target": "0.50",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-topk__r1__0.50"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-topk",
+      "repeat": 2,
+      "trace": "cache:0.50",
+      "cache_target": "0.50",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-topk__r2__0.50"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-rebuild",
+      "repeat": 0,
+      "trace": "cache:0.50",
+      "cache_target": "0.50",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-rebuild__r0__0.50"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-rebuild",
+      "repeat": 1,
+      "trace": "cache:0.50",
+      "cache_target": "0.50",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-rebuild__r1__0.50"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-rebuild",
+      "repeat": 2,
+      "trace": "cache:0.50",
+      "cache_target": "0.50",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-rebuild__r2__0.50"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "demand-maintained",
+      "repeat": 0,
+      "trace": "cache:0.50",
+      "cache_target": "0.50",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__demand-maintained__r0__0.50"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "demand-maintained",
+      "repeat": 1,
+      "trace": "cache:0.50",
+      "cache_target": "0.50",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__demand-maintained__r1__0.50"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "demand-maintained",
+      "repeat": 2,
+      "trace": "cache:0.50",
+      "cache_target": "0.50",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__demand-maintained__r2__0.50"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "selective-demand",
+      "repeat": 0,
+      "trace": "cache:0.50",
+      "cache_target": "0.50",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__selective-demand__r0__0.50"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "selective-demand",
+      "repeat": 1,
+      "trace": "cache:0.50",
+      "cache_target": "0.50",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__selective-demand__r1__0.50"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "selective-demand",
+      "repeat": 2,
+      "trace": "cache:0.50",
+      "cache_target": "0.50",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__selective-demand__r2__0.50"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-demand",
+      "repeat": 0,
+      "trace": "cache:0.50",
+      "cache_target": "0.50",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-demand__r0__0.50"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-demand",
+      "repeat": 1,
+      "trace": "cache:0.50",
+      "cache_target": "0.50",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-demand__r1__0.50"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-demand",
+      "repeat": 2,
+      "trace": "cache:0.50",
+      "cache_target": "0.50",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-demand__r2__0.50"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-topk",
+      "repeat": 0,
+      "trace": "cache:0.50",
+      "cache_target": "0.50",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-topk__r0__0.50"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-topk",
+      "repeat": 1,
+      "trace": "cache:0.50",
+      "cache_target": "0.50",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-topk__r1__0.50"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-topk",
+      "repeat": 2,
+      "trace": "cache:0.50",
+      "cache_target": "0.50",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-topk__r2__0.50"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-topk",
+      "repeat": 0,
+      "trace": "cache:0.75",
+      "cache_target": "0.75",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-topk__r0__0.75"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-topk",
+      "repeat": 1,
+      "trace": "cache:0.75",
+      "cache_target": "0.75",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-topk__r1__0.75"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-topk",
+      "repeat": 2,
+      "trace": "cache:0.75",
+      "cache_target": "0.75",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-topk__r2__0.75"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-rebuild",
+      "repeat": 0,
+      "trace": "cache:0.75",
+      "cache_target": "0.75",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-rebuild__r0__0.75"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-rebuild",
+      "repeat": 1,
+      "trace": "cache:0.75",
+      "cache_target": "0.75",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-rebuild__r1__0.75"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-rebuild",
+      "repeat": 2,
+      "trace": "cache:0.75",
+      "cache_target": "0.75",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-rebuild__r2__0.75"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "demand-maintained",
+      "repeat": 0,
+      "trace": "cache:0.75",
+      "cache_target": "0.75",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__demand-maintained__r0__0.75"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "demand-maintained",
+      "repeat": 1,
+      "trace": "cache:0.75",
+      "cache_target": "0.75",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__demand-maintained__r1__0.75"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "demand-maintained",
+      "repeat": 2,
+      "trace": "cache:0.75",
+      "cache_target": "0.75",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__demand-maintained__r2__0.75"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "selective-demand",
+      "repeat": 0,
+      "trace": "cache:0.75",
+      "cache_target": "0.75",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__selective-demand__r0__0.75"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "selective-demand",
+      "repeat": 1,
+      "trace": "cache:0.75",
+      "cache_target": "0.75",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__selective-demand__r1__0.75"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "selective-demand",
+      "repeat": 2,
+      "trace": "cache:0.75",
+      "cache_target": "0.75",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__selective-demand__r2__0.75"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-demand",
+      "repeat": 0,
+      "trace": "cache:0.75",
+      "cache_target": "0.75",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-demand__r0__0.75"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-demand",
+      "repeat": 1,
+      "trace": "cache:0.75",
+      "cache_target": "0.75",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-demand__r1__0.75"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-demand",
+      "repeat": 2,
+      "trace": "cache:0.75",
+      "cache_target": "0.75",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-demand__r2__0.75"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-topk",
+      "repeat": 0,
+      "trace": "cache:0.75",
+      "cache_target": "0.75",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-topk__r0__0.75"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-topk",
+      "repeat": 1,
+      "trace": "cache:0.75",
+      "cache_target": "0.75",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-topk__r1__0.75"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-topk",
+      "repeat": 2,
+      "trace": "cache:0.75",
+      "cache_target": "0.75",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-topk__r2__0.75"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-topk",
+      "repeat": 0,
+      "trace": "cache:1.00",
+      "cache_target": "1.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-topk__r0__1.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-topk",
+      "repeat": 1,
+      "trace": "cache:1.00",
+      "cache_target": "1.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-topk__r1__1.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-topk",
+      "repeat": 2,
+      "trace": "cache:1.00",
+      "cache_target": "1.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-topk__r2__1.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-rebuild",
+      "repeat": 0,
+      "trace": "cache:1.00",
+      "cache_target": "1.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-rebuild__r0__1.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-rebuild",
+      "repeat": 1,
+      "trace": "cache:1.00",
+      "cache_target": "1.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-rebuild__r1__1.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "index-rebuild",
+      "repeat": 2,
+      "trace": "cache:1.00",
+      "cache_target": "1.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__index-rebuild__r2__1.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "demand-maintained",
+      "repeat": 0,
+      "trace": "cache:1.00",
+      "cache_target": "1.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__demand-maintained__r0__1.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "demand-maintained",
+      "repeat": 1,
+      "trace": "cache:1.00",
+      "cache_target": "1.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__demand-maintained__r1__1.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "demand-maintained",
+      "repeat": 2,
+      "trace": "cache:1.00",
+      "cache_target": "1.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__demand-maintained__r2__1.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "selective-demand",
+      "repeat": 0,
+      "trace": "cache:1.00",
+      "cache_target": "1.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__selective-demand__r0__1.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "selective-demand",
+      "repeat": 1,
+      "trace": "cache:1.00",
+      "cache_target": "1.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__selective-demand__r1__1.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "selective-demand",
+      "repeat": 2,
+      "trace": "cache:1.00",
+      "cache_target": "1.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__selective-demand__r2__1.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-demand",
+      "repeat": 0,
+      "trace": "cache:1.00",
+      "cache_target": "1.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-demand__r0__1.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-demand",
+      "repeat": 1,
+      "trace": "cache:1.00",
+      "cache_target": "1.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-demand__r1__1.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-demand",
+      "repeat": 2,
+      "trace": "cache:1.00",
+      "cache_target": "1.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-demand__r2__1.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-topk",
+      "repeat": 0,
+      "trace": "cache:1.00",
+      "cache_target": "1.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-topk__r0__1.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-topk",
+      "repeat": 1,
+      "trace": "cache:1.00",
+      "cache_target": "1.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-topk__r1__1.00"
+    },
+    {
+      "panel": "cache",
+      "kind": "lifecycle",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "cached-topk",
+      "repeat": 2,
+      "trace": "cache:1.00",
+      "cache_target": "1.00",
+      "revisions": 20,
+      "job_id": "cache__3__k2__h300__o4__cached-topk__r2__1.00"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "graph-only",
+      "repeat": 0,
+      "job_id": "memory__3__k2__h300__o4__graph-only__r0__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "graph-only",
+      "repeat": 1,
+      "job_id": "memory__3__k2__h300__o4__graph-only__r1__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "graph-only",
+      "repeat": 2,
+      "job_id": "memory__3__k2__h300__o4__graph-only__r2__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "topk",
+      "repeat": 0,
+      "job_id": "memory__3__k2__h300__o4__topk__r0__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "topk",
+      "repeat": 1,
+      "job_id": "memory__3__k2__h300__o4__topk__r1__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "topk",
+      "repeat": 2,
+      "job_id": "memory__3__k2__h300__o4__topk__r2__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "allsite",
+      "repeat": 0,
+      "job_id": "memory__3__k2__h300__o4__allsite__r0__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "allsite",
+      "repeat": 1,
+      "job_id": "memory__3__k2__h300__o4__allsite__r1__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "allsite",
+      "repeat": 2,
+      "job_id": "memory__3__k2__h300__o4__allsite__r2__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "graph-only",
+      "repeat": 0,
+      "job_id": "memory__25__k2__h300__o4__graph-only__r0__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "graph-only",
+      "repeat": 1,
+      "job_id": "memory__25__k2__h300__o4__graph-only__r1__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "graph-only",
+      "repeat": 2,
+      "job_id": "memory__25__k2__h300__o4__graph-only__r2__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "topk",
+      "repeat": 0,
+      "job_id": "memory__25__k2__h300__o4__topk__r0__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "topk",
+      "repeat": 1,
+      "job_id": "memory__25__k2__h300__o4__topk__r1__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "topk",
+      "repeat": 2,
+      "job_id": "memory__25__k2__h300__o4__topk__r2__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "allsite",
+      "repeat": 0,
+      "job_id": "memory__25__k2__h300__o4__allsite__r0__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "allsite",
+      "repeat": 1,
+      "job_id": "memory__25__k2__h300__o4__allsite__r1__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 25,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "allsite",
+      "repeat": 2,
+      "job_id": "memory__25__k2__h300__o4__allsite__r2__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 50,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "graph-only",
+      "repeat": 0,
+      "job_id": "memory__50__k2__h300__o4__graph-only__r0__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 50,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "graph-only",
+      "repeat": 1,
+      "job_id": "memory__50__k2__h300__o4__graph-only__r1__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 50,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "graph-only",
+      "repeat": 2,
+      "job_id": "memory__50__k2__h300__o4__graph-only__r2__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 50,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "topk",
+      "repeat": 0,
+      "job_id": "memory__50__k2__h300__o4__topk__r0__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 50,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "topk",
+      "repeat": 1,
+      "job_id": "memory__50__k2__h300__o4__topk__r1__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 50,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "topk",
+      "repeat": 2,
+      "job_id": "memory__50__k2__h300__o4__topk__r2__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 50,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "allsite",
+      "repeat": 0,
+      "job_id": "memory__50__k2__h300__o4__allsite__r0__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 50,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "allsite",
+      "repeat": 1,
+      "job_id": "memory__50__k2__h300__o4__allsite__r1__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 50,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "allsite",
+      "repeat": 2,
+      "job_id": "memory__50__k2__h300__o4__allsite__r2__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 100,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "graph-only",
+      "repeat": 0,
+      "job_id": "memory__100__k2__h300__o4__graph-only__r0__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 100,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "graph-only",
+      "repeat": 1,
+      "job_id": "memory__100__k2__h300__o4__graph-only__r1__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 100,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "graph-only",
+      "repeat": 2,
+      "job_id": "memory__100__k2__h300__o4__graph-only__r2__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 100,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "topk",
+      "repeat": 0,
+      "job_id": "memory__100__k2__h300__o4__topk__r0__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 100,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "topk",
+      "repeat": 1,
+      "job_id": "memory__100__k2__h300__o4__topk__r1__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 100,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "topk",
+      "repeat": 2,
+      "job_id": "memory__100__k2__h300__o4__topk__r2__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 100,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "allsite",
+      "repeat": 0,
+      "job_id": "memory__100__k2__h300__o4__allsite__r0__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 100,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "allsite",
+      "repeat": 1,
+      "job_id": "memory__100__k2__h300__o4__allsite__r1__na"
+    },
+    {
+      "panel": "memory",
+      "kind": "memory",
+      "sites": 100,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "memory_mode": "allsite",
+      "repeat": 2,
+      "job_id": "memory__100__k2__h300__o4__allsite__r2__na"
+    },
+    {
+      "panel": "network_correctness",
+      "kind": "validate",
+      "sites": 3,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "validate",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 5,
+      "job_id": "network_correctness__3__k2__h300__o4__validate__r0__na"
+    },
+    {
+      "panel": "network_correctness",
+      "kind": "validate",
+      "sites": 10,
+      "k": 2,
+      "horizon": 300,
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "n_origins": 4,
+      "method": "validate",
+      "repeat": 0,
+      "trace": "lifecycle_local_high_prefix",
+      "revisions": 5,
+      "job_id": "network_correctness__10__k2__h300__o4__validate__r0__na"
+    }
+  ],
+  "protocol_sha256": "7fba1b58bb54f689b5c12233b1cd61ce19f6008dd36ed8c48d0961aa6c6a5c0d",
+  "traces_sha256": "7048254943b90d55816f30d6cfbc8ed38075318f44b27b13836451bb08ad2f4a",
+  "source_sha256": {
+    "scale_v1.py": "295b1847deda4a89f3b9a50e5753c19298967a9ad6e1f9245f0122b610ca0708",
+    "index.py": "deaead39ca37e1481f4221cbc7a8719be0ef56a4995c6df01159ac80e9f3af77",
+    "online.py": "902f2b9ffcd4cd6565906d679297dd5ebd902338e6b60c71f37e6ca51fbad308",
+    "direct_cache.py": "19ed1189feb31353f00e86ee711baf9c03f863681b1da4614583e18f399ba7ec"
+  },
+  "v2_traces_sha256": "4accfc7580434954a4e9f43b09f8f879f1e0b931ca0d18ecad9ef08f17c0e8a4",
+  "frozen_at_utc": "2026-12-24T14:56:45.995293+00:00"
+}

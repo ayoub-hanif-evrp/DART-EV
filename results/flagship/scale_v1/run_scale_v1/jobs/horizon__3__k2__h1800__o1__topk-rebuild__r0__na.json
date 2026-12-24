@@ -1,0 +1,13 @@
+{
+  "status": "resource_limit",
+  "job_id": "horizon__3__k2__h1800__o1__topk-rebuild__r0__na",
+  "panel": "horizon",
+  "method": "topk-rebuild",
+  "sites": 3,
+  "k": 2,
+  "horizon": 1800,
+  "n_origins": 1,
+  "repeat": 0,
+  "states": 600002,
+  "arcs": 1473575
+}

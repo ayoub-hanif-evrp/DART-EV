@@ -1,0 +1,5 @@
+capacity,cached-demand_evictions,cached-demand_hit_rate,cached-demand_lifecycle_ms,cached-topk_evictions,cached-topk_hit_rate,cached-topk_lifecycle_ms,cached_demand_over_cached_topk
+8,36,0.5,7650.029,36,0.5,4792.63,1.5962068843203001
+32,0,0.7,1897.973,0,0.7,1980.554,0.9583040906736195
+128,0,0.7,1836.797,0,0.7,1505.619,1.2199613580859434
+256,0,0.7,1815.16,0,0.7,1929.824,0.9405831827151077

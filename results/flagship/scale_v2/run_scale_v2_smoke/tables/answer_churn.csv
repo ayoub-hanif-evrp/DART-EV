@@ -1,0 +1,5 @@
+sites,allsite-rebuild_answer_changes,allsite-rebuild_labels,allsite-rebuild_lifecycle_ms,allsite-repair_answer_changes,allsite-repair_labels,allsite-repair_lifecycle_ms,rebuild_ratio,repair_ratio,topk-rebuild_answer_changes,topk-rebuild_labels,topk-rebuild_lifecycle_ms,topk-repair_answer_changes,topk-repair_labels,topk-repair_lifecycle_ms
+3,20,17124,4303.077,20,17124,4209.591,0.9981142172018184,1.0125476128181292,20,17124,4311.207,20,17124,4257.782
+25,,,,,,,,,,,,,,
+50,,,,,,,,,,,,,,
+100,,,,,,,,,,,,,,

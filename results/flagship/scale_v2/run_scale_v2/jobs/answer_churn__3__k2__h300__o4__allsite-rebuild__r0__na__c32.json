@@ -1,0 +1,120 @@
+{
+  "status": "ok",
+  "job_id": "answer_churn__3__k2__h300__o4__allsite-rebuild__r0__na__c32",
+  "panel": "answer_churn",
+  "kind": "lifecycle",
+  "method": "allsite-rebuild",
+  "sites": 3,
+  "k": 2,
+  "horizon": 300,
+  "n_origins": 4,
+  "repeat": 0,
+  "cache_target": null,
+  "cache_entries_limit": 32,
+  "revisions": 20,
+  "cold_ms": 451.645,
+  "update_ms": 3710.336,
+  "query_ms": 0.394,
+  "lifecycle_ms": 4163.333,
+  "identity_ms": 0.0,
+  "update_ms_median": 139.38,
+  "update_ms_p95": 388.88,
+  "query_ms_median": 0.019,
+  "query_ms_p95": 0.03,
+  "request_ms_median": 139.409,
+  "request_ms_p95": 388.898,
+  "thresholds_cold": {
+    "1499518741": [
+      16517,
+      null
+    ],
+    "1499522986": [
+      14567,
+      null
+    ],
+    "1499532548": [
+      16754,
+      null
+    ],
+    "392582856": [
+      15962,
+      null
+    ]
+  },
+  "thresholds_final": {
+    "1499518741": [
+      16517,
+      null
+    ],
+    "1499522986": [
+      14567,
+      null
+    ],
+    "1499532548": [
+      16754,
+      null
+    ],
+    "392582856": [
+      15962,
+      null
+    ]
+  },
+  "phase_digests": [
+    "447cb90e9024d81838583f33c13519c7fdca1a6ca0925bc46aab4f6583f98b1f",
+    "b1ace550f71fa4a4fe5e81990b95b006e932d9563a9899853a4a6d95e2abbe0e",
+    "447cb90e9024d81838583f33c13519c7fdca1a6ca0925bc46aab4f6583f98b1f",
+    "5587e8c228fffeec62add67f23ce6f820cee27865daf6a06a93c6543b1e43606",
+    "447cb90e9024d81838583f33c13519c7fdca1a6ca0925bc46aab4f6583f98b1f",
+    "1c76e6b9b8605db516b086cb1ca3d7140608e22d5ec55eea670174b023b351e7",
+    "447cb90e9024d81838583f33c13519c7fdca1a6ca0925bc46aab4f6583f98b1f",
+    "5587e8c228fffeec62add67f23ce6f820cee27865daf6a06a93c6543b1e43606",
+    "447cb90e9024d81838583f33c13519c7fdca1a6ca0925bc46aab4f6583f98b1f",
+    "cb2cba76c2b20a1854c486d6c97fe288481f7f3993fdeb6a56e2e64b54a53207",
+    "447cb90e9024d81838583f33c13519c7fdca1a6ca0925bc46aab4f6583f98b1f",
+    "5587e8c228fffeec62add67f23ce6f820cee27865daf6a06a93c6543b1e43606",
+    "447cb90e9024d81838583f33c13519c7fdca1a6ca0925bc46aab4f6583f98b1f",
+    "cb2cba76c2b20a1854c486d6c97fe288481f7f3993fdeb6a56e2e64b54a53207",
+    "447cb90e9024d81838583f33c13519c7fdca1a6ca0925bc46aab4f6583f98b1f",
+    "5587e8c228fffeec62add67f23ce6f820cee27865daf6a06a93c6543b1e43606",
+    "447cb90e9024d81838583f33c13519c7fdca1a6ca0925bc46aab4f6583f98b1f",
+    "1c76e6b9b8605db516b086cb1ca3d7140608e22d5ec55eea670174b023b351e7",
+    "447cb90e9024d81838583f33c13519c7fdca1a6ca0925bc46aab4f6583f98b1f",
+    "5587e8c228fffeec62add67f23ce6f820cee27865daf6a06a93c6543b1e43606",
+    "447cb90e9024d81838583f33c13519c7fdca1a6ca0925bc46aab4f6583f98b1f"
+  ],
+  "agree_with_allsite": true,
+  "retained_labels": 17124,
+  "states": 22624,
+  "arcs": 47814,
+  "work": {
+    "recomputed": 451668,
+    "changed_signatures": 0,
+    "changed_arcs": 273500,
+    "graph_noops": 0,
+    "answer_changes": 20,
+    "broad_scans": 10,
+    "local_updates": 10,
+    "cache_hits_batches": 0,
+    "cache_miss_batches": 0,
+    "materialized_updates": 20
+  },
+  "achieved_hit_rate": 0.0,
+  "cache_costs": null,
+  "peak_rss_bytes": 223727616,
+  "peak_rss_mib": 213.363,
+  "rss_scope": "timing_worker_peak_including_interpreter_and_graph",
+  "placement": {
+    "placement_seed": 2026120401,
+    "added_edges": [],
+    "site_ids": [
+      "curated/fastvolt_afriquia_panoramique",
+      "curated/fastvolt_marina_shopping",
+      "curated/plugshare_massira_corner"
+    ],
+    "total": 3,
+    "hypothetical": false
+  },
+  "hypothetical_sites": 0,
+  "timer": "outer_perf_counter_ns_through_materialization",
+  "units": "milliseconds"
+}

@@ -1,0 +1,108 @@
+{
+  "status": "ok",
+  "job_id": "origin_batch__3__k2__h300__o4__topk-repair__r0__na",
+  "panel": "origin_batch",
+  "kind": "lifecycle",
+  "method": "topk-repair",
+  "sites": 3,
+  "k": 2,
+  "horizon": 300,
+  "n_origins": 4,
+  "repeat": 0,
+  "cache_target": null,
+  "revisions": 8,
+  "cold_ms": 274.721,
+  "update_ms": 27.713,
+  "query_ms": 0.074,
+  "lifecycle_ms": 302.709,
+  "identity_ms": 0.0,
+  "update_ms_median": 2.816,
+  "update_ms_p95": 5.976,
+  "query_ms_median": 0.01,
+  "query_ms_p95": 0.011,
+  "request_ms_median": 2.826,
+  "request_ms_p95": 5.988,
+  "thresholds_cold": {
+    "1499517525": [
+      14858,
+      null
+    ],
+    "1499518894": [
+      15859,
+      null
+    ],
+    "1499533387": [
+      null,
+      null
+    ],
+    "1499541519": [
+      14759,
+      null
+    ]
+  },
+  "thresholds_final": {
+    "1499517525": [
+      14858,
+      null
+    ],
+    "1499518894": [
+      16008,
+      null
+    ],
+    "1499533387": [
+      null,
+      null
+    ],
+    "1499541519": [
+      14759,
+      null
+    ]
+  },
+  "phase_digests": [
+    "be07a953b88fcf811f676c2179f9ea9dddc3e7cfb4a1fa0b8c93fcda4d2e7862",
+    "992e16188c37d448bf2689a6d61efb3943c4babd670d394f4113f89f2ca6bd15",
+    "c932290d8e3f7d744bf3ed1336aa15e3e1100930e70c8fe767642a9e91d92f76",
+    "752e776d3fc00e62a63bc4183df9a031f22f2a564a0534e525acf13c0e2fa4ef",
+    "e4a96b1f2948e86139b9b6b746db36bc9881f6d34357f5325676a18320492b58",
+    "0453a199234d689e492856645abd40992f06c58656c7d99b3b8ef6b12436a7b1",
+    "1b0ead82377e55de267f1855a6125ca2918bdefa6c1d799d4481495afbfc770e",
+    "bc1684046f0f63037c11f2fd3caad4c2548e62b9ffbfe31528809d9662ffa786",
+    "13937312539826f3ff895780ab7b1de98cfe6c002b150d43f333d022a5a56d90"
+  ],
+  "agree_with_allsite": true,
+  "retained_labels": 13029,
+  "states": 15522,
+  "arcs": 36399,
+  "work": {
+    "recomputed": 10978,
+    "changed_signatures": 9415,
+    "changed_arcs": 234,
+    "graph_noops": 0,
+    "answer_changes": 8,
+    "broad_scans": 0,
+    "local_updates": 8,
+    "cache_hits_batches": 0,
+    "cache_miss_batches": 0,
+    "materialized_updates": 8
+  },
+  "achieved_hit_rate": 0.0,
+  "cache_costs": null,
+  "peak_rss_bytes": 173338624,
+  "peak_rss_mib": 165.309,
+  "rss_scope": "timing_worker_peak_including_interpreter_and_graph",
+  "placement": {
+    "placement_seed": 2026120401,
+    "added_edges": [],
+    "site_ids": [
+      "curated/fastvolt_afriquia_panoramique",
+      "curated/fastvolt_marina_shopping",
+      "curated/plugshare_massira_corner"
+    ],
+    "total": 3,
+    "hypothetical": false
+  },
+  "hypothetical_sites": 0,
+  "timer": "outer_perf_counter_ns_through_materialization",
+  "units": "milliseconds",
+  "n_post_cold": 8
+}

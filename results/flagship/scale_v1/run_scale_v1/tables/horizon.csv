@@ -1,0 +1,13 @@
+sites,horizon,n_origins,method,statuses,n,lifecycle_ms,labels,states,peak_rss_mib
+3,300,4,allsite-rebuild,ok,3,348.774,17124,22218,189.441
+3,300,4,topk-rebuild,ok,3,335.771,17124,22218,188.578
+3,600,4,allsite-rebuild,ok,3,5378.407,343076,292051,1272.027
+3,600,4,topk-rebuild,ok,3,5207.998,343076,292051,1271.859
+3,900,1,allsite-rebuild,ok,3,7706.824,684992,425343,1729.418
+3,900,1,topk-rebuild,ok,3,7564.544,637732,425343,1725.188
+3,1800,1,allsite-rebuild,resource_limit,3,,,,
+3,1800,1,topk-rebuild,resource_limit,3,,,,
+25,300,4,allsite-rebuild,ok,3,1192.494,142308,66212,367.16
+25,300,4,topk-rebuild,ok,3,1154.645,95685,66212,364.133
+25,600,4,allsite-rebuild,ok,3,10985.455,3148543,408113,2204.105
+25,600,4,topk-rebuild,ok,3,8025.136,745328,408113,1914.496
