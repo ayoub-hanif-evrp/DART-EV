@@ -1,0 +1,21 @@
+{
+  "run_id": "run_final_eval_smoke",
+  "started_utc": "2026-12-24T20:31:52.457168+00:00",
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_processors": 24,
+    "ram_bytes": 16853458944,
+    "hostname": "DESKTOP-EK3SBJH"
+  },
+  "protocol_sha256": "d44db09e21b561fcdc5f0415517003e87965cda89108b057a23a3a3a385dcae5",
+  "traces_sha256": "cd0cd3c0c3a13b8e7d8effda43405966c634e66a9ef26d8fd33900aa51159278",
+  "source_sha256": {
+    "final_eval.py": "15d88fb70c936734acae76243b4e3f86ea90e5344b9bc880800d1b868d36e13b",
+    "index.py": "deaead39ca37e1481f4221cbc7a8719be0ef56a4995c6df01159ac80e9f3af77",
+    "scale_v2.py": "f36597e61a79a1f779cfa710428cb8f439169e2a47c17aee8b88a8013462869b"
+  },
+  "git_head": "a71a0031cafdc6cabaaf7d05ea4fd45dcb606d1c",
+  "smoke": true
+}

@@ -1,0 +1,121 @@
+{
+  "status": "ok",
+  "job_id": "placements__val2-b00__s2026120403__10__k2__h300__o4__allsite-rebuild__r1__block-val2-b00-mixed20__c32",
+  "panel": "placements",
+  "kind": "lifecycle",
+  "method": "allsite-rebuild",
+  "block": "val2-b00",
+  "placement_seed": 2026120403,
+  "sites": 10,
+  "k": 2,
+  "horizon": 300,
+  "n_origins": 4,
+  "repeat": 1,
+  "trace": "block:val2-b00:mixed20",
+  "cache_target": null,
+  "revisions": 20,
+  "cold_ms": 997.024,
+  "update_ms": 8859.433,
+  "query_ms": 0.48,
+  "post_cold_ms": 8860.763,
+  "lifecycle_ms": 9857.787,
+  "identity_ms": 0.0,
+  "cold_share": 0.1011,
+  "request_ms_p95": 825.056,
+  "thresholds_cold": {
+    "1499518741": [
+      16517,
+      17456
+    ],
+    "1499522986": [
+      14567,
+      null
+    ],
+    "1499532548": [
+      15482,
+      16754
+    ],
+    "392582856": [
+      15222,
+      15300
+    ]
+  },
+  "thresholds_final": {
+    "1499518741": [
+      16517,
+      17456
+    ],
+    "1499522986": [
+      14567,
+      null
+    ],
+    "1499532548": [
+      15482,
+      16754
+    ],
+    "392582856": [
+      15222,
+      15300
+    ]
+  },
+  "agree_with_allsite": true,
+  "retained_labels": 74545,
+  "reachable_sites": {
+    "1499518741": 2,
+    "1499522986": 1,
+    "1499532548": 2,
+    "392582856": 6
+  },
+  "finite_rank_counts": {
+    "1": 4,
+    "2": 3
+  },
+  "states": 48757,
+  "arcs": 112730,
+  "work": {
+    "recomputed": 973630,
+    "changed_signatures": 0,
+    "changed_arcs": 607010,
+    "answer_changes": 20,
+    "cache_hits_batches": 0,
+    "cache_miss_batches": 0
+  },
+  "achieved_hit_rate": 0.0,
+  "cache_costs": null,
+  "peak_rss_mib": 340.582,
+  "placement": {
+    "placement_seed": 2026120403,
+    "added_edges": [
+      "38785115",
+      "1370804446",
+      "408836132",
+      "1499533390",
+      "-202733838",
+      "215605613",
+      "39433424"
+    ],
+    "site_ids": [
+      "curated/fastvolt_afriquia_panoramique",
+      "curated/fastvolt_marina_shopping",
+      "curated/plugshare_massira_corner",
+      "hypothetical/H001",
+      "hypothetical/H002",
+      "hypothetical/H003",
+      "hypothetical/H004",
+      "hypothetical/H005",
+      "hypothetical/H006",
+      "hypothetical/H007"
+    ],
+    "total": 10,
+    "hypothetical": true,
+    "rule": "spatial_cells_seeded"
+  },
+  "hypothetical_sites": 7,
+  "limits": {
+    "max_index_states": 600000,
+    "max_index_arcs": 1500000,
+    "max_peak_mib": 2400,
+    "worker_s": 150,
+    "minimum_disk_gib": 5
+  }
+}
