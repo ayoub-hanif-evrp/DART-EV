@@ -1,0 +1,121 @@
+contrast,sites,block,ratio
+Full per-site rebuild / DART-EV,3,val2-b00,1.063
+Full per-site rebuild / DART-EV,3,val2-b01,1.1464
+Full per-site rebuild / DART-EV,3,val2-b02,1.0867
+Full per-site rebuild / DART-EV,3,val2-b03,1.0745
+Full per-site rebuild / DART-EV,3,val2-b04,1.1033
+Full per-site rebuild / DART-EV,3,val2-b05,0.9175
+Full per-site rebuild / DART-EV,3,val2-b06,1.1008
+Full per-site rebuild / DART-EV,3,val2-b07,1.2608
+Full per-site rebuild / DART-EV,10,val2-b00,1.245
+Full per-site rebuild / DART-EV,10,val2-b01,1.0713
+Full per-site rebuild / DART-EV,10,val2-b02,1.0791
+Full per-site rebuild / DART-EV,10,val2-b03,1.107
+Full per-site rebuild / DART-EV,10,val2-b04,1.0971
+Full per-site rebuild / DART-EV,10,val2-b05,1.2648
+Full per-site rebuild / DART-EV,10,val2-b06,0.9563
+Full per-site rebuild / DART-EV,10,val2-b07,0.979
+Full per-site rebuild / DART-EV,25,val2-b00,0.9858
+Full per-site rebuild / DART-EV,25,val2-b01,1.1518
+Full per-site rebuild / DART-EV,25,val2-b02,1.2366
+Full per-site rebuild / DART-EV,25,val2-b03,1.1545
+Full per-site rebuild / DART-EV,25,val2-b04,1.1615
+Full per-site rebuild / DART-EV,25,val2-b05,0.9741
+Full per-site rebuild / DART-EV,25,val2-b06,1.1316
+Full per-site rebuild / DART-EV,25,val2-b07,1.185
+Full per-site rebuild / DART-EV,50,val2-b00,1.2192
+Full per-site rebuild / DART-EV,50,val2-b01,1.4323
+Full per-site rebuild / DART-EV,50,val2-b02,1.4296
+Full per-site rebuild / DART-EV,50,val2-b03,1.2903
+Full per-site rebuild / DART-EV,50,val2-b04,1.3628
+Full per-site rebuild / DART-EV,50,val2-b05,1.2667
+Full per-site rebuild / DART-EV,50,val2-b06,1.0304
+Full per-site rebuild / DART-EV,50,val2-b07,1.4358
+Full per-site rebuild / DART-EV,100,val2-b00,1.6813
+Full per-site rebuild / DART-EV,100,val2-b01,1.6775
+Full per-site rebuild / DART-EV,100,val2-b02,1.9559
+Full per-site rebuild / DART-EV,100,val2-b03,1.597
+Full per-site rebuild / DART-EV,100,val2-b04,1.9584
+Full per-site rebuild / DART-EV,100,val2-b05,1.9217
+Full per-site rebuild / DART-EV,100,val2-b06,1.7069
+Full per-site rebuild / DART-EV,100,val2-b07,1.7796
+Full per-site rebuild / top-k rebuild,3,val2-b00,1.0093
+Full per-site rebuild / top-k rebuild,3,val2-b01,1.1732
+Full per-site rebuild / top-k rebuild,3,val2-b02,1.0639
+Full per-site rebuild / top-k rebuild,3,val2-b03,1.0006
+Full per-site rebuild / top-k rebuild,3,val2-b04,1.0411
+Full per-site rebuild / top-k rebuild,3,val2-b05,0.9885
+Full per-site rebuild / top-k rebuild,3,val2-b06,1.0094
+Full per-site rebuild / top-k rebuild,3,val2-b07,1.0319
+Full per-site rebuild / top-k rebuild,10,val2-b00,1.0857
+Full per-site rebuild / top-k rebuild,10,val2-b01,0.9584
+Full per-site rebuild / top-k rebuild,10,val2-b02,0.9663
+Full per-site rebuild / top-k rebuild,10,val2-b03,1.0319
+Full per-site rebuild / top-k rebuild,10,val2-b04,0.9728
+Full per-site rebuild / top-k rebuild,10,val2-b05,1.052
+Full per-site rebuild / top-k rebuild,10,val2-b06,1.0441
+Full per-site rebuild / top-k rebuild,10,val2-b07,0.9572
+Full per-site rebuild / top-k rebuild,25,val2-b00,0.9002
+Full per-site rebuild / top-k rebuild,25,val2-b01,1.0869
+Full per-site rebuild / top-k rebuild,25,val2-b02,1.1566
+Full per-site rebuild / top-k rebuild,25,val2-b03,1.036
+Full per-site rebuild / top-k rebuild,25,val2-b04,1.0152
+Full per-site rebuild / top-k rebuild,25,val2-b05,1.1066
+Full per-site rebuild / top-k rebuild,25,val2-b06,1.0803
+Full per-site rebuild / top-k rebuild,25,val2-b07,1.0134
+Full per-site rebuild / top-k rebuild,50,val2-b00,1.1161
+Full per-site rebuild / top-k rebuild,50,val2-b01,1.2785
+Full per-site rebuild / top-k rebuild,50,val2-b02,1.3099
+Full per-site rebuild / top-k rebuild,50,val2-b03,1.1446
+Full per-site rebuild / top-k rebuild,50,val2-b04,1.1898
+Full per-site rebuild / top-k rebuild,50,val2-b05,1.3093
+Full per-site rebuild / top-k rebuild,50,val2-b06,1.0641
+Full per-site rebuild / top-k rebuild,50,val2-b07,1.2849
+Full per-site rebuild / top-k rebuild,100,val2-b00,1.4253
+Full per-site rebuild / top-k rebuild,100,val2-b01,1.5001
+Full per-site rebuild / top-k rebuild,100,val2-b02,1.7035
+Full per-site rebuild / top-k rebuild,100,val2-b03,1.4262
+Full per-site rebuild / top-k rebuild,100,val2-b04,1.6925
+Full per-site rebuild / top-k rebuild,100,val2-b05,1.7545
+Full per-site rebuild / top-k rebuild,100,val2-b06,1.5564
+Full per-site rebuild / top-k rebuild,100,val2-b07,1.5492
+Top-k rebuild / top-k repair,3,val2-b00,1.0532
+Top-k rebuild / top-k repair,3,val2-b01,0.9772
+Top-k rebuild / top-k repair,3,val2-b02,1.0214
+Top-k rebuild / top-k repair,3,val2-b03,1.0738
+Top-k rebuild / top-k repair,3,val2-b04,1.0598
+Top-k rebuild / top-k repair,3,val2-b05,0.9282
+Top-k rebuild / top-k repair,3,val2-b06,1.0905
+Top-k rebuild / top-k repair,3,val2-b07,1.2219
+Top-k rebuild / top-k repair,10,val2-b00,1.1467
+Top-k rebuild / top-k repair,10,val2-b01,1.1178
+Top-k rebuild / top-k repair,10,val2-b02,1.1167
+Top-k rebuild / top-k repair,10,val2-b03,1.0727
+Top-k rebuild / top-k repair,10,val2-b04,1.1277
+Top-k rebuild / top-k repair,10,val2-b05,1.2024
+Top-k rebuild / top-k repair,10,val2-b06,0.9159
+Top-k rebuild / top-k repair,10,val2-b07,1.0228
+Top-k rebuild / top-k repair,25,val2-b00,1.0951
+Top-k rebuild / top-k repair,25,val2-b01,1.0597
+Top-k rebuild / top-k repair,25,val2-b02,1.0691
+Top-k rebuild / top-k repair,25,val2-b03,1.1144
+Top-k rebuild / top-k repair,25,val2-b04,1.1442
+Top-k rebuild / top-k repair,25,val2-b05,0.8802
+Top-k rebuild / top-k repair,25,val2-b06,1.0475
+Top-k rebuild / top-k repair,25,val2-b07,1.1694
+Top-k rebuild / top-k repair,50,val2-b00,1.0924
+Top-k rebuild / top-k repair,50,val2-b01,1.1203
+Top-k rebuild / top-k repair,50,val2-b02,1.0914
+Top-k rebuild / top-k repair,50,val2-b03,1.1272
+Top-k rebuild / top-k repair,50,val2-b04,1.1454
+Top-k rebuild / top-k repair,50,val2-b05,0.9675
+Top-k rebuild / top-k repair,50,val2-b06,0.9683
+Top-k rebuild / top-k repair,50,val2-b07,1.1174
+Top-k rebuild / top-k repair,100,val2-b00,1.1796
+Top-k rebuild / top-k repair,100,val2-b01,1.1183
+Top-k rebuild / top-k repair,100,val2-b02,1.1482
+Top-k rebuild / top-k repair,100,val2-b03,1.1198
+Top-k rebuild / top-k repair,100,val2-b04,1.1572
+Top-k rebuild / top-k repair,100,val2-b05,1.0953
+Top-k rebuild / top-k repair,100,val2-b06,1.0967
+Top-k rebuild / top-k repair,100,val2-b07,1.1487
