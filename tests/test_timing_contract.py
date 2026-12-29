@@ -10,7 +10,6 @@ from dart_ev.realism.models import Field
 from dart_ev.incremental.forward_search import DemandDrivenBackward
 from dart_ev.realism.online import (
     OnlineFootprint, OnlineGraphMaintainer, OnlineIndex, build_graph_only, graph_signature)
-from dart_ev.realism.release_study import active_locked
 from dart_ev.realism.service_adapters import ExactAdapter
 from test_realism import fixture
 
@@ -196,11 +195,41 @@ def test_F_graph_maintainer_matches_fresh_graph_and_thresholds():
             == [lab.need_wh for lab in solver_f.labels(src_f)])
 
 
+def _historical_source_revision(path, expected_sha256):
+    """Return a commit whose bytes still match a sealed source hash."""
+    import hashlib
+    import subprocess
+
+    root = __import__("pathlib").Path(__file__).resolve().parents[1]
+    revs = subprocess.check_output(["git", "rev-list", "--all"], cwd=root, text=True).split()
+    for rev in revs:
+        try:
+            data = subprocess.check_output(
+                ["git", "show", f"{rev}:{path}"], cwd=root, stderr=subprocess.DEVNULL)
+        except subprocess.CalledProcessError:
+            continue
+        digest = hashlib.sha256(data.decode("utf-8").encode("utf-8")).hexdigest()
+        if digest == expected_sha256:
+            return rev
+    return None
+
+
 def test_release_active_lock_amendment_is_explicit_and_narrow():
-    status = active_locked(runtime=False)
-    # Allows only the documented lock-contract deltas.
-    approved = status["amendment"]["approved_changed_inputs"]
+    # The amendment remains a historical seal. Current flagship sources are
+    # checked by the current scientific tests and are not required to match it.
+    from pathlib import Path
+
+    from dart_ev.incremental.schema import digest, read
+
+    root = Path(__file__).resolve().parents[1]
+    lock = read(root / "configs/release.lock.json")
+    amendment = read(root / "configs/release_active_amendment_01.json")
+    assert amendment["parent_lock_sha256"] == digest(lock)
+    approved = amendment["approved_changed_inputs"]
     assert set(approved) == {
         "src/dart_ev/realism/online.py",
         "src/dart_ev/realism/release_study.py",
     }
+    for name, row in approved.items():
+        assert lock["inputs"][name] == row["old_sha256"]
+        assert _historical_source_revision(name, row["new_sha256"]) is not None

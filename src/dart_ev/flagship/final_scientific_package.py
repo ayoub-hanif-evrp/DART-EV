@@ -252,6 +252,26 @@ def build():
         charge_rows,
     )
 
+    complete_rows = []
+    for row in a_rows:
+        if row.get("status") not in (None, "ok") or "n_time_only" not in row:
+            continue
+        thresholds = row.get("site_thresholds") or []
+        complete_rows.append([
+            row["panel"], row.get("origin"), row.get("condition"), row.get("horizon_s"),
+            row["n_time_only"], row["n_energy_feasible"],
+            " ".join(str(site) for site in row.get("time_only_sites") or []),
+            " ".join(str(site) for site in row.get("energy_feasible_sites") or []),
+            " ".join(str(site) for site in row.get("excluded_by_energy") or []),
+            " ".join(f"{item['site']}:{item['threshold_wh']:.1f}" for item in thresholds),
+        ])
+    write_csv(
+        "complete_site_sets.csv",
+        ["panel", "origin", "condition", "horizon_s", "n_time_only", "n_energy_feasible",
+         "time_only_sites", "energy_feasible_sites", "excluded_by_energy", "site_thresholds_wh"],
+        complete_rows,
+    )
+
     b_table = []
     index = {(row["origin"], row["condition"], row["step_s"]): row for row in b_rows if row["panel"] == "time_step"}
     for (origin, condition, step), row in sorted(index.items()):

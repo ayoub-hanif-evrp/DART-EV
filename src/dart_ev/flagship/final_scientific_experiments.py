@@ -19,6 +19,7 @@ from dart_ev.flagship.final_scientific_validation import (
     RESERVE_WH,
     TICKS,
 )
+from dart_ev.flagship.independent_certificate import ProbeCache
 from dart_ev.flagship.io_lf import write_lf_json
 from dart_ev.incremental.benchmark import _memory
 from dart_ev.realism.expansion import IndexLimit
@@ -89,12 +90,41 @@ def witness_edges(footprint, witness, layers):
     return edges
 
 
-def _labels(index, source):
-    rows = []
-    for lab in index.labels(source):
-        rows.append({"site": lab.site, "ticks": lab.need_wh, "wh": lab.need_wh / index.graph.grid.capacity_wh * 0 + lab.need_wh})
-    # capacity is ticks; Wh conversion uses caller units. Store ticks here.
-    return [{"site": lab.site, "ticks": int(lab.need_wh)} for lab in index.labels(source)]
+def complete_site_labels(index, source):
+    """Return every retained charging-site label from an all-site index.
+
+    ``Index.labels`` returns at most ``k`` labels even when the index stores
+    every site. Full-site accessibility must read the stored row, not that
+    top-k view.
+    """
+    if not index.all_sites:
+        raise ValueError("complete charging-site labels require an all-site index")
+    index._check_revision()
+    state = index.graph.state(source)
+    return sorted(index.rows[state].values(), key=lambda lab: (lab.need_wh, lab.site))
+
+
+def verify_complete_site_set(graph, source, labels):
+    """Check a complete site set and each threshold with the forward oracle."""
+    cache = ProbeCache(graph)
+    capacity = int(graph.grid.capacity_wh)
+    reserve = int(graph.grid.reserve_wh)
+    oracle = set(cache.sites_at(source, capacity))
+    reported = {lab.site for lab in labels}
+    errors = []
+    if oracle != reported:
+        errors.append({
+            "kind": "site_set",
+            "oracle": sorted(oracle),
+            "reported": sorted(reported),
+        })
+    for lab in labels:
+        threshold = int(lab.need_wh)
+        if lab.site not in cache.sites_at(source, threshold):
+            errors.append({"kind": "site_infeasible", "site": lab.site, "threshold": threshold})
+        if threshold - 1 >= reserve and lab.site in cache.sites_at(source, threshold - 1):
+            errors.append({"kind": "site_not_minimal", "site": lab.site, "threshold": threshold})
+    return errors
 
 
 def build_index(footprint, field, origins, horizon, step, limits, *, all_sites=True, k=2):
@@ -107,10 +137,18 @@ def build_index(footprint, field, origins, horizon, step, limits, *, all_sites=T
 def origin_record(holder, footprint, field, origin, horizon, step, units):
     source = holder.sources[origin]
     graph = holder.index.graph
-    labels = sorted(holder.index.labels(source), key=lambda lab: (lab.need_wh, lab.site))
+    labels = complete_site_labels(holder.index, source)
     time_sites = time_only_sites(graph, source)
     energy_sites = [lab.site for lab in labels]
     layers = horizon // step
+    site_thresholds = []
+    for lab in labels:
+        site_thresholds.append({
+            "site": lab.site,
+            "threshold_ticks": int(lab.need_wh),
+            "threshold_wh": int(lab.need_wh) / units,
+            "above_reserve_wh": int(lab.need_wh) / units - field.config["reserve_wh"],
+        })
     ranks = []
     for rank, lab in enumerate(labels[:2], start=1):
         witness = holder.index.witness(source, lab.site)
@@ -134,6 +172,7 @@ def origin_record(holder, footprint, field, origin, horizon, step, units):
         "energy_feasible_sites": energy_sites,
         "n_energy_feasible": len(energy_sites),
         "excluded_by_energy": [site for site in time_sites if site not in set(energy_sites)],
+        "site_thresholds": site_thresholds,
         "ranks": ranks,
         "states": len(graph.states),
         "arcs": len(graph.arcs),
@@ -146,15 +185,38 @@ def _append_jsonl(path: Path, row: dict):
         handle.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
+def _archive_truncated_experiment_a(out: Path):
+    """Keep the top-k-truncated Experiment A deposit beside the corrected rerun."""
+    source = out / "rows.jsonl"
+    archive = OUT / "experiment_a_superseded_topk_truncation"
+    if not source.exists() or (archive / "rows.jsonl").exists():
+        return
+    archive.mkdir(parents=True, exist_ok=True)
+    for name in ("rows.jsonl", "threshold_check.json"):
+        path = out / name
+        if path.exists():
+            (archive / name).write_bytes(path.read_bytes())
+    write_lf_json(archive / "NOTE.json", {
+        "status": "superseded",
+        "reason": (
+            "These rows built an all-site index but read Index.labels, which returns "
+            "only the best k=2 labels. A third energy-feasible site could therefore be "
+            "counted as energy-infeasible. The corrected Experiment A rows replace this deposit."
+        ),
+    })
+
+
 def run_experiment_a():
     protocol = json.loads(PROTOCOL.read_text(encoding="utf-8"))
     if protocol["status"] != "frozen-before-energy-outcomes":
         raise SystemExit("protocol is not frozen")
     ctx, base, _placement = _context()
     out = OUT / "experiment_a"
+    _archive_truncated_experiment_a(out)
     rows_path = out / "rows.jsonl"
     if rows_path.exists():
         rows_path.unlink()
+    forward_errors = []
     corrected = json.loads(
         (Path(__file__).resolve().parents[3] / "results/flagship/final_eval/run_final_eval/accessibility_corrected.json")
         .read_text(encoding="utf-8")
@@ -181,6 +243,15 @@ def run_experiment_a():
             holder, elapsed = build_index(footprint, field, origins, 300, 5, LIMITS)
             for origin in origins:
                 rec = origin_record(holder, footprint, field, origin, 300, 5, TICKS)
+                errors = verify_complete_site_set(
+                    holder.index.graph, holder.sources[origin],
+                    complete_site_labels(holder.index, holder.sources[origin]),
+                )
+                if errors:
+                    forward_errors.append({
+                        "panel": "block_positions", "block": block, "origin": origin,
+                        "condition": condition, "horizon_s": 300, "errors": errors,
+                    })
                 dep = deposited.get((block, origin, condition, 300, 3))
                 fresh_ranks = [None, None]
                 for item in rec["ranks"]:
@@ -224,6 +295,15 @@ def run_experiment_a():
                     })
                     continue
                 rec = origin_record(holder, footprint, field, origin, horizon, 5, TICKS)
+                errors = verify_complete_site_set(
+                    holder.index.graph, holder.sources[origin],
+                    complete_site_labels(holder.index, holder.sources[origin]),
+                )
+                if errors:
+                    forward_errors.append({
+                        "panel": "frozen_origins", "origin": origin, "condition": condition,
+                        "horizon_s": horizon, "errors": errors,
+                    })
                 _append_jsonl(rows_path, {
                     "panel": "frozen_origins", "condition": condition, "horizon_s": horizon,
                     "step_s": 5, "status": "ok", "build_ms": round(elapsed, 3),
@@ -248,6 +328,15 @@ def run_experiment_a():
             continue
         for origin in B00:
             rec = origin_record(holder, footprint, field, origin, horizon, 5, TICKS)
+            errors = verify_complete_site_set(
+                holder.index.graph, holder.sources[origin],
+                complete_site_labels(holder.index, holder.sources[origin]),
+            )
+            if errors:
+                forward_errors.append({
+                    "panel": "b00_longer", "origin": origin, "condition": "normal",
+                    "horizon_s": horizon, "errors": errors,
+                })
             dep = deposited.get(("val2-b00", origin, "normal", horizon, 3))
             _append_jsonl(rows_path, {
                 "panel": "b00_longer", "block": "val2-b00", "condition": "normal",
@@ -264,7 +353,19 @@ def run_experiment_a():
         "mismatches": mismatches,
         "note": "Fresh 5 s thresholds compared with deposited corrected ticks.",
     })
-    print("experiment A mismatches", len(mismatches), flush=True)
+    write_lf_json(out / "forward_check.json", {
+        "n_errors": len(forward_errors),
+        "errors": forward_errors,
+        "oracle": "independent forward max-charge propagation on the same expanded graph",
+        "note": (
+            "Complete all-site labels were compared with the set of sites reachable "
+            "at capacity. Each retained threshold was also checked for feasibility "
+            "at the threshold and infeasibility one tick below it."
+        ),
+    })
+    print("experiment A mismatches", len(mismatches), "forward errors", len(forward_errors), flush=True)
+    if forward_errors:
+        raise SystemExit("forward oracle disagreed with the complete site set")
 
 
 def _path_padding(field, edges, arrival_pos, step):
