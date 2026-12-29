@@ -1,0 +1,6 @@
+sites,rebuild_ratio_median,repair_ratio_median,allsite-rebuild,topk-rebuild,allsite-repair,topk-repair
+3,1.1003591022928678,0.9617312028063719,4301.822,3909.471,3653.08,4065.035
+10,,,,,,
+25,,,,,,
+50,,,,,,
+100,,,,,,

@@ -1,0 +1,6 @@
+{
+  "n_errors": 0,
+  "errors": [],
+  "oracle": "independent forward max-charge propagation on the same expanded graph",
+  "note": "Complete all-site labels were compared with the set of sites reachable at capacity. Each retained threshold was also checked for feasibility at the threshold and infeasibility one tick below it."
+}

@@ -1,0 +1,68 @@
+{
+ "schema": 1,
+ "name": "physical-validation-step8",
+ "status": "frozen",
+ "sealed_utc": "2026-12-04T17:44:26Z",
+ "protocol": "configs/physical_validation_step8.yaml",
+ "files": {
+  "configs/physical_validation_step8.yaml": {
+   "bytes": 2288,
+   "sha256": "d45e12f48fbc210e0a59c1a72f16fb916d30ddf7a3c09605c1da02aa36abf851"
+  },
+  "configs/release.yaml": {
+   "bytes": 1292,
+   "sha256": "f136f87747811bb38837013c31276712329334b27be95e33f104934ed552d906"
+  },
+  "configs/release.lock.json": {
+   "bytes": 5635,
+   "sha256": "0872c0ab524a304d6bf8e8b4893ca718e94619aa383acd69cf5cf38699cae988"
+  },
+  "configs/corrected_protocol.yaml": {
+   "bytes": 2597,
+   "sha256": "b512ec06aefac6b96b5e8e603827d0fee8c673a2e1d85741a011cb2900cb2adb"
+  },
+  "configs/experiment.yaml": {
+   "bytes": 3124,
+   "sha256": "119db7a2fa81ce4ae04314f83add31a1606afa933ada151ffd063cc910eede08"
+  },
+  "src/dart_ev/realism/physical_validation_step8.py": {
+   "bytes": 25966,
+   "sha256": "95c08e5ba6826cb4af55f875b9d43cdd70b1e6c3dcca187b9b21833e832c2087"
+  },
+  "src/dart_ev/realism/replay.py": {
+   "bytes": 10860,
+   "sha256": "682517a72fe6499d43c9f1d37eb103790851fd9b855cacba4996d9f01519ff8f"
+  },
+  "src/dart_ev/realism/release_study.py": {
+   "bytes": 14433,
+   "sha256": "9e0bf7a13f351a42f6ece7c7fc784b0ffa5e73e11a942b448ab1c0ce648bf601"
+  },
+  "src/dart_ev/realism/models.py": {
+   "bytes": 14867,
+   "sha256": "b19b9dff2f9961f03646d4f19e0ca54ccf543f8b97f082739b061bcf47558964"
+  },
+  "results/source/step8_physical/preflight.json": {
+   "bytes": 507,
+   "sha256": "9375e6b9307603319994e3b5fcd81f45c97a998379da8be12c3f98cb9d545498"
+  }
+ },
+ "seeds": [
+  290001,
+  290003,
+  290005,
+  290007,
+  290009,
+  290011
+ ],
+ "scopes": [
+  "rank1",
+  "rank2",
+  "rank1_deadline"
+ ],
+ "fit_sha256": "169bb5bf09eb1ef173756eed964a20c5d0ca93748e96c89935568ac24b19fca1",
+ "reserve_buffer": {
+  "status": "deferred",
+  "reason": "Independent development residual calibration for a new nonnegative reserve buffer is not sealed separately from the held-out Step 8 panel; do not tune on this test set. Prior two false-feasible outcomes remain visible in the historical 144-route deposit.\n"
+ },
+ "note": "Immutable pre-outcome lock. Do not retune from Step 8 probe outcomes."
+}

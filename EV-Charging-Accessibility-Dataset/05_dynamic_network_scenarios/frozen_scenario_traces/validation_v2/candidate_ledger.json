@@ -1,0 +1,5710 @@
+{
+  "ledger": [
+    {
+      "block_id": "val2-b00",
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "road": "1499532894",
+      "eligible_roads": [
+        "1499534836",
+        "1499532893",
+        "1499532894",
+        "1499532895"
+      ],
+      "occupancy": [
+        1050,
+        1155
+      ],
+      "candidates": [
+        {
+          "road": "1499534836",
+          "high_effective": 1,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 16,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 24,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 24,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 30,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 34,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 43,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 43,
+              "unique_keys": 100
+            }
+          ]
+        },
+        {
+          "road": "1499532893",
+          "high_effective": 43,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 16,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 21,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 28,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 31,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 39,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 47,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 51,
+              "unique_keys": 100
+            }
+          ]
+        },
+        {
+          "road": "1499532894",
+          "high_effective": 92,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 15,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 21,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 30,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 37,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 42,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 53,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 56,
+              "unique_keys": 100
+            }
+          ]
+        },
+        {
+          "road": "1499532895",
+          "high_effective": 94,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 16,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 23,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 31,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 36,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 44,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 47,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 59,
+              "unique_keys": 100
+            }
+          ]
+        }
+      ],
+      "selected_low_n_hit": 8,
+      "selected_high_n_hit": 100,
+      "selected_low_effective": 15,
+      "selected_high_effective": 92,
+      "targets": {
+        "low": [
+          10,
+          25
+        ],
+        "high": [
+          70,
+          90
+        ]
+      },
+      "selection_rule": "timing-blind graph-difference probe; closest achieved contrast to the predeclared bands"
+    },
+    {
+      "block_id": "val2-b01",
+      "origins": [
+        "1499532548",
+        "1499518741",
+        "1499522986",
+        "1499520886"
+      ],
+      "road": "1499532895",
+      "eligible_roads": [
+        "1499534836",
+        "1499532893",
+        "1499532894",
+        "1499532895"
+      ],
+      "occupancy": [
+        1045,
+        1160
+      ],
+      "candidates": [
+        {
+          "road": "1499534836",
+          "high_effective": 66,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 14,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 24,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 26,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 33,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 43,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 43,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 51,
+              "unique_keys": 100
+            }
+          ]
+        },
+        {
+          "road": "1499532893",
+          "high_effective": 33,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 14,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 22,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 30,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 35,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 37,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 48,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 46,
+              "unique_keys": 100
+            }
+          ]
+        },
+        {
+          "road": "1499532894",
+          "high_effective": 92,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 16,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 24,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 31,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 35,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 42,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 49,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 59,
+              "unique_keys": 100
+            }
+          ]
+        },
+        {
+          "road": "1499532895",
+          "high_effective": 87,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 16,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 21,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 29,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 38,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 43,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 47,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 57,
+              "unique_keys": 100
+            }
+          ]
+        }
+      ],
+      "selected_low_n_hit": 8,
+      "selected_high_n_hit": 100,
+      "selected_low_effective": 16,
+      "selected_high_effective": 87,
+      "targets": {
+        "low": [
+          10,
+          25
+        ],
+        "high": [
+          70,
+          90
+        ]
+      },
+      "selection_rule": "timing-blind graph-difference probe; closest achieved contrast to the predeclared bands"
+    },
+    {
+      "block_id": "val2-b02",
+      "origins": [
+        "1499538401",
+        "392582856",
+        "1499535070",
+        "1499532548"
+      ],
+      "road": "1499532894",
+      "eligible_roads": [
+        "1499534836",
+        "1499532893",
+        "1499532894",
+        "1499532895"
+      ],
+      "occupancy": [
+        1115,
+        1155
+      ],
+      "candidates": [
+        {
+          "road": "1499534836",
+          "high_effective": 1,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 16,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 20,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 27,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 32,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 46,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 39,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 52,
+              "unique_keys": 100
+            }
+          ]
+        },
+        {
+          "road": "1499532893",
+          "high_effective": 1,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 14,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 20,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 30,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 32,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 41,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 43,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 49,
+              "unique_keys": 100
+            }
+          ]
+        },
+        {
+          "road": "1499532894",
+          "high_effective": 87,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 16,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 23,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 29,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 38,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 43,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 51,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 56,
+              "unique_keys": 100
+            }
+          ]
+        },
+        {
+          "road": "1499532895",
+          "high_effective": 1,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 14,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 20,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 28,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 36,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 40,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 42,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 46,
+              "unique_keys": 100
+            }
+          ]
+        }
+      ],
+      "selected_low_n_hit": 8,
+      "selected_high_n_hit": 100,
+      "selected_low_effective": 16,
+      "selected_high_effective": 87,
+      "targets": {
+        "low": [
+          10,
+          25
+        ],
+        "high": [
+          70,
+          90
+        ]
+      },
+      "selection_rule": "timing-blind graph-difference probe; closest achieved contrast to the predeclared bands"
+    },
+    {
+      "block_id": "val2-b03",
+      "origins": [
+        "1499520886",
+        "1499532548",
+        "1499522986",
+        "1499535070"
+      ],
+      "road": "1499534836",
+      "eligible_roads": [
+        "1499534836",
+        "1499532893",
+        "1499532894",
+        "1499532895"
+      ],
+      "occupancy": [
+        1055,
+        1130
+      ],
+      "candidates": [
+        {
+          "road": "1499534836",
+          "high_effective": 76,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 16,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 22,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 30,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 36,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 45,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 52,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 53,
+              "unique_keys": 100
+            }
+          ]
+        },
+        {
+          "road": "1499532893",
+          "high_effective": 50,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 16,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 22,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 29,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 31,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 37,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 51,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 50,
+              "unique_keys": 100
+            }
+          ]
+        },
+        {
+          "road": "1499532894",
+          "high_effective": 95,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 15,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 23,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 29,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 38,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 35,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 49,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 60,
+              "unique_keys": 100
+            }
+          ]
+        },
+        {
+          "road": "1499532895",
+          "high_effective": 92,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 16,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 24,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 29,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 39,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 45,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 55,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 54,
+              "unique_keys": 100
+            }
+          ]
+        }
+      ],
+      "selected_low_n_hit": 8,
+      "selected_high_n_hit": 100,
+      "selected_low_effective": 16,
+      "selected_high_effective": 76,
+      "targets": {
+        "low": [
+          10,
+          25
+        ],
+        "high": [
+          70,
+          90
+        ]
+      },
+      "selection_rule": "timing-blind graph-difference probe; closest achieved contrast to the predeclared bands"
+    },
+    {
+      "block_id": "val2-b04",
+      "origins": [
+        "1499531309",
+        "1499535070",
+        "1499538401",
+        "1499522986"
+      ],
+      "road": "1499532893",
+      "eligible_roads": [
+        "1499534836",
+        "1499532893",
+        "1499532894",
+        "1499532895"
+      ],
+      "occupancy": [
+        1065,
+        1140
+      ],
+      "candidates": [
+        {
+          "road": "1499534836",
+          "high_effective": 1,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 14,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 22,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 28,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 28,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 40,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 38,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 37,
+              "unique_keys": 100
+            }
+          ]
+        },
+        {
+          "road": "1499532893",
+          "high_effective": 40,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 16,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 18,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 27,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 32,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 33,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 43,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 53,
+              "unique_keys": 100
+            }
+          ]
+        },
+        {
+          "road": "1499532894",
+          "high_effective": 95,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 14,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 21,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 28,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 37,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 43,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 49,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 56,
+              "unique_keys": 100
+            }
+          ]
+        },
+        {
+          "road": "1499532895",
+          "high_effective": 95,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 16,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 24,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 32,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 35,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 41,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 54,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 60,
+              "unique_keys": 100
+            }
+          ]
+        }
+      ],
+      "selected_low_n_hit": 12,
+      "selected_high_n_hit": 100,
+      "selected_low_effective": 18,
+      "selected_high_effective": 40,
+      "targets": {
+        "low": [
+          10,
+          25
+        ],
+        "high": [
+          70,
+          90
+        ]
+      },
+      "selection_rule": "timing-blind graph-difference probe; closest achieved contrast to the predeclared bands"
+    },
+    {
+      "block_id": "val2-b05",
+      "origins": [
+        "1499522986",
+        "1499518741",
+        "1499531309",
+        "1499520886"
+      ],
+      "road": "1499532894",
+      "eligible_roads": [
+        "1499534836",
+        "1499532893",
+        "1499532894",
+        "1499532895"
+      ],
+      "occupancy": [
+        1050,
+        1155
+      ],
+      "candidates": [
+        {
+          "road": "1499534836",
+          "high_effective": 65,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 15,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 21,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 30,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 35,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 41,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 51,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 46,
+              "unique_keys": 100
+            }
+          ]
+        },
+        {
+          "road": "1499532893",
+          "high_effective": 46,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 16,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 20,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 26,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 29,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 39,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 47,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 48,
+              "unique_keys": 100
+            }
+          ]
+        },
+        {
+          "road": "1499532894",
+          "high_effective": 92,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 16,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 20,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 28,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 35,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 42,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 51,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 59,
+              "unique_keys": 100
+            }
+          ]
+        },
+        {
+          "road": "1499532895",
+          "high_effective": 94,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 16,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 23,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 32,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 36,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 40,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 48,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 53,
+              "unique_keys": 100
+            }
+          ]
+        }
+      ],
+      "selected_low_n_hit": 8,
+      "selected_high_n_hit": 100,
+      "selected_low_effective": 16,
+      "selected_high_effective": 92,
+      "targets": {
+        "low": [
+          10,
+          25
+        ],
+        "high": [
+          70,
+          90
+        ]
+      },
+      "selection_rule": "timing-blind graph-difference probe; closest achieved contrast to the predeclared bands"
+    },
+    {
+      "block_id": "val2-b06",
+      "origins": [
+        "1499520886",
+        "1499522986",
+        "1499535070",
+        "1499532548"
+      ],
+      "road": "1499534836",
+      "eligible_roads": [
+        "1499534836",
+        "1499532893",
+        "1499532894",
+        "1499532895"
+      ],
+      "occupancy": [
+        1055,
+        1130
+      ],
+      "candidates": [
+        {
+          "road": "1499534836",
+          "high_effective": 79,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 15,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 22,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 30,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 35,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 38,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 47,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 53,
+              "unique_keys": 100
+            }
+          ]
+        },
+        {
+          "road": "1499532893",
+          "high_effective": 37,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 16,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 23,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 26,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 31,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 30,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 42,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 51,
+              "unique_keys": 100
+            }
+          ]
+        },
+        {
+          "road": "1499532894",
+          "high_effective": 96,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 16,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 19,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 28,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 38,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 42,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 51,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 51,
+              "unique_keys": 100
+            }
+          ]
+        },
+        {
+          "road": "1499532895",
+          "high_effective": 93,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 14,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 23,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 25,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 38,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 45,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 50,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 60,
+              "unique_keys": 100
+            }
+          ]
+        }
+      ],
+      "selected_low_n_hit": 8,
+      "selected_high_n_hit": 100,
+      "selected_low_effective": 15,
+      "selected_high_effective": 79,
+      "targets": {
+        "low": [
+          10,
+          25
+        ],
+        "high": [
+          70,
+          90
+        ]
+      },
+      "selection_rule": "timing-blind graph-difference probe; closest achieved contrast to the predeclared bands"
+    },
+    {
+      "block_id": "val2-b07",
+      "origins": [
+        "1499532548",
+        "392582856",
+        "1499518741",
+        "1499535070"
+      ],
+      "road": "1499532894",
+      "eligible_roads": [
+        "1499534836",
+        "1499532893",
+        "1499532894",
+        "1499532895"
+      ],
+      "occupancy": [
+        1115,
+        1155
+      ],
+      "candidates": [
+        {
+          "road": "1499534836",
+          "high_effective": 1,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 16,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 22,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 26,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 31,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 37,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 44,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 59,
+              "unique_keys": 100
+            }
+          ]
+        },
+        {
+          "road": "1499532893",
+          "high_effective": 1,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 16,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 24,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 29,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 33,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 44,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 43,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 44,
+              "unique_keys": 100
+            }
+          ]
+        },
+        {
+          "road": "1499532894",
+          "high_effective": 88,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 15,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 22,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 29,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 38,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 43,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 52,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 61,
+              "unique_keys": 100
+            }
+          ]
+        },
+        {
+          "road": "1499532895",
+          "high_effective": 1,
+          "high_unique": 100,
+          "low_options": [
+            {
+              "n_hit": 8,
+              "effective": 15,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 12,
+              "effective": 18,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 16,
+              "effective": 24,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 20,
+              "effective": 27,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 24,
+              "effective": 30,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 30,
+              "effective": 40,
+              "unique_keys": 100
+            },
+            {
+              "n_hit": 36,
+              "effective": 47,
+              "unique_keys": 100
+            }
+          ]
+        }
+      ],
+      "selected_low_n_hit": 8,
+      "selected_high_n_hit": 100,
+      "selected_low_effective": 15,
+      "selected_high_effective": 88,
+      "targets": {
+        "low": [
+          10,
+          25
+        ],
+        "high": [
+          70,
+          90
+        ]
+      },
+      "selection_rule": "timing-blind graph-difference probe; closest achieved contrast to the predeclared bands"
+    }
+  ],
+  "mixed_probe": [
+    {
+      "trace_id": "val2-b00-mixed",
+      "effective": 100,
+      "unique_keys": 27,
+      "n": 100,
+      "modes": [
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ],
+        [
+          27312,
+          3,
+          "scan"
+        ]
+      ]
+    },
+    {
+      "trace_id": "val2-b01-mixed",
+      "effective": 100,
+      "unique_keys": 27,
+      "n": 100,
+      "modes": [
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          37,
+          0,
+          "local"
+        ],
+        [
+          37,
+          0,
+          "local"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          32,
+          0,
+          "local"
+        ],
+        [
+          32,
+          0,
+          "local"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          33,
+          0,
+          "local"
+        ],
+        [
+          33,
+          0,
+          "local"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          33,
+          0,
+          "local"
+        ],
+        [
+          33,
+          0,
+          "local"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          32,
+          0,
+          "local"
+        ],
+        [
+          32,
+          0,
+          "local"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          42,
+          0,
+          "local"
+        ],
+        [
+          42,
+          0,
+          "local"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          34,
+          0,
+          "local"
+        ],
+        [
+          34,
+          0,
+          "local"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          36,
+          0,
+          "local"
+        ],
+        [
+          36,
+          0,
+          "local"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          32,
+          0,
+          "local"
+        ],
+        [
+          32,
+          0,
+          "local"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          32,
+          0,
+          "local"
+        ],
+        [
+          32,
+          0,
+          "local"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          39,
+          0,
+          "local"
+        ],
+        [
+          39,
+          0,
+          "local"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          36,
+          0,
+          "local"
+        ],
+        [
+          36,
+          0,
+          "local"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          39,
+          0,
+          "local"
+        ],
+        [
+          39,
+          0,
+          "local"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          39,
+          0,
+          "local"
+        ],
+        [
+          39,
+          0,
+          "local"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          32,
+          0,
+          "local"
+        ],
+        [
+          32,
+          0,
+          "local"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          36,
+          0,
+          "local"
+        ],
+        [
+          36,
+          0,
+          "local"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          37,
+          0,
+          "local"
+        ],
+        [
+          37,
+          0,
+          "local"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          40,
+          0,
+          "local"
+        ],
+        [
+          40,
+          0,
+          "local"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          32,
+          0,
+          "local"
+        ],
+        [
+          32,
+          0,
+          "local"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          34,
+          0,
+          "local"
+        ],
+        [
+          34,
+          0,
+          "local"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          40,
+          0,
+          "local"
+        ],
+        [
+          40,
+          0,
+          "local"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ],
+        [
+          10971,
+          0,
+          "scan"
+        ]
+      ]
+    },
+    {
+      "trace_id": "val2-b02-mixed",
+      "effective": 100,
+      "unique_keys": 27,
+      "n": 100,
+      "modes": [
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          81,
+          4,
+          "local"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ],
+        [
+          31802,
+          2,
+          "scan"
+        ]
+      ]
+    },
+    {
+      "trace_id": "val2-b03-mixed",
+      "effective": 100,
+      "unique_keys": 27,
+      "n": 100,
+      "modes": [
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ]
+      ]
+    },
+    {
+      "trace_id": "val2-b04-mixed",
+      "effective": 100,
+      "unique_keys": 27,
+      "n": 100,
+      "modes": [
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          26,
+          0,
+          "local"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ],
+        [
+          36741,
+          1,
+          "scan"
+        ]
+      ]
+    },
+    {
+      "trace_id": "val2-b05-mixed",
+      "effective": 100,
+      "unique_keys": 27,
+      "n": 100,
+      "modes": [
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          38,
+          0,
+          "local"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ],
+        [
+          11140,
+          2,
+          "scan"
+        ]
+      ]
+    },
+    {
+      "trace_id": "val2-b06-mixed",
+      "effective": 100,
+      "unique_keys": 27,
+      "n": 100,
+      "modes": [
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          24,
+          0,
+          "local"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ],
+        [
+          25303,
+          1,
+          "scan"
+        ]
+      ]
+    },
+    {
+      "trace_id": "val2-b07-mixed",
+      "effective": 100,
+      "unique_keys": 27,
+      "n": 100,
+      "modes": [
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          59,
+          2,
+          "local"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ],
+        [
+          20315,
+          2,
+          "scan"
+        ]
+      ]
+    }
+  ]
+}

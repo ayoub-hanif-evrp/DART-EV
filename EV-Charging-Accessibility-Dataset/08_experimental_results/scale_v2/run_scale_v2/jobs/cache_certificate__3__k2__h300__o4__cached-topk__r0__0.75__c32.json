@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "job_id": "cache_certificate__3__k2__h300__o4__cached-topk__r0__0.75__c32",
+  "panel": "cache_certificate",
+  "sites": 3,
+  "cache_target": "0.75",
+  "checked_origin_phases": 84,
+  "achieved_hit_rate": 0.75,
+  "mismatches": [],
+  "placement": {
+    "placement_seed": 2026120401,
+    "added_edges": [],
+    "site_ids": [
+      "curated/fastvolt_afriquia_panoramique",
+      "curated/fastvolt_marina_shopping",
+      "curated/plugshare_massira_corner"
+    ],
+    "total": 3,
+    "hypothetical": false
+  },
+  "note": "Cache-hit vectors are certified on an independently expanded requested field. No live witness is claimed."
+}

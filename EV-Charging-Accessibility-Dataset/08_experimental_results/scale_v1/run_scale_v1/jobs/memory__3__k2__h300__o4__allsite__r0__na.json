@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "job_id": "memory__3__k2__h300__o4__allsite__r0__na",
+  "panel": "memory",
+  "kind": "memory",
+  "sites": 3,
+  "k": 2,
+  "horizon": 300,
+  "n_origins": 4,
+  "memory_mode": "allsite",
+  "repeat": 0,
+  "states": 22218,
+  "arcs": 47814,
+  "retained_labels": 17124,
+  "peak_rss_bytes": 158658560,
+  "peak_rss_mib": 151.309,
+  "peak_rss_mib_before": 101.691,
+  "rss_scope": "isolated_worker_peak_working_set_after_cold_construction",
+  "placement": {
+    "placement_seed": 2026120401,
+    "added_edges": [],
+    "site_ids": [
+      "curated/fastvolt_afriquia_panoramique",
+      "curated/fastvolt_marina_shopping",
+      "curated/plugshare_massira_corner"
+    ],
+    "total": 3,
+    "hypothetical": false
+  },
+  "hypothetical_sites": 0
+}

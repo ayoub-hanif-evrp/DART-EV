@@ -1,0 +1,20 @@
+{
+  "status": "ok",
+  "network": "intas_ingolstadt_bounded_v1",
+  "revisions": 40,
+  "mismatches": 0,
+  "update_plus_shared_query_ms": {
+    "index-topk": 105.845,
+    "index-rebuild": 93.518,
+    "demand-maintained": 99.776,
+    "selective-demand": 92.612,
+    "snapshot-cache": 92.388
+  },
+  "wall_ms": 511.002,
+  "disclosure": "Compact same-process panel for algorithmic generalization; not isolated-process confirmatory. Free-flow + restriction events; synthetic stations; no Casablanca calibration transfer.",
+  "snapshot_costs": {
+    "hits": 156,
+    "misses": 8,
+    "digest_ms": 0.028
+  }
+}

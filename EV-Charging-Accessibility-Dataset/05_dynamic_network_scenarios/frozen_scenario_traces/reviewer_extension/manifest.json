@@ -1,0 +1,8 @@
+{
+  "study": "flagship-reviewer-extension",
+  "frozen_at": "2026-12-29T17:20:59Z",
+  "protocol_sha256": "5c3332e1a6ba07358ac0b50ff54e469337867e4b1ddd5b40734a25a2253fb68f",
+  "traces_sha256": "51f8b1974208bb6dab32928f7aaeddb5811e64a5aa4efa8f42c80a84ca8aed74",
+  "runner_sha256": "3323507fd414a75b3fbaaf8b83e8ccbb47d6f34acc57f77817c468fa02ed9692",
+  "runner_note": "Runner corrected after freeze and before smoke and production timing. Protocol and traces unchanged."
+}

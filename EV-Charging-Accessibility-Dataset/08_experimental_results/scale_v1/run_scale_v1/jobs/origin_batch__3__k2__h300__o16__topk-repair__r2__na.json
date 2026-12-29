@@ -1,0 +1,204 @@
+{
+  "status": "ok",
+  "job_id": "origin_batch__3__k2__h300__o16__topk-repair__r2__na",
+  "panel": "origin_batch",
+  "kind": "lifecycle",
+  "method": "topk-repair",
+  "sites": 3,
+  "k": 2,
+  "horizon": 300,
+  "n_origins": 16,
+  "repeat": 2,
+  "cache_target": null,
+  "revisions": 8,
+  "cold_ms": 918.632,
+  "update_ms": 23.199,
+  "query_ms": 0.165,
+  "lifecycle_ms": 942.259,
+  "identity_ms": 0.0,
+  "update_ms_median": 2.273,
+  "update_ms_p95": 5.57,
+  "query_ms_median": 0.019,
+  "query_ms_p95": 0.027,
+  "request_ms_median": 2.293,
+  "request_ms_p95": 5.593,
+  "thresholds_cold": {
+    "1371159823": [
+      15568,
+      null
+    ],
+    "1499519944": [
+      15879,
+      18768
+    ],
+    "1499521593": [
+      16227,
+      null
+    ],
+    "1499524875": [
+      16755,
+      null
+    ],
+    "1499528727": [
+      15267,
+      null
+    ],
+    "1499529954": [
+      15322,
+      null
+    ],
+    "1499533527": [
+      14868,
+      null
+    ],
+    "1499533803": [
+      16199,
+      null
+    ],
+    "1499533882": [
+      null,
+      null
+    ],
+    "1499535006": [
+      15820,
+      null
+    ],
+    "1499535097": [
+      17119,
+      17209
+    ],
+    "1499537337": [
+      15239,
+      null
+    ],
+    "1499537645": [
+      16588,
+      null
+    ],
+    "1499540150": [
+      null,
+      null
+    ],
+    "1499541148": [
+      15786,
+      17574
+    ],
+    "1499541499": [
+      14865,
+      null
+    ]
+  },
+  "thresholds_final": {
+    "1371159823": [
+      15568,
+      null
+    ],
+    "1499519944": [
+      15879,
+      18768
+    ],
+    "1499521593": [
+      16227,
+      null
+    ],
+    "1499524875": [
+      null,
+      null
+    ],
+    "1499528727": [
+      15267,
+      null
+    ],
+    "1499529954": [
+      15322,
+      null
+    ],
+    "1499533527": [
+      14868,
+      null
+    ],
+    "1499533803": [
+      16348,
+      null
+    ],
+    "1499533882": [
+      null,
+      null
+    ],
+    "1499535006": [
+      15820,
+      null
+    ],
+    "1499535097": [
+      17119,
+      17209
+    ],
+    "1499537337": [
+      15239,
+      null
+    ],
+    "1499537645": [
+      16588,
+      null
+    ],
+    "1499540150": [
+      null,
+      null
+    ],
+    "1499541148": [
+      15786,
+      17574
+    ],
+    "1499541499": [
+      14865,
+      null
+    ]
+  },
+  "phase_digests": [
+    "7da01df61dd0768c51ec3b8de64d22dbf6fba69c707f8c00393d7444fc43c2c5",
+    "55459512322c35664ba8c2d6fb5da1e5a47c6d96478d6aace23c4510e9d097d7",
+    "e9391a3b4d884c12cf51ca8a3e7d2622a6f3b55f0ab9d5023f0bede368d90a65",
+    "d3f36550ba98881a94658d89f3068451d625de761b440129f2848b9ec934f8a5",
+    "67656d6b2197bd30cfe42e2f19e5cb1cf724dae48bc3c3689fe73c039c1019da",
+    "342b8aca74288e90f18cd3826fc59ea8fe9953ff953a06eacf1d596a786c3d80",
+    "352ee6b9eced7a2e0c42efcacd4900d646aec66f2f50b323b04075011d4c9943",
+    "339c3e50de87e5e08d2687dac5d7e39d664db8049b9f707467714f36344a8506",
+    "7f8c3835a7d010893d5c23c8fb0bc26ba86f1d5b7baadabbf6ad8b2b60ca3bb7"
+  ],
+  "agree_with_allsite": true,
+  "retained_labels": 46139,
+  "states": 58483,
+  "arcs": 130006,
+  "work": {
+    "recomputed": 7824,
+    "changed_signatures": 6267,
+    "changed_arcs": 234,
+    "graph_noops": 0,
+    "answer_changes": 8,
+    "broad_scans": 0,
+    "local_updates": 8,
+    "cache_hits_batches": 0,
+    "cache_miss_batches": 0,
+    "materialized_updates": 8
+  },
+  "achieved_hit_rate": 0.0,
+  "cache_costs": null,
+  "peak_rss_bytes": 344416256,
+  "peak_rss_mib": 328.461,
+  "rss_scope": "timing_worker_peak_including_interpreter_and_graph",
+  "placement": {
+    "placement_seed": 2026120401,
+    "added_edges": [],
+    "site_ids": [
+      "curated/fastvolt_afriquia_panoramique",
+      "curated/fastvolt_marina_shopping",
+      "curated/plugshare_massira_corner"
+    ],
+    "total": 3,
+    "hypothetical": false
+  },
+  "hypothetical_sites": 0,
+  "timer": "outer_perf_counter_ns_through_materialization",
+  "units": "milliseconds",
+  "n_post_cold": 8
+}

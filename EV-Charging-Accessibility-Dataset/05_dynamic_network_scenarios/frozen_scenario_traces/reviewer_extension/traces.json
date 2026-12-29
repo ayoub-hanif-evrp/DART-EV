@@ -1,0 +1,2512 @@
+{
+  "traces": [
+    {
+      "trace_id": "rx-b00-independent",
+      "block_id": "rx-b00",
+      "seed": 2026227640,
+      "origins_ordered": [
+        "-579268696",
+        "1499521362",
+        "1499518759",
+        "1499534993",
+        "42035775",
+        "30134967",
+        "1499540966",
+        "1499542340",
+        "1499532046",
+        "1499518189",
+        "1499525963",
+        "1499532462",
+        "1499529648",
+        "1499532036",
+        "1499539819",
+        "1499538912",
+        "1499533515",
+        "1499543785",
+        "1499523627",
+        "215667730",
+        "1499523968",
+        "578901174",
+        "1499527979",
+        "1371385743",
+        "-284527280",
+        "1315425585",
+        "1499527883",
+        "1499534013",
+        "1499533755",
+        "1499544502",
+        "1499518894",
+        "1499533387"
+      ],
+      "sites": 3,
+      "revisions": 30,
+      "events": [
+        {
+          "kind": "local",
+          "edges": [
+            "1499522366"
+          ],
+          "on": 933,
+          "off": 993,
+          "speed": 2.5,
+          "roles": [
+            "local"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "-1366709501"
+          ],
+          "on": 941,
+          "off": 1031,
+          "speed": 1.0,
+          "roles": [
+            "arterial"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "444749181"
+          ],
+          "on": 953,
+          "off": 993,
+          "speed": 1.5,
+          "roles": [
+            "collector"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499522366",
+            "-1366709501"
+          ],
+          "on": 964,
+          "off": 1034,
+          "speed": 1.2,
+          "roles": [
+            "local",
+            "arterial"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "-1366709501",
+            "444749181"
+          ],
+          "on": 972,
+          "off": 1022,
+          "speed": 1.8,
+          "roles": [
+            "arterial",
+            "collector"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499522366"
+          ],
+          "on": 1189,
+          "off": 1199,
+          "speed": 1.0,
+          "roles": [
+            "local"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "-1366709501"
+          ],
+          "on": 911,
+          "off": 1091,
+          "speed": 1.0,
+          "roles": [
+            "arterial"
+          ]
+        },
+        null,
+        {
+          "kind": "rush"
+        },
+        null,
+        {
+          "kind": "rush"
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "208443836"
+          ],
+          "on": 980,
+          "off": 1060,
+          "speed": 1.2,
+          "roles": [
+            "opposite"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "208443836"
+          ],
+          "on": 992,
+          "off": 1037,
+          "speed": 2.0,
+          "roles": [
+            "opposite"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499522366",
+            "444749181",
+            "-1366709501"
+          ],
+          "on": 1001,
+          "off": 1056,
+          "speed": 1.4,
+          "roles": [
+            "local",
+            "collector",
+            "arterial"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499522366"
+          ],
+          "on": 1010,
+          "off": 1055,
+          "speed": 1.0,
+          "roles": [
+            "local"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "444749181"
+          ],
+          "on": 1020,
+          "off": 1055,
+          "speed": 3.5,
+          "roles": [
+            "collector"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "-1366709501"
+          ],
+          "on": 1164,
+          "off": 1194,
+          "speed": 1.5,
+          "roles": [
+            "arterial"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499522366",
+            "208443836"
+          ],
+          "on": 1033,
+          "off": 1058,
+          "speed": 2.2,
+          "roles": [
+            "local",
+            "opposite"
+          ]
+        },
+        null,
+        {
+          "kind": "rush"
+        },
+        null
+      ],
+      "family": "independent"
+    },
+    {
+      "trace_id": "rx-b01-independent",
+      "block_id": "rx-b01",
+      "seed": 2026332369,
+      "origins_ordered": [
+        "1499544651",
+        "1499526196",
+        "36363340",
+        "1499544502",
+        "41791174",
+        "1499519901",
+        "1499520938",
+        "1499534013",
+        "1499540966",
+        "-284527280",
+        "1499531325",
+        "1499519033",
+        "1499520762",
+        "1499538920",
+        "1499532217",
+        "1315425585",
+        "590874441",
+        "1499543785",
+        "1499524116",
+        "1499523627",
+        "1499523968",
+        "1499517861",
+        "1499531523",
+        "1499540092",
+        "1499544620",
+        "1499533387",
+        "1499527883",
+        "1499533515",
+        "1499532462",
+        "1499518894",
+        "1499533755",
+        "1499521362"
+      ],
+      "sites": 3,
+      "revisions": 30,
+      "events": [
+        {
+          "kind": "local",
+          "edges": [
+            "1499533742"
+          ],
+          "on": 934,
+          "off": 994,
+          "speed": 2.5,
+          "roles": [
+            "local"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499537756"
+          ],
+          "on": 944,
+          "off": 1034,
+          "speed": 1.0,
+          "roles": [
+            "arterial"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499534035"
+          ],
+          "on": 953,
+          "off": 993,
+          "speed": 1.5,
+          "roles": [
+            "collector"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499533742",
+            "1499537756"
+          ],
+          "on": 962,
+          "off": 1032,
+          "speed": 1.2,
+          "roles": [
+            "local",
+            "arterial"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499537756",
+            "1499534035"
+          ],
+          "on": 973,
+          "off": 1023,
+          "speed": 1.8,
+          "roles": [
+            "arterial",
+            "collector"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499533742"
+          ],
+          "on": 1188,
+          "off": 1198,
+          "speed": 1.0,
+          "roles": [
+            "local"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499537756"
+          ],
+          "on": 911,
+          "off": 1091,
+          "speed": 1.0,
+          "roles": [
+            "arterial"
+          ]
+        },
+        null,
+        {
+          "kind": "rush"
+        },
+        null,
+        {
+          "kind": "rush"
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499532414"
+          ],
+          "on": 981,
+          "off": 1061,
+          "speed": 1.2,
+          "roles": [
+            "opposite"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499532414"
+          ],
+          "on": 991,
+          "off": 1036,
+          "speed": 2.0,
+          "roles": [
+            "opposite"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499533742",
+            "1499534035",
+            "1499537756"
+          ],
+          "on": 1004,
+          "off": 1059,
+          "speed": 1.4,
+          "roles": [
+            "local",
+            "collector",
+            "arterial"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499533742"
+          ],
+          "on": 1013,
+          "off": 1058,
+          "speed": 1.0,
+          "roles": [
+            "local"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499534035"
+          ],
+          "on": 1021,
+          "off": 1056,
+          "speed": 3.5,
+          "roles": [
+            "collector"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499537756"
+          ],
+          "on": 1160,
+          "off": 1190,
+          "speed": 1.5,
+          "roles": [
+            "arterial"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499533742",
+            "1499532414"
+          ],
+          "on": 1034,
+          "off": 1059,
+          "speed": 2.2,
+          "roles": [
+            "local",
+            "opposite"
+          ]
+        },
+        null,
+        {
+          "kind": "rush"
+        },
+        null
+      ],
+      "family": "independent"
+    },
+    {
+      "trace_id": "rx-b02-independent",
+      "block_id": "rx-b02",
+      "seed": 2026437098,
+      "origins_ordered": [
+        "1499533387",
+        "1499539819",
+        "1315425585",
+        "1499526196",
+        "445282771",
+        "1499519033",
+        "1499539778",
+        "1499538912",
+        "1499529648",
+        "1499525963",
+        "215667730",
+        "30134967",
+        "1499524116",
+        "1499521362",
+        "42035775",
+        "-1445341127",
+        "1499520927",
+        "1499543785",
+        "1499523627",
+        "1499523654",
+        "1499543952",
+        "1499532462",
+        "1499537737",
+        "1499523968",
+        "1499544502",
+        "1499518189",
+        "1499527028",
+        "1499532817",
+        "578901174",
+        "1499535022",
+        "1499518894",
+        "-284527280"
+      ],
+      "sites": 3,
+      "revisions": 30,
+      "events": [
+        {
+          "kind": "local",
+          "edges": [
+            "1499521013"
+          ],
+          "on": 932,
+          "off": 992,
+          "speed": 2.5,
+          "roles": [
+            "local"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499517963"
+          ],
+          "on": 942,
+          "off": 1032,
+          "speed": 1.0,
+          "roles": [
+            "arterial"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499529871"
+          ],
+          "on": 953,
+          "off": 993,
+          "speed": 1.5,
+          "roles": [
+            "collector"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499521013",
+            "1499517963"
+          ],
+          "on": 962,
+          "off": 1032,
+          "speed": 1.2,
+          "roles": [
+            "local",
+            "arterial"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499517963",
+            "1499529871"
+          ],
+          "on": 973,
+          "off": 1023,
+          "speed": 1.8,
+          "roles": [
+            "arterial",
+            "collector"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499521013"
+          ],
+          "on": 1189,
+          "off": 1199,
+          "speed": 1.0,
+          "roles": [
+            "local"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499517963"
+          ],
+          "on": 911,
+          "off": 1091,
+          "speed": 1.0,
+          "roles": [
+            "arterial"
+          ]
+        },
+        null,
+        {
+          "kind": "rush"
+        },
+        null,
+        {
+          "kind": "rush"
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499538366"
+          ],
+          "on": 983,
+          "off": 1063,
+          "speed": 1.2,
+          "roles": [
+            "opposite"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499538366"
+          ],
+          "on": 991,
+          "off": 1036,
+          "speed": 2.0,
+          "roles": [
+            "opposite"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499521013",
+            "1499529871",
+            "1499517963"
+          ],
+          "on": 1001,
+          "off": 1056,
+          "speed": 1.4,
+          "roles": [
+            "local",
+            "collector",
+            "arterial"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499521013"
+          ],
+          "on": 1013,
+          "off": 1058,
+          "speed": 1.0,
+          "roles": [
+            "local"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499529871"
+          ],
+          "on": 1023,
+          "off": 1058,
+          "speed": 3.5,
+          "roles": [
+            "collector"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499517963"
+          ],
+          "on": 1163,
+          "off": 1193,
+          "speed": 1.5,
+          "roles": [
+            "arterial"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499521013",
+            "1499538366"
+          ],
+          "on": 1034,
+          "off": 1059,
+          "speed": 2.2,
+          "roles": [
+            "local",
+            "opposite"
+          ]
+        },
+        null,
+        {
+          "kind": "rush"
+        },
+        null
+      ],
+      "family": "independent"
+    },
+    {
+      "trace_id": "rx-b03-independent",
+      "block_id": "rx-b03",
+      "seed": 2026541827,
+      "origins_ordered": [
+        "1499531523",
+        "1426161673",
+        "1499543785",
+        "1315425585",
+        "1499518759",
+        "1499519901",
+        "1499532817",
+        "1499540966",
+        "590874441",
+        "1499527979",
+        "1499534013",
+        "1499518894",
+        "1499520927",
+        "1499523968",
+        "445282771",
+        "1499538912",
+        "-1445341127",
+        "36363340",
+        "41791174",
+        "1499544651",
+        "36361610",
+        "1499521362",
+        "30134967",
+        "1371385743",
+        "578901174",
+        "-214848784",
+        "1499539819",
+        "1499525963",
+        "1499537737",
+        "1499533515",
+        "215667730",
+        "1499529648"
+      ],
+      "sites": 3,
+      "revisions": 30,
+      "events": [
+        {
+          "kind": "local",
+          "edges": [
+            "1499525722"
+          ],
+          "on": 933,
+          "off": 993,
+          "speed": 2.5,
+          "roles": [
+            "local"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499529904"
+          ],
+          "on": 943,
+          "off": 1033,
+          "speed": 1.0,
+          "roles": [
+            "arterial"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499529540"
+          ],
+          "on": 953,
+          "off": 993,
+          "speed": 1.5,
+          "roles": [
+            "collector"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499525722",
+            "1499529904"
+          ],
+          "on": 962,
+          "off": 1032,
+          "speed": 1.2,
+          "roles": [
+            "local",
+            "arterial"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499529904",
+            "1499529540"
+          ],
+          "on": 973,
+          "off": 1023,
+          "speed": 1.8,
+          "roles": [
+            "arterial",
+            "collector"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499525722"
+          ],
+          "on": 1188,
+          "off": 1198,
+          "speed": 1.0,
+          "roles": [
+            "local"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499529904"
+          ],
+          "on": 912,
+          "off": 1092,
+          "speed": 1.0,
+          "roles": [
+            "arterial"
+          ]
+        },
+        null,
+        {
+          "kind": "rush"
+        },
+        null,
+        {
+          "kind": "rush"
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "-38766523"
+          ],
+          "on": 980,
+          "off": 1060,
+          "speed": 1.2,
+          "roles": [
+            "opposite"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "-38766523"
+          ],
+          "on": 990,
+          "off": 1035,
+          "speed": 2.0,
+          "roles": [
+            "opposite"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499525722",
+            "1499529540",
+            "1499529904"
+          ],
+          "on": 1004,
+          "off": 1059,
+          "speed": 1.4,
+          "roles": [
+            "local",
+            "collector",
+            "arterial"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499525722"
+          ],
+          "on": 1010,
+          "off": 1055,
+          "speed": 1.0,
+          "roles": [
+            "local"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499529540"
+          ],
+          "on": 1023,
+          "off": 1058,
+          "speed": 3.5,
+          "roles": [
+            "collector"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499529904"
+          ],
+          "on": 1160,
+          "off": 1190,
+          "speed": 1.5,
+          "roles": [
+            "arterial"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499525722",
+            "-38766523"
+          ],
+          "on": 1031,
+          "off": 1056,
+          "speed": 2.2,
+          "roles": [
+            "local",
+            "opposite"
+          ]
+        },
+        null,
+        {
+          "kind": "rush"
+        },
+        null
+      ],
+      "family": "independent"
+    },
+    {
+      "trace_id": "rx-b04-independent",
+      "block_id": "rx-b04",
+      "seed": 2026646556,
+      "origins_ordered": [
+        "445282771",
+        "1499534993",
+        "1499540966",
+        "1499533755",
+        "1499517861",
+        "1499532036",
+        "1499540092",
+        "-579268696",
+        "1499544620",
+        "1499523627",
+        "1499519901",
+        "1499527979",
+        "1499521362",
+        "1499543952",
+        "1499520762",
+        "215667730",
+        "1499544651",
+        "1499534013",
+        "1499523968",
+        "1499532046",
+        "1499523654",
+        "1499518189",
+        "1499544502",
+        "1499529648",
+        "1499532817",
+        "590874441",
+        "1499518894",
+        "1499520938",
+        "1371385743",
+        "1499533387",
+        "1499538920",
+        "1499532476"
+      ],
+      "sites": 3,
+      "revisions": 30,
+      "events": [
+        {
+          "kind": "local",
+          "edges": [
+            "1499532442"
+          ],
+          "on": 931,
+          "off": 991,
+          "speed": 2.5,
+          "roles": [
+            "local"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "-1371385739"
+          ],
+          "on": 940,
+          "off": 1030,
+          "speed": 1.0,
+          "roles": [
+            "arterial"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499519129"
+          ],
+          "on": 953,
+          "off": 993,
+          "speed": 1.5,
+          "roles": [
+            "collector"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499532442",
+            "-1371385739"
+          ],
+          "on": 962,
+          "off": 1032,
+          "speed": 1.2,
+          "roles": [
+            "local",
+            "arterial"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "-1371385739",
+            "1499519129"
+          ],
+          "on": 970,
+          "off": 1020,
+          "speed": 1.8,
+          "roles": [
+            "arterial",
+            "collector"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499532442"
+          ],
+          "on": 1188,
+          "off": 1198,
+          "speed": 1.0,
+          "roles": [
+            "local"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "-1371385739"
+          ],
+          "on": 914,
+          "off": 1094,
+          "speed": 1.0,
+          "roles": [
+            "arterial"
+          ]
+        },
+        null,
+        {
+          "kind": "rush"
+        },
+        null,
+        {
+          "kind": "rush"
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499542331"
+          ],
+          "on": 982,
+          "off": 1062,
+          "speed": 1.2,
+          "roles": [
+            "opposite"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499542331"
+          ],
+          "on": 992,
+          "off": 1037,
+          "speed": 2.0,
+          "roles": [
+            "opposite"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499532442",
+            "1499519129",
+            "-1371385739"
+          ],
+          "on": 1003,
+          "off": 1058,
+          "speed": 1.4,
+          "roles": [
+            "local",
+            "collector",
+            "arterial"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499532442"
+          ],
+          "on": 1012,
+          "off": 1057,
+          "speed": 1.0,
+          "roles": [
+            "local"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499519129"
+          ],
+          "on": 1023,
+          "off": 1058,
+          "speed": 3.5,
+          "roles": [
+            "collector"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "-1371385739"
+          ],
+          "on": 1161,
+          "off": 1191,
+          "speed": 1.5,
+          "roles": [
+            "arterial"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499532442",
+            "1499542331"
+          ],
+          "on": 1031,
+          "off": 1056,
+          "speed": 2.2,
+          "roles": [
+            "local",
+            "opposite"
+          ]
+        },
+        null,
+        {
+          "kind": "rush"
+        },
+        null
+      ],
+      "family": "independent"
+    },
+    {
+      "trace_id": "rx-b05-independent",
+      "block_id": "rx-b05",
+      "seed": 2026751285,
+      "origins_ordered": [
+        "1499527883",
+        "1499519033",
+        "215667730",
+        "1499532217",
+        "1426161673",
+        "36363340",
+        "1499523627",
+        "1499523968",
+        "-214848784",
+        "1499538912",
+        "1499517861",
+        "1499527028",
+        "1499518894",
+        "1499537737",
+        "1499523165",
+        "1499533515",
+        "1499532817",
+        "1499542340",
+        "1499543785",
+        "1499518759",
+        "1499544502",
+        "1499521362",
+        "1499524116",
+        "578901174",
+        "1499534993",
+        "1499525963",
+        "1499544651",
+        "36361610",
+        "1499544620",
+        "1499527979",
+        "1499534013",
+        "1499543952"
+      ],
+      "sites": 3,
+      "revisions": 30,
+      "events": [
+        {
+          "kind": "local",
+          "edges": [
+            "1499534641"
+          ],
+          "on": 934,
+          "off": 994,
+          "speed": 2.5,
+          "roles": [
+            "local"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1315425584"
+          ],
+          "on": 942,
+          "off": 1032,
+          "speed": 1.0,
+          "roles": [
+            "arterial"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499529483"
+          ],
+          "on": 950,
+          "off": 990,
+          "speed": 1.5,
+          "roles": [
+            "collector"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499534641",
+            "1315425584"
+          ],
+          "on": 962,
+          "off": 1032,
+          "speed": 1.2,
+          "roles": [
+            "local",
+            "arterial"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1315425584",
+            "1499529483"
+          ],
+          "on": 970,
+          "off": 1020,
+          "speed": 1.8,
+          "roles": [
+            "arterial",
+            "collector"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499534641"
+          ],
+          "on": 1189,
+          "off": 1199,
+          "speed": 1.0,
+          "roles": [
+            "local"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1315425584"
+          ],
+          "on": 910,
+          "off": 1090,
+          "speed": 1.0,
+          "roles": [
+            "arterial"
+          ]
+        },
+        null,
+        {
+          "kind": "rush"
+        },
+        null,
+        {
+          "kind": "rush"
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "97667887"
+          ],
+          "on": 982,
+          "off": 1062,
+          "speed": 1.2,
+          "roles": [
+            "opposite"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "97667887"
+          ],
+          "on": 992,
+          "off": 1037,
+          "speed": 2.0,
+          "roles": [
+            "opposite"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499534641",
+            "1499529483",
+            "1315425584"
+          ],
+          "on": 1001,
+          "off": 1056,
+          "speed": 1.4,
+          "roles": [
+            "local",
+            "collector",
+            "arterial"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499534641"
+          ],
+          "on": 1011,
+          "off": 1056,
+          "speed": 1.0,
+          "roles": [
+            "local"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499529483"
+          ],
+          "on": 1023,
+          "off": 1058,
+          "speed": 3.5,
+          "roles": [
+            "collector"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1315425584"
+          ],
+          "on": 1163,
+          "off": 1193,
+          "speed": 1.5,
+          "roles": [
+            "arterial"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499534641",
+            "97667887"
+          ],
+          "on": 1034,
+          "off": 1059,
+          "speed": 2.2,
+          "roles": [
+            "local",
+            "opposite"
+          ]
+        },
+        null,
+        {
+          "kind": "rush"
+        },
+        null
+      ],
+      "family": "independent"
+    },
+    {
+      "trace_id": "rx-b06-independent",
+      "block_id": "rx-b06",
+      "seed": 2026856014,
+      "origins_ordered": [
+        "1499538920",
+        "1499523654",
+        "1499544502",
+        "1499532217",
+        "-1445341127",
+        "1499534993",
+        "1499517861",
+        "590874441",
+        "1499529648",
+        "-284527280",
+        "1499543785",
+        "1499539819",
+        "1499544620",
+        "1499544651",
+        "1499526196",
+        "1499519901",
+        "1371385743",
+        "-214848784",
+        "1499538912",
+        "30134967",
+        "1499524116",
+        "1499523968",
+        "1499535022",
+        "1499533515",
+        "445282771",
+        "1499520927",
+        "215667730",
+        "1499540092",
+        "1499527028",
+        "1499542340",
+        "1499532462",
+        "1499519033"
+      ],
+      "sites": 3,
+      "revisions": 30,
+      "events": [
+        {
+          "kind": "local",
+          "edges": [
+            "1499532248"
+          ],
+          "on": 930,
+          "off": 990,
+          "speed": 2.5,
+          "roles": [
+            "local"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499529613"
+          ],
+          "on": 940,
+          "off": 1030,
+          "speed": 1.0,
+          "roles": [
+            "arterial"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499534499"
+          ],
+          "on": 952,
+          "off": 992,
+          "speed": 1.5,
+          "roles": [
+            "collector"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499532248",
+            "1499529613"
+          ],
+          "on": 961,
+          "off": 1031,
+          "speed": 1.2,
+          "roles": [
+            "local",
+            "arterial"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499529613",
+            "1499534499"
+          ],
+          "on": 971,
+          "off": 1021,
+          "speed": 1.8,
+          "roles": [
+            "arterial",
+            "collector"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499532248"
+          ],
+          "on": 1187,
+          "off": 1197,
+          "speed": 1.0,
+          "roles": [
+            "local"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499529613"
+          ],
+          "on": 913,
+          "off": 1093,
+          "speed": 1.0,
+          "roles": [
+            "arterial"
+          ]
+        },
+        null,
+        {
+          "kind": "rush"
+        },
+        null,
+        {
+          "kind": "rush"
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499531297"
+          ],
+          "on": 983,
+          "off": 1063,
+          "speed": 1.2,
+          "roles": [
+            "opposite"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499531297"
+          ],
+          "on": 990,
+          "off": 1035,
+          "speed": 2.0,
+          "roles": [
+            "opposite"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499532248",
+            "1499534499",
+            "1499529613"
+          ],
+          "on": 1003,
+          "off": 1058,
+          "speed": 1.4,
+          "roles": [
+            "local",
+            "collector",
+            "arterial"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499532248"
+          ],
+          "on": 1014,
+          "off": 1059,
+          "speed": 1.0,
+          "roles": [
+            "local"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499534499"
+          ],
+          "on": 1020,
+          "off": 1055,
+          "speed": 3.5,
+          "roles": [
+            "collector"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499529613"
+          ],
+          "on": 1163,
+          "off": 1193,
+          "speed": 1.5,
+          "roles": [
+            "arterial"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499532248",
+            "1499531297"
+          ],
+          "on": 1034,
+          "off": 1059,
+          "speed": 2.2,
+          "roles": [
+            "local",
+            "opposite"
+          ]
+        },
+        null,
+        {
+          "kind": "rush"
+        },
+        null
+      ],
+      "family": "independent"
+    },
+    {
+      "trace_id": "rx-b07-independent",
+      "block_id": "rx-b07",
+      "seed": 2026960743,
+      "origins_ordered": [
+        "1499523968",
+        "-284527280",
+        "1499532046",
+        "1499544502",
+        "1499519901",
+        "1499523654",
+        "1499531523",
+        "1499525963",
+        "42035775",
+        "1499532217",
+        "1499520762",
+        "1499532476",
+        "1499540092",
+        "1499526196",
+        "1371385743",
+        "1499533515",
+        "1499534013",
+        "-579268696",
+        "1499533387",
+        "445282771",
+        "1499539778",
+        "1499518894",
+        "1426161673",
+        "1499532036",
+        "1499520927",
+        "1499527028",
+        "1499542340",
+        "1499520938",
+        "-214848784",
+        "1499540966",
+        "1499529648",
+        "1499519033"
+      ],
+      "sites": 3,
+      "revisions": 30,
+      "events": [
+        {
+          "kind": "local",
+          "edges": [
+            "1499521018"
+          ],
+          "on": 934,
+          "off": 994,
+          "speed": 2.5,
+          "roles": [
+            "local"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499529903"
+          ],
+          "on": 944,
+          "off": 1034,
+          "speed": 1.0,
+          "roles": [
+            "arterial"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1117274495"
+          ],
+          "on": 954,
+          "off": 994,
+          "speed": 1.5,
+          "roles": [
+            "collector"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499521018",
+            "1499529903"
+          ],
+          "on": 963,
+          "off": 1033,
+          "speed": 1.2,
+          "roles": [
+            "local",
+            "arterial"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499529903",
+            "1117274495"
+          ],
+          "on": 974,
+          "off": 1024,
+          "speed": 1.8,
+          "roles": [
+            "arterial",
+            "collector"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499521018"
+          ],
+          "on": 1186,
+          "off": 1196,
+          "speed": 1.0,
+          "roles": [
+            "local"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499529903"
+          ],
+          "on": 910,
+          "off": 1090,
+          "speed": 1.0,
+          "roles": [
+            "arterial"
+          ]
+        },
+        null,
+        {
+          "kind": "rush"
+        },
+        null,
+        {
+          "kind": "rush"
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499531449"
+          ],
+          "on": 982,
+          "off": 1062,
+          "speed": 1.2,
+          "roles": [
+            "opposite"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499531449"
+          ],
+          "on": 990,
+          "off": 1035,
+          "speed": 2.0,
+          "roles": [
+            "opposite"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499521018",
+            "1117274495",
+            "1499529903"
+          ],
+          "on": 1001,
+          "off": 1056,
+          "speed": 1.4,
+          "roles": [
+            "local",
+            "collector",
+            "arterial"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499521018"
+          ],
+          "on": 1011,
+          "off": 1056,
+          "speed": 1.0,
+          "roles": [
+            "local"
+          ]
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1117274495"
+          ],
+          "on": 1023,
+          "off": 1058,
+          "speed": 3.5,
+          "roles": [
+            "collector"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499529903"
+          ],
+          "on": 1163,
+          "off": 1193,
+          "speed": 1.5,
+          "roles": [
+            "arterial"
+          ]
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499521018",
+            "1499531449"
+          ],
+          "on": 1030,
+          "off": 1055,
+          "speed": 2.2,
+          "roles": [
+            "local",
+            "opposite"
+          ]
+        },
+        null,
+        {
+          "kind": "rush"
+        },
+        null
+      ],
+      "family": "independent"
+    }
+  ],
+  "ledger": [
+    {
+      "block_id": "rx-b00",
+      "seed": 2026227640,
+      "origins_ordered": [
+        "-579268696",
+        "1499521362",
+        "1499518759",
+        "1499534993",
+        "42035775",
+        "30134967",
+        "1499540966",
+        "1499542340",
+        "1499532046",
+        "1499518189",
+        "1499525963",
+        "1499532462",
+        "1499529648",
+        "1499532036",
+        "1499539819",
+        "1499538912",
+        "1499533515",
+        "1499543785",
+        "1499523627",
+        "215667730",
+        "1499523968",
+        "578901174",
+        "1499527979",
+        "1371385743",
+        "-284527280",
+        "1315425585",
+        "1499527883",
+        "1499534013",
+        "1499533755",
+        "1499544502",
+        "1499518894",
+        "1499533387"
+      ],
+      "roads": {
+        "local": {
+          "edge": "1499522366",
+          "class": 3,
+          "length_m": 57.61,
+          "mid_x": 3081.56,
+          "mid_y": 2271.7
+        },
+        "collector": {
+          "edge": "444749181",
+          "class": 10,
+          "length_m": 19.63,
+          "mid_x": 2019.245,
+          "mid_y": 7714.105
+        },
+        "arterial": {
+          "edge": "-1366709501",
+          "class": 12,
+          "length_m": 111.4,
+          "mid_x": 1384.52,
+          "mid_y": 6211.12
+        },
+        "opposite": {
+          "edge": "208443836",
+          "class": 3,
+          "length_m": 118.78,
+          "mid_x": 2813.35,
+          "mid_y": 4370.38
+        }
+      },
+      "selection_rule": "Origins sampled from the frozen 64-edge pool. Roads drawn by class and by the half-plane opposite the arterial midpoint. No graph-effect, label, answer, or timing probe."
+    },
+    {
+      "block_id": "rx-b01",
+      "seed": 2026332369,
+      "origins_ordered": [
+        "1499544651",
+        "1499526196",
+        "36363340",
+        "1499544502",
+        "41791174",
+        "1499519901",
+        "1499520938",
+        "1499534013",
+        "1499540966",
+        "-284527280",
+        "1499531325",
+        "1499519033",
+        "1499520762",
+        "1499538920",
+        "1499532217",
+        "1315425585",
+        "590874441",
+        "1499543785",
+        "1499524116",
+        "1499523627",
+        "1499523968",
+        "1499517861",
+        "1499531523",
+        "1499540092",
+        "1499544620",
+        "1499533387",
+        "1499527883",
+        "1499533515",
+        "1499532462",
+        "1499518894",
+        "1499533755",
+        "1499521362"
+      ],
+      "roads": {
+        "local": {
+          "edge": "1499533742",
+          "class": 3,
+          "length_m": 51.49,
+          "mid_x": 1293.65,
+          "mid_y": 2586.2
+        },
+        "collector": {
+          "edge": "1499534035",
+          "class": 10,
+          "length_m": 22.34,
+          "mid_x": 2699.13,
+          "mid_y": 8329.71
+        },
+        "arterial": {
+          "edge": "1499537756",
+          "class": 12,
+          "length_m": 80.1,
+          "mid_x": 2671.0699999999997,
+          "mid_y": 3441.095
+        },
+        "opposite": {
+          "edge": "1499532414",
+          "class": 3,
+          "length_m": 37.56,
+          "mid_x": 2310.17,
+          "mid_y": 6368.99
+        }
+      },
+      "selection_rule": "Origins sampled from the frozen 64-edge pool. Roads drawn by class and by the half-plane opposite the arterial midpoint. No graph-effect, label, answer, or timing probe."
+    },
+    {
+      "block_id": "rx-b02",
+      "seed": 2026437098,
+      "origins_ordered": [
+        "1499533387",
+        "1499539819",
+        "1315425585",
+        "1499526196",
+        "445282771",
+        "1499519033",
+        "1499539778",
+        "1499538912",
+        "1499529648",
+        "1499525963",
+        "215667730",
+        "30134967",
+        "1499524116",
+        "1499521362",
+        "42035775",
+        "-1445341127",
+        "1499520927",
+        "1499543785",
+        "1499523627",
+        "1499523654",
+        "1499543952",
+        "1499532462",
+        "1499537737",
+        "1499523968",
+        "1499544502",
+        "1499518189",
+        "1499527028",
+        "1499532817",
+        "578901174",
+        "1499535022",
+        "1499518894",
+        "-284527280"
+      ],
+      "roads": {
+        "local": {
+          "edge": "1499521013",
+          "class": 3,
+          "length_m": 81.69,
+          "mid_x": 1904.86,
+          "mid_y": 7116.82
+        },
+        "collector": {
+          "edge": "1499529871",
+          "class": 11,
+          "length_m": 2.21,
+          "mid_x": 2118.01,
+          "mid_y": 5157.13
+        },
+        "arterial": {
+          "edge": "1499517963",
+          "class": 12,
+          "length_m": 12.82,
+          "mid_x": 1532.38,
+          "mid_y": 6428.82
+        },
+        "opposite": {
+          "edge": "1499538366",
+          "class": 10,
+          "length_m": 51.75,
+          "mid_x": 2904.79,
+          "mid_y": 6795.525
+        }
+      },
+      "selection_rule": "Origins sampled from the frozen 64-edge pool. Roads drawn by class and by the half-plane opposite the arterial midpoint. No graph-effect, label, answer, or timing probe."
+    },
+    {
+      "block_id": "rx-b03",
+      "seed": 2026541827,
+      "origins_ordered": [
+        "1499531523",
+        "1426161673",
+        "1499543785",
+        "1315425585",
+        "1499518759",
+        "1499519901",
+        "1499532817",
+        "1499540966",
+        "590874441",
+        "1499527979",
+        "1499534013",
+        "1499518894",
+        "1499520927",
+        "1499523968",
+        "445282771",
+        "1499538912",
+        "-1445341127",
+        "36363340",
+        "41791174",
+        "1499544651",
+        "36361610",
+        "1499521362",
+        "30134967",
+        "1371385743",
+        "578901174",
+        "-214848784",
+        "1499539819",
+        "1499525963",
+        "1499537737",
+        "1499533515",
+        "215667730",
+        "1499529648"
+      ],
+      "roads": {
+        "local": {
+          "edge": "1499525722",
+          "class": 3,
+          "length_m": 66.51,
+          "mid_x": 2324.55,
+          "mid_y": 7792.25
+        },
+        "collector": {
+          "edge": "1499529540",
+          "class": 10,
+          "length_m": 2.48,
+          "mid_x": 1658.01,
+          "mid_y": 6056.115
+        },
+        "arterial": {
+          "edge": "1499529904",
+          "class": 12,
+          "length_m": 86.73,
+          "mid_x": 1962.9050000000002,
+          "mid_y": 5348.085
+        },
+        "opposite": {
+          "edge": "-38766523",
+          "class": 3,
+          "length_m": 135.78,
+          "mid_x": 3489.18,
+          "mid_y": 2426.11
+        }
+      },
+      "selection_rule": "Origins sampled from the frozen 64-edge pool. Roads drawn by class and by the half-plane opposite the arterial midpoint. No graph-effect, label, answer, or timing probe."
+    },
+    {
+      "block_id": "rx-b04",
+      "seed": 2026646556,
+      "origins_ordered": [
+        "445282771",
+        "1499534993",
+        "1499540966",
+        "1499533755",
+        "1499517861",
+        "1499532036",
+        "1499540092",
+        "-579268696",
+        "1499544620",
+        "1499523627",
+        "1499519901",
+        "1499527979",
+        "1499521362",
+        "1499543952",
+        "1499520762",
+        "215667730",
+        "1499544651",
+        "1499534013",
+        "1499523968",
+        "1499532046",
+        "1499523654",
+        "1499518189",
+        "1499544502",
+        "1499529648",
+        "1499532817",
+        "590874441",
+        "1499518894",
+        "1499520938",
+        "1371385743",
+        "1499533387",
+        "1499538920",
+        "1499532476"
+      ],
+      "roads": {
+        "local": {
+          "edge": "1499532442",
+          "class": 3,
+          "length_m": 45.68,
+          "mid_x": 3711.275,
+          "mid_y": 5842.255
+        },
+        "collector": {
+          "edge": "1499519129",
+          "class": 10,
+          "length_m": 53.57,
+          "mid_x": 1187.54,
+          "mid_y": 7411.89
+        },
+        "arterial": {
+          "edge": "-1371385739",
+          "class": 12,
+          "length_m": 11.15,
+          "mid_x": 3727.66,
+          "mid_y": 5755.0
+        },
+        "opposite": {
+          "edge": "1499542331",
+          "class": 3,
+          "length_m": 74.51,
+          "mid_x": 2036.18,
+          "mid_y": 6578.23
+        }
+      },
+      "selection_rule": "Origins sampled from the frozen 64-edge pool. Roads drawn by class and by the half-plane opposite the arterial midpoint. No graph-effect, label, answer, or timing probe."
+    },
+    {
+      "block_id": "rx-b05",
+      "seed": 2026751285,
+      "origins_ordered": [
+        "1499527883",
+        "1499519033",
+        "215667730",
+        "1499532217",
+        "1426161673",
+        "36363340",
+        "1499523627",
+        "1499523968",
+        "-214848784",
+        "1499538912",
+        "1499517861",
+        "1499527028",
+        "1499518894",
+        "1499537737",
+        "1499523165",
+        "1499533515",
+        "1499532817",
+        "1499542340",
+        "1499543785",
+        "1499518759",
+        "1499544502",
+        "1499521362",
+        "1499524116",
+        "578901174",
+        "1499534993",
+        "1499525963",
+        "1499544651",
+        "36361610",
+        "1499544620",
+        "1499527979",
+        "1499534013",
+        "1499543952"
+      ],
+      "roads": {
+        "local": {
+          "edge": "1499534641",
+          "class": 3,
+          "length_m": 49.52,
+          "mid_x": 1311.87,
+          "mid_y": 7620.26
+        },
+        "collector": {
+          "edge": "1499529483",
+          "class": 10,
+          "length_m": 6.43,
+          "mid_x": 2046.07,
+          "mid_y": 6076.47
+        },
+        "arterial": {
+          "edge": "1315425584",
+          "class": 12,
+          "length_m": 15.59,
+          "mid_x": 2080.77,
+          "mid_y": 8267.79
+        },
+        "opposite": {
+          "edge": "97667887",
+          "class": 3,
+          "length_m": 60.76,
+          "mid_x": 2777.92,
+          "mid_y": 5267.62
+        }
+      },
+      "selection_rule": "Origins sampled from the frozen 64-edge pool. Roads drawn by class and by the half-plane opposite the arterial midpoint. No graph-effect, label, answer, or timing probe."
+    },
+    {
+      "block_id": "rx-b06",
+      "seed": 2026856014,
+      "origins_ordered": [
+        "1499538920",
+        "1499523654",
+        "1499544502",
+        "1499532217",
+        "-1445341127",
+        "1499534993",
+        "1499517861",
+        "590874441",
+        "1499529648",
+        "-284527280",
+        "1499543785",
+        "1499539819",
+        "1499544620",
+        "1499544651",
+        "1499526196",
+        "1499519901",
+        "1371385743",
+        "-214848784",
+        "1499538912",
+        "30134967",
+        "1499524116",
+        "1499523968",
+        "1499535022",
+        "1499533515",
+        "445282771",
+        "1499520927",
+        "215667730",
+        "1499540092",
+        "1499527028",
+        "1499542340",
+        "1499532462",
+        "1499519033"
+      ],
+      "roads": {
+        "local": {
+          "edge": "1499532248",
+          "class": 3,
+          "length_m": 71.17,
+          "mid_x": 2759.9,
+          "mid_y": 5198.58
+        },
+        "collector": {
+          "edge": "1499534499",
+          "class": 11,
+          "length_m": 18.47,
+          "mid_x": 2389.3900000000003,
+          "mid_y": 1699.31
+        },
+        "arterial": {
+          "edge": "1499529613",
+          "class": 12,
+          "length_m": 0.2,
+          "mid_x": 1945.9,
+          "mid_y": 6640.305
+        },
+        "opposite": {
+          "edge": "1499531297",
+          "class": 11,
+          "length_m": 100.18,
+          "mid_x": 2643.15,
+          "mid_y": 4310.030000000001
+        }
+      },
+      "selection_rule": "Origins sampled from the frozen 64-edge pool. Roads drawn by class and by the half-plane opposite the arterial midpoint. No graph-effect, label, answer, or timing probe."
+    },
+    {
+      "block_id": "rx-b07",
+      "seed": 2026960743,
+      "origins_ordered": [
+        "1499523968",
+        "-284527280",
+        "1499532046",
+        "1499544502",
+        "1499519901",
+        "1499523654",
+        "1499531523",
+        "1499525963",
+        "42035775",
+        "1499532217",
+        "1499520762",
+        "1499532476",
+        "1499540092",
+        "1499526196",
+        "1371385743",
+        "1499533515",
+        "1499534013",
+        "-579268696",
+        "1499533387",
+        "445282771",
+        "1499539778",
+        "1499518894",
+        "1426161673",
+        "1499532036",
+        "1499520927",
+        "1499527028",
+        "1499542340",
+        "1499520938",
+        "-214848784",
+        "1499540966",
+        "1499529648",
+        "1499519033"
+      ],
+      "roads": {
+        "local": {
+          "edge": "1499521018",
+          "class": 3,
+          "length_m": 57.33,
+          "mid_x": 2076.03,
+          "mid_y": 7864.61
+        },
+        "collector": {
+          "edge": "1117274495",
+          "class": 11,
+          "length_m": 0.2,
+          "mid_x": 1519.53,
+          "mid_y": 7638.95
+        },
+        "arterial": {
+          "edge": "1499529903",
+          "class": 12,
+          "length_m": 28.49,
+          "mid_x": 2025.085,
+          "mid_y": 5423.775
+        },
+        "opposite": {
+          "edge": "1499531449",
+          "class": 3,
+          "length_m": 76.76,
+          "mid_x": 2796.38,
+          "mid_y": 2755.66
+        }
+      },
+      "selection_rule": "Origins sampled from the frozen 64-edge pool. Roads drawn by class and by the half-plane opposite the arterial midpoint. No graph-effect, label, answer, or timing probe."
+    }
+  ],
+  "smoke": false,
+  "x_cut": 2372.105
+}

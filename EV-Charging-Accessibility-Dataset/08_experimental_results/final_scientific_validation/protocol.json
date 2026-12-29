@@ -1,0 +1,121 @@
+{
+  "id": "flagship-final-scientific-validation",
+  "status": "frozen-before-energy-outcomes",
+  "algorithm_unchanged": true,
+  "issue_s": 900,
+  "placement_seed": 2026120401,
+  "sites": 3,
+  "site_inventory": "three curated charging-site access proxies",
+  "k": 2,
+  "capacity_wh": 26800.0,
+  "reserve_wh": 1340.0,
+  "energy_ticks_per_wh": 10,
+  "nominal_step_s": 5,
+  "conditions": [
+    "normal",
+    "rush_hour"
+  ],
+  "origins": [
+    "416991435",
+    "1499519943",
+    "1499536640",
+    "1499519985",
+    "-579550540",
+    "1499543810",
+    "1499528027",
+    "1499538834"
+  ],
+  "experiment_a": {
+    "reuse": "results/flagship/final_eval/run_final_eval/accessibility_corrected.json",
+    "time_only": "distinct terminals reachable on the expanded graph, ignoring battery",
+    "charge_6_5_percent_wh": 1742.0,
+    "longer_horizons_matched": "B00 four origins where deposited thresholds exist"
+  },
+  "experiment_b": {
+    "steps_s": [
+      1,
+      2,
+      5
+    ],
+    "horizon_s": 300,
+    "single_origin_builds": true,
+    "energy_units": [
+      10,
+      1
+    ],
+    "reference_step_s": 1
+  },
+  "experiment_c": {
+    "step_s": 5,
+    "horizon_s": 300,
+    "one_factor": [
+      {
+        "name": "load_plus_100kg",
+        "mass_kg": 1115.0
+      },
+      {
+        "name": "load_plus_200kg",
+        "mass_kg": 1215.0
+      },
+      {
+        "name": "aux_400w",
+        "auxiliary_w": 400.0
+      },
+      {
+        "name": "aux_1600w",
+        "auxiliary_w": 1600.0
+      },
+      {
+        "name": "regen_0_50",
+        "recuperation_efficiency": 0.5
+      },
+      {
+        "name": "regen_0_80",
+        "recuperation_efficiency": 0.8
+      },
+      {
+        "name": "reserve_3pct",
+        "reserve_wh": 804.0
+      },
+      {
+        "name": "reserve_10pct",
+        "reserve_wh": 2680.0
+      },
+      {
+        "name": "forecast_time_x1_10",
+        "travel_time_factor": 1.1
+      }
+    ],
+    "justification": "Nominal vehicle is the active experiment.yaml model: 1015 kg, 800 W, recuperation 0.65, reserve 1340 Wh (5% of 26800 Wh). +100 kg and +200 kg are about 10% and 20% payload. 400 W and 1600 W bracket the nominal auxiliary load. Recuperation 0.50 and 0.80 bracket 0.65. Reserve 3% and 10% are policy alternatives, not consumption-model changes. The 1.10 travel-time factor lengthens predicted road and connector times, so both arrival time and duration-dependent energy change together."
+  },
+  "experiment_d": {
+    "case_rule": "First four frozen origins, ranks 1 and 2, normal and rush hour, 16 cases. Deadline schedule 300 s then 600 s then 900 s if the rank has no witness. No substitute origin. Validation seeds normal 691101 and rush_hour 691105, which are not fitting seeds. Charges are threshold +/- 50 Wh when both lie in [reserve, capacity]; otherwise the admissible boundary is recorded.",
+    "fitting_seeds_excluded": [
+      691001,
+      691003,
+      691005,
+      691007
+    ],
+    "validation_seeds": {
+      "normal": 691101,
+      "rush_hour": 691105
+    },
+    "offset_wh": 50
+  },
+  "experiment_e": {
+    "decision": "pending-inspection",
+    "historical_reserve_wh_field": 5.0,
+    "historical_reserve_interpretation": "InTAS config stores reserve_wh=5.0 with energy_ticks_per_wh=10, so the historical reserve is 5 Wh, not 5% of capacity and not 1340 Wh."
+  },
+  "placement": {
+    "placement_seed": 2026120401,
+    "added_edges": [],
+    "site_ids": [
+      "curated/fastvolt_afriquia_panoramique",
+      "curated/fastvolt_marina_shopping",
+      "curated/plugshare_massira_corner"
+    ],
+    "total": 3,
+    "hypothetical": false
+  }
+}

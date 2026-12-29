@@ -1,0 +1,9 @@
+n_origins,method,n,median_lifecycle_ms,min_lifecycle_ms,max_lifecycle_ms
+4,index-topk,12,296.438,151.05,472.646
+4,index-rebuild,12,507.063,373.445,670.413
+4,demand-maintained,12,1030.544,595.982,1388.341
+4,selective-demand,12,420.759,279.217,673.654
+16,index-topk,12,426.119,334.163,719.342
+16,index-rebuild,12,948.042,797.115,1390.088
+16,demand-maintained,12,1976.461,1465.425,2781.072
+16,selective-demand,12,935.705,654.218,1289.66

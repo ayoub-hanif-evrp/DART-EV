@@ -1,0 +1,111 @@
+{
+  "status": "ok",
+  "job_id": "cache_controlled__val2-b00__s2026120401__3__k2__h300__o4__cached-demand__r2__cache-20-0.50__c32",
+  "panel": "cache_controlled",
+  "kind": "lifecycle",
+  "method": "cached-demand",
+  "block": "val2-b00",
+  "placement_seed": 2026120401,
+  "sites": 3,
+  "k": 2,
+  "horizon": 300,
+  "n_origins": 4,
+  "repeat": 2,
+  "trace": "cache:20:0.50",
+  "cache_target": "0.50",
+  "revisions": 20,
+  "cold_ms": 903.557,
+  "update_ms": 19.102,
+  "query_ms": 706.313,
+  "post_cold_ms": 725.905,
+  "lifecycle_ms": 1629.462,
+  "identity_ms": 460.859,
+  "cold_share": 0.5545,
+  "request_ms_p95": 125.11,
+  "thresholds_cold": {
+    "1499518741": [
+      16517,
+      null
+    ],
+    "1499522986": [
+      14567,
+      null
+    ],
+    "1499532548": [
+      16754,
+      null
+    ],
+    "392582856": [
+      15962,
+      null
+    ]
+  },
+  "thresholds_final": {
+    "1499518741": [
+      16517,
+      null
+    ],
+    "1499522986": [
+      14567,
+      null
+    ],
+    "1499532548": [
+      16754,
+      null
+    ],
+    "392582856": [
+      15962,
+      null
+    ]
+  },
+  "agree_with_allsite": true,
+  "retained_labels": null,
+  "reachable_sites": {
+    "1499518741": 1,
+    "1499522986": 1,
+    "1499532548": 1,
+    "392582856": 1
+  },
+  "finite_rank_counts": {
+    "1": 4,
+    "2": 0
+  },
+  "states": 22218,
+  "arcs": 47814,
+  "work": {
+    "recomputed": 0,
+    "changed_signatures": 0,
+    "changed_arcs": 62,
+    "answer_changes": 0,
+    "cache_hits_batches": 10,
+    "cache_miss_batches": 10
+  },
+  "achieved_hit_rate": 0.5,
+  "cache_costs": {
+    "hits": 40,
+    "misses": 44,
+    "evictions": 12,
+    "entries": 32,
+    "capacity": 32
+  },
+  "peak_rss_mib": 195.391,
+  "placement": {
+    "placement_seed": 2026120401,
+    "added_edges": [],
+    "site_ids": [
+      "curated/fastvolt_afriquia_panoramique",
+      "curated/fastvolt_marina_shopping",
+      "curated/plugshare_massira_corner"
+    ],
+    "total": 3,
+    "hypothetical": false
+  },
+  "hypothetical_sites": 0,
+  "limits": {
+    "max_index_states": 600000,
+    "max_index_arcs": 1500000,
+    "max_peak_mib": 2400,
+    "worker_s": 150,
+    "minimum_disk_gib": 5
+  }
+}

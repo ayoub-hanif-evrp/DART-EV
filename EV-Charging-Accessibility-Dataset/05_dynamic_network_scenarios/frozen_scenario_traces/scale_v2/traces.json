@@ -1,0 +1,878 @@
+{
+  "lifecycle_mixed_prefix": {
+    "source_trace_id": "val2-b00-mixed",
+    "prefix_revisions": 20,
+    "origins": [
+      "1499532548",
+      "1499522986",
+      "1499518741",
+      "392582856"
+    ],
+    "road": "1499532894",
+    "events": [
+      {
+        "edges": [
+          "1499532894"
+        ],
+        "on": 1049,
+        "off": 1156,
+        "speed": 1.1,
+        "kind": "local"
+      },
+      null,
+      {
+        "kind": "rush"
+      },
+      null,
+      {
+        "edges": [
+          "1499532894"
+        ],
+        "on": 1049,
+        "off": 1161,
+        "speed": 1.8,
+        "kind": "local"
+      },
+      null,
+      {
+        "kind": "rush"
+      },
+      null,
+      {
+        "edges": [
+          "1499532894"
+        ],
+        "on": 1047,
+        "off": 1156,
+        "speed": 1.5,
+        "kind": "local"
+      },
+      null,
+      {
+        "kind": "rush"
+      },
+      null,
+      {
+        "edges": [
+          "1499532894"
+        ],
+        "on": 1047,
+        "off": 1159,
+        "speed": 1.5,
+        "kind": "local"
+      },
+      null,
+      {
+        "kind": "rush"
+      },
+      null,
+      {
+        "edges": [
+          "1499532894"
+        ],
+        "on": 1050,
+        "off": 1163,
+        "speed": 1.8,
+        "kind": "local"
+      },
+      null,
+      {
+        "kind": "rush"
+      },
+      null
+    ],
+    "note": "Prefix of the frozen validation_v2 B00 mixed trace. Selected before production timing because a timing-blind pilot found 10/20 k=2 answer changes at 25, 50 and 100 sites. Not resampled."
+  },
+  "cache": {
+    "0.00": {
+      "target_hit_rate": 0.0,
+      "revisions": 20,
+      "events": [
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1040,
+          "off": 1055,
+          "speed": 1.1,
+          "tag": "u0"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1043,
+          "off": 1058,
+          "speed": 1.3,
+          "tag": "u1"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1046,
+          "off": 1061,
+          "speed": 1.5,
+          "tag": "u2"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1049,
+          "off": 1064,
+          "speed": 1.7,
+          "tag": "u3"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1052,
+          "off": 1067,
+          "speed": 1.9,
+          "tag": "u4"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1055,
+          "off": 1070,
+          "speed": 2.1,
+          "tag": "u5"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1058,
+          "off": 1073,
+          "speed": 1.1,
+          "tag": "u6"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1061,
+          "off": 1076,
+          "speed": 1.3,
+          "tag": "u7"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1064,
+          "off": 1079,
+          "speed": 1.5,
+          "tag": "u8"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1067,
+          "off": 1082,
+          "speed": 1.7,
+          "tag": "u9"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1070,
+          "off": 1085,
+          "speed": 1.9,
+          "tag": "u10"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1073,
+          "off": 1088,
+          "speed": 2.1,
+          "tag": "u11"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1076,
+          "off": 1091,
+          "speed": 1.1,
+          "tag": "u12"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1079,
+          "off": 1094,
+          "speed": 1.3,
+          "tag": "u13"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1082,
+          "off": 1097,
+          "speed": 1.5,
+          "tag": "u14"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1085,
+          "off": 1100,
+          "speed": 1.7,
+          "tag": "u15"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1088,
+          "off": 1103,
+          "speed": 1.9,
+          "tag": "u16"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1091,
+          "off": 1106,
+          "speed": 2.1,
+          "tag": "u17"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1094,
+          "off": 1109,
+          "speed": 1.1,
+          "tag": "u18"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1097,
+          "off": 1112,
+          "speed": 1.3,
+          "tag": "u19"
+        }
+      ]
+    },
+    "0.25": {
+      "target_hit_rate": 0.25,
+      "revisions": 20,
+      "events": [
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1040,
+          "off": 1055,
+          "speed": 1.1,
+          "tag": "u0"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1040,
+          "off": 1055,
+          "speed": 1.1,
+          "tag": "u0"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1043,
+          "off": 1058,
+          "speed": 1.3,
+          "tag": "u1"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1046,
+          "off": 1061,
+          "speed": 1.5,
+          "tag": "u2"
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1049,
+          "off": 1064,
+          "speed": 1.7,
+          "tag": "u3"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1052,
+          "off": 1067,
+          "speed": 1.9,
+          "tag": "u4"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1055,
+          "off": 1070,
+          "speed": 2.1,
+          "tag": "u5"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1040,
+          "off": 1055,
+          "speed": 1.1,
+          "tag": "u0"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1058,
+          "off": 1073,
+          "speed": 1.1,
+          "tag": "u6"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1061,
+          "off": 1076,
+          "speed": 1.3,
+          "tag": "u7"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1064,
+          "off": 1079,
+          "speed": 1.5,
+          "tag": "u8"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1055,
+          "off": 1070,
+          "speed": 2.1,
+          "tag": "u5"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1067,
+          "off": 1082,
+          "speed": 1.7,
+          "tag": "u9"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1070,
+          "off": 1085,
+          "speed": 1.9,
+          "tag": "u10"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1073,
+          "off": 1088,
+          "speed": 2.1,
+          "tag": "u11"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1040,
+          "off": 1055,
+          "speed": 1.1,
+          "tag": "u0"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1076,
+          "off": 1091,
+          "speed": 1.1,
+          "tag": "u12"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1079,
+          "off": 1094,
+          "speed": 1.3,
+          "tag": "u13"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1082,
+          "off": 1097,
+          "speed": 1.5,
+          "tag": "u14"
+        }
+      ]
+    },
+    "0.50": {
+      "target_hit_rate": 0.5,
+      "revisions": 20,
+      "events": [
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1040,
+          "off": 1055,
+          "speed": 1.1,
+          "tag": "u0"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1040,
+          "off": 1055,
+          "speed": 1.1,
+          "tag": "u0"
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1043,
+          "off": 1058,
+          "speed": 1.3,
+          "tag": "u1"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1040,
+          "off": 1055,
+          "speed": 1.1,
+          "tag": "u0"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1046,
+          "off": 1061,
+          "speed": 1.5,
+          "tag": "u2"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1043,
+          "off": 1058,
+          "speed": 1.3,
+          "tag": "u1"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1049,
+          "off": 1064,
+          "speed": 1.7,
+          "tag": "u3"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1046,
+          "off": 1061,
+          "speed": 1.5,
+          "tag": "u2"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1052,
+          "off": 1067,
+          "speed": 1.9,
+          "tag": "u4"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1049,
+          "off": 1064,
+          "speed": 1.7,
+          "tag": "u3"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1055,
+          "off": 1070,
+          "speed": 2.1,
+          "tag": "u5"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1052,
+          "off": 1067,
+          "speed": 1.9,
+          "tag": "u4"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1058,
+          "off": 1073,
+          "speed": 1.1,
+          "tag": "u6"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1055,
+          "off": 1070,
+          "speed": 2.1,
+          "tag": "u5"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1061,
+          "off": 1076,
+          "speed": 1.3,
+          "tag": "u7"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1040,
+          "off": 1055,
+          "speed": 1.1,
+          "tag": "u0"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1064,
+          "off": 1079,
+          "speed": 1.5,
+          "tag": "u8"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1049,
+          "off": 1064,
+          "speed": 1.7,
+          "tag": "u3"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1067,
+          "off": 1082,
+          "speed": 1.7,
+          "tag": "u9"
+        }
+      ]
+    },
+    "0.75": {
+      "target_hit_rate": 0.75,
+      "revisions": 20,
+      "events": [
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1040,
+          "off": 1055,
+          "speed": 1.1,
+          "tag": "u0"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1040,
+          "off": 1055,
+          "speed": 1.1,
+          "tag": "u0"
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1040,
+          "off": 1055,
+          "speed": 1.1,
+          "tag": "u0"
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1043,
+          "off": 1058,
+          "speed": 1.3,
+          "tag": "u1"
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1040,
+          "off": 1055,
+          "speed": 1.1,
+          "tag": "u0"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1043,
+          "off": 1058,
+          "speed": 1.3,
+          "tag": "u1"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1046,
+          "off": 1061,
+          "speed": 1.5,
+          "tag": "u2"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1043,
+          "off": 1058,
+          "speed": 1.3,
+          "tag": "u1"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1046,
+          "off": 1061,
+          "speed": 1.5,
+          "tag": "u2"
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1049,
+          "off": 1064,
+          "speed": 1.7,
+          "tag": "u3"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1049,
+          "off": 1064,
+          "speed": 1.7,
+          "tag": "u3"
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1040,
+          "off": 1055,
+          "speed": 1.1,
+          "tag": "u0"
+        },
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1052,
+          "off": 1067,
+          "speed": 1.9,
+          "tag": "u4"
+        },
+        null,
+        {
+          "kind": "local",
+          "edges": [
+            "1499532894"
+          ],
+          "on": 1040,
+          "off": 1055,
+          "speed": 1.1,
+          "tag": "u0"
+        }
+      ]
+    },
+    "1.00": {
+      "target_hit_rate": 1.0,
+      "revisions": 20,
+      "events": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  "b00_origins": [
+    "1499532548",
+    "1499522986",
+    "1499518741",
+    "392582856"
+  ],
+  "pilot_answer_changes": {
+    "local_high_20_sites_25_50_100": 0,
+    "mixed_20_sites_25_50_100": 10,
+    "rush_toggle_20_sites_25_50_100": 20,
+    "selection_rule": "use the frozen mixed prefix because it changes answers and is not a pure broad toggle"
+  }
+}

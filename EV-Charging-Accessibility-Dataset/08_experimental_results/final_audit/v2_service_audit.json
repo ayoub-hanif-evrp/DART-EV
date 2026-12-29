@@ -1,0 +1,7596 @@
+{
+  "status": "PASS",
+  "n_records": 280,
+  "expected_records": 280,
+  "n_finite_ranks": 298,
+  "n_unanswered_ranks": 262,
+  "witness_replayed": 234,
+  "witness_ok": 234,
+  "mismatches": [],
+  "exhaustive_enumeration_counted_as_success": false,
+  "cases": [
+    "val2-b00-local_low",
+    "val2-b00-local_high",
+    "val2-b00-mixed",
+    "val2-b01-local_low",
+    "val2-b01-local_high",
+    "val2-b01-mixed",
+    "val2-b02-local_low",
+    "val2-b02-local_high",
+    "val2-b02-mixed",
+    "val2-b04-local_low",
+    "val2-b04-local_high",
+    "val2-b04-mixed",
+    "val2-b06-local_low",
+    "val2-b06-local_high",
+    "val2-b06-mixed"
+  ],
+  "records": [
+    {
+      "case_id": "val2-b00-local_low",
+      "trace_id": "val2-b00-local_low",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        16754,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-local_low",
+      "trace_id": "val2-b00-local_low",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-local_low",
+      "trace_id": "val2-b00-local_low",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499518741",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        16517,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-local_low",
+      "trace_id": "val2-b00-local_low",
+      "phase": 0,
+      "role": "cold",
+      "origin": "392582856",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        15962,
+        null
+      ],
+      "sites": [
+        2
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-local_low",
+      "trace_id": "val2-b00-local_low",
+      "phase": 19,
+      "role": "first_effective_edit",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        17168,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-local_low",
+      "trace_id": "val2-b00-local_low",
+      "phase": 19,
+      "role": "first_effective_edit",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-local_low",
+      "trace_id": "val2-b00-local_low",
+      "phase": 19,
+      "role": "first_effective_edit",
+      "origin": "1499518741",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        17377,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-local_low",
+      "trace_id": "val2-b00-local_low",
+      "phase": 19,
+      "role": "first_effective_edit",
+      "origin": "392582856",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        15962,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-local_low",
+      "trace_id": "val2-b00-local_low",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        16754,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-local_low",
+      "trace_id": "val2-b00-local_low",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-local_low",
+      "trace_id": "val2-b00-local_low",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499518741",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        16517,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-local_low",
+      "trace_id": "val2-b00-local_low",
+      "phase": 100,
+      "role": "final",
+      "origin": "392582856",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        15962,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-local_high",
+      "trace_id": "val2-b00-local_high",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        16754,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-local_high",
+      "trace_id": "val2-b00-local_high",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-local_high",
+      "trace_id": "val2-b00-local_high",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499518741",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        16517,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-local_high",
+      "trace_id": "val2-b00-local_high",
+      "phase": 0,
+      "role": "cold",
+      "origin": "392582856",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        15962,
+        null
+      ],
+      "sites": [
+        2
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-local_high",
+      "trace_id": "val2-b00-local_high",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        17168,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-local_high",
+      "trace_id": "val2-b00-local_high",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-local_high",
+      "trace_id": "val2-b00-local_high",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499518741",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        17377,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-local_high",
+      "trace_id": "val2-b00-local_high",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "392582856",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        15962,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-local_high",
+      "trace_id": "val2-b00-local_high",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        16906,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-local_high",
+      "trace_id": "val2-b00-local_high",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-local_high",
+      "trace_id": "val2-b00-local_high",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499518741",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        17226,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-local_high",
+      "trace_id": "val2-b00-local_high",
+      "phase": 100,
+      "role": "final",
+      "origin": "392582856",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        15962,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        16754,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499518741",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        16517,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 0,
+      "role": "cold",
+      "origin": "392582856",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        15962,
+        null
+      ],
+      "sites": [
+        2
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        17168,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499518741",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        17377,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "392582856",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        15962,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 3,
+      "role": "first_rush",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        17648,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 3,
+      "role": "first_rush",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        15263,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 3,
+      "role": "first_rush",
+      "origin": "1499518741",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        17220,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 3,
+      "role": "first_rush",
+      "origin": "392582856",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        15893,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 4,
+      "role": "normal_return",
+      "origin": "1499532548",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499532548": true,
+        "1499522986": true,
+        "1499518741": true,
+        "392582856": true
+      },
+      "materialized": false,
+      "ranks": [
+        16754,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 4,
+      "role": "normal_return",
+      "origin": "1499522986",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499532548": true,
+        "1499522986": true,
+        "1499518741": true,
+        "392582856": true
+      },
+      "materialized": false,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 4,
+      "role": "normal_return",
+      "origin": "1499518741",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499532548": true,
+        "1499522986": true,
+        "1499518741": true,
+        "392582856": true
+      },
+      "materialized": false,
+      "ranks": [
+        16517,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 4,
+      "role": "normal_return",
+      "origin": "392582856",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499532548": true,
+        "1499522986": true,
+        "1499518741": true,
+        "392582856": true
+      },
+      "materialized": false,
+      "ranks": [
+        15962,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 7,
+      "role": "repeated_rush_hit",
+      "origin": "1499532548",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499532548": true,
+        "1499522986": true,
+        "1499518741": true,
+        "392582856": true
+      },
+      "materialized": false,
+      "ranks": [
+        17648,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 7,
+      "role": "repeated_rush_hit",
+      "origin": "1499522986",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499532548": true,
+        "1499522986": true,
+        "1499518741": true,
+        "392582856": true
+      },
+      "materialized": false,
+      "ranks": [
+        15263,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 7,
+      "role": "repeated_rush_hit",
+      "origin": "1499518741",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499532548": true,
+        "1499522986": true,
+        "1499518741": true,
+        "392582856": true
+      },
+      "materialized": false,
+      "ranks": [
+        17220,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 7,
+      "role": "repeated_rush_hit",
+      "origin": "392582856",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499532548": true,
+        "1499522986": true,
+        "1499518741": true,
+        "392582856": true
+      },
+      "materialized": false,
+      "ranks": [
+        15893,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 9,
+      "role": "next_fresh_miss",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        16925,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 9,
+      "role": "next_fresh_miss",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 9,
+      "role": "next_fresh_miss",
+      "origin": "1499518741",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        17245,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 9,
+      "role": "next_fresh_miss",
+      "origin": "392582856",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        15962,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 29,
+      "role": "eviction_then_miss",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        16920,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 29,
+      "role": "eviction_then_miss",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 29,
+      "role": "eviction_then_miss",
+      "origin": "1499518741",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        17240,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 29,
+      "role": "eviction_then_miss",
+      "origin": "392582856",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499522986": false,
+        "1499518741": false,
+        "392582856": false
+      },
+      "materialized": true,
+      "ranks": [
+        15962,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499532548",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499532548": true,
+        "1499522986": true,
+        "1499518741": true,
+        "392582856": true
+      },
+      "materialized": false,
+      "ranks": [
+        16754,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499522986",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499532548": true,
+        "1499522986": true,
+        "1499518741": true,
+        "392582856": true
+      },
+      "materialized": false,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499518741",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499532548": true,
+        "1499522986": true,
+        "1499518741": true,
+        "392582856": true
+      },
+      "materialized": false,
+      "ranks": [
+        16517,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "trace_id": "val2-b00-mixed",
+      "phase": 100,
+      "role": "final",
+      "origin": "392582856",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499532548": true,
+        "1499522986": true,
+        "1499518741": true,
+        "392582856": true
+      },
+      "materialized": false,
+      "ranks": [
+        15962,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b01-local_low",
+      "trace_id": "val2-b01-local_low",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        16754,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-local_low",
+      "trace_id": "val2-b01-local_low",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499518741",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        16517,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-local_low",
+      "trace_id": "val2-b01-local_low",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-local_low",
+      "trace_id": "val2-b01-local_low",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499520886",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        16446,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-local_low",
+      "trace_id": "val2-b01-local_low",
+      "phase": 4,
+      "role": "first_effective_edit",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        17515,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-local_low",
+      "trace_id": "val2-b01-local_low",
+      "phase": 4,
+      "role": "first_effective_edit",
+      "origin": "1499518741",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        17377,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-local_low",
+      "trace_id": "val2-b01-local_low",
+      "phase": 4,
+      "role": "first_effective_edit",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-local_low",
+      "trace_id": "val2-b01-local_low",
+      "phase": 4,
+      "role": "first_effective_edit",
+      "origin": "1499520886",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        16635,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-local_low",
+      "trace_id": "val2-b01-local_low",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        16754,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-local_low",
+      "trace_id": "val2-b01-local_low",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499518741",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        16517,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-local_low",
+      "trace_id": "val2-b01-local_low",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-local_low",
+      "trace_id": "val2-b01-local_low",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499520886",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        16446,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-local_high",
+      "trace_id": "val2-b01-local_high",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        16754,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-local_high",
+      "trace_id": "val2-b01-local_high",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499518741",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        16517,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-local_high",
+      "trace_id": "val2-b01-local_high",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-local_high",
+      "trace_id": "val2-b01-local_high",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499520886",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        16446,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-local_high",
+      "trace_id": "val2-b01-local_high",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        17515,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-local_high",
+      "trace_id": "val2-b01-local_high",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499518741",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        17377,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-local_high",
+      "trace_id": "val2-b01-local_high",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-local_high",
+      "trace_id": "val2-b01-local_high",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499520886",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        17207,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-local_high",
+      "trace_id": "val2-b01-local_high",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        17515,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-local_high",
+      "trace_id": "val2-b01-local_high",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499518741",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        17377,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-local_high",
+      "trace_id": "val2-b01-local_high",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-local_high",
+      "trace_id": "val2-b01-local_high",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499520886",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        17207,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        16754,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499518741",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        16517,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499520886",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        16446,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        17515,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499518741",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        17377,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499520886",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        17207,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 3,
+      "role": "first_rush",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        17648,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 3,
+      "role": "first_rush",
+      "origin": "1499518741",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        17220,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 3,
+      "role": "first_rush",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        15263,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 3,
+      "role": "first_rush",
+      "origin": "1499520886",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        17649,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 4,
+      "role": "normal_return",
+      "origin": "1499532548",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499532548": true,
+        "1499518741": true,
+        "1499522986": true,
+        "1499520886": true
+      },
+      "materialized": false,
+      "ranks": [
+        16754,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 4,
+      "role": "normal_return",
+      "origin": "1499518741",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499532548": true,
+        "1499518741": true,
+        "1499522986": true,
+        "1499520886": true
+      },
+      "materialized": false,
+      "ranks": [
+        16517,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 4,
+      "role": "normal_return",
+      "origin": "1499522986",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499532548": true,
+        "1499518741": true,
+        "1499522986": true,
+        "1499520886": true
+      },
+      "materialized": false,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 4,
+      "role": "normal_return",
+      "origin": "1499520886",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499532548": true,
+        "1499518741": true,
+        "1499522986": true,
+        "1499520886": true
+      },
+      "materialized": false,
+      "ranks": [
+        16446,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 7,
+      "role": "repeated_rush_hit",
+      "origin": "1499532548",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499532548": true,
+        "1499518741": true,
+        "1499522986": true,
+        "1499520886": true
+      },
+      "materialized": false,
+      "ranks": [
+        17648,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 7,
+      "role": "repeated_rush_hit",
+      "origin": "1499518741",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499532548": true,
+        "1499518741": true,
+        "1499522986": true,
+        "1499520886": true
+      },
+      "materialized": false,
+      "ranks": [
+        17220,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 7,
+      "role": "repeated_rush_hit",
+      "origin": "1499522986",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499532548": true,
+        "1499518741": true,
+        "1499522986": true,
+        "1499520886": true
+      },
+      "materialized": false,
+      "ranks": [
+        15263,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 7,
+      "role": "repeated_rush_hit",
+      "origin": "1499520886",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499532548": true,
+        "1499518741": true,
+        "1499522986": true,
+        "1499520886": true
+      },
+      "materialized": false,
+      "ranks": [
+        17649,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 9,
+      "role": "next_fresh_miss",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        17515,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 9,
+      "role": "next_fresh_miss",
+      "origin": "1499518741",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        17377,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 9,
+      "role": "next_fresh_miss",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 9,
+      "role": "next_fresh_miss",
+      "origin": "1499520886",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        16585,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 29,
+      "role": "eviction_then_miss",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        17515,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 29,
+      "role": "eviction_then_miss",
+      "origin": "1499518741",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        17377,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 29,
+      "role": "eviction_then_miss",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 29,
+      "role": "eviction_then_miss",
+      "origin": "1499520886",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499532548": false,
+        "1499518741": false,
+        "1499522986": false,
+        "1499520886": false
+      },
+      "materialized": true,
+      "ranks": [
+        16606,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499532548",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499532548": true,
+        "1499518741": true,
+        "1499522986": true,
+        "1499520886": true
+      },
+      "materialized": false,
+      "ranks": [
+        16754,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499518741",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499532548": true,
+        "1499518741": true,
+        "1499522986": true,
+        "1499520886": true
+      },
+      "materialized": false,
+      "ranks": [
+        16517,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499522986",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499532548": true,
+        "1499518741": true,
+        "1499522986": true,
+        "1499520886": true
+      },
+      "materialized": false,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "trace_id": "val2-b01-mixed",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499520886",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499532548": true,
+        "1499518741": true,
+        "1499522986": true,
+        "1499520886": true
+      },
+      "materialized": false,
+      "ranks": [
+        16446,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b02-local_low",
+      "trace_id": "val2-b02-local_low",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499538401",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        17136,
+        17503
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-local_low",
+      "trace_id": "val2-b02-local_low",
+      "phase": 0,
+      "role": "cold",
+      "origin": "392582856",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15962,
+        null
+      ],
+      "sites": [
+        2
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-local_low",
+      "trace_id": "val2-b02-local_low",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-local_low",
+      "trace_id": "val2-b02-local_low",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        16754,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-local_low",
+      "trace_id": "val2-b02-local_low",
+      "phase": 4,
+      "role": "first_effective_edit",
+      "origin": "1499538401",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        17136,
+        17503
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-local_low",
+      "trace_id": "val2-b02-local_low",
+      "phase": 4,
+      "role": "first_effective_edit",
+      "origin": "392582856",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15962,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-local_low",
+      "trace_id": "val2-b02-local_low",
+      "phase": 4,
+      "role": "first_effective_edit",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-local_low",
+      "trace_id": "val2-b02-local_low",
+      "phase": 4,
+      "role": "first_effective_edit",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        16900,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-local_low",
+      "trace_id": "val2-b02-local_low",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499538401",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        17136,
+        17503
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-local_low",
+      "trace_id": "val2-b02-local_low",
+      "phase": 100,
+      "role": "final",
+      "origin": "392582856",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15962,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-local_low",
+      "trace_id": "val2-b02-local_low",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-local_low",
+      "trace_id": "val2-b02-local_low",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        16754,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-local_high",
+      "trace_id": "val2-b02-local_high",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499538401",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        17136,
+        17503
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-local_high",
+      "trace_id": "val2-b02-local_high",
+      "phase": 0,
+      "role": "cold",
+      "origin": "392582856",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15962,
+        null
+      ],
+      "sites": [
+        2
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-local_high",
+      "trace_id": "val2-b02-local_high",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-local_high",
+      "trace_id": "val2-b02-local_high",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        16754,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-local_high",
+      "trace_id": "val2-b02-local_high",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499538401",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        17136,
+        17503
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-local_high",
+      "trace_id": "val2-b02-local_high",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "392582856",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15962,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-local_high",
+      "trace_id": "val2-b02-local_high",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-local_high",
+      "trace_id": "val2-b02-local_high",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        16925,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-local_high",
+      "trace_id": "val2-b02-local_high",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499538401",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        17136,
+        17503
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-local_high",
+      "trace_id": "val2-b02-local_high",
+      "phase": 100,
+      "role": "final",
+      "origin": "392582856",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15962,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-local_high",
+      "trace_id": "val2-b02-local_high",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-local_high",
+      "trace_id": "val2-b02-local_high",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        16900,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499538401",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        17136,
+        17503
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 0,
+      "role": "cold",
+      "origin": "392582856",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15962,
+        null
+      ],
+      "sites": [
+        2
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        16754,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499538401",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        17136,
+        17503
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "392582856",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15962,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        16925,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 3,
+      "role": "first_rush",
+      "origin": "1499538401",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        17215,
+        17849
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 3,
+      "role": "first_rush",
+      "origin": "392582856",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15893,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 3,
+      "role": "first_rush",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15595,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 3,
+      "role": "first_rush",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        17648,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 4,
+      "role": "normal_return",
+      "origin": "1499538401",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499538401": true,
+        "392582856": true,
+        "1499535070": true,
+        "1499532548": true
+      },
+      "materialized": false,
+      "ranks": [
+        17136,
+        17503
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 4,
+      "role": "normal_return",
+      "origin": "392582856",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499538401": true,
+        "392582856": true,
+        "1499535070": true,
+        "1499532548": true
+      },
+      "materialized": false,
+      "ranks": [
+        15962,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 4,
+      "role": "normal_return",
+      "origin": "1499535070",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499538401": true,
+        "392582856": true,
+        "1499535070": true,
+        "1499532548": true
+      },
+      "materialized": false,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 4,
+      "role": "normal_return",
+      "origin": "1499532548",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499538401": true,
+        "392582856": true,
+        "1499535070": true,
+        "1499532548": true
+      },
+      "materialized": false,
+      "ranks": [
+        16754,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 7,
+      "role": "repeated_rush_hit",
+      "origin": "1499538401",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499538401": true,
+        "392582856": true,
+        "1499535070": true,
+        "1499532548": true
+      },
+      "materialized": false,
+      "ranks": [
+        17215,
+        17849
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 7,
+      "role": "repeated_rush_hit",
+      "origin": "392582856",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499538401": true,
+        "392582856": true,
+        "1499535070": true,
+        "1499532548": true
+      },
+      "materialized": false,
+      "ranks": [
+        15893,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 7,
+      "role": "repeated_rush_hit",
+      "origin": "1499535070",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499538401": true,
+        "392582856": true,
+        "1499535070": true,
+        "1499532548": true
+      },
+      "materialized": false,
+      "ranks": [
+        15595,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 7,
+      "role": "repeated_rush_hit",
+      "origin": "1499532548",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499538401": true,
+        "392582856": true,
+        "1499535070": true,
+        "1499532548": true
+      },
+      "materialized": false,
+      "ranks": [
+        17648,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 9,
+      "role": "next_fresh_miss",
+      "origin": "1499538401",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        17136,
+        17503
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 9,
+      "role": "next_fresh_miss",
+      "origin": "392582856",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15962,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 9,
+      "role": "next_fresh_miss",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 9,
+      "role": "next_fresh_miss",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        17168,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 29,
+      "role": "eviction_then_miss",
+      "origin": "1499538401",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        17136,
+        17503
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 29,
+      "role": "eviction_then_miss",
+      "origin": "392582856",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15962,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 29,
+      "role": "eviction_then_miss",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 29,
+      "role": "eviction_then_miss",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499538401": false,
+        "392582856": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        16912,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499538401",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499538401": true,
+        "392582856": true,
+        "1499535070": true,
+        "1499532548": true
+      },
+      "materialized": false,
+      "ranks": [
+        17136,
+        17503
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 100,
+      "role": "final",
+      "origin": "392582856",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499538401": true,
+        "392582856": true,
+        "1499535070": true,
+        "1499532548": true
+      },
+      "materialized": false,
+      "ranks": [
+        15962,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499535070",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499538401": true,
+        "392582856": true,
+        "1499535070": true,
+        "1499532548": true
+      },
+      "materialized": false,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "trace_id": "val2-b02-mixed",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499532548",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499538401": true,
+        "392582856": true,
+        "1499535070": true,
+        "1499532548": true
+      },
+      "materialized": false,
+      "ranks": [
+        16754,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b04-local_low",
+      "trace_id": "val2-b04-local_low",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499531309",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        17360,
+        null
+      ],
+      "sites": [
+        2
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-local_low",
+      "trace_id": "val2-b04-local_low",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-local_low",
+      "trace_id": "val2-b04-local_low",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499538401",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        17136,
+        17503
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-local_low",
+      "trace_id": "val2-b04-local_low",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-local_low",
+      "trace_id": "val2-b04-local_low",
+      "phase": 10,
+      "role": "first_effective_edit",
+      "origin": "1499531309",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        17360,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-local_low",
+      "trace_id": "val2-b04-local_low",
+      "phase": 10,
+      "role": "first_effective_edit",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-local_low",
+      "trace_id": "val2-b04-local_low",
+      "phase": 10,
+      "role": "first_effective_edit",
+      "origin": "1499538401",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        17136,
+        17503
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-local_low",
+      "trace_id": "val2-b04-local_low",
+      "phase": 10,
+      "role": "first_effective_edit",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-local_low",
+      "trace_id": "val2-b04-local_low",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499531309",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        17360,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-local_low",
+      "trace_id": "val2-b04-local_low",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-local_low",
+      "trace_id": "val2-b04-local_low",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499538401",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        17136,
+        17503
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-local_low",
+      "trace_id": "val2-b04-local_low",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-local_high",
+      "trace_id": "val2-b04-local_high",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499531309",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        17360,
+        null
+      ],
+      "sites": [
+        2
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-local_high",
+      "trace_id": "val2-b04-local_high",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-local_high",
+      "trace_id": "val2-b04-local_high",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499538401",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        17136,
+        17503
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-local_high",
+      "trace_id": "val2-b04-local_high",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-local_high",
+      "trace_id": "val2-b04-local_high",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499531309",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        17360,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-local_high",
+      "trace_id": "val2-b04-local_high",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-local_high",
+      "trace_id": "val2-b04-local_high",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499538401",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        17136,
+        17503
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-local_high",
+      "trace_id": "val2-b04-local_high",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-local_high",
+      "trace_id": "val2-b04-local_high",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499531309",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        17360,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-local_high",
+      "trace_id": "val2-b04-local_high",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-local_high",
+      "trace_id": "val2-b04-local_high",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499538401",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        17136,
+        17503
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-local_high",
+      "trace_id": "val2-b04-local_high",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499531309",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        17360,
+        null
+      ],
+      "sites": [
+        2
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499538401",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        17136,
+        17503
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499531309",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        17360,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499538401",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        17136,
+        17503
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 3,
+      "role": "first_rush",
+      "origin": "1499531309",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        17613,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 3,
+      "role": "first_rush",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        15595,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 3,
+      "role": "first_rush",
+      "origin": "1499538401",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        17215,
+        17849
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 3,
+      "role": "first_rush",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        15263,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 4,
+      "role": "normal_return",
+      "origin": "1499531309",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499531309": true,
+        "1499535070": true,
+        "1499538401": true,
+        "1499522986": true
+      },
+      "materialized": false,
+      "ranks": [
+        17360,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 4,
+      "role": "normal_return",
+      "origin": "1499535070",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499531309": true,
+        "1499535070": true,
+        "1499538401": true,
+        "1499522986": true
+      },
+      "materialized": false,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 4,
+      "role": "normal_return",
+      "origin": "1499538401",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499531309": true,
+        "1499535070": true,
+        "1499538401": true,
+        "1499522986": true
+      },
+      "materialized": false,
+      "ranks": [
+        17136,
+        17503
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 4,
+      "role": "normal_return",
+      "origin": "1499522986",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499531309": true,
+        "1499535070": true,
+        "1499538401": true,
+        "1499522986": true
+      },
+      "materialized": false,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 7,
+      "role": "repeated_rush_hit",
+      "origin": "1499531309",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499531309": true,
+        "1499535070": true,
+        "1499538401": true,
+        "1499522986": true
+      },
+      "materialized": false,
+      "ranks": [
+        17613,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 7,
+      "role": "repeated_rush_hit",
+      "origin": "1499535070",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499531309": true,
+        "1499535070": true,
+        "1499538401": true,
+        "1499522986": true
+      },
+      "materialized": false,
+      "ranks": [
+        15595,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 7,
+      "role": "repeated_rush_hit",
+      "origin": "1499538401",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499531309": true,
+        "1499535070": true,
+        "1499538401": true,
+        "1499522986": true
+      },
+      "materialized": false,
+      "ranks": [
+        17215,
+        17849
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 7,
+      "role": "repeated_rush_hit",
+      "origin": "1499522986",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499531309": true,
+        "1499535070": true,
+        "1499538401": true,
+        "1499522986": true
+      },
+      "materialized": false,
+      "ranks": [
+        15263,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 9,
+      "role": "next_fresh_miss",
+      "origin": "1499531309",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        17360,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 9,
+      "role": "next_fresh_miss",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 9,
+      "role": "next_fresh_miss",
+      "origin": "1499538401",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        17136,
+        17503
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 9,
+      "role": "next_fresh_miss",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 29,
+      "role": "eviction_then_miss",
+      "origin": "1499531309",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        17360,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 29,
+      "role": "eviction_then_miss",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 29,
+      "role": "eviction_then_miss",
+      "origin": "1499538401",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        17136,
+        17503
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 29,
+      "role": "eviction_then_miss",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499531309": false,
+        "1499535070": false,
+        "1499538401": false,
+        "1499522986": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499531309",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499531309": true,
+        "1499535070": true,
+        "1499538401": true,
+        "1499522986": true
+      },
+      "materialized": false,
+      "ranks": [
+        17360,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499535070",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499531309": true,
+        "1499535070": true,
+        "1499538401": true,
+        "1499522986": true
+      },
+      "materialized": false,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499538401",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499531309": true,
+        "1499535070": true,
+        "1499538401": true,
+        "1499522986": true
+      },
+      "materialized": false,
+      "ranks": [
+        17136,
+        17503
+      ],
+      "sites": [
+        2,
+        1
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "trace_id": "val2-b04-mixed",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499522986",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499531309": true,
+        "1499535070": true,
+        "1499538401": true,
+        "1499522986": true
+      },
+      "materialized": false,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b06-local_low",
+      "trace_id": "val2-b06-local_low",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499520886",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        16446,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-local_low",
+      "trace_id": "val2-b06-local_low",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-local_low",
+      "trace_id": "val2-b06-local_low",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-local_low",
+      "trace_id": "val2-b06-local_low",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        16754,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-local_low",
+      "trace_id": "val2-b06-local_low",
+      "phase": 2,
+      "role": "first_effective_edit",
+      "origin": "1499520886",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        null,
+        null
+      ],
+      "sites": [
+        null,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-local_low",
+      "trace_id": "val2-b06-local_low",
+      "phase": 2,
+      "role": "first_effective_edit",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-local_low",
+      "trace_id": "val2-b06-local_low",
+      "phase": 2,
+      "role": "first_effective_edit",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-local_low",
+      "trace_id": "val2-b06-local_low",
+      "phase": 2,
+      "role": "first_effective_edit",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        null,
+        null
+      ],
+      "sites": [
+        null,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-local_low",
+      "trace_id": "val2-b06-local_low",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499520886",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        16446,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-local_low",
+      "trace_id": "val2-b06-local_low",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-local_low",
+      "trace_id": "val2-b06-local_low",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-local_low",
+      "trace_id": "val2-b06-local_low",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        16754,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-local_high",
+      "trace_id": "val2-b06-local_high",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499520886",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        16446,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-local_high",
+      "trace_id": "val2-b06-local_high",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-local_high",
+      "trace_id": "val2-b06-local_high",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-local_high",
+      "trace_id": "val2-b06-local_high",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        16754,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-local_high",
+      "trace_id": "val2-b06-local_high",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499520886",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        null,
+        null
+      ],
+      "sites": [
+        null,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-local_high",
+      "trace_id": "val2-b06-local_high",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-local_high",
+      "trace_id": "val2-b06-local_high",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-local_high",
+      "trace_id": "val2-b06-local_high",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        null,
+        null
+      ],
+      "sites": [
+        null,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-local_high",
+      "trace_id": "val2-b06-local_high",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499520886",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        16607,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-local_high",
+      "trace_id": "val2-b06-local_high",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-local_high",
+      "trace_id": "val2-b06-local_high",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-local_high",
+      "trace_id": "val2-b06-local_high",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        null,
+        null
+      ],
+      "sites": [
+        null,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499520886",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        16446,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 0,
+      "role": "cold",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        16754,
+        null
+      ],
+      "sites": [
+        0
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499520886",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        null,
+        null
+      ],
+      "sites": [
+        null,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 1,
+      "role": "first_effective_edit",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        null,
+        null
+      ],
+      "sites": [
+        null,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 3,
+      "role": "first_rush",
+      "origin": "1499520886",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        17649,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 3,
+      "role": "first_rush",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15263,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 3,
+      "role": "first_rush",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15595,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 3,
+      "role": "first_rush",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        17648,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 4,
+      "role": "normal_return",
+      "origin": "1499520886",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499520886": true,
+        "1499522986": true,
+        "1499535070": true,
+        "1499532548": true
+      },
+      "materialized": false,
+      "ranks": [
+        16446,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 4,
+      "role": "normal_return",
+      "origin": "1499522986",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499520886": true,
+        "1499522986": true,
+        "1499535070": true,
+        "1499532548": true
+      },
+      "materialized": false,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 4,
+      "role": "normal_return",
+      "origin": "1499535070",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499520886": true,
+        "1499522986": true,
+        "1499535070": true,
+        "1499532548": true
+      },
+      "materialized": false,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 4,
+      "role": "normal_return",
+      "origin": "1499532548",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499520886": true,
+        "1499522986": true,
+        "1499535070": true,
+        "1499532548": true
+      },
+      "materialized": false,
+      "ranks": [
+        16754,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 7,
+      "role": "repeated_rush_hit",
+      "origin": "1499520886",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499520886": true,
+        "1499522986": true,
+        "1499535070": true,
+        "1499532548": true
+      },
+      "materialized": false,
+      "ranks": [
+        17649,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 7,
+      "role": "repeated_rush_hit",
+      "origin": "1499522986",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499520886": true,
+        "1499522986": true,
+        "1499535070": true,
+        "1499532548": true
+      },
+      "materialized": false,
+      "ranks": [
+        15263,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 7,
+      "role": "repeated_rush_hit",
+      "origin": "1499535070",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499520886": true,
+        "1499522986": true,
+        "1499535070": true,
+        "1499532548": true
+      },
+      "materialized": false,
+      "ranks": [
+        15595,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 7,
+      "role": "repeated_rush_hit",
+      "origin": "1499532548",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499520886": true,
+        "1499522986": true,
+        "1499535070": true,
+        "1499532548": true
+      },
+      "materialized": false,
+      "ranks": [
+        17648,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 9,
+      "role": "next_fresh_miss",
+      "origin": "1499520886",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        16637,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 9,
+      "role": "next_fresh_miss",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 9,
+      "role": "next_fresh_miss",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 9,
+      "role": "next_fresh_miss",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        null,
+        null
+      ],
+      "sites": [
+        null,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 29,
+      "role": "eviction_then_miss",
+      "origin": "1499520886",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        null,
+        null
+      ],
+      "sites": [
+        null,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 29,
+      "role": "eviction_then_miss",
+      "origin": "1499522986",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 29,
+      "role": "eviction_then_miss",
+      "origin": "1499535070",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 29,
+      "role": "eviction_then_miss",
+      "origin": "1499532548",
+      "cache_hit": false,
+      "hit_vector": {
+        "1499520886": false,
+        "1499522986": false,
+        "1499535070": false,
+        "1499532548": false
+      },
+      "materialized": true,
+      "ranks": [
+        null,
+        null
+      ],
+      "sites": [
+        null,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": true,
+      "live_witness_claimed": true,
+      "exhaustive_enumeration": "not_attempted"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499520886",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499520886": true,
+        "1499522986": true,
+        "1499535070": true,
+        "1499532548": true
+      },
+      "materialized": false,
+      "ranks": [
+        16446,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499522986",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499520886": true,
+        "1499522986": true,
+        "1499535070": true,
+        "1499532548": true
+      },
+      "materialized": false,
+      "ranks": [
+        14567,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499535070",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499520886": true,
+        "1499522986": true,
+        "1499535070": true,
+        "1499532548": true
+      },
+      "materialized": false,
+      "ranks": [
+        15666,
+        null
+      ],
+      "sites": [
+        2,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "trace_id": "val2-b06-mixed",
+      "phase": 100,
+      "role": "final",
+      "origin": "1499532548",
+      "cache_hit": true,
+      "hit_vector": {
+        "1499520886": true,
+        "1499522986": true,
+        "1499535070": true,
+        "1499532548": true
+      },
+      "materialized": false,
+      "ranks": [
+        16754,
+        null
+      ],
+      "sites": [
+        0,
+        null
+      ],
+      "certificate_errors": [],
+      "fresh_graph_equal": null,
+      "live_witness_claimed": false,
+      "exhaustive_enumeration": "not_attempted",
+      "witness_note": "threshold-only hit; live witness not claimed"
+    }
+  ]
+}
