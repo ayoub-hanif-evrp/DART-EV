@@ -496,11 +496,14 @@ def fig2():
 
     def draw_slots(ax, n, labels):
         x, y = xy(n)
+        items = sorted(labels[n].items(), key=lambda kv: (kv[1], kv[0]))
         for j in range(toy["k"]):
-            items = sorted(labels[n].items(), key=lambda kv: (kv[1], kv[0]))
             face = SITE_COLORS[items[j][0]] if j < len(items) else "white"
             ax.add_patch(Rectangle((x + 0.11 + j * 0.13, y + 0.08), 0.11, 0.11, facecolor=face, edgecolor="#555555",
                                    lw=0.35, zorder=5))
+        if items:
+            text = "/".join(str(value) for _site, value in items[: toy["k"]])
+            ax.text(x, y - 0.20, text, fontsize=4.6, color="#333333", ha="center", va="top", zorder=6)
 
     def draw_node(ax, n, face="white", edge="#555555", lw=0.6, size=26):
         x, y = xy(n)
@@ -550,9 +553,9 @@ def fig2():
     ax.scatter(ox, oy, s=90, marker="o", facecolor="none", edgecolor="#0072B2", lw=1.0, zorder=6)
 
     handles = [
-        Line2D([], [], marker="s", ls="none", mfc=SITE_COLORS["S1"], mec="#555555", ms=4.5, label="Site S1"),
-        Line2D([], [], marker="s", ls="none", mfc=SITE_COLORS["S2"], mec="#555555", ms=4.5, label="Site S2"),
-        Line2D([], [], marker="s", ls="none", mfc=SITE_COLORS["S3"], mec="#555555", ms=4.5, label="Site S3"),
+        Line2D([], [], marker="s", ls="none", mfc=SITE_COLORS["S1"], mec="#555555", ms=4.5, label="Access proxy S1"),
+        Line2D([], [], marker="s", ls="none", mfc=SITE_COLORS["S2"], mec="#555555", ms=4.5, label="Access proxy S2"),
+        Line2D([], [], marker="s", ls="none", mfc=SITE_COLORS["S3"], mec="#555555", ms=4.5, label="Access proxy S3"),
         Line2D([], [], marker="o", ls="none", mfc="none", mec="#0072B2", ms=7, mew=1.0, label="Origin state"),
         Line2D([], [], color="#E69F00", lw=2.0, label="Changed arc"),
         Line2D([], [], marker="o", ls="none", mfc="#fbe3b5", mec="#c98a1b", ms=4.5, label="Upstream states"),

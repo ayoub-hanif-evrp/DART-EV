@@ -1,0 +1,69 @@
+{
+  "mismatches": 0,
+  "groups": [
+    {
+      "n_origins": 4,
+      "method": "index-topk",
+      "n": 12,
+      "median_lifecycle_ms": 296.438,
+      "min_lifecycle_ms": 151.05,
+      "max_lifecycle_ms": 472.646
+    },
+    {
+      "n_origins": 4,
+      "method": "index-rebuild",
+      "n": 12,
+      "median_lifecycle_ms": 507.063,
+      "min_lifecycle_ms": 373.445,
+      "max_lifecycle_ms": 670.413
+    },
+    {
+      "n_origins": 4,
+      "method": "demand-maintained",
+      "n": 12,
+      "median_lifecycle_ms": 1030.544,
+      "min_lifecycle_ms": 595.982,
+      "max_lifecycle_ms": 1388.341
+    },
+    {
+      "n_origins": 4,
+      "method": "selective-demand",
+      "n": 12,
+      "median_lifecycle_ms": 420.759,
+      "min_lifecycle_ms": 279.217,
+      "max_lifecycle_ms": 673.654
+    },
+    {
+      "n_origins": 16,
+      "method": "index-topk",
+      "n": 12,
+      "median_lifecycle_ms": 426.119,
+      "min_lifecycle_ms": 334.163,
+      "max_lifecycle_ms": 719.342
+    },
+    {
+      "n_origins": 16,
+      "method": "index-rebuild",
+      "n": 12,
+      "median_lifecycle_ms": 948.042,
+      "min_lifecycle_ms": 797.115,
+      "max_lifecycle_ms": 1390.088
+    },
+    {
+      "n_origins": 16,
+      "method": "demand-maintained",
+      "n": 12,
+      "median_lifecycle_ms": 1976.461,
+      "min_lifecycle_ms": 1465.425,
+      "max_lifecycle_ms": 2781.072
+    },
+    {
+      "n_origins": 16,
+      "method": "selective-demand",
+      "n": 12,
+      "median_lifecycle_ms": 935.705,
+      "min_lifecycle_ms": 654.218,
+      "max_lifecycle_ms": 1289.66
+    }
+  ]
+}

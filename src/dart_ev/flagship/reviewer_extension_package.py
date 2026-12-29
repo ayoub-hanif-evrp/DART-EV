@@ -472,12 +472,21 @@ def figures(data):
             items = [r for r in acc["rows"] if r["seed"] == 2026120401 and r["horizon"] == 300
                      and r["sites"] == sites and r["condition"] == cond and r["status"] == "ok"]
             for j, color in rank_style.items():
-                ys = []
-                for bcharge in charges:
-                    ticks = bcharge * scale
-                    ys.append(sum(1 for r in items if r["ranks"][j - 1] is not None and r["ranks"][j - 1] <= ticks) / len(items))
-                ax.plot(charges / 1000, ys, color=color, ls="-" if cond == "normal" else (0, (1.2, 1.0)),
+                thresholds = sorted(
+                    r["ranks"][j - 1] / scale / 1000.0
+                    for r in items if r["ranks"][j - 1] is not None
+                )
+                xs = [reserve / 1000.0]
+                ys = [sum(1 for value in thresholds if value <= reserve / 1000.0) / len(items)]
+                for value in thresholds:
+                    xs.append(value)
+                    ys.append(sum(1 for other in thresholds if other <= value) / len(items))
+                xs.append(4.0)
+                ys.append(ys[-1])
+                ax.step(xs, ys, where="post", color=color,
+                        ls="-" if cond == "normal" else (0, (1.2, 1.0)),
                         lw=1.15 if cond == "normal" else 0.9)
+        ax.axvspan(reserve / 1000.0, 1.80, color="#f3f3f3", zorder=0)
         ax.axvline(reserve / 1000, color=REF, lw=0.5, ls=":")
         ax.set_xlabel("Initial battery charge (kWh)")
         ax.set_xlim(reserve / 1000, 4.0)
