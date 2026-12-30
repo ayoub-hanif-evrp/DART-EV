@@ -1,0 +1,106 @@
+{
+  "id": "flagship-reviewer-followup",
+  "status": "frozen-before-new-outcomes",
+  "frozen_at": "2026-12-30T21:55:08Z",
+  "algorithm_unchanged": true,
+  "issue_s": 900,
+  "placement_seed": 2026120401,
+  "sites": 3,
+  "k": 2,
+  "capacity_wh": 26800.0,
+  "reserve_wh": 1340.0,
+  "energy_ticks_per_wh": 10,
+  "nominal_step_s": 5,
+  "new_origin_seed": 2026123001,
+  "new_sumo_deadline_s": 600,
+  "new_sumo_seeds": {
+    "normal": 691201,
+    "rush_hour": 691205
+  },
+  "fitting_seeds_excluded": [
+    691001,
+    691003,
+    691005,
+    691007
+  ],
+  "prior_validation_seeds_excluded": [
+    691101,
+    691105
+  ],
+  "primary_origins": [
+    "1499532548",
+    "1499522986",
+    "1499518741",
+    "392582856",
+    "1499520886",
+    "1499538401",
+    "1499535070",
+    "1499531309"
+  ],
+  "sensitivity_origins": [
+    "416991435",
+    "1499519943",
+    "1499536640",
+    "1499519985",
+    "-579550540",
+    "1499543810",
+    "1499528027",
+    "1499538834"
+  ],
+  "new_origins": [
+    "1499529904",
+    "-392494587",
+    "1499518965",
+    "422280732",
+    "-245884486",
+    "1499521580",
+    "1499522369",
+    "1499535038",
+    "-38785106",
+    "1499542735",
+    "1499538658",
+    "1499520914",
+    "1499532985",
+    "38503001",
+    "1499540168",
+    "1499533824",
+    "1499530971",
+    "1499533688",
+    "1499533762",
+    "1499528028",
+    "1499542495",
+    "-511813252",
+    "579550540",
+    "204046349"
+  ],
+  "demand_volumes": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "demand_methods": [
+    "index-topk",
+    "demand-maintained",
+    "selective-demand"
+  ],
+  "forward_methods": [
+    "index-topk",
+    "demand-maintained",
+    "forward-optimized"
+  ],
+  "placement": {
+    "placement_seed": 2026120401,
+    "added_edges": [],
+    "site_ids": [
+      "curated/fastvolt_afriquia_panoramique",
+      "curated/fastvolt_marina_shopping",
+      "curated/plugshare_massira_corner"
+    ],
+    "total": 3,
+    "hypothetical": false
+  },
+  "note": "New SUMO cases use a common 600 s deadline for both ranks. Unreachable ranks stay visible. Failures are not replaced."
+}

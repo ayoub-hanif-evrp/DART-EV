@@ -1,0 +1,247 @@
+{
+  "rule": "Same candidate, stratum, hash-order and 400 m spacing rules as the frozen sensitivity panel. The eight primary origins and the eight frozen sensitivity origins are excluded. Selection uses free-flow time only and finishes before any energy threshold or SUMO outcome.",
+  "seed": 2026123001,
+  "excluded_origins": [
+    "-579550540",
+    "1499518741",
+    "1499519943",
+    "1499519985",
+    "1499520886",
+    "1499522986",
+    "1499528027",
+    "1499531309",
+    "1499532548",
+    "1499535070",
+    "1499536640",
+    "1499538401",
+    "1499538834",
+    "1499543810",
+    "392582856",
+    "416991435"
+  ],
+  "stratum_counts_available": {
+    "near": 453,
+    "mid": 1481,
+    "far": 118
+  },
+  "unreachable_candidates": 21,
+  "shortfall": {},
+  "origins": [
+    {
+      "origin": "1499529904",
+      "stratum": "near",
+      "free_flow_nearest_site_s": 50.715,
+      "midpoint_xy": [
+        1962.905,
+        5348.085
+      ]
+    },
+    {
+      "origin": "-392494587",
+      "stratum": "near",
+      "free_flow_nearest_site_s": 35.744,
+      "midpoint_xy": [
+        3379.97,
+        7830.54
+      ]
+    },
+    {
+      "origin": "1499518965",
+      "stratum": "near",
+      "free_flow_nearest_site_s": 25.566,
+      "midpoint_xy": [
+        3541.915,
+        2001.215
+      ]
+    },
+    {
+      "origin": "422280732",
+      "stratum": "near",
+      "free_flow_nearest_site_s": 43.725,
+      "midpoint_xy": [
+        1804.24,
+        6807.77
+      ]
+    },
+    {
+      "origin": "-245884486",
+      "stratum": "near",
+      "free_flow_nearest_site_s": 41.653,
+      "midpoint_xy": [
+        1195.68,
+        6405.37
+      ]
+    },
+    {
+      "origin": "1499521580",
+      "stratum": "near",
+      "free_flow_nearest_site_s": 37.313,
+      "midpoint_xy": [
+        1194.8,
+        5768.73
+      ]
+    },
+    {
+      "origin": "1499522369",
+      "stratum": "near",
+      "free_flow_nearest_site_s": 50.368,
+      "midpoint_xy": [
+        2453.29,
+        1942.4
+      ]
+    },
+    {
+      "origin": "1499535038",
+      "stratum": "near",
+      "free_flow_nearest_site_s": 29.425,
+      "midpoint_xy": [
+        1901.09,
+        5865.04
+      ]
+    },
+    {
+      "origin": "-38785106",
+      "stratum": "mid",
+      "free_flow_nearest_site_s": 63.241,
+      "midpoint_xy": [
+        2270.22,
+        6549.23
+      ]
+    },
+    {
+      "origin": "1499542735",
+      "stratum": "mid",
+      "free_flow_nearest_site_s": 93.203,
+      "midpoint_xy": [
+        2475.28,
+        4978.86
+      ]
+    },
+    {
+      "origin": "1499538658",
+      "stratum": "mid",
+      "free_flow_nearest_site_s": 73.827,
+      "midpoint_xy": [
+        2112.76,
+        8187.93
+      ]
+    },
+    {
+      "origin": "1499520914",
+      "stratum": "mid",
+      "free_flow_nearest_site_s": 107.727,
+      "midpoint_xy": [
+        2972.94,
+        3672.52
+      ]
+    },
+    {
+      "origin": "1499532985",
+      "stratum": "mid",
+      "free_flow_nearest_site_s": 61.144,
+      "midpoint_xy": [
+        2630.08,
+        5835.86
+      ]
+    },
+    {
+      "origin": "38503001",
+      "stratum": "mid",
+      "free_flow_nearest_site_s": 127.468,
+      "midpoint_xy": [
+        1374.38,
+        4209.84
+      ]
+    },
+    {
+      "origin": "1499540168",
+      "stratum": "mid",
+      "free_flow_nearest_site_s": 106.036,
+      "midpoint_xy": [
+        3684.93,
+        6268.79
+      ]
+    },
+    {
+      "origin": "1499533824",
+      "stratum": "mid",
+      "free_flow_nearest_site_s": 129.772,
+      "midpoint_xy": [
+        1908.38,
+        3219.69
+      ]
+    },
+    {
+      "origin": "1499530971",
+      "stratum": "far",
+      "free_flow_nearest_site_s": 163.837,
+      "midpoint_xy": [
+        3786.36,
+        4141.24
+      ]
+    },
+    {
+      "origin": "1499533688",
+      "stratum": "far",
+      "free_flow_nearest_site_s": 163.236,
+      "midpoint_xy": [
+        1212.14,
+        3354.17
+      ]
+    },
+    {
+      "origin": "1499533762",
+      "stratum": "far",
+      "free_flow_nearest_site_s": 156.767,
+      "midpoint_xy": [
+        1251.74,
+        2412.05
+      ]
+    },
+    {
+      "origin": "1499528028",
+      "stratum": "far",
+      "free_flow_nearest_site_s": 169.669,
+      "midpoint_xy": [
+        1466.77,
+        3737.55
+      ]
+    },
+    {
+      "origin": "1499542495",
+      "stratum": "far",
+      "free_flow_nearest_site_s": 185.442,
+      "midpoint_xy": [
+        1569.51,
+        2027.08
+      ]
+    },
+    {
+      "origin": "-511813252",
+      "stratum": "far",
+      "free_flow_nearest_site_s": 161.586,
+      "midpoint_xy": [
+        3384.38,
+        4982.45
+      ]
+    },
+    {
+      "origin": "579550540",
+      "stratum": "far",
+      "free_flow_nearest_site_s": 151.667,
+      "midpoint_xy": [
+        2358.65,
+        4180.48
+      ]
+    },
+    {
+      "origin": "204046349",
+      "stratum": "far",
+      "free_flow_nearest_site_s": 166.391,
+      "midpoint_xy": [
+        2590.99,
+        8567.92
+      ]
+    }
+  ]
+}

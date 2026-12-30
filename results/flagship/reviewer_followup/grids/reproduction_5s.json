@@ -1,0 +1,186 @@
+{
+  "n": 16,
+  "matches": 16,
+  "rows": [
+    {
+      "origin": "1499532548",
+      "condition": "normal",
+      "fresh_ticks": [
+        16754
+      ],
+      "deposited_ticks": [
+        16754
+      ],
+      "match": true
+    },
+    {
+      "origin": "1499532548",
+      "condition": "rush_hour",
+      "fresh_ticks": [
+        17648
+      ],
+      "deposited_ticks": [
+        17648
+      ],
+      "match": true
+    },
+    {
+      "origin": "1499522986",
+      "condition": "normal",
+      "fresh_ticks": [
+        14567
+      ],
+      "deposited_ticks": [
+        14567
+      ],
+      "match": true
+    },
+    {
+      "origin": "1499522986",
+      "condition": "rush_hour",
+      "fresh_ticks": [
+        15263
+      ],
+      "deposited_ticks": [
+        15263
+      ],
+      "match": true
+    },
+    {
+      "origin": "1499518741",
+      "condition": "normal",
+      "fresh_ticks": [
+        16517
+      ],
+      "deposited_ticks": [
+        16517
+      ],
+      "match": true
+    },
+    {
+      "origin": "1499518741",
+      "condition": "rush_hour",
+      "fresh_ticks": [
+        17220
+      ],
+      "deposited_ticks": [
+        17220
+      ],
+      "match": true
+    },
+    {
+      "origin": "392582856",
+      "condition": "normal",
+      "fresh_ticks": [
+        15962
+      ],
+      "deposited_ticks": [
+        15962
+      ],
+      "match": true
+    },
+    {
+      "origin": "392582856",
+      "condition": "rush_hour",
+      "fresh_ticks": [
+        15893
+      ],
+      "deposited_ticks": [
+        15893
+      ],
+      "match": true
+    },
+    {
+      "origin": "1499520886",
+      "condition": "normal",
+      "fresh_ticks": [
+        16446
+      ],
+      "deposited_ticks": [
+        16446
+      ],
+      "match": true
+    },
+    {
+      "origin": "1499520886",
+      "condition": "rush_hour",
+      "fresh_ticks": [
+        17649
+      ],
+      "deposited_ticks": [
+        17649
+      ],
+      "match": true
+    },
+    {
+      "origin": "1499538401",
+      "condition": "normal",
+      "fresh_ticks": [
+        17136,
+        17503
+      ],
+      "deposited_ticks": [
+        17136,
+        17503
+      ],
+      "match": true
+    },
+    {
+      "origin": "1499538401",
+      "condition": "rush_hour",
+      "fresh_ticks": [
+        17215,
+        17849
+      ],
+      "deposited_ticks": [
+        17215,
+        17849
+      ],
+      "match": true
+    },
+    {
+      "origin": "1499535070",
+      "condition": "normal",
+      "fresh_ticks": [
+        15666
+      ],
+      "deposited_ticks": [
+        15666
+      ],
+      "match": true
+    },
+    {
+      "origin": "1499535070",
+      "condition": "rush_hour",
+      "fresh_ticks": [
+        15595
+      ],
+      "deposited_ticks": [
+        15595
+      ],
+      "match": true
+    },
+    {
+      "origin": "1499531309",
+      "condition": "normal",
+      "fresh_ticks": [
+        17360
+      ],
+      "deposited_ticks": [
+        17360
+      ],
+      "match": true
+    },
+    {
+      "origin": "1499531309",
+      "condition": "rush_hour",
+      "fresh_ticks": [
+        17613
+      ],
+      "deposited_ticks": [
+        17613
+      ],
+      "match": true
+    }
+  ]
+}
