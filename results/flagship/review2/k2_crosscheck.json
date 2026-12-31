@@ -1,0 +1,1831 @@
+{
+  "label": "newly_measured",
+  "n": 48,
+  "mismatches": [],
+  "rows": [
+    {
+      "origin": "-245884486",
+      "condition": "normal",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 14973,
+          "bounded_ticks": 14973,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 1,
+          "bounded_site": 1,
+          "complete_ticks": 19439,
+          "bounded_ticks": 19439,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "-245884486",
+      "condition": "rush_hour",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 14878,
+          "bounded_ticks": 14878,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 1,
+          "bounded_site": 1,
+          "complete_ticks": 19496,
+          "bounded_ticks": 19496,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "-38785106",
+      "condition": "normal",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 16163,
+          "bounded_ticks": 16163,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 1,
+          "bounded_site": 1,
+          "complete_ticks": 18555,
+          "bounded_ticks": 18555,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "-38785106",
+      "condition": "rush_hour",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 16240,
+          "bounded_ticks": 16240,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 1,
+          "bounded_site": 1,
+          "complete_ticks": 19013,
+          "bounded_ticks": 19013,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "-392494587",
+      "condition": "normal",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 1,
+          "bounded_site": 1,
+          "complete_ticks": 15019,
+          "bounded_ticks": 15019,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 19134,
+          "bounded_ticks": 19134,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "-392494587",
+      "condition": "rush_hour",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 1,
+          "bounded_site": 1,
+          "complete_ticks": 15284,
+          "bounded_ticks": 15284,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 19222,
+          "bounded_ticks": 19222,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "-511813252",
+      "condition": "normal",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 17222,
+          "bounded_ticks": 17222,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 0,
+          "bounded_site": 0,
+          "complete_ticks": 19143,
+          "bounded_ticks": 19143,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "-511813252",
+      "condition": "rush_hour",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 17364,
+          "bounded_ticks": 17364,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 0,
+          "bounded_site": 0,
+          "complete_ticks": 19736,
+          "bounded_ticks": 19736,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499518965",
+      "condition": "normal",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 0,
+          "bounded_site": 0,
+          "complete_ticks": 16031,
+          "bounded_ticks": 16031,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 24713,
+          "bounded_ticks": 24713,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499518965",
+      "condition": "rush_hour",
+      "n_complete": 1,
+      "n_bounded": 1,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 0,
+          "bounded_site": 0,
+          "complete_ticks": 16789,
+          "bounded_ticks": 16789,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "no_witness",
+          "complete_site": null,
+          "bounded_site": null,
+          "complete_ticks": null,
+          "bounded_ticks": null,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499520914",
+      "condition": "normal",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 0,
+          "bounded_site": 0,
+          "complete_ticks": 17097,
+          "bounded_ticks": 17097,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 17988,
+          "bounded_ticks": 17988,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499520914",
+      "condition": "rush_hour",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 18142,
+          "bounded_ticks": 18142,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 0,
+          "bounded_site": 0,
+          "complete_ticks": 18346,
+          "bounded_ticks": 18346,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499521580",
+      "condition": "normal",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 14931,
+          "bounded_ticks": 14931,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 1,
+          "bounded_site": 1,
+          "complete_ticks": 19849,
+          "bounded_ticks": 19849,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499521580",
+      "condition": "rush_hour",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 14938,
+          "bounded_ticks": 14938,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 1,
+          "bounded_site": 1,
+          "complete_ticks": 20125,
+          "bounded_ticks": 20125,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499522369",
+      "condition": "normal",
+      "n_complete": 1,
+      "n_bounded": 1,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 0,
+          "bounded_site": 0,
+          "complete_ticks": 15030,
+          "bounded_ticks": 15030,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "no_witness",
+          "complete_site": null,
+          "bounded_site": null,
+          "complete_ticks": null,
+          "bounded_ticks": null,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499522369",
+      "condition": "rush_hour",
+      "n_complete": 1,
+      "n_bounded": 1,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 0,
+          "bounded_site": 0,
+          "complete_ticks": 15745,
+          "bounded_ticks": 15745,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "no_witness",
+          "complete_site": null,
+          "bounded_site": null,
+          "complete_ticks": null,
+          "bounded_ticks": null,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499528028",
+      "condition": "normal",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 0,
+          "bounded_site": 0,
+          "complete_ticks": 17271,
+          "bounded_ticks": 17271,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 18406,
+          "bounded_ticks": 18406,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499528028",
+      "condition": "rush_hour",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 0,
+          "bounded_site": 0,
+          "complete_ticks": 17856,
+          "bounded_ticks": 17856,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 18327,
+          "bounded_ticks": 18327,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499529904",
+      "condition": "normal",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 16160,
+          "bounded_ticks": 16160,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 1,
+          "bounded_site": 1,
+          "complete_ticks": 20987,
+          "bounded_ticks": 20987,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499529904",
+      "condition": "rush_hour",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 16077,
+          "bounded_ticks": 16077,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 1,
+          "bounded_site": 1,
+          "complete_ticks": 21338,
+          "bounded_ticks": 21338,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499530971",
+      "condition": "normal",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 0,
+          "bounded_site": 0,
+          "complete_ticks": 17926,
+          "bounded_ticks": 17926,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 18273,
+          "bounded_ticks": 18273,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499530971",
+      "condition": "rush_hour",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 18469,
+          "bounded_ticks": 18469,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 0,
+          "bounded_site": 0,
+          "complete_ticks": 19116,
+          "bounded_ticks": 19116,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499532985",
+      "condition": "normal",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 15324,
+          "bounded_ticks": 15324,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 1,
+          "bounded_site": 1,
+          "complete_ticks": 19338,
+          "bounded_ticks": 19338,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499532985",
+      "condition": "rush_hour",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 15424,
+          "bounded_ticks": 15424,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 1,
+          "bounded_site": 1,
+          "complete_ticks": 19804,
+          "bounded_ticks": 19804,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499533688",
+      "condition": "normal",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 0,
+          "bounded_site": 0,
+          "complete_ticks": 17062,
+          "bounded_ticks": 17062,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 19012,
+          "bounded_ticks": 19012,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499533688",
+      "condition": "rush_hour",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 0,
+          "bounded_site": 0,
+          "complete_ticks": 17696,
+          "bounded_ticks": 17696,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 19013,
+          "bounded_ticks": 19013,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499533762",
+      "condition": "normal",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 0,
+          "bounded_site": 0,
+          "complete_ticks": 16978,
+          "bounded_ticks": 16978,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 19856,
+          "bounded_ticks": 19856,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499533762",
+      "condition": "rush_hour",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 0,
+          "bounded_site": 0,
+          "complete_ticks": 17686,
+          "bounded_ticks": 17686,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 20199,
+          "bounded_ticks": 20199,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499533824",
+      "condition": "normal",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 0,
+          "bounded_site": 0,
+          "complete_ticks": 16540,
+          "bounded_ticks": 16540,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 19300,
+          "bounded_ticks": 19300,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499533824",
+      "condition": "rush_hour",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 0,
+          "bounded_site": 0,
+          "complete_ticks": 17228,
+          "bounded_ticks": 17228,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 19169,
+          "bounded_ticks": 19169,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499535038",
+      "condition": "normal",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 14798,
+          "bounded_ticks": 14798,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 1,
+          "bounded_site": 1,
+          "complete_ticks": 19866,
+          "bounded_ticks": 19866,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499535038",
+      "condition": "rush_hour",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 14810,
+          "bounded_ticks": 14810,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 1,
+          "bounded_site": 1,
+          "complete_ticks": 20074,
+          "bounded_ticks": 20074,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499538658",
+      "condition": "normal",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 1,
+          "bounded_site": 1,
+          "complete_ticks": 16614,
+          "bounded_ticks": 16614,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 18071,
+          "bounded_ticks": 18071,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499538658",
+      "condition": "rush_hour",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 1,
+          "bounded_site": 1,
+          "complete_ticks": 16941,
+          "bounded_ticks": 16941,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 18164,
+          "bounded_ticks": 18164,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499540168",
+      "condition": "normal",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 17119,
+          "bounded_ticks": 17119,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 1,
+          "bounded_site": 1,
+          "complete_ticks": 18629,
+          "bounded_ticks": 18629,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499540168",
+      "condition": "rush_hour",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 17372,
+          "bounded_ticks": 17372,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 1,
+          "bounded_site": 1,
+          "complete_ticks": 19550,
+          "bounded_ticks": 19550,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499542495",
+      "condition": "normal",
+      "n_complete": 1,
+      "n_bounded": 1,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 0,
+          "bounded_site": 0,
+          "complete_ticks": 17236,
+          "bounded_ticks": 17236,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "no_witness",
+          "complete_site": null,
+          "bounded_site": null,
+          "complete_ticks": null,
+          "bounded_ticks": null,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499542495",
+      "condition": "rush_hour",
+      "n_complete": 1,
+      "n_bounded": 1,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 0,
+          "bounded_site": 0,
+          "complete_ticks": 17868,
+          "bounded_ticks": 17868,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "no_witness",
+          "complete_site": null,
+          "bounded_site": null,
+          "complete_ticks": null,
+          "bounded_ticks": null,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499542735",
+      "condition": "normal",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 16202,
+          "bounded_ticks": 16202,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 0,
+          "bounded_site": 0,
+          "complete_ticks": 18396,
+          "bounded_ticks": 18396,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "1499542735",
+      "condition": "rush_hour",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 16273,
+          "bounded_ticks": 16273,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 0,
+          "bounded_site": 0,
+          "complete_ticks": 19462,
+          "bounded_ticks": 19462,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "204046349",
+      "condition": "normal",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 1,
+          "bounded_site": 1,
+          "complete_ticks": 17409,
+          "bounded_ticks": 17409,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 18716,
+          "bounded_ticks": 18716,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "204046349",
+      "condition": "rush_hour",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 1,
+          "bounded_site": 1,
+          "complete_ticks": 17377,
+          "bounded_ticks": 17377,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 18416,
+          "bounded_ticks": 18416,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "38503001",
+      "condition": "normal",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 18052,
+          "bounded_ticks": 18052,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 0,
+          "bounded_site": 0,
+          "complete_ticks": 18215,
+          "bounded_ticks": 18215,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "38503001",
+      "condition": "rush_hour",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 18249,
+          "bounded_ticks": 18249,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 0,
+          "bounded_site": 0,
+          "complete_ticks": 18722,
+          "bounded_ticks": 18722,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "422280732",
+      "condition": "normal",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 15339,
+          "bounded_ticks": 15339,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 1,
+          "bounded_site": 1,
+          "complete_ticks": 18944,
+          "bounded_ticks": 18944,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "422280732",
+      "condition": "rush_hour",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 15326,
+          "bounded_ticks": 15326,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 1,
+          "bounded_site": 1,
+          "complete_ticks": 19129,
+          "bounded_ticks": 19129,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "579550540",
+      "condition": "normal",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 0,
+          "bounded_site": 0,
+          "complete_ticks": 17758,
+          "bounded_ticks": 17758,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 18402,
+          "bounded_ticks": 18402,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    },
+    {
+      "origin": "579550540",
+      "condition": "rush_hour",
+      "n_complete": 2,
+      "n_bounded": 2,
+      "comparisons": [
+        {
+          "rank": 1,
+          "sealed_status": "sealed",
+          "complete_site": 2,
+          "bounded_site": 2,
+          "complete_ticks": 18272,
+          "bounded_ticks": 18272,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        },
+        {
+          "rank": 2,
+          "sealed_status": "sealed",
+          "complete_site": 0,
+          "bounded_site": 0,
+          "complete_ticks": 18944,
+          "bounded_ticks": 18944,
+          "site_match": true,
+          "threshold_match": true,
+          "route_match": true,
+          "sealed_site_match": true,
+          "sealed_threshold_match": true,
+          "sealed_route_match": true,
+          "simulated_path": "complete_site_witness"
+        }
+      ]
+    }
+  ]
+}

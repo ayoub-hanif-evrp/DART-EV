@@ -1,0 +1,54 @@
+{
+  "archived": {
+    "normal": {
+      "state_hash_900": "12d9d14b72628eb6cd1e09da544e11145b4da7ed5522473fafbe903fc5a1953c",
+      "prefix_hash_900": "5526f8c2d1f60269da952843840069da7ac73ef1e350a105edad8cdc1d681b6e",
+      "seed": 691202,
+      "demand_sha256": "9600c273dc0d95d0cc3e9f2712054c984d10718a05b51bb403470d0af77c6d7d",
+      "network_sha256": "819f3120d9f32eaa51b7e949b81511c5a638fa58105ef0fbbb96bc8e04c0e2c2",
+      "version": [
+        22,
+        "SUMO 1.28.0"
+      ]
+    },
+    "rush_hour": {
+      "state_hash_900": "643321ad7be9b69589f3116aae0599c8659eb42f3ab058b0b945d2d9d3c2ab43",
+      "prefix_hash_900": "5c6d1bd5e6de06a3b9b9abe263b0adc63874a45be1a06740454283b9cc06ff1e",
+      "seed": 691206,
+      "demand_sha256": "1102fb83c115c5947304e63d4de5e1e9e7962d8a8926664332530f4de8c8918f",
+      "network_sha256": "819f3120d9f32eaa51b7e949b81511c5a638fa58105ef0fbbb96bc8e04c0e2c2",
+      "version": [
+        22,
+        "SUMO 1.28.0"
+      ]
+    }
+  },
+  "current": {
+    "normal": {
+      "state_hash_900": "12d9d14b72628eb6cd1e09da544e11145b4da7ed5522473fafbe903fc5a1953c",
+      "prefix_hash_900": "5526f8c2d1f60269da952843840069da7ac73ef1e350a105edad8cdc1d681b6e",
+      "seed": 691202,
+      "demand_sha256": "9600c273dc0d95d0cc3e9f2712054c984d10718a05b51bb403470d0af77c6d7d",
+      "network_sha256": "819f3120d9f32eaa51b7e949b81511c5a638fa58105ef0fbbb96bc8e04c0e2c2",
+      "version": [
+        22,
+        "SUMO 1.28.0"
+      ]
+    },
+    "rush_hour": {
+      "state_hash_900": "643321ad7be9b69589f3116aae0599c8659eb42f3ab058b0b945d2d9d3c2ab43",
+      "prefix_hash_900": "5c6d1bd5e6de06a3b9b9abe263b0adc63874a45be1a06740454283b9cc06ff1e",
+      "seed": 691206,
+      "demand_sha256": "1102fb83c115c5947304e63d4de5e1e9e7962d8a8926664332530f4de8c8918f",
+      "network_sha256": "819f3120d9f32eaa51b7e949b81511c5a638fa58105ef0fbbb96bc8e04c0e2c2",
+      "version": [
+        22,
+        "SUMO 1.28.0"
+      ]
+    }
+  },
+  "match": true,
+  "vehicle_capacity_wh": 26800.0,
+  "binary_version": "1.28.0",
+  "sumo_observed": "1.28.0"
+}

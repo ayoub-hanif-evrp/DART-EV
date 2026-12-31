@@ -1,0 +1,40 @@
+{
+  "status": "incomplete",
+  "reason": "The three-site panel is the primary design. A 25-site 1 s lifecycle takes several minutes, so the 288-job repeat was stopped after a completed resource sample.",
+  "n_job_files": 23,
+  "ok": 23,
+  "sites_built": [
+    25
+  ],
+  "steps": [
+    1
+  ],
+  "max_states": 839180,
+  "max_rss_mib": 3590.18,
+  "max_lifecycle_s": 365.544231,
+  "job_ids": [
+    "timing25__rx-b00__s1__q4__demand-maintained__r0",
+    "timing25__rx-b00__s1__q4__demand-maintained__r1",
+    "timing25__rx-b00__s1__q4__demand-maintained__r2",
+    "timing25__rx-b00__s1__q4__index-rebuild__r0",
+    "timing25__rx-b00__s1__q4__index-rebuild__r1",
+    "timing25__rx-b00__s1__q4__index-rebuild__r2",
+    "timing25__rx-b00__s1__q4__index-topk__r0",
+    "timing25__rx-b00__s1__q4__index-topk__r1",
+    "timing25__rx-b00__s1__q4__index-topk__r2",
+    "timing25__rx-b00__s1__q4__selective-demand__r0",
+    "timing25__rx-b00__s1__q4__selective-demand__r1",
+    "timing25__rx-b00__s1__q4__selective-demand__r2",
+    "timing25__rx-b00__s1__q8__demand-maintained__r0",
+    "timing25__rx-b00__s1__q8__demand-maintained__r1",
+    "timing25__rx-b00__s1__q8__demand-maintained__r2",
+    "timing25__rx-b00__s1__q8__index-rebuild__r0",
+    "timing25__rx-b00__s1__q8__index-rebuild__r1",
+    "timing25__rx-b00__s1__q8__index-rebuild__r2",
+    "timing25__rx-b00__s1__q8__index-topk__r0",
+    "timing25__rx-b00__s1__q8__index-topk__r1",
+    "timing25__rx-b00__s1__q8__selective-demand__r0",
+    "timing25__rx-b00__s1__q8__selective-demand__r1",
+    "timing25__rx-b00__s1__q8__selective-demand__r2"
+  ]
+}
