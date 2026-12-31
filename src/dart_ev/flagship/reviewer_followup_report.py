@@ -207,6 +207,7 @@ def analyze_grids():
                     "median_states": _median(row.get("states") for row in ok),
                     "median_arcs": _median(row.get("arcs") for row in ok),
                     "median_peak_rss_mib": _median(row.get("peak_rss_mib") for row in ok),
+                    "peak_rss_comparable_across_resolutions": False,
                 })
 
     index = {(row["panel"], row["origin"], row["condition"], row["step_s"]): row
@@ -306,6 +307,11 @@ def analyze_grids():
         "paired_n": len(paired),
         "lost_ranks": sum(1 for row in transitions if row["lost"]),
         "gained_ranks": sum(1 for row in transitions if row["gained"]),
+        "peak_rss_note": (
+            "Grid rows record the process peak working set after sequential builds. "
+            "Those values accumulate across builds in one process and are not comparable "
+            "per-resolution memory measurements. Isolated workers were not used."
+        ),
     }
     write_lf_json(OUT / "grids" / "summary.json", payload)
     _write_csv(OUT / "tables" / "grid_availability.csv", availability, list(availability[0]))
@@ -352,6 +358,7 @@ def analyze_timing():
 
     demand_summary = {
         "label": "newly_measured",
+        "timing_contract": "cold_ms includes graph construction, index or baseline initialization, and the initial query",
         "n_ok": len(demand),
         "maintained_over_repair": ratios(demand, ("index-topk", "demand-maintained", "selective-demand"),
                                          (1, 2, 4, 8, 16, 32), "demand-maintained"),
@@ -360,6 +367,7 @@ def analyze_timing():
     }
     forward_summary = {
         "label": "newly_measured",
+        "timing_contract": "cold_ms includes graph construction, index or baseline initialization, and the initial query",
         "n_ok": len(forward),
         "optimized_over_repair": ratios(forward, ("index-topk", "demand-maintained", "forward-optimized"),
                                         (1, 4), "forward-optimized"),
@@ -400,10 +408,15 @@ def make_figures():
     for rank, marker in ((1, "o"), (2, "s")):
         ys = [float(row["signed_error_wh"]) for row in cases
               if row["signed_error_wh"] not in ("", "None") and int(row["rank"]) == rank]
-        xs = [rank] * len(ys)
-        axes[0].scatter(xs, ys, s=18, marker=marker, color=colors[f"rank{rank}"], label=f"rank {rank}", zorder=3)
+        order = sorted(range(len(ys)), key=lambda i: ys[i])
+        xs = [0.0] * len(ys)
+        for pos, idx in enumerate(order):
+            xs[idx] = rank + ((pos % 9) - 4) * 0.035
+        axes[0].scatter(xs, ys, s=18, marker=marker, color=colors[f"rank{rank}"],
+                        label=f"rank {rank}", zorder=3, alpha=0.85)
     axes[0].axhline(0.0, color="#333333", linewidth=0.8)
     axes[0].set_xticks([1, 2])
+    axes[0].set_xlim(0.55, 2.45)
     axes[0].set_xlabel("Rank")
     axes[0].set_ylabel("Simulator minus model (Wh)")
     axes[0].legend(frameon=False, fontsize=8)
@@ -436,34 +449,58 @@ def make_figures():
 
     availability = list(csv.DictReader((OUT / "tables" / "grid_availability.csv").open(encoding="utf-8")))
     decisions = list(csv.DictReader((OUT / "tables" / "grid_decisions.csv").open(encoding="utf-8")))
-    fig, axes = plt.subplots(1, 2, figsize=(7.1, 3.2))
-    for panel, style in (("primary", "-"), ("new_stratified", "--")):
-        for condition, color in (("normal", colors["normal"]), ("rush_hour", colors["rush"])):
+    fig, axes = plt.subplots(2, 2, figsize=(7.1, 5.6))
+    panel_style = {
+        ("primary", "normal"): ("-", "o", colors["normal"], -0.08),
+        ("primary", "rush_hour"): ("-", "s", colors["rush"], -0.03),
+        ("new_stratified", "normal"): ("--", "^", colors["normal"], 0.03),
+        ("new_stratified", "rush_hour"): ("--", "D", colors["rush"], 0.08),
+    }
+    for ax, rank_key, ylabel in (
+        (axes[0, 0], "rank1", "Finite first rank"),
+        (axes[0, 1], "rank2", "Finite second rank"),
+    ):
+        for (panel, condition), (style, marker, color, dodge) in panel_style.items():
             xs, ys = [], []
             for step in (1, 2, 5):
                 row = next(item for item in availability
                            if item["panel"] == panel and item["condition"] == condition and int(item["step_s"]) == step)
-                xs.append(step)
-                ys.append(int(row["rank1"]) / max(1, int(row["ok"])))
-            axes[0].plot(xs, ys, style, marker="o", color=color,
-                         label=f"{panel.replace('_', ' ')} {condition.replace('_', ' ')}")
-    axes[0].set_xlabel("Time step (s)")
-    axes[0].set_ylabel("Finite first rank")
-    axes[0].set_xticks([1, 2, 5])
-    axes[0].set_ylim(-0.02, 1.02)
-    axes[0].legend(frameon=False, fontsize=7)
-    for step, marker in ((1, "o"), (2, "s"), (5, "D")):
+                xs.append(step + dodge)
+                ys.append(int(row[rank_key]) / max(1, int(row["ok"])))
+            ax.plot(xs, ys, style, marker=marker, color=color, markersize=5,
+                    label=f"{panel.replace('_', ' ')} {condition.replace('_', ' ')}")
+        ax.set_xlabel("Time step (s)")
+        ax.set_ylabel(ylabel)
+        ax.set_xticks([1, 2, 5])
+        ax.set_ylim(-0.02, 1.02)
+        ax.legend(frameon=False, fontsize=6)
+    mark_1742 = [row for row in decisions if float(row["charge_wh"]) == 1742.0]
+    for condition, marker, color, dodge in (
+        ("normal", "o", colors["normal"], -0.06),
+        ("rush_hour", "s", colors["rush"], 0.06),
+    ):
+        key = "equal_normal" if condition == "normal" else "equal_rush"
+        axes[1, 0].plot([int(row["step_s"]) + dodge for row in mark_1742],
+                        [int(row[key]) / 8 for row in mark_1742],
+                        marker=marker, color=color, label=condition.replace("_", " "))
+    axes[1, 0].set_xlabel("Time step (s)")
+    axes[1, 0].set_ylabel("Equal-origin fraction at 1,742 Wh")
+    axes[1, 0].set_xticks([1, 2, 5])
+    axes[1, 0].set_ylim(-0.02, 1.08)
+    axes[1, 0].legend(frameon=False, fontsize=7)
+    grid_style = {1: ("-", "o", "#0072B2", -8), 2: ("--", "s", "#E69F00", 0), 5: (":", "D", "#009E73", 8)}
+    for step, (style, marker, color, dodge) in grid_style.items():
         rows = [row for row in decisions if int(row["step_s"]) == step]
-        axes[1].plot([float(row["charge_wh"]) for row in rows],
-                     [int(row["equal_rush"]) / 8 for row in rows],
-                     marker=marker, label=f"{step} s rush")
-        if step == 5:
-            axes[1].plot([float(row["charge_wh"]) for row in rows],
-                         [int(row["equal_normal"]) / 8 for row in rows],
-                         marker=marker, linestyle="--", color="#333333", label="5 s normal")
-    axes[1].set_xlabel("Starting charge (Wh)")
-    axes[1].set_ylabel("Equal-origin feasible fraction")
-    axes[1].legend(frameon=False, fontsize=7)
+        axes[1, 1].plot([float(row["charge_wh"]) + dodge for row in rows],
+                        [int(row["equal_rush"]) / 8 for row in rows],
+                        linestyle=style, marker=marker, color=color, label=f"{step} s rush")
+    rows5 = [row for row in decisions if int(row["step_s"]) == 5]
+    axes[1, 1].plot([float(row["charge_wh"]) + 8 for row in rows5],
+                    [int(row["equal_normal"]) / 8 for row in rows5],
+                    linestyle=":", marker="D", color="#333333", label="5 s normal")
+    axes[1, 1].set_xlabel("Starting charge (Wh)")
+    axes[1, 1].set_ylabel("Equal-origin feasible fraction")
+    axes[1, 1].legend(frameon=False, fontsize=6)
     fig.tight_layout()
     _write_csv(fig_dir / "FigR2_source.csv", availability + decisions,
                sorted({key for row in availability + decisions for key in row}))

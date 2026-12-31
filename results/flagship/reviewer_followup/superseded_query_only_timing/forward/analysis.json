@@ -1,0 +1,108 @@
+{
+  "label": "newly_measured",
+  "n_ok": 36,
+  "optimized_over_repair": [
+    {
+      "n_queried": 1,
+      "rival": "forward-optimized",
+      "median_ratio": 2.031570164613391,
+      "min_ratio": 1.8570609044841764,
+      "max_ratio": 2.2060794247426054,
+      "repair_wins": 2,
+      "n_blocks": 2,
+      "blocks": [
+        {
+          "block": "rx-b00",
+          "index-topk_s": 0.041836,
+          "demand-maintained_s": 0.049470999999999994,
+          "forward-optimized_s": 0.077692,
+          "ratio": 1.8570609044841764
+        },
+        {
+          "block": "rx-b01",
+          "index-topk_s": 0.18356999999999998,
+          "demand-maintained_s": 0.212173,
+          "forward-optimized_s": 0.40497000000000005,
+          "ratio": 2.2060794247426054
+        }
+      ]
+    },
+    {
+      "n_queried": 4,
+      "rival": "forward-optimized",
+      "median_ratio": 6.06942129741167,
+      "min_ratio": 5.490848370636754,
+      "max_ratio": 6.6479942241865855,
+      "repair_wins": 2,
+      "n_blocks": 2,
+      "blocks": [
+        {
+          "block": "rx-b00",
+          "index-topk_s": 2.72862,
+          "demand-maintained_s": 4.9679269999999995,
+          "forward-optimized_s": 18.13985,
+          "ratio": 6.6479942241865855
+        },
+        {
+          "block": "rx-b01",
+          "index-topk_s": 2.065807,
+          "demand-maintained_s": 2.190734,
+          "forward-optimized_s": 11.343033,
+          "ratio": 5.490848370636754
+        }
+      ]
+    }
+  ],
+  "maintained_over_repair": [
+    {
+      "n_queried": 1,
+      "rival": "demand-maintained",
+      "median_ratio": 1.1691567735758972,
+      "min_ratio": 1.1558152203519094,
+      "max_ratio": 1.1824983267998852,
+      "repair_wins": 2,
+      "n_blocks": 2,
+      "blocks": [
+        {
+          "block": "rx-b00",
+          "index-topk_s": 0.041836,
+          "demand-maintained_s": 0.049470999999999994,
+          "forward-optimized_s": 0.077692,
+          "ratio": 1.1824983267998852
+        },
+        {
+          "block": "rx-b01",
+          "index-topk_s": 0.18356999999999998,
+          "demand-maintained_s": 0.212173,
+          "forward-optimized_s": 0.40497000000000005,
+          "ratio": 1.1558152203519094
+        }
+      ]
+    },
+    {
+      "n_queried": 4,
+      "rival": "demand-maintained",
+      "median_ratio": 1.440573761981505,
+      "min_ratio": 1.0604737034969869,
+      "max_ratio": 1.820673820466023,
+      "repair_wins": 2,
+      "n_blocks": 2,
+      "blocks": [
+        {
+          "block": "rx-b00",
+          "index-topk_s": 2.72862,
+          "demand-maintained_s": 4.9679269999999995,
+          "forward-optimized_s": 18.13985,
+          "ratio": 1.820673820466023
+        },
+        {
+          "block": "rx-b01",
+          "index-topk_s": 2.065807,
+          "demand-maintained_s": 2.190734,
+          "forward-optimized_s": 11.343033,
+          "ratio": 1.0604737034969869
+        }
+      ]
+    }
+  ]
+}

@@ -86,6 +86,11 @@ DEMAND_METHODS = ("index-topk", "demand-maintained", "selective-demand")
 FORWARD_METHODS = ("index-topk", "demand-maintained", "forward-optimized")
 REPEATS = 3
 WORKER_TIMEOUT_S = 900
+TIMING_CONTRACT = (
+    "cold_ms includes graph construction, index or baseline initialization, "
+    "and the initial query; lifecycle_ms = cold_ms + update_ms + query_ms"
+)
+SUPERSEDED_TIMING = OUT / "superseded_query_only_timing"
 
 
 def _now():
@@ -902,7 +907,11 @@ def run_timing_job(job):
     field0, fields = fields_for_trace(trace, topo, ctx)
     limits = dict(ctx["limits"])
     limits["worker_s"] = WORKER_TIMEOUT_S
-    started = perf_counter_ns()
+    # Shared topology, footprint and forecast fields are prepared outside the clock,
+    # matching the historical reviewer-extension protocol. The cold clock starts
+    # immediately before graph construction and method initialization.
+    enclosing0 = perf_counter_ns()
+    cold0 = enclosing0
     try:
         if method == "index-topk":
             holder = OnlineIndex(footprint, field0, materialized, 300, STEP, limits, k=K)
@@ -919,6 +928,7 @@ def run_timing_job(job):
     except IndexLimit as err:
         return {"status": "resource_limit", "job_id": job["job_id"], "method": method,
                 "states": err.states, "arcs": err.arcs}
+    init_ms = (perf_counter_ns() - cold0) / 1e6
 
     query_sources = {origin: sources[origin] for origin in queried}
 
@@ -943,8 +953,9 @@ def run_timing_job(job):
         return {origin: _pad([lab.need_wh for lab in demand.labels(source)], K)
                 for origin, source in query_sources.items()}
 
-    cold0 = perf_counter_ns()
+    query0 = perf_counter_ns()
     last = query_live()
+    initial_query_ms = (perf_counter_ns() - query0) / 1e6
     cold_ms = (perf_counter_ns() - cold0) / 1e6
     update_ms = query_ms = 0.0
     digests = [digest_thresholds(last)]
@@ -982,13 +993,17 @@ def run_timing_job(job):
         "timing_repeat": job["timing_repeat"],
         "n_queried": len(queried),
         "n_materialized": len(materialized),
+        "init_ms": round(init_ms, 3),
+        "initial_query_ms": round(initial_query_ms, 3),
         "cold_ms": round(cold_ms, 3),
         "update_ms": round(update_ms, 3),
         "query_ms": round(query_ms, 3),
         "lifecycle_ms": round(life, 3),
+        "enclosing_ms": round((perf_counter_ns() - enclosing0) / 1e6, 3),
         "phase_digests": digests,
         "placement_seed": ctx["protocol"]["hypothetical_sites"]["placement_seeds"][0],
         "timer": "perf_counter_ns",
+        "timing_contract": TIMING_CONTRACT,
     }
 
 
@@ -1011,6 +1026,31 @@ def _spawn_timing(job):
         return {"status": "worker_failed", "job_id": job["job_id"], "method": job["method"],
                 "stderr": proc.stderr.decode("utf-8", errors="replace")[-2000:]}
     return json.loads(proc.stdout.decode("utf-8"))
+
+
+def _timing_row_is_current(row):
+    return (
+        row.get("status") != "ok"
+        or (
+            row.get("timing_contract") == TIMING_CONTRACT
+            and row.get("init_ms") is not None
+            and row.get("initial_query_ms") is not None
+        )
+    )
+
+
+def _load_or_run_timing_job(job, path):
+    if path.exists():
+        row = _read_json(path)
+        if _timing_row_is_current(row):
+            return row
+        raise SystemExit(
+            f"{path} uses a superseded timing contract; write corrected jobs to a fresh directory"
+        )
+    row = _spawn_timing(job)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(row), encoding="utf-8")
+    return row
 
 
 def run_demand():
@@ -1039,13 +1079,11 @@ def run_demand():
     rows = []
     for i, job in enumerate(jobs, 1):
         path = out / "jobs" / f"{job['job_id']}.json"
-        if path.exists():
+        if path.exists() and _timing_row_is_current(_read_json(path)):
             row = _read_json(path)
         else:
             print(f"[{i}/{len(jobs)}] {job['job_id']}", flush=True)
-            row = _spawn_timing(job)
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(row), encoding="utf-8")
+            row = _load_or_run_timing_job(job, path)
         rows.append(row)
         if row.get("status") != "ok":
             print(" FAIL", row.get("status"), flush=True)
@@ -1065,6 +1103,7 @@ def run_demand():
         "ok": sum(1 for row in rows if row.get("status") == "ok"),
         "mismatches": mismatches,
         "machine": _machine(),
+        "timing_contract": TIMING_CONTRACT,
     })
     print("demand", len(rows), "mismatches", len(mismatches))
     return rows
@@ -1096,19 +1135,18 @@ def run_forward():
     rows = []
     for i, job in enumerate(jobs, 1):
         path = out / "jobs" / f"{job['job_id']}.json"
-        if path.exists():
+        if path.exists() and _timing_row_is_current(_read_json(path)):
             row = _read_json(path)
         else:
             print(f"[{i}/{len(jobs)}] {job['job_id']}", flush=True)
-            row = _spawn_timing(job)
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(row), encoding="utf-8")
+            row = _load_or_run_timing_job(job, path)
         rows.append(row)
     _write_jsonl(out / "rows.jsonl", rows)
     write_lf_json(out / "summary.json", {
         "n_jobs": len(jobs),
         "ok": sum(1 for row in rows if row.get("status") == "ok"),
         "machine": _machine(),
+        "timing_contract": TIMING_CONTRACT,
     })
     print("forward", len(rows))
     return rows

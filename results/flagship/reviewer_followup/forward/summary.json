@@ -14,5 +14,6 @@
       "NUMEXPR_NUM_THREADS": "1"
     },
     "memory_peak": "process peak working set on Windows"
-  }
+  },
+  "timing_contract": "cold_ms includes graph construction, index or baseline initialization, and the initial query; lifecycle_ms = cold_ms + update_ms + query_ms"
 }

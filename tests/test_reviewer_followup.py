@@ -102,3 +102,45 @@ def test_aggregation_medians_repeats_inside_block_before_ratio():
         ratios.append(sorted(rebuild[block])[1] / sorted(repair[block])[1])
     assert ratios == [2.0, 6.0]
     assert sorted(ratios)[0] == 2.0
+
+
+def test_timing_contract_starts_before_graph_and_index_construction():
+    import inspect
+    from dart_ev.flagship.reviewer_followup import TIMING_CONTRACT, run_timing_job
+
+    source = inspect.getsource(run_timing_job)
+    cold_at = source.index("cold0 = enclosing0")
+    assert cold_at < source.index("OnlineIndex(")
+    assert cold_at < source.index("OnlineGraphMaintainer(")
+    assert source.index("init_ms") < source.index("last = query_live()")
+    assert "life = cold_ms + update_ms + query_ms" in source
+    assert "graph construction" in TIMING_CONTRACT
+    assert "initial query" in TIMING_CONTRACT
+
+
+def test_timing_job_includes_initialization_on_frozen_workload():
+    from dart_ev.flagship.reviewer_extension import _load_frozen
+    from dart_ev.flagship.reviewer_followup import TIMING_CONTRACT, run_timing_job
+
+    _manifest, design = _load_frozen()
+    trace = next(item for item in design["traces"] if item["block_id"] == "rx-b00")
+    origins = trace["origins_ordered"][:32]
+    row = run_timing_job({
+        "job_id": "timing-contract-rx-b00-q1",
+        "panel": "constant_graph",
+        "method": "index-topk",
+        "trace": trace,
+        "queried_origins": origins[:1],
+        "materialized_origins": origins,
+        "timing_repeat": 0,
+    })
+    assert row["status"] == "ok"
+    assert row["timing_contract"] == TIMING_CONTRACT
+    assert row["init_ms"] > 100.0
+    assert row["cold_ms"] >= row["init_ms"]
+    assert row["cold_ms"] + 0.05 >= row["init_ms"] + row["initial_query_ms"]
+    parts = row["cold_ms"] + row["update_ms"] + row["query_ms"]
+    assert abs(parts - row["lifecycle_ms"]) < 0.02
+    # The previous contract reported cold times near 0.02 ms because construction
+    # finished before the clock started.
+    assert row["cold_ms"] > 100.0
