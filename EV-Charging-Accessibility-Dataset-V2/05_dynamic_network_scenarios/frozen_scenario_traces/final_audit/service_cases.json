@@ -1,0 +1,806 @@
+{
+  "status": "frozen",
+  "frozen_before_replay": true,
+  "selected_blocks": [
+    "val2-b00",
+    "val2-b01",
+    "val2-b02",
+    "val2-b04",
+    "val2-b06"
+  ],
+  "roads": [
+    "1499532893",
+    "1499532894",
+    "1499532895",
+    "1499534836"
+  ],
+  "placement_seed": 2026120401,
+  "primary_sites": 3,
+  "cases": [
+    {
+      "case_id": "val2-b00-local_low",
+      "block_id": "val2-b00",
+      "trace_id": "val2-b00-local_low",
+      "family": "local_low",
+      "road": "1499532894",
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "expected_origin_count": 4,
+      "sites": 3,
+      "phases": [
+        {
+          "phase": 0,
+          "role": "cold"
+        },
+        {
+          "phase": 19,
+          "role": "first_effective_edit"
+        },
+        {
+          "phase": 100,
+          "role": "final"
+        }
+      ],
+      "mixed_marks": null
+    },
+    {
+      "case_id": "val2-b00-local_high",
+      "block_id": "val2-b00",
+      "trace_id": "val2-b00-local_high",
+      "family": "local_high",
+      "road": "1499532894",
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "expected_origin_count": 4,
+      "sites": 3,
+      "phases": [
+        {
+          "phase": 0,
+          "role": "cold"
+        },
+        {
+          "phase": 1,
+          "role": "first_effective_edit"
+        },
+        {
+          "phase": 100,
+          "role": "final"
+        }
+      ],
+      "mixed_marks": null
+    },
+    {
+      "case_id": "val2-b00-mixed",
+      "block_id": "val2-b00",
+      "trace_id": "val2-b00-mixed",
+      "family": "mixed",
+      "road": "1499532894",
+      "origins": [
+        "1499532548",
+        "1499522986",
+        "1499518741",
+        "392582856"
+      ],
+      "expected_origin_count": 4,
+      "sites": 3,
+      "phases": [
+        {
+          "phase": 0,
+          "role": "cold"
+        },
+        {
+          "phase": 1,
+          "role": "first_effective_edit"
+        },
+        {
+          "phase": 3,
+          "role": "first_rush"
+        },
+        {
+          "phase": 4,
+          "role": "normal_return"
+        },
+        {
+          "phase": 7,
+          "role": "repeated_rush_hit"
+        },
+        {
+          "phase": 9,
+          "role": "next_fresh_miss"
+        },
+        {
+          "phase": 29,
+          "role": "eviction_then_miss"
+        },
+        {
+          "phase": 100,
+          "role": "final"
+        }
+      ],
+      "mixed_marks": {
+        "first_rush": 3,
+        "normal_return": 4,
+        "repeated_rush_hit": 7,
+        "next_fresh_miss": 9,
+        "eviction_then_miss": 29,
+        "n_unique_keys": 27
+      }
+    },
+    {
+      "case_id": "val2-b01-local_low",
+      "block_id": "val2-b01",
+      "trace_id": "val2-b01-local_low",
+      "family": "local_low",
+      "road": "1499532895",
+      "origins": [
+        "1499532548",
+        "1499518741",
+        "1499522986",
+        "1499520886"
+      ],
+      "expected_origin_count": 4,
+      "sites": 3,
+      "phases": [
+        {
+          "phase": 0,
+          "role": "cold"
+        },
+        {
+          "phase": 4,
+          "role": "first_effective_edit"
+        },
+        {
+          "phase": 100,
+          "role": "final"
+        }
+      ],
+      "mixed_marks": null
+    },
+    {
+      "case_id": "val2-b01-local_high",
+      "block_id": "val2-b01",
+      "trace_id": "val2-b01-local_high",
+      "family": "local_high",
+      "road": "1499532895",
+      "origins": [
+        "1499532548",
+        "1499518741",
+        "1499522986",
+        "1499520886"
+      ],
+      "expected_origin_count": 4,
+      "sites": 3,
+      "phases": [
+        {
+          "phase": 0,
+          "role": "cold"
+        },
+        {
+          "phase": 1,
+          "role": "first_effective_edit"
+        },
+        {
+          "phase": 100,
+          "role": "final"
+        }
+      ],
+      "mixed_marks": null
+    },
+    {
+      "case_id": "val2-b01-mixed",
+      "block_id": "val2-b01",
+      "trace_id": "val2-b01-mixed",
+      "family": "mixed",
+      "road": "1499532895",
+      "origins": [
+        "1499532548",
+        "1499518741",
+        "1499522986",
+        "1499520886"
+      ],
+      "expected_origin_count": 4,
+      "sites": 3,
+      "phases": [
+        {
+          "phase": 0,
+          "role": "cold"
+        },
+        {
+          "phase": 1,
+          "role": "first_effective_edit"
+        },
+        {
+          "phase": 3,
+          "role": "first_rush"
+        },
+        {
+          "phase": 4,
+          "role": "normal_return"
+        },
+        {
+          "phase": 7,
+          "role": "repeated_rush_hit"
+        },
+        {
+          "phase": 9,
+          "role": "next_fresh_miss"
+        },
+        {
+          "phase": 29,
+          "role": "eviction_then_miss"
+        },
+        {
+          "phase": 100,
+          "role": "final"
+        }
+      ],
+      "mixed_marks": {
+        "first_rush": 3,
+        "normal_return": 4,
+        "repeated_rush_hit": 7,
+        "next_fresh_miss": 9,
+        "eviction_then_miss": 29,
+        "n_unique_keys": 27
+      }
+    },
+    {
+      "case_id": "val2-b02-local_low",
+      "block_id": "val2-b02",
+      "trace_id": "val2-b02-local_low",
+      "family": "local_low",
+      "road": "1499532894",
+      "origins": [
+        "1499538401",
+        "392582856",
+        "1499535070",
+        "1499532548"
+      ],
+      "expected_origin_count": 4,
+      "sites": 3,
+      "phases": [
+        {
+          "phase": 0,
+          "role": "cold"
+        },
+        {
+          "phase": 4,
+          "role": "first_effective_edit"
+        },
+        {
+          "phase": 100,
+          "role": "final"
+        }
+      ],
+      "mixed_marks": null
+    },
+    {
+      "case_id": "val2-b02-local_high",
+      "block_id": "val2-b02",
+      "trace_id": "val2-b02-local_high",
+      "family": "local_high",
+      "road": "1499532894",
+      "origins": [
+        "1499538401",
+        "392582856",
+        "1499535070",
+        "1499532548"
+      ],
+      "expected_origin_count": 4,
+      "sites": 3,
+      "phases": [
+        {
+          "phase": 0,
+          "role": "cold"
+        },
+        {
+          "phase": 1,
+          "role": "first_effective_edit"
+        },
+        {
+          "phase": 100,
+          "role": "final"
+        }
+      ],
+      "mixed_marks": null
+    },
+    {
+      "case_id": "val2-b02-mixed",
+      "block_id": "val2-b02",
+      "trace_id": "val2-b02-mixed",
+      "family": "mixed",
+      "road": "1499532894",
+      "origins": [
+        "1499538401",
+        "392582856",
+        "1499535070",
+        "1499532548"
+      ],
+      "expected_origin_count": 4,
+      "sites": 3,
+      "phases": [
+        {
+          "phase": 0,
+          "role": "cold"
+        },
+        {
+          "phase": 1,
+          "role": "first_effective_edit"
+        },
+        {
+          "phase": 3,
+          "role": "first_rush"
+        },
+        {
+          "phase": 4,
+          "role": "normal_return"
+        },
+        {
+          "phase": 7,
+          "role": "repeated_rush_hit"
+        },
+        {
+          "phase": 9,
+          "role": "next_fresh_miss"
+        },
+        {
+          "phase": 29,
+          "role": "eviction_then_miss"
+        },
+        {
+          "phase": 100,
+          "role": "final"
+        }
+      ],
+      "mixed_marks": {
+        "first_rush": 3,
+        "normal_return": 4,
+        "repeated_rush_hit": 7,
+        "next_fresh_miss": 9,
+        "eviction_then_miss": 29,
+        "n_unique_keys": 27
+      }
+    },
+    {
+      "case_id": "val2-b04-local_low",
+      "block_id": "val2-b04",
+      "trace_id": "val2-b04-local_low",
+      "family": "local_low",
+      "road": "1499532893",
+      "origins": [
+        "1499531309",
+        "1499535070",
+        "1499538401",
+        "1499522986"
+      ],
+      "expected_origin_count": 4,
+      "sites": 3,
+      "phases": [
+        {
+          "phase": 0,
+          "role": "cold"
+        },
+        {
+          "phase": 10,
+          "role": "first_effective_edit"
+        },
+        {
+          "phase": 100,
+          "role": "final"
+        }
+      ],
+      "mixed_marks": null
+    },
+    {
+      "case_id": "val2-b04-local_high",
+      "block_id": "val2-b04",
+      "trace_id": "val2-b04-local_high",
+      "family": "local_high",
+      "road": "1499532893",
+      "origins": [
+        "1499531309",
+        "1499535070",
+        "1499538401",
+        "1499522986"
+      ],
+      "expected_origin_count": 4,
+      "sites": 3,
+      "phases": [
+        {
+          "phase": 0,
+          "role": "cold"
+        },
+        {
+          "phase": 1,
+          "role": "first_effective_edit"
+        },
+        {
+          "phase": 100,
+          "role": "final"
+        }
+      ],
+      "mixed_marks": null
+    },
+    {
+      "case_id": "val2-b04-mixed",
+      "block_id": "val2-b04",
+      "trace_id": "val2-b04-mixed",
+      "family": "mixed",
+      "road": "1499532893",
+      "origins": [
+        "1499531309",
+        "1499535070",
+        "1499538401",
+        "1499522986"
+      ],
+      "expected_origin_count": 4,
+      "sites": 3,
+      "phases": [
+        {
+          "phase": 0,
+          "role": "cold"
+        },
+        {
+          "phase": 1,
+          "role": "first_effective_edit"
+        },
+        {
+          "phase": 3,
+          "role": "first_rush"
+        },
+        {
+          "phase": 4,
+          "role": "normal_return"
+        },
+        {
+          "phase": 7,
+          "role": "repeated_rush_hit"
+        },
+        {
+          "phase": 9,
+          "role": "next_fresh_miss"
+        },
+        {
+          "phase": 29,
+          "role": "eviction_then_miss"
+        },
+        {
+          "phase": 100,
+          "role": "final"
+        }
+      ],
+      "mixed_marks": {
+        "first_rush": 3,
+        "normal_return": 4,
+        "repeated_rush_hit": 7,
+        "next_fresh_miss": 9,
+        "eviction_then_miss": 29,
+        "n_unique_keys": 27
+      }
+    },
+    {
+      "case_id": "val2-b06-local_low",
+      "block_id": "val2-b06",
+      "trace_id": "val2-b06-local_low",
+      "family": "local_low",
+      "road": "1499534836",
+      "origins": [
+        "1499520886",
+        "1499522986",
+        "1499535070",
+        "1499532548"
+      ],
+      "expected_origin_count": 4,
+      "sites": 3,
+      "phases": [
+        {
+          "phase": 0,
+          "role": "cold"
+        },
+        {
+          "phase": 2,
+          "role": "first_effective_edit"
+        },
+        {
+          "phase": 100,
+          "role": "final"
+        }
+      ],
+      "mixed_marks": null
+    },
+    {
+      "case_id": "val2-b06-local_high",
+      "block_id": "val2-b06",
+      "trace_id": "val2-b06-local_high",
+      "family": "local_high",
+      "road": "1499534836",
+      "origins": [
+        "1499520886",
+        "1499522986",
+        "1499535070",
+        "1499532548"
+      ],
+      "expected_origin_count": 4,
+      "sites": 3,
+      "phases": [
+        {
+          "phase": 0,
+          "role": "cold"
+        },
+        {
+          "phase": 1,
+          "role": "first_effective_edit"
+        },
+        {
+          "phase": 100,
+          "role": "final"
+        }
+      ],
+      "mixed_marks": null
+    },
+    {
+      "case_id": "val2-b06-mixed",
+      "block_id": "val2-b06",
+      "trace_id": "val2-b06-mixed",
+      "family": "mixed",
+      "road": "1499534836",
+      "origins": [
+        "1499520886",
+        "1499522986",
+        "1499535070",
+        "1499532548"
+      ],
+      "expected_origin_count": 4,
+      "sites": 3,
+      "phases": [
+        {
+          "phase": 0,
+          "role": "cold"
+        },
+        {
+          "phase": 1,
+          "role": "first_effective_edit"
+        },
+        {
+          "phase": 3,
+          "role": "first_rush"
+        },
+        {
+          "phase": 4,
+          "role": "normal_return"
+        },
+        {
+          "phase": 7,
+          "role": "repeated_rush_hit"
+        },
+        {
+          "phase": 9,
+          "role": "next_fresh_miss"
+        },
+        {
+          "phase": 29,
+          "role": "eviction_then_miss"
+        },
+        {
+          "phase": 100,
+          "role": "final"
+        }
+      ],
+      "mixed_marks": {
+        "first_rush": 3,
+        "normal_return": 4,
+        "repeated_rush_hit": 7,
+        "next_fresh_miss": 9,
+        "eviction_then_miss": 29,
+        "n_unique_keys": 27
+      }
+    }
+  ],
+  "ten_site_cases": [
+    {
+      "case_id": "val2-b00-local_low-sites10",
+      "block_id": "val2-b00",
+      "trace_id": "val2-b00-local_low",
+      "family": "local_low",
+      "sites": 10,
+      "hypothetical_additions": 7,
+      "phases": [
+        0,
+        100
+      ],
+      "expected_origin_count": 4
+    },
+    {
+      "case_id": "val2-b00-local_high-sites10",
+      "block_id": "val2-b00",
+      "trace_id": "val2-b00-local_high",
+      "family": "local_high",
+      "sites": 10,
+      "hypothetical_additions": 7,
+      "phases": [
+        0,
+        100
+      ],
+      "expected_origin_count": 4
+    },
+    {
+      "case_id": "val2-b00-mixed-sites10",
+      "block_id": "val2-b00",
+      "trace_id": "val2-b00-mixed",
+      "family": "mixed",
+      "sites": 10,
+      "hypothetical_additions": 7,
+      "phases": [
+        0,
+        100
+      ],
+      "expected_origin_count": 4
+    },
+    {
+      "case_id": "val2-b01-local_low-sites10",
+      "block_id": "val2-b01",
+      "trace_id": "val2-b01-local_low",
+      "family": "local_low",
+      "sites": 10,
+      "hypothetical_additions": 7,
+      "phases": [
+        0,
+        100
+      ],
+      "expected_origin_count": 4
+    },
+    {
+      "case_id": "val2-b01-local_high-sites10",
+      "block_id": "val2-b01",
+      "trace_id": "val2-b01-local_high",
+      "family": "local_high",
+      "sites": 10,
+      "hypothetical_additions": 7,
+      "phases": [
+        0,
+        100
+      ],
+      "expected_origin_count": 4
+    },
+    {
+      "case_id": "val2-b01-mixed-sites10",
+      "block_id": "val2-b01",
+      "trace_id": "val2-b01-mixed",
+      "family": "mixed",
+      "sites": 10,
+      "hypothetical_additions": 7,
+      "phases": [
+        0,
+        100
+      ],
+      "expected_origin_count": 4
+    },
+    {
+      "case_id": "val2-b02-local_low-sites10",
+      "block_id": "val2-b02",
+      "trace_id": "val2-b02-local_low",
+      "family": "local_low",
+      "sites": 10,
+      "hypothetical_additions": 7,
+      "phases": [
+        0,
+        100
+      ],
+      "expected_origin_count": 4
+    },
+    {
+      "case_id": "val2-b02-local_high-sites10",
+      "block_id": "val2-b02",
+      "trace_id": "val2-b02-local_high",
+      "family": "local_high",
+      "sites": 10,
+      "hypothetical_additions": 7,
+      "phases": [
+        0,
+        100
+      ],
+      "expected_origin_count": 4
+    },
+    {
+      "case_id": "val2-b02-mixed-sites10",
+      "block_id": "val2-b02",
+      "trace_id": "val2-b02-mixed",
+      "family": "mixed",
+      "sites": 10,
+      "hypothetical_additions": 7,
+      "phases": [
+        0,
+        100
+      ],
+      "expected_origin_count": 4
+    },
+    {
+      "case_id": "val2-b04-local_low-sites10",
+      "block_id": "val2-b04",
+      "trace_id": "val2-b04-local_low",
+      "family": "local_low",
+      "sites": 10,
+      "hypothetical_additions": 7,
+      "phases": [
+        0,
+        100
+      ],
+      "expected_origin_count": 4
+    },
+    {
+      "case_id": "val2-b04-local_high-sites10",
+      "block_id": "val2-b04",
+      "trace_id": "val2-b04-local_high",
+      "family": "local_high",
+      "sites": 10,
+      "hypothetical_additions": 7,
+      "phases": [
+        0,
+        100
+      ],
+      "expected_origin_count": 4
+    },
+    {
+      "case_id": "val2-b04-mixed-sites10",
+      "block_id": "val2-b04",
+      "trace_id": "val2-b04-mixed",
+      "family": "mixed",
+      "sites": 10,
+      "hypothetical_additions": 7,
+      "phases": [
+        0,
+        100
+      ],
+      "expected_origin_count": 4
+    },
+    {
+      "case_id": "val2-b06-local_low-sites10",
+      "block_id": "val2-b06",
+      "trace_id": "val2-b06-local_low",
+      "family": "local_low",
+      "sites": 10,
+      "hypothetical_additions": 7,
+      "phases": [
+        0,
+        100
+      ],
+      "expected_origin_count": 4
+    },
+    {
+      "case_id": "val2-b06-local_high-sites10",
+      "block_id": "val2-b06",
+      "trace_id": "val2-b06-local_high",
+      "family": "local_high",
+      "sites": 10,
+      "hypothetical_additions": 7,
+      "phases": [
+        0,
+        100
+      ],
+      "expected_origin_count": 4
+    },
+    {
+      "case_id": "val2-b06-mixed-sites10",
+      "block_id": "val2-b06",
+      "trace_id": "val2-b06-mixed",
+      "family": "mixed",
+      "sites": 10,
+      "hypothetical_additions": 7,
+      "phases": [
+        0,
+        100
+      ],
+      "expected_origin_count": 4
+    }
+  ],
+  "expected_primary_origin_phases": 280,
+  "expected_ten_site_origin_phases": 120,
+  "note": "Phase IDs and expected origin counts were fixed before certificate replay."
+}

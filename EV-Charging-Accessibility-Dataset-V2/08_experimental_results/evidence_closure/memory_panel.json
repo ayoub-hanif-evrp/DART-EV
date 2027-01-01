@@ -1,0 +1,171 @@
+{
+  "status": "ok",
+  "disclosure": "Peak RSS from isolated workers with measure_memory; retained_labels are index row cardinalities; cache_entries are snapshot map sizes; not interchangeable.",
+  "rows": [
+    {
+      "trace_id": "flagship-h2-repeating_local-00",
+      "method": "index-topk",
+      "status": "ok",
+      "peak_rss_mib": 158.191,
+      "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+      "states": 27027,
+      "arcs": 54307,
+      "retained_labels": 21037,
+      "cache_entries": null
+    },
+    {
+      "trace_id": "flagship-h2-repeating_local-00",
+      "method": "index-rebuild",
+      "status": "ok",
+      "peak_rss_mib": 158.133,
+      "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+      "states": 27027,
+      "arcs": 54307,
+      "retained_labels": 21037,
+      "cache_entries": null
+    },
+    {
+      "trace_id": "flagship-h2-repeating_local-00",
+      "method": "demand-maintained",
+      "status": "ok",
+      "peak_rss_mib": 158.273,
+      "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+      "states": 27027,
+      "arcs": 54307,
+      "retained_labels": null,
+      "cache_entries": null
+    },
+    {
+      "trace_id": "flagship-h2-repeating_local-00",
+      "method": "selective-demand",
+      "status": "ok",
+      "peak_rss_mib": 184.152,
+      "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+      "states": 27027,
+      "arcs": 54307,
+      "retained_labels": null,
+      "cache_entries": null
+    },
+    {
+      "trace_id": "flagship-h2-repeating_local-00",
+      "method": "snapshot-cache",
+      "status": "ok",
+      "peak_rss_mib": 158.285,
+      "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+      "states": 27027,
+      "arcs": 54307,
+      "retained_labels": null,
+      "cache_entries": 8
+    },
+    {
+      "trace_id": "flagship-h2-nonrepeating_local-00",
+      "method": "index-topk",
+      "status": "ok",
+      "peak_rss_mib": 158.305,
+      "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+      "states": 27027,
+      "arcs": 54307,
+      "retained_labels": 21037,
+      "cache_entries": null
+    },
+    {
+      "trace_id": "flagship-h2-nonrepeating_local-00",
+      "method": "index-rebuild",
+      "status": "ok",
+      "peak_rss_mib": 158.043,
+      "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+      "states": 27027,
+      "arcs": 54307,
+      "retained_labels": 21037,
+      "cache_entries": null
+    },
+    {
+      "trace_id": "flagship-h2-nonrepeating_local-00",
+      "method": "demand-maintained",
+      "status": "ok",
+      "peak_rss_mib": 159.379,
+      "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+      "states": 27027,
+      "arcs": 54307,
+      "retained_labels": null,
+      "cache_entries": null
+    },
+    {
+      "trace_id": "flagship-h2-nonrepeating_local-00",
+      "method": "selective-demand",
+      "status": "ok",
+      "peak_rss_mib": 184.496,
+      "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+      "states": 27027,
+      "arcs": 54307,
+      "retained_labels": null,
+      "cache_entries": null
+    },
+    {
+      "trace_id": "flagship-h2-nonrepeating_local-00",
+      "method": "snapshot-cache",
+      "status": "ok",
+      "peak_rss_mib": 159.406,
+      "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+      "states": 27027,
+      "arcs": 54307,
+      "retained_labels": null,
+      "cache_entries": 32
+    },
+    {
+      "trace_id": "flagship-h2-short_reopen_noop-00",
+      "method": "index-topk",
+      "status": "ok",
+      "peak_rss_mib": 157.68,
+      "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+      "states": 27027,
+      "arcs": 54307,
+      "retained_labels": 21037,
+      "cache_entries": null
+    },
+    {
+      "trace_id": "flagship-h2-short_reopen_noop-00",
+      "method": "index-rebuild",
+      "status": "ok",
+      "peak_rss_mib": 157.324,
+      "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+      "states": 27027,
+      "arcs": 54307,
+      "retained_labels": 21037,
+      "cache_entries": null
+    },
+    {
+      "trace_id": "flagship-h2-short_reopen_noop-00",
+      "method": "demand-maintained",
+      "status": "ok",
+      "peak_rss_mib": 158.938,
+      "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+      "states": 27027,
+      "arcs": 54307,
+      "retained_labels": null,
+      "cache_entries": null
+    },
+    {
+      "trace_id": "flagship-h2-short_reopen_noop-00",
+      "method": "selective-demand",
+      "status": "ok",
+      "peak_rss_mib": 184.141,
+      "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+      "states": 27027,
+      "arcs": 54307,
+      "retained_labels": null,
+      "cache_entries": null
+    },
+    {
+      "trace_id": "flagship-h2-short_reopen_noop-00",
+      "method": "snapshot-cache",
+      "status": "ok",
+      "peak_rss_mib": 157.707,
+      "lifecycle_ms_note": "supplementary memory run; not Phase-2 timing",
+      "states": 27027,
+      "arcs": 54307,
+      "retained_labels": null,
+      "cache_entries": 12
+    }
+  ]
+}

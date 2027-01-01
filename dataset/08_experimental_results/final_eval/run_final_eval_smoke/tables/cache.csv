@@ -1,0 +1,4 @@
+panel,revisions,cache_target,trace,method,n,lifecycle_ms_median,cold_ms_median,post_cold_ms_median,identity_ms_median,achieved_hit_rate_median
+cache_controlled,20,0.50,cache:20:0.50,cached-demand,1,2202.868,1215.61,987.259,647.615,0.5
+cache_controlled,20,0.50,cache:20:0.50,cached-topk,1,1421.685,1413.358,8.327,633.072,0.5
+cache_controlled,20,0.50,cache:20:0.50,index-topk,1,590.338,577.134,13.203,0.0,0.0

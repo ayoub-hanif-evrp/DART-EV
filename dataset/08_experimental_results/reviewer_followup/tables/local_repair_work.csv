@@ -1,0 +1,4 @@
+family,graph_noops,answer_changes,changed_arcs,repair_recomputed,repair_s,rebuild_s,rebuild_over_repair,dirty_states_replay,unique_roads_replay
+local_low,84,15.5,571.5,13953.5,0.463,0.970,2.012,322,1
+local_high,13,85,329.5,10299,0.427,2.694,6.239,316,1
+mixed,0,100,1266350,994750,18.462,20.154,1.065,,

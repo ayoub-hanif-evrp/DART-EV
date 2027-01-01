@@ -1,0 +1,14 @@
+{
+  "focused_tests": "tests/test_reviewer_followup.py tests/test_full_site_accessibility.py",
+  "result": "13 passed",
+  "timing_correctness": "results/flagship/reviewer_followup/correctness.json",
+  "timing_correctness_status": "ok",
+  "demand_cross_method_mismatches": 0,
+  "forward_cross_method_mismatches": 0,
+  "timing_contract": "cold_ms includes graph construction, index or baseline initialization, and the initial query",
+  "corrected_demand_jobs": 216,
+  "corrected_forward_jobs": 36,
+  "superseded_query_only_timing": "results/flagship/reviewer_followup/superseded_query_only_timing/",
+  "primary_5s_reproduction": "16/16",
+  "historical_result_directories_modified": false
+}

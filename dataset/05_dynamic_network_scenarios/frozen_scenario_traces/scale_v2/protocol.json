@@ -1,0 +1,57 @@
+{
+  "id": "flagship-scale-v2",
+  "status": "frozen",
+  "algorithm_unchanged": true,
+  "predecessor": "flagship-scale-v1",
+  "seed_namespace": 2026122422,
+  "placement_seed": 2026120401,
+  "step_s": 5,
+  "issue_s": 900,
+  "limits": {
+    "max_index_states": 600000,
+    "max_index_arcs": 1500000,
+    "max_peak_mib": 2400,
+    "worker_s": 150,
+    "minimum_disk_gib": 5
+  },
+  "cache_source_entries_primary": 32,
+  "worker_timeout_s": 300,
+  "validate_timeout_s": 900,
+  "horizon_timeout_s": 600,
+  "timing_repeats_default": 3,
+  "core_methods": [
+    "allsite-rebuild",
+    "allsite-repair",
+    "topk-rebuild",
+    "topk-repair"
+  ],
+  "six_methods": [
+    "index-topk",
+    "index-rebuild",
+    "demand-maintained",
+    "selective-demand",
+    "cached-demand",
+    "cached-topk"
+  ],
+  "hypothetical_sites_above": 3,
+  "panels": [
+    "answer_churn",
+    "network_correctness",
+    "cache_hit",
+    "cache_certificate",
+    "cache_capacity",
+    "memory",
+    "horizon"
+  ],
+  "trace_selection": "Lifecycle uses the frozen validation_v2 B00 mixed prefix. A timing-blind pilot recorded 0/20 k=2 answer changes on the scale-v1 local-high prefix at 25+ sites and 10/20 on this mixed prefix. The mixed prefix was frozen before production timing.",
+  "cache_policy": "Hit-rate traces repeat only identities that remain inside the live 32-entry LRU window. Target rates are 0, 0.25, 0.50, 0.75 and 1.00. Achieved rates are measured from complete scenario keys. Capacity panel uses 8, 32, 128 and 256 source entries on the same mixed prefix.",
+  "horizon_policy": "Historical caps stay at 600000 states and 1500000 arcs. 600 s with four origins is feasible at 50 and 100 sites. 900 s with four origins, 900 s with one origin and 25 sites, and 1800 s with four origins are scheduled as attempted cells and are expected to hit the arc cap.",
+  "memory_policy": "Isolated jobs report peak and current working set, retained labels, recursive Python sizes for index rows and cache stores, and graph size. RSS deltas are process measurements, not allocator-perfect partitions.",
+  "failure_rules": [
+    "stop_panel_analysis_on_threshold_mismatch",
+    "retain_timeouts_resource_limits_and_failures",
+    "no_post_timing_trace_replacement",
+    "do_not_overwrite_scale_v1_or_historical_results"
+  ],
+  "n_jobs": 237
+}

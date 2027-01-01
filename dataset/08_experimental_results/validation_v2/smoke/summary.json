@@ -1,0 +1,2365 @@
+{
+  "agree": true,
+  "rows": [
+    {
+      "status": "ok",
+      "method": "index-topk",
+      "trace_id": "smoke-b00-local_low",
+      "family": "local_low",
+      "role": "primary",
+      "block_id": "smoke-b00",
+      "road": "1499532894",
+      "timing_repeat": 0,
+      "sites": 3,
+      "origins": [
+        "1499518741",
+        "1499531309",
+        "1499535070",
+        "1499520886"
+      ],
+      "cold_ms": 327.172,
+      "update_ms": 9.721,
+      "query_ms": 0.083,
+      "lifecycle_ms": 336.976,
+      "prefixes": [
+        {
+          "prefix": 1,
+          "lifecycle_ms": 327.705
+        },
+        {
+          "prefix": 5,
+          "lifecycle_ms": 331.106
+        },
+        {
+          "prefix": 10,
+          "lifecycle_ms": 336.808
+        },
+        {
+          "prefix": 12,
+          "lifecycle_ms": 336.976
+        }
+      ],
+      "thresholds_cold": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "thresholds_final": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "phase_digests": [
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "825f78e06deed1a1bce288e5256b10d5a16ae0661df6aae5adeb5fd8c1a9b8c1",
+        "1ef2b8e2b10d7c82be1f80c1bf9ad6a402d04b8b8f2956f67cc41a277c9460cb",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493"
+      ],
+      "work": {
+        "recomputed": 2751,
+        "changed_signatures": 2597,
+        "changed_arcs": 242,
+        "noops": 9,
+        "broad_scans": 0,
+        "direct_updates": 0,
+        "cache_hits_batches": 0,
+        "cache_miss_batches": 0
+      },
+      "cache_costs": null,
+      "measure_memory": false,
+      "peak_rss_mib": null,
+      "rss_scope": null,
+      "placement": {
+        "placement_seed": 2026120401,
+        "added_edges": [],
+        "site_ids": [
+          "curated/fastvolt_afriquia_panoramique",
+          "curated/fastvolt_marina_shopping",
+          "curated/plugshare_massira_corner"
+        ],
+        "total": 3,
+        "hypothetical": false
+      },
+      "timer": "outer_perf_counter_ns_through_materialization",
+      "units": "milliseconds"
+    },
+    {
+      "status": "ok",
+      "method": "index-rebuild",
+      "trace_id": "smoke-b00-local_low",
+      "family": "local_low",
+      "role": "primary",
+      "block_id": "smoke-b00",
+      "road": "1499532894",
+      "timing_repeat": 0,
+      "sites": 3,
+      "origins": [
+        "1499518741",
+        "1499531309",
+        "1499535070",
+        "1499520886"
+      ],
+      "cold_ms": 290.309,
+      "update_ms": 61.93,
+      "query_ms": 0.102,
+      "lifecycle_ms": 352.341,
+      "prefixes": [
+        {
+          "prefix": 1,
+          "lifecycle_ms": 290.95
+        },
+        {
+          "prefix": 5,
+          "lifecycle_ms": 313.176
+        },
+        {
+          "prefix": 10,
+          "lifecycle_ms": 352.16
+        },
+        {
+          "prefix": 12,
+          "lifecycle_ms": 352.341
+        }
+      ],
+      "thresholds_cold": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "thresholds_final": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "phase_digests": [
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "825f78e06deed1a1bce288e5256b10d5a16ae0661df6aae5adeb5fd8c1a9b8c1",
+        "1ef2b8e2b10d7c82be1f80c1bf9ad6a402d04b8b8f2956f67cc41a277c9460cb",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493"
+      ],
+      "work": {
+        "recomputed": 45627,
+        "changed_signatures": 0,
+        "changed_arcs": 242,
+        "noops": 9,
+        "broad_scans": 0,
+        "direct_updates": 0,
+        "cache_hits_batches": 0,
+        "cache_miss_batches": 0
+      },
+      "cache_costs": null,
+      "measure_memory": false,
+      "peak_rss_mib": null,
+      "rss_scope": null,
+      "placement": {
+        "placement_seed": 2026120401,
+        "added_edges": [],
+        "site_ids": [
+          "curated/fastvolt_afriquia_panoramique",
+          "curated/fastvolt_marina_shopping",
+          "curated/plugshare_massira_corner"
+        ],
+        "total": 3,
+        "hypothetical": false
+      },
+      "timer": "outer_perf_counter_ns_through_materialization",
+      "units": "milliseconds"
+    },
+    {
+      "status": "ok",
+      "method": "demand-maintained",
+      "trace_id": "smoke-b00-local_low",
+      "family": "local_low",
+      "role": "primary",
+      "block_id": "smoke-b00",
+      "road": "1499532894",
+      "timing_repeat": 0,
+      "sites": 3,
+      "origins": [
+        "1499518741",
+        "1499531309",
+        "1499535070",
+        "1499520886"
+      ],
+      "cold_ms": 330.11,
+      "update_ms": 7.445,
+      "query_ms": 144.014,
+      "lifecycle_ms": 481.569,
+      "prefixes": [
+        {
+          "prefix": 1,
+          "lifecycle_ms": 330.795
+        },
+        {
+          "prefix": 5,
+          "lifecycle_ms": 366.673
+        },
+        {
+          "prefix": 10,
+          "lifecycle_ms": 481.426
+        },
+        {
+          "prefix": 12,
+          "lifecycle_ms": 481.569
+        }
+      ],
+      "thresholds_cold": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "thresholds_final": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "phase_digests": [
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "825f78e06deed1a1bce288e5256b10d5a16ae0661df6aae5adeb5fd8c1a9b8c1",
+        "1ef2b8e2b10d7c82be1f80c1bf9ad6a402d04b8b8f2956f67cc41a277c9460cb",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493"
+      ],
+      "work": {
+        "recomputed": 0,
+        "changed_signatures": 0,
+        "changed_arcs": 242,
+        "noops": 9,
+        "broad_scans": 0,
+        "direct_updates": 0,
+        "cache_hits_batches": 0,
+        "cache_miss_batches": 0
+      },
+      "cache_costs": null,
+      "measure_memory": false,
+      "peak_rss_mib": null,
+      "rss_scope": null,
+      "placement": {
+        "placement_seed": 2026120401,
+        "added_edges": [],
+        "site_ids": [
+          "curated/fastvolt_afriquia_panoramique",
+          "curated/fastvolt_marina_shopping",
+          "curated/plugshare_massira_corner"
+        ],
+        "total": 3,
+        "hypothetical": false
+      },
+      "timer": "outer_perf_counter_ns_through_materialization",
+      "units": "milliseconds"
+    },
+    {
+      "status": "ok",
+      "method": "selective-demand",
+      "trace_id": "smoke-b00-local_low",
+      "family": "local_low",
+      "role": "primary",
+      "block_id": "smoke-b00",
+      "road": "1499532894",
+      "timing_repeat": 0,
+      "sites": 3,
+      "origins": [
+        "1499518741",
+        "1499531309",
+        "1499535070",
+        "1499520886"
+      ],
+      "cold_ms": 471.222,
+      "update_ms": 52.389,
+      "query_ms": 31.724,
+      "lifecycle_ms": 555.335,
+      "prefixes": [
+        {
+          "prefix": 1,
+          "lifecycle_ms": 472.402
+        },
+        {
+          "prefix": 5,
+          "lifecycle_ms": 493.535
+        },
+        {
+          "prefix": 10,
+          "lifecycle_ms": 554.93
+        },
+        {
+          "prefix": 12,
+          "lifecycle_ms": 555.335
+        }
+      ],
+      "thresholds_cold": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "thresholds_final": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "phase_digests": [
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "825f78e06deed1a1bce288e5256b10d5a16ae0661df6aae5adeb5fd8c1a9b8c1",
+        "1ef2b8e2b10d7c82be1f80c1bf9ad6a402d04b8b8f2956f67cc41a277c9460cb",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493"
+      ],
+      "work": {
+        "recomputed": 0,
+        "changed_signatures": 0,
+        "changed_arcs": 242,
+        "noops": 9,
+        "broad_scans": 0,
+        "direct_updates": 0,
+        "cache_hits_batches": 0,
+        "cache_miss_batches": 0
+      },
+      "cache_costs": null,
+      "measure_memory": false,
+      "peak_rss_mib": null,
+      "rss_scope": null,
+      "placement": {
+        "placement_seed": 2026120401,
+        "added_edges": [],
+        "site_ids": [
+          "curated/fastvolt_afriquia_panoramique",
+          "curated/fastvolt_marina_shopping",
+          "curated/plugshare_massira_corner"
+        ],
+        "total": 3,
+        "hypothetical": false
+      },
+      "timer": "outer_perf_counter_ns_through_materialization",
+      "units": "milliseconds"
+    },
+    {
+      "status": "ok",
+      "method": "cached-demand",
+      "trace_id": "smoke-b00-local_low",
+      "family": "local_low",
+      "role": "primary",
+      "block_id": "smoke-b00",
+      "road": "1499532894",
+      "timing_repeat": 0,
+      "sites": 3,
+      "origins": [
+        "1499518741",
+        "1499531309",
+        "1499535070",
+        "1499520886"
+      ],
+      "cold_ms": 344.515,
+      "update_ms": 6.947,
+      "query_ms": 155.261,
+      "lifecycle_ms": 506.723,
+      "prefixes": [
+        {
+          "prefix": 1,
+          "lifecycle_ms": 345.081
+        },
+        {
+          "prefix": 5,
+          "lifecycle_ms": 375.004
+        },
+        {
+          "prefix": 10,
+          "lifecycle_ms": 506.559
+        },
+        {
+          "prefix": 12,
+          "lifecycle_ms": 506.723
+        }
+      ],
+      "thresholds_cold": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "thresholds_final": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "phase_digests": [
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "825f78e06deed1a1bce288e5256b10d5a16ae0661df6aae5adeb5fd8c1a9b8c1",
+        "1ef2b8e2b10d7c82be1f80c1bf9ad6a402d04b8b8f2956f67cc41a277c9460cb",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493"
+      ],
+      "work": {
+        "recomputed": 0,
+        "changed_signatures": 0,
+        "changed_arcs": 242,
+        "noops": 9,
+        "broad_scans": 0,
+        "direct_updates": 12,
+        "cache_hits_batches": 0,
+        "cache_miss_batches": 12
+      },
+      "cache_costs": {
+        "hits": 0,
+        "misses": 52,
+        "evictions": 20,
+        "entries": 32,
+        "skipped_hits": 0,
+        "materialized_key": "3a9d92fc0010ac843c08ac7aa7f4c9b321322f54fb9b21d784853bca1c676a43"
+      },
+      "measure_memory": false,
+      "peak_rss_mib": null,
+      "rss_scope": null,
+      "placement": {
+        "placement_seed": 2026120401,
+        "added_edges": [],
+        "site_ids": [
+          "curated/fastvolt_afriquia_panoramique",
+          "curated/fastvolt_marina_shopping",
+          "curated/plugshare_massira_corner"
+        ],
+        "total": 3,
+        "hypothetical": false
+      },
+      "timer": "outer_perf_counter_ns_through_materialization",
+      "units": "milliseconds"
+    },
+    {
+      "status": "ok",
+      "method": "cached-topk",
+      "trace_id": "smoke-b00-local_low",
+      "family": "local_low",
+      "role": "primary",
+      "block_id": "smoke-b00",
+      "road": "1499532894",
+      "timing_repeat": 0,
+      "sites": 3,
+      "origins": [
+        "1499518741",
+        "1499531309",
+        "1499535070",
+        "1499520886"
+      ],
+      "cold_ms": 322.05,
+      "update_ms": 12.181,
+      "query_ms": 0.158,
+      "lifecycle_ms": 334.389,
+      "prefixes": [
+        {
+          "prefix": 1,
+          "lifecycle_ms": 322.735
+        },
+        {
+          "prefix": 5,
+          "lifecycle_ms": 327.317
+        },
+        {
+          "prefix": 10,
+          "lifecycle_ms": 334.168
+        },
+        {
+          "prefix": 12,
+          "lifecycle_ms": 334.389
+        }
+      ],
+      "thresholds_cold": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "thresholds_final": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "phase_digests": [
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "825f78e06deed1a1bce288e5256b10d5a16ae0661df6aae5adeb5fd8c1a9b8c1",
+        "1ef2b8e2b10d7c82be1f80c1bf9ad6a402d04b8b8f2956f67cc41a277c9460cb",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493"
+      ],
+      "work": {
+        "recomputed": 2751,
+        "changed_signatures": 2597,
+        "changed_arcs": 242,
+        "noops": 9,
+        "broad_scans": 0,
+        "direct_updates": 12,
+        "cache_hits_batches": 0,
+        "cache_miss_batches": 12
+      },
+      "cache_costs": {
+        "hits": 0,
+        "misses": 52,
+        "evictions": 20,
+        "entries": 32,
+        "skipped_hits": 0,
+        "materialized_key": "3a9d92fc0010ac843c08ac7aa7f4c9b321322f54fb9b21d784853bca1c676a43"
+      },
+      "measure_memory": false,
+      "peak_rss_mib": null,
+      "rss_scope": null,
+      "placement": {
+        "placement_seed": 2026120401,
+        "added_edges": [],
+        "site_ids": [
+          "curated/fastvolt_afriquia_panoramique",
+          "curated/fastvolt_marina_shopping",
+          "curated/plugshare_massira_corner"
+        ],
+        "total": 3,
+        "hypothetical": false
+      },
+      "timer": "outer_perf_counter_ns_through_materialization",
+      "units": "milliseconds"
+    },
+    {
+      "status": "ok",
+      "method": "index-topk",
+      "trace_id": "smoke-b00-local_high",
+      "family": "local_high",
+      "role": "primary",
+      "block_id": "smoke-b00",
+      "road": "1499532894",
+      "timing_repeat": 0,
+      "sites": 3,
+      "origins": [
+        "1499518741",
+        "1499531309",
+        "1499535070",
+        "1499520886"
+      ],
+      "cold_ms": 294.549,
+      "update_ms": 14.606,
+      "query_ms": 0.103,
+      "lifecycle_ms": 309.258,
+      "prefixes": [
+        {
+          "prefix": 1,
+          "lifecycle_ms": 300.013
+        },
+        {
+          "prefix": 5,
+          "lifecycle_ms": 303.094
+        },
+        {
+          "prefix": 10,
+          "lifecycle_ms": 307.031
+        },
+        {
+          "prefix": 12,
+          "lifecycle_ms": 309.258
+        }
+      ],
+      "thresholds_cold": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "thresholds_final": {
+        "1499518741": [
+          17232,
+          null
+        ],
+        "1499520886": [
+          16604,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "phase_digests": [
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "1ef2b8e2b10d7c82be1f80c1bf9ad6a402d04b8b8f2956f67cc41a277c9460cb",
+        "825f78e06deed1a1bce288e5256b10d5a16ae0661df6aae5adeb5fd8c1a9b8c1",
+        "118cd0e851527b70d146926951464ebe7f22956ce3d820d44a3869526dc09220",
+        "118cd0e851527b70d146926951464ebe7f22956ce3d820d44a3869526dc09220",
+        "271a92fe556f811166ffafe83e88284cfa00e858d9cab9f03d2597e6c7f241c6",
+        "ac7485c21754c9e87d2bb657d7f018fd7fae219ea9136a063f644bf758f6fb25",
+        "825f78e06deed1a1bce288e5256b10d5a16ae0661df6aae5adeb5fd8c1a9b8c1",
+        "6f2c3d4b3c5c9d2cef3b7029fdec1943d90d5c0f347ac26dff684190aa3138b6",
+        "271a92fe556f811166ffafe83e88284cfa00e858d9cab9f03d2597e6c7f241c6",
+        "6f2c3d4b3c5c9d2cef3b7029fdec1943d90d5c0f347ac26dff684190aa3138b6",
+        "b59dd9ad137d97f68185e47ac540b9423bb0fa969d2ffeb772e8dcf0910b951b",
+        "1ef2b8e2b10d7c82be1f80c1bf9ad6a402d04b8b8f2956f67cc41a277c9460cb"
+      ],
+      "work": {
+        "recomputed": 4414,
+        "changed_signatures": 4114,
+        "changed_arcs": 252,
+        "noops": 1,
+        "broad_scans": 0,
+        "direct_updates": 0,
+        "cache_hits_batches": 0,
+        "cache_miss_batches": 0
+      },
+      "cache_costs": null,
+      "measure_memory": false,
+      "peak_rss_mib": null,
+      "rss_scope": null,
+      "placement": {
+        "placement_seed": 2026120401,
+        "added_edges": [],
+        "site_ids": [
+          "curated/fastvolt_afriquia_panoramique",
+          "curated/fastvolt_marina_shopping",
+          "curated/plugshare_massira_corner"
+        ],
+        "total": 3,
+        "hypothetical": false
+      },
+      "timer": "outer_perf_counter_ns_through_materialization",
+      "units": "milliseconds"
+    },
+    {
+      "status": "ok",
+      "method": "index-rebuild",
+      "trace_id": "smoke-b00-local_high",
+      "family": "local_high",
+      "role": "primary",
+      "block_id": "smoke-b00",
+      "road": "1499532894",
+      "timing_repeat": 0,
+      "sites": 3,
+      "origins": [
+        "1499518741",
+        "1499531309",
+        "1499535070",
+        "1499520886"
+      ],
+      "cold_ms": 327.922,
+      "update_ms": 230.567,
+      "query_ms": 0.211,
+      "lifecycle_ms": 558.7,
+      "prefixes": [
+        {
+          "prefix": 1,
+          "lifecycle_ms": 346.2
+        },
+        {
+          "prefix": 5,
+          "lifecycle_ms": 402.65
+        },
+        {
+          "prefix": 10,
+          "lifecycle_ms": 509.218
+        },
+        {
+          "prefix": 12,
+          "lifecycle_ms": 558.7
+        }
+      ],
+      "thresholds_cold": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "thresholds_final": {
+        "1499518741": [
+          17232,
+          null
+        ],
+        "1499520886": [
+          16604,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "phase_digests": [
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "1ef2b8e2b10d7c82be1f80c1bf9ad6a402d04b8b8f2956f67cc41a277c9460cb",
+        "825f78e06deed1a1bce288e5256b10d5a16ae0661df6aae5adeb5fd8c1a9b8c1",
+        "118cd0e851527b70d146926951464ebe7f22956ce3d820d44a3869526dc09220",
+        "118cd0e851527b70d146926951464ebe7f22956ce3d820d44a3869526dc09220",
+        "271a92fe556f811166ffafe83e88284cfa00e858d9cab9f03d2597e6c7f241c6",
+        "ac7485c21754c9e87d2bb657d7f018fd7fae219ea9136a063f644bf758f6fb25",
+        "825f78e06deed1a1bce288e5256b10d5a16ae0661df6aae5adeb5fd8c1a9b8c1",
+        "6f2c3d4b3c5c9d2cef3b7029fdec1943d90d5c0f347ac26dff684190aa3138b6",
+        "271a92fe556f811166ffafe83e88284cfa00e858d9cab9f03d2597e6c7f241c6",
+        "6f2c3d4b3c5c9d2cef3b7029fdec1943d90d5c0f347ac26dff684190aa3138b6",
+        "b59dd9ad137d97f68185e47ac540b9423bb0fa969d2ffeb772e8dcf0910b951b",
+        "1ef2b8e2b10d7c82be1f80c1bf9ad6a402d04b8b8f2956f67cc41a277c9460cb"
+      ],
+      "work": {
+        "recomputed": 167299,
+        "changed_signatures": 0,
+        "changed_arcs": 252,
+        "noops": 1,
+        "broad_scans": 0,
+        "direct_updates": 0,
+        "cache_hits_batches": 0,
+        "cache_miss_batches": 0
+      },
+      "cache_costs": null,
+      "measure_memory": false,
+      "peak_rss_mib": null,
+      "rss_scope": null,
+      "placement": {
+        "placement_seed": 2026120401,
+        "added_edges": [],
+        "site_ids": [
+          "curated/fastvolt_afriquia_panoramique",
+          "curated/fastvolt_marina_shopping",
+          "curated/plugshare_massira_corner"
+        ],
+        "total": 3,
+        "hypothetical": false
+      },
+      "timer": "outer_perf_counter_ns_through_materialization",
+      "units": "milliseconds"
+    },
+    {
+      "status": "ok",
+      "method": "demand-maintained",
+      "trace_id": "smoke-b00-local_high",
+      "family": "local_high",
+      "role": "primary",
+      "block_id": "smoke-b00",
+      "road": "1499532894",
+      "timing_repeat": 0,
+      "sites": 3,
+      "origins": [
+        "1499518741",
+        "1499531309",
+        "1499535070",
+        "1499520886"
+      ],
+      "cold_ms": 323.707,
+      "update_ms": 16.889,
+      "query_ms": 449.317,
+      "lifecycle_ms": 789.913,
+      "prefixes": [
+        {
+          "prefix": 1,
+          "lifecycle_ms": 353.94
+        },
+        {
+          "prefix": 5,
+          "lifecycle_ms": 506.6
+        },
+        {
+          "prefix": 10,
+          "lifecycle_ms": 724.761
+        },
+        {
+          "prefix": 12,
+          "lifecycle_ms": 789.913
+        }
+      ],
+      "thresholds_cold": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "thresholds_final": {
+        "1499518741": [
+          17232,
+          null
+        ],
+        "1499520886": [
+          16604,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "phase_digests": [
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "1ef2b8e2b10d7c82be1f80c1bf9ad6a402d04b8b8f2956f67cc41a277c9460cb",
+        "825f78e06deed1a1bce288e5256b10d5a16ae0661df6aae5adeb5fd8c1a9b8c1",
+        "118cd0e851527b70d146926951464ebe7f22956ce3d820d44a3869526dc09220",
+        "118cd0e851527b70d146926951464ebe7f22956ce3d820d44a3869526dc09220",
+        "271a92fe556f811166ffafe83e88284cfa00e858d9cab9f03d2597e6c7f241c6",
+        "ac7485c21754c9e87d2bb657d7f018fd7fae219ea9136a063f644bf758f6fb25",
+        "825f78e06deed1a1bce288e5256b10d5a16ae0661df6aae5adeb5fd8c1a9b8c1",
+        "6f2c3d4b3c5c9d2cef3b7029fdec1943d90d5c0f347ac26dff684190aa3138b6",
+        "271a92fe556f811166ffafe83e88284cfa00e858d9cab9f03d2597e6c7f241c6",
+        "6f2c3d4b3c5c9d2cef3b7029fdec1943d90d5c0f347ac26dff684190aa3138b6",
+        "b59dd9ad137d97f68185e47ac540b9423bb0fa969d2ffeb772e8dcf0910b951b",
+        "1ef2b8e2b10d7c82be1f80c1bf9ad6a402d04b8b8f2956f67cc41a277c9460cb"
+      ],
+      "work": {
+        "recomputed": 0,
+        "changed_signatures": 0,
+        "changed_arcs": 252,
+        "noops": 1,
+        "broad_scans": 0,
+        "direct_updates": 0,
+        "cache_hits_batches": 0,
+        "cache_miss_batches": 0
+      },
+      "cache_costs": null,
+      "measure_memory": false,
+      "peak_rss_mib": null,
+      "rss_scope": null,
+      "placement": {
+        "placement_seed": 2026120401,
+        "added_edges": [],
+        "site_ids": [
+          "curated/fastvolt_afriquia_panoramique",
+          "curated/fastvolt_marina_shopping",
+          "curated/plugshare_massira_corner"
+        ],
+        "total": 3,
+        "hypothetical": false
+      },
+      "timer": "outer_perf_counter_ns_through_materialization",
+      "units": "milliseconds"
+    },
+    {
+      "status": "ok",
+      "method": "selective-demand",
+      "trace_id": "smoke-b00-local_high",
+      "family": "local_high",
+      "role": "primary",
+      "block_id": "smoke-b00",
+      "road": "1499532894",
+      "timing_repeat": 0,
+      "sites": 3,
+      "origins": [
+        "1499518741",
+        "1499531309",
+        "1499535070",
+        "1499520886"
+      ],
+      "cold_ms": 436.198,
+      "update_ms": 63.879,
+      "query_ms": 31.545,
+      "lifecycle_ms": 531.622,
+      "prefixes": [
+        {
+          "prefix": 1,
+          "lifecycle_ms": 448.441
+        },
+        {
+          "prefix": 5,
+          "lifecycle_ms": 471.934
+        },
+        {
+          "prefix": 10,
+          "lifecycle_ms": 515.324
+        },
+        {
+          "prefix": 12,
+          "lifecycle_ms": 531.622
+        }
+      ],
+      "thresholds_cold": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "thresholds_final": {
+        "1499518741": [
+          17232,
+          null
+        ],
+        "1499520886": [
+          16604,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "phase_digests": [
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "1ef2b8e2b10d7c82be1f80c1bf9ad6a402d04b8b8f2956f67cc41a277c9460cb",
+        "825f78e06deed1a1bce288e5256b10d5a16ae0661df6aae5adeb5fd8c1a9b8c1",
+        "118cd0e851527b70d146926951464ebe7f22956ce3d820d44a3869526dc09220",
+        "118cd0e851527b70d146926951464ebe7f22956ce3d820d44a3869526dc09220",
+        "271a92fe556f811166ffafe83e88284cfa00e858d9cab9f03d2597e6c7f241c6",
+        "ac7485c21754c9e87d2bb657d7f018fd7fae219ea9136a063f644bf758f6fb25",
+        "825f78e06deed1a1bce288e5256b10d5a16ae0661df6aae5adeb5fd8c1a9b8c1",
+        "6f2c3d4b3c5c9d2cef3b7029fdec1943d90d5c0f347ac26dff684190aa3138b6",
+        "271a92fe556f811166ffafe83e88284cfa00e858d9cab9f03d2597e6c7f241c6",
+        "6f2c3d4b3c5c9d2cef3b7029fdec1943d90d5c0f347ac26dff684190aa3138b6",
+        "b59dd9ad137d97f68185e47ac540b9423bb0fa969d2ffeb772e8dcf0910b951b",
+        "1ef2b8e2b10d7c82be1f80c1bf9ad6a402d04b8b8f2956f67cc41a277c9460cb"
+      ],
+      "work": {
+        "recomputed": 0,
+        "changed_signatures": 0,
+        "changed_arcs": 252,
+        "noops": 1,
+        "broad_scans": 0,
+        "direct_updates": 0,
+        "cache_hits_batches": 0,
+        "cache_miss_batches": 0
+      },
+      "cache_costs": null,
+      "measure_memory": false,
+      "peak_rss_mib": null,
+      "rss_scope": null,
+      "placement": {
+        "placement_seed": 2026120401,
+        "added_edges": [],
+        "site_ids": [
+          "curated/fastvolt_afriquia_panoramique",
+          "curated/fastvolt_marina_shopping",
+          "curated/plugshare_massira_corner"
+        ],
+        "total": 3,
+        "hypothetical": false
+      },
+      "timer": "outer_perf_counter_ns_through_materialization",
+      "units": "milliseconds"
+    },
+    {
+      "status": "ok",
+      "method": "cached-demand",
+      "trace_id": "smoke-b00-local_high",
+      "family": "local_high",
+      "role": "primary",
+      "block_id": "smoke-b00",
+      "road": "1499532894",
+      "timing_repeat": 0,
+      "sites": 3,
+      "origins": [
+        "1499518741",
+        "1499531309",
+        "1499535070",
+        "1499520886"
+      ],
+      "cold_ms": 343.581,
+      "update_ms": 20.445,
+      "query_ms": 503.815,
+      "lifecycle_ms": 867.841,
+      "prefixes": [
+        {
+          "prefix": 1,
+          "lifecycle_ms": 377.731
+        },
+        {
+          "prefix": 5,
+          "lifecycle_ms": 545.49
+        },
+        {
+          "prefix": 10,
+          "lifecycle_ms": 805.458
+        },
+        {
+          "prefix": 12,
+          "lifecycle_ms": 867.841
+        }
+      ],
+      "thresholds_cold": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "thresholds_final": {
+        "1499518741": [
+          17232,
+          null
+        ],
+        "1499520886": [
+          16604,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "phase_digests": [
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "1ef2b8e2b10d7c82be1f80c1bf9ad6a402d04b8b8f2956f67cc41a277c9460cb",
+        "825f78e06deed1a1bce288e5256b10d5a16ae0661df6aae5adeb5fd8c1a9b8c1",
+        "118cd0e851527b70d146926951464ebe7f22956ce3d820d44a3869526dc09220",
+        "118cd0e851527b70d146926951464ebe7f22956ce3d820d44a3869526dc09220",
+        "271a92fe556f811166ffafe83e88284cfa00e858d9cab9f03d2597e6c7f241c6",
+        "ac7485c21754c9e87d2bb657d7f018fd7fae219ea9136a063f644bf758f6fb25",
+        "825f78e06deed1a1bce288e5256b10d5a16ae0661df6aae5adeb5fd8c1a9b8c1",
+        "6f2c3d4b3c5c9d2cef3b7029fdec1943d90d5c0f347ac26dff684190aa3138b6",
+        "271a92fe556f811166ffafe83e88284cfa00e858d9cab9f03d2597e6c7f241c6",
+        "6f2c3d4b3c5c9d2cef3b7029fdec1943d90d5c0f347ac26dff684190aa3138b6",
+        "b59dd9ad137d97f68185e47ac540b9423bb0fa969d2ffeb772e8dcf0910b951b",
+        "1ef2b8e2b10d7c82be1f80c1bf9ad6a402d04b8b8f2956f67cc41a277c9460cb"
+      ],
+      "work": {
+        "recomputed": 0,
+        "changed_signatures": 0,
+        "changed_arcs": 252,
+        "noops": 1,
+        "broad_scans": 0,
+        "direct_updates": 12,
+        "cache_hits_batches": 0,
+        "cache_miss_batches": 12
+      },
+      "cache_costs": {
+        "hits": 0,
+        "misses": 52,
+        "evictions": 20,
+        "entries": 32,
+        "skipped_hits": 0,
+        "materialized_key": "a8a3a614639f4a59fa88306f4792756ee6dcbc31c2f2edb7e4fff20d45821dfd"
+      },
+      "measure_memory": false,
+      "peak_rss_mib": null,
+      "rss_scope": null,
+      "placement": {
+        "placement_seed": 2026120401,
+        "added_edges": [],
+        "site_ids": [
+          "curated/fastvolt_afriquia_panoramique",
+          "curated/fastvolt_marina_shopping",
+          "curated/plugshare_massira_corner"
+        ],
+        "total": 3,
+        "hypothetical": false
+      },
+      "timer": "outer_perf_counter_ns_through_materialization",
+      "units": "milliseconds"
+    },
+    {
+      "status": "ok",
+      "method": "cached-topk",
+      "trace_id": "smoke-b00-local_high",
+      "family": "local_high",
+      "role": "primary",
+      "block_id": "smoke-b00",
+      "road": "1499532894",
+      "timing_repeat": 0,
+      "sites": 3,
+      "origins": [
+        "1499518741",
+        "1499531309",
+        "1499535070",
+        "1499520886"
+      ],
+      "cold_ms": 315.975,
+      "update_ms": 14.488,
+      "query_ms": 0.169,
+      "lifecycle_ms": 330.632,
+      "prefixes": [
+        {
+          "prefix": 1,
+          "lifecycle_ms": 320.282
+        },
+        {
+          "prefix": 5,
+          "lifecycle_ms": 323.376
+        },
+        {
+          "prefix": 10,
+          "lifecycle_ms": 328.277
+        },
+        {
+          "prefix": 12,
+          "lifecycle_ms": 330.632
+        }
+      ],
+      "thresholds_cold": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "thresholds_final": {
+        "1499518741": [
+          17232,
+          null
+        ],
+        "1499520886": [
+          16604,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "phase_digests": [
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "1ef2b8e2b10d7c82be1f80c1bf9ad6a402d04b8b8f2956f67cc41a277c9460cb",
+        "825f78e06deed1a1bce288e5256b10d5a16ae0661df6aae5adeb5fd8c1a9b8c1",
+        "118cd0e851527b70d146926951464ebe7f22956ce3d820d44a3869526dc09220",
+        "118cd0e851527b70d146926951464ebe7f22956ce3d820d44a3869526dc09220",
+        "271a92fe556f811166ffafe83e88284cfa00e858d9cab9f03d2597e6c7f241c6",
+        "ac7485c21754c9e87d2bb657d7f018fd7fae219ea9136a063f644bf758f6fb25",
+        "825f78e06deed1a1bce288e5256b10d5a16ae0661df6aae5adeb5fd8c1a9b8c1",
+        "6f2c3d4b3c5c9d2cef3b7029fdec1943d90d5c0f347ac26dff684190aa3138b6",
+        "271a92fe556f811166ffafe83e88284cfa00e858d9cab9f03d2597e6c7f241c6",
+        "6f2c3d4b3c5c9d2cef3b7029fdec1943d90d5c0f347ac26dff684190aa3138b6",
+        "b59dd9ad137d97f68185e47ac540b9423bb0fa969d2ffeb772e8dcf0910b951b",
+        "1ef2b8e2b10d7c82be1f80c1bf9ad6a402d04b8b8f2956f67cc41a277c9460cb"
+      ],
+      "work": {
+        "recomputed": 4414,
+        "changed_signatures": 4114,
+        "changed_arcs": 252,
+        "noops": 1,
+        "broad_scans": 0,
+        "direct_updates": 12,
+        "cache_hits_batches": 0,
+        "cache_miss_batches": 12
+      },
+      "cache_costs": {
+        "hits": 0,
+        "misses": 52,
+        "evictions": 20,
+        "entries": 32,
+        "skipped_hits": 0,
+        "materialized_key": "a8a3a614639f4a59fa88306f4792756ee6dcbc31c2f2edb7e4fff20d45821dfd"
+      },
+      "measure_memory": false,
+      "peak_rss_mib": null,
+      "rss_scope": null,
+      "placement": {
+        "placement_seed": 2026120401,
+        "added_edges": [],
+        "site_ids": [
+          "curated/fastvolt_afriquia_panoramique",
+          "curated/fastvolt_marina_shopping",
+          "curated/plugshare_massira_corner"
+        ],
+        "total": 3,
+        "hypothetical": false
+      },
+      "timer": "outer_perf_counter_ns_through_materialization",
+      "units": "milliseconds"
+    },
+    {
+      "status": "ok",
+      "method": "index-topk",
+      "trace_id": "smoke-b00-mixed",
+      "family": "mixed",
+      "role": "mixed",
+      "block_id": "smoke-b00",
+      "road": "1499532894",
+      "timing_repeat": 0,
+      "sites": 3,
+      "origins": [
+        "1499518741",
+        "1499531309",
+        "1499535070",
+        "1499520886"
+      ],
+      "cold_ms": 357.175,
+      "update_ms": 1284.963,
+      "query_ms": 0.195,
+      "lifecycle_ms": 1642.333,
+      "prefixes": [
+        {
+          "prefix": 1,
+          "lifecycle_ms": 360.714
+        },
+        {
+          "prefix": 5,
+          "lifecycle_ms": 744.399
+        },
+        {
+          "prefix": 10,
+          "lifecycle_ms": 1212.649
+        },
+        {
+          "prefix": 12,
+          "lifecycle_ms": 1642.333
+        }
+      ],
+      "thresholds_cold": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "thresholds_final": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "phase_digests": [
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "1ef2b8e2b10d7c82be1f80c1bf9ad6a402d04b8b8f2956f67cc41a277c9460cb",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "29c507d9105309df5fa70261f615085d4e38a8d3b33b6365012e2887e0eb71c1",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "271a92fe556f811166ffafe83e88284cfa00e858d9cab9f03d2597e6c7f241c6",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "29c507d9105309df5fa70261f615085d4e38a8d3b33b6365012e2887e0eb71c1",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "271a92fe556f811166ffafe83e88284cfa00e858d9cab9f03d2597e6c7f241c6",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "29c507d9105309df5fa70261f615085d4e38a8d3b33b6365012e2887e0eb71c1",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493"
+      ],
+      "work": {
+        "recomputed": 87924,
+        "changed_signatures": 73836,
+        "changed_arcs": 108126,
+        "noops": 0,
+        "broad_scans": 0,
+        "direct_updates": 0,
+        "cache_hits_batches": 0,
+        "cache_miss_batches": 0
+      },
+      "cache_costs": null,
+      "measure_memory": false,
+      "peak_rss_mib": null,
+      "rss_scope": null,
+      "placement": {
+        "placement_seed": 2026120401,
+        "added_edges": [],
+        "site_ids": [
+          "curated/fastvolt_afriquia_panoramique",
+          "curated/fastvolt_marina_shopping",
+          "curated/plugshare_massira_corner"
+        ],
+        "total": 3,
+        "hypothetical": false
+      },
+      "timer": "outer_perf_counter_ns_through_materialization",
+      "units": "milliseconds"
+    },
+    {
+      "status": "ok",
+      "method": "index-rebuild",
+      "trace_id": "smoke-b00-mixed",
+      "family": "mixed",
+      "role": "mixed",
+      "block_id": "smoke-b00",
+      "road": "1499532894",
+      "timing_repeat": 0,
+      "sites": 3,
+      "origins": [
+        "1499518741",
+        "1499531309",
+        "1499535070",
+        "1499520886"
+      ],
+      "cold_ms": 277.819,
+      "update_ms": 1330.424,
+      "query_ms": 0.215,
+      "lifecycle_ms": 1608.458,
+      "prefixes": [
+        {
+          "prefix": 1,
+          "lifecycle_ms": 298.238
+        },
+        {
+          "prefix": 5,
+          "lifecycle_ms": 766.864
+        },
+        {
+          "prefix": 10,
+          "lifecycle_ms": 1218.511
+        },
+        {
+          "prefix": 12,
+          "lifecycle_ms": 1608.458
+        }
+      ],
+      "thresholds_cold": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "thresholds_final": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "phase_digests": [
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "1ef2b8e2b10d7c82be1f80c1bf9ad6a402d04b8b8f2956f67cc41a277c9460cb",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "29c507d9105309df5fa70261f615085d4e38a8d3b33b6365012e2887e0eb71c1",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "271a92fe556f811166ffafe83e88284cfa00e858d9cab9f03d2597e6c7f241c6",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "29c507d9105309df5fa70261f615085d4e38a8d3b33b6365012e2887e0eb71c1",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "271a92fe556f811166ffafe83e88284cfa00e858d9cab9f03d2597e6c7f241c6",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "29c507d9105309df5fa70261f615085d4e38a8d3b33b6365012e2887e0eb71c1",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493"
+      ],
+      "work": {
+        "recomputed": 184978,
+        "changed_signatures": 0,
+        "changed_arcs": 108126,
+        "noops": 0,
+        "broad_scans": 0,
+        "direct_updates": 0,
+        "cache_hits_batches": 0,
+        "cache_miss_batches": 0
+      },
+      "cache_costs": null,
+      "measure_memory": false,
+      "peak_rss_mib": null,
+      "rss_scope": null,
+      "placement": {
+        "placement_seed": 2026120401,
+        "added_edges": [],
+        "site_ids": [
+          "curated/fastvolt_afriquia_panoramique",
+          "curated/fastvolt_marina_shopping",
+          "curated/plugshare_massira_corner"
+        ],
+        "total": 3,
+        "hypothetical": false
+      },
+      "timer": "outer_perf_counter_ns_through_materialization",
+      "units": "milliseconds"
+    },
+    {
+      "status": "ok",
+      "method": "demand-maintained",
+      "trace_id": "smoke-b00-mixed",
+      "family": "mixed",
+      "role": "mixed",
+      "block_id": "smoke-b00",
+      "road": "1499532894",
+      "timing_repeat": 0,
+      "sites": 3,
+      "origins": [
+        "1499518741",
+        "1499531309",
+        "1499535070",
+        "1499520886"
+      ],
+      "cold_ms": 295.78,
+      "update_ms": 984.305,
+      "query_ms": 540.347,
+      "lifecycle_ms": 1820.432,
+      "prefixes": [
+        {
+          "prefix": 1,
+          "lifecycle_ms": 324.422
+        },
+        {
+          "prefix": 5,
+          "lifecycle_ms": 823.391
+        },
+        {
+          "prefix": 10,
+          "lifecycle_ms": 1423.649
+        },
+        {
+          "prefix": 12,
+          "lifecycle_ms": 1820.432
+        }
+      ],
+      "thresholds_cold": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "thresholds_final": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "phase_digests": [
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "1ef2b8e2b10d7c82be1f80c1bf9ad6a402d04b8b8f2956f67cc41a277c9460cb",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "29c507d9105309df5fa70261f615085d4e38a8d3b33b6365012e2887e0eb71c1",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "271a92fe556f811166ffafe83e88284cfa00e858d9cab9f03d2597e6c7f241c6",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "29c507d9105309df5fa70261f615085d4e38a8d3b33b6365012e2887e0eb71c1",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "271a92fe556f811166ffafe83e88284cfa00e858d9cab9f03d2597e6c7f241c6",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "29c507d9105309df5fa70261f615085d4e38a8d3b33b6365012e2887e0eb71c1",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493"
+      ],
+      "work": {
+        "recomputed": 0,
+        "changed_signatures": 0,
+        "changed_arcs": 108126,
+        "noops": 0,
+        "broad_scans": 6,
+        "direct_updates": 0,
+        "cache_hits_batches": 0,
+        "cache_miss_batches": 0
+      },
+      "cache_costs": null,
+      "measure_memory": false,
+      "peak_rss_mib": null,
+      "rss_scope": null,
+      "placement": {
+        "placement_seed": 2026120401,
+        "added_edges": [],
+        "site_ids": [
+          "curated/fastvolt_afriquia_panoramique",
+          "curated/fastvolt_marina_shopping",
+          "curated/plugshare_massira_corner"
+        ],
+        "total": 3,
+        "hypothetical": false
+      },
+      "timer": "outer_perf_counter_ns_through_materialization",
+      "units": "milliseconds"
+    },
+    {
+      "status": "ok",
+      "method": "selective-demand",
+      "trace_id": "smoke-b00-mixed",
+      "family": "mixed",
+      "role": "mixed",
+      "block_id": "smoke-b00",
+      "road": "1499532894",
+      "timing_repeat": 0,
+      "sites": 3,
+      "origins": [
+        "1499518741",
+        "1499531309",
+        "1499535070",
+        "1499520886"
+      ],
+      "cold_ms": 402.132,
+      "update_ms": 1507.663,
+      "query_ms": 619.17,
+      "lifecycle_ms": 2528.965,
+      "prefixes": [
+        {
+          "prefix": 1,
+          "lifecycle_ms": 421.602
+        },
+        {
+          "prefix": 5,
+          "lifecycle_ms": 1102.001
+        },
+        {
+          "prefix": 10,
+          "lifecycle_ms": 1877.492
+        },
+        {
+          "prefix": 12,
+          "lifecycle_ms": 2528.965
+        }
+      ],
+      "thresholds_cold": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "thresholds_final": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "phase_digests": [
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "1ef2b8e2b10d7c82be1f80c1bf9ad6a402d04b8b8f2956f67cc41a277c9460cb",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "29c507d9105309df5fa70261f615085d4e38a8d3b33b6365012e2887e0eb71c1",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "271a92fe556f811166ffafe83e88284cfa00e858d9cab9f03d2597e6c7f241c6",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "29c507d9105309df5fa70261f615085d4e38a8d3b33b6365012e2887e0eb71c1",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "271a92fe556f811166ffafe83e88284cfa00e858d9cab9f03d2597e6c7f241c6",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "29c507d9105309df5fa70261f615085d4e38a8d3b33b6365012e2887e0eb71c1",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493"
+      ],
+      "work": {
+        "recomputed": 0,
+        "changed_signatures": 0,
+        "changed_arcs": 108126,
+        "noops": 0,
+        "broad_scans": 6,
+        "direct_updates": 0,
+        "cache_hits_batches": 0,
+        "cache_miss_batches": 0
+      },
+      "cache_costs": null,
+      "measure_memory": false,
+      "peak_rss_mib": null,
+      "rss_scope": null,
+      "placement": {
+        "placement_seed": 2026120401,
+        "added_edges": [],
+        "site_ids": [
+          "curated/fastvolt_afriquia_panoramique",
+          "curated/fastvolt_marina_shopping",
+          "curated/plugshare_massira_corner"
+        ],
+        "total": 3,
+        "hypothetical": false
+      },
+      "timer": "outer_perf_counter_ns_through_materialization",
+      "units": "milliseconds"
+    },
+    {
+      "status": "ok",
+      "method": "cached-demand",
+      "trace_id": "smoke-b00-mixed",
+      "family": "mixed",
+      "role": "mixed",
+      "block_id": "smoke-b00",
+      "road": "1499532894",
+      "timing_repeat": 0,
+      "sites": 3,
+      "origins": [
+        "1499518741",
+        "1499531309",
+        "1499535070",
+        "1499520886"
+      ],
+      "cold_ms": 361.576,
+      "update_ms": 446.764,
+      "query_ms": 125.424,
+      "lifecycle_ms": 933.764,
+      "prefixes": [
+        {
+          "prefix": 1,
+          "lifecycle_ms": 422.989
+        },
+        {
+          "prefix": 5,
+          "lifecycle_ms": 932.313
+        },
+        {
+          "prefix": 10,
+          "lifecycle_ms": 933.75
+        },
+        {
+          "prefix": 12,
+          "lifecycle_ms": 933.764
+        }
+      ],
+      "thresholds_cold": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "thresholds_final": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ]
+      },
+      "phase_digests": [
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "1ef2b8e2b10d7c82be1f80c1bf9ad6a402d04b8b8f2956f67cc41a277c9460cb",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "29c507d9105309df5fa70261f615085d4e38a8d3b33b6365012e2887e0eb71c1",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "271a92fe556f811166ffafe83e88284cfa00e858d9cab9f03d2597e6c7f241c6",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "29c507d9105309df5fa70261f615085d4e38a8d3b33b6365012e2887e0eb71c1",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "271a92fe556f811166ffafe83e88284cfa00e858d9cab9f03d2597e6c7f241c6",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "29c507d9105309df5fa70261f615085d4e38a8d3b33b6365012e2887e0eb71c1",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493"
+      ],
+      "work": {
+        "recomputed": 0,
+        "changed_signatures": 0,
+        "changed_arcs": 36006,
+        "noops": 1,
+        "broad_scans": 2,
+        "direct_updates": 4,
+        "cache_hits_batches": 8,
+        "cache_miss_batches": 4
+      },
+      "cache_costs": {
+        "hits": 32,
+        "misses": 20,
+        "evictions": 0,
+        "entries": 20,
+        "skipped_hits": 8,
+        "materialized_key": "37415556f38e58f59152ce551afe248915f27b193f4b0275ef8e57aa8a132e02"
+      },
+      "measure_memory": false,
+      "peak_rss_mib": null,
+      "rss_scope": null,
+      "placement": {
+        "placement_seed": 2026120401,
+        "added_edges": [],
+        "site_ids": [
+          "curated/fastvolt_afriquia_panoramique",
+          "curated/fastvolt_marina_shopping",
+          "curated/plugshare_massira_corner"
+        ],
+        "total": 3,
+        "hypothetical": false
+      },
+      "timer": "outer_perf_counter_ns_through_materialization",
+      "units": "milliseconds"
+    },
+    {
+      "status": "ok",
+      "method": "cached-topk",
+      "trace_id": "smoke-b00-mixed",
+      "family": "mixed",
+      "role": "mixed",
+      "block_id": "smoke-b00",
+      "road": "1499532894",
+      "timing_repeat": 0,
+      "sites": 3,
+      "origins": [
+        "1499518741",
+        "1499531309",
+        "1499535070",
+        "1499520886"
+      ],
+      "cold_ms": 292.505,
+      "update_ms": 399.728,
+      "query_ms": 0.081,
+      "lifecycle_ms": 692.314,
+      "prefixes": [
+        {
+          "prefix": 1,
+          "lifecycle_ms": 296.223
+        },
+        {
+          "prefix": 5,
+          "lifecycle_ms": 691.744
+        },
+        {
+          "prefix": 10,
+          "lifecycle_ms": 692.307
+        },
+        {
+          "prefix": 12,
+          "lifecycle_ms": 692.314
+        }
+      ],
+      "thresholds_cold": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ]
+      },
+      "thresholds_final": {
+        "1499518741": [
+          16517,
+          null
+        ],
+        "1499531309": [
+          17360,
+          null
+        ],
+        "1499535070": [
+          15666,
+          null
+        ],
+        "1499520886": [
+          16446,
+          null
+        ]
+      },
+      "phase_digests": [
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "1ef2b8e2b10d7c82be1f80c1bf9ad6a402d04b8b8f2956f67cc41a277c9460cb",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "29c507d9105309df5fa70261f615085d4e38a8d3b33b6365012e2887e0eb71c1",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "271a92fe556f811166ffafe83e88284cfa00e858d9cab9f03d2597e6c7f241c6",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "29c507d9105309df5fa70261f615085d4e38a8d3b33b6365012e2887e0eb71c1",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "271a92fe556f811166ffafe83e88284cfa00e858d9cab9f03d2597e6c7f241c6",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493",
+        "29c507d9105309df5fa70261f615085d4e38a8d3b33b6365012e2887e0eb71c1",
+        "993d3fd78e573a15c6c57186cb83e64033dbaaa66b12fb41e39f3063a6871493"
+      ],
+      "work": {
+        "recomputed": 28086,
+        "changed_signatures": 23367,
+        "changed_arcs": 36006,
+        "noops": 1,
+        "broad_scans": 2,
+        "direct_updates": 4,
+        "cache_hits_batches": 8,
+        "cache_miss_batches": 4
+      },
+      "cache_costs": {
+        "hits": 32,
+        "misses": 20,
+        "evictions": 0,
+        "entries": 20,
+        "skipped_hits": 8,
+        "materialized_key": "37415556f38e58f59152ce551afe248915f27b193f4b0275ef8e57aa8a132e02"
+      },
+      "measure_memory": false,
+      "peak_rss_mib": null,
+      "rss_scope": null,
+      "placement": {
+        "placement_seed": 2026120401,
+        "added_edges": [],
+        "site_ids": [
+          "curated/fastvolt_afriquia_panoramique",
+          "curated/fastvolt_marina_shopping",
+          "curated/plugshare_massira_corner"
+        ],
+        "total": 3,
+        "hypothetical": false
+      },
+      "timer": "outer_perf_counter_ns_through_materialization",
+      "units": "milliseconds"
+    }
+  ],
+  "ledger": [
+    {
+      "block_id": "smoke-b00",
+      "origins": [
+        "1499518741",
+        "1499531309",
+        "1499535070",
+        "1499520886"
+      ],
+      "road": "1499532894",
+      "eligible_roads": [
+        "1499534836",
+        "1499532893",
+        "1499532894",
+        "1499532895"
+      ],
+      "occupancy": [
+        1080,
+        1155
+      ],
+      "candidates": [
+        {
+          "road": "1499534836",
+          "high_effective": 8,
+          "high_unique": 12,
+          "low_options": [
+            {
+              "n_hit": 2,
+              "effective": 4,
+              "unique_keys": 12
+            },
+            {
+              "n_hit": 4,
+              "effective": 5,
+              "unique_keys": 12
+            }
+          ]
+        },
+        {
+          "road": "1499532893",
+          "high_effective": 5,
+          "high_unique": 12,
+          "low_options": [
+            {
+              "n_hit": 2,
+              "effective": 4,
+              "unique_keys": 12
+            },
+            {
+              "n_hit": 4,
+              "effective": 6,
+              "unique_keys": 12
+            }
+          ]
+        },
+        {
+          "road": "1499532894",
+          "high_effective": 11,
+          "high_unique": 12,
+          "low_options": [
+            {
+              "n_hit": 2,
+              "effective": 3,
+              "unique_keys": 12
+            },
+            {
+              "n_hit": 4,
+              "effective": 7,
+              "unique_keys": 12
+            }
+          ]
+        },
+        {
+          "road": "1499532895",
+          "high_effective": 11,
+          "high_unique": 12,
+          "low_options": [
+            {
+              "n_hit": 2,
+              "effective": 3,
+              "unique_keys": 12
+            },
+            {
+              "n_hit": 4,
+              "effective": 6,
+              "unique_keys": 12
+            }
+          ]
+        }
+      ],
+      "selected_low_n_hit": 2,
+      "selected_high_n_hit": 12,
+      "selected_low_effective": 3,
+      "selected_high_effective": 11,
+      "targets": {
+        "low": [
+          10,
+          25
+        ],
+        "high": [
+          70,
+          90
+        ]
+      },
+      "selection_rule": "timing-blind graph-difference probe; closest achieved contrast to the predeclared bands"
+    },
+    {
+      "block_id": "smoke-b01",
+      "origins": [
+        "1499538401",
+        "1499522986",
+        "1499518741",
+        "1499520886"
+      ],
+      "road": "1499532895",
+      "eligible_roads": [
+        "1499534836",
+        "1499532893",
+        "1499532894",
+        "1499532895"
+      ],
+      "occupancy": [
+        1045,
+        1160
+      ],
+      "candidates": [
+        {
+          "road": "1499534836",
+          "high_effective": 9,
+          "high_unique": 12,
+          "low_options": [
+            {
+              "n_hit": 2,
+              "effective": 4,
+              "unique_keys": 12
+            },
+            {
+              "n_hit": 4,
+              "effective": 6,
+              "unique_keys": 12
+            }
+          ]
+        },
+        {
+          "road": "1499532893",
+          "high_effective": 9,
+          "high_unique": 12,
+          "low_options": [
+            {
+              "n_hit": 2,
+              "effective": 2,
+              "unique_keys": 12
+            },
+            {
+              "n_hit": 4,
+              "effective": 5,
+              "unique_keys": 12
+            }
+          ]
+        },
+        {
+          "road": "1499532894",
+          "high_effective": 10,
+          "high_unique": 12,
+          "low_options": [
+            {
+              "n_hit": 2,
+              "effective": 4,
+              "unique_keys": 12
+            },
+            {
+              "n_hit": 4,
+              "effective": 8,
+              "unique_keys": 12
+            }
+          ]
+        },
+        {
+          "road": "1499532895",
+          "high_effective": 12,
+          "high_unique": 12,
+          "low_options": [
+            {
+              "n_hit": 2,
+              "effective": 3,
+              "unique_keys": 12
+            },
+            {
+              "n_hit": 4,
+              "effective": 5,
+              "unique_keys": 12
+            }
+          ]
+        }
+      ],
+      "selected_low_n_hit": 2,
+      "selected_high_n_hit": 12,
+      "selected_low_effective": 3,
+      "selected_high_effective": 12,
+      "targets": {
+        "low": [
+          10,
+          25
+        ],
+        "high": [
+          70,
+          90
+        ]
+      },
+      "selection_rule": "timing-blind graph-difference probe; closest achieved contrast to the predeclared bands"
+    }
+  ]
+}

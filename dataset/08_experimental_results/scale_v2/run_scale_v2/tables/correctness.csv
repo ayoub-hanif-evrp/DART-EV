@@ -1,0 +1,10 @@
+job_id,panel,sites,status,checked_origin_phases,answer_changes,achieved_hit_rate,n_mismatches
+network_correctness__3__k2__h300__o4__validate__r0__na__c32,network_correctness,3,ok,84,20,,0
+network_correctness__25__k2__h300__o4__validate__r0__na__c32,network_correctness,25,ok,84,10,,0
+network_correctness__50__k2__h300__o4__validate__r0__na__c32,network_correctness,50,ok,84,10,,0
+network_correctness__100__k2__h300__o4__validate__r0__na__c32,network_correctness,100,ok,84,10,,0
+cache_certificate__3__k2__h300__o4__cached-topk__r0__0.00__c32,cache_certificate,3,ok,84,,0.0,0
+cache_certificate__3__k2__h300__o4__cached-topk__r0__0.25__c32,cache_certificate,3,ok,84,,0.25,0
+cache_certificate__3__k2__h300__o4__cached-topk__r0__0.50__c32,cache_certificate,3,ok,84,,0.5,0
+cache_certificate__3__k2__h300__o4__cached-topk__r0__0.75__c32,cache_certificate,3,ok,84,,0.75,0
+cache_certificate__3__k2__h300__o4__cached-topk__r0__1.00__c32,cache_certificate,3,ok,84,,1.0,0

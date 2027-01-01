@@ -1,0 +1,23 @@
+{
+  "status": "complete",
+  "reason": "The optional 25-site matched panel completed all 288 lifecycles after resuming from the original 23 successful 1 s jobs.",
+  "n_job_files": 288,
+  "ok": 288,
+  "resource_limit": 0,
+  "timeout": 0,
+  "failed": 0,
+  "sites_built": [
+    25
+  ],
+  "steps": [
+    1,
+    2,
+    5
+  ],
+  "max_states": 883243,
+  "max_arcs": 2138478,
+  "max_rss_mib": 3776.602,
+  "max_lifecycle_s": 365.544231,
+  "cross_method_mismatches": 0,
+  "prefix_subset_mismatches": 0
+}

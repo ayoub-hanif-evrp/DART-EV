@@ -1,0 +1,5 @@
+n_queried,revisions,graph_noop,graph_changed,answer_changed,signature_changed_revisions,broad_scans
+1,240,179,61,42,55,48
+4,240,143,97,50,86,48
+16,240,72,168,60,157,48
+32,240,59,181,60,165,48

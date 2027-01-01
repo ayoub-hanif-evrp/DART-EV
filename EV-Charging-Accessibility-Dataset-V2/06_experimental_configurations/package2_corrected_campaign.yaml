@@ -1,0 +1,110 @@
+# Package 2 corrected confirmatory campaign (frozen BEFORE outcomes).
+# Amends review-fair-benchmark; does not rewrite sealed Step 7 source rows.
+schema: 2
+name: package2-corrected-campaign
+status: frozen-awaiting-execution
+amends: configs/review_benchmark_protocol.yaml
+timing_contract: package1-corrected-v1
+ratio_direction: baseline_elapsed / dart_ev_elapsed
+traffic_independence_label: scenario_on_shared_historical_model
+
+primary_comparators:
+  - index-rebuild          # isolates repair vs compressed rebuild
+  - index-allsite          # isolates compression (service truncated to k)
+  - demand-driven          # strongest same-output on-demand alternative
+secondary_comparators:
+  - forward
+ablations:
+  - index-allsite-rebuild
+
+services_measured:
+  - rank_thresholds        # threshold-only; witnesses=False
+known_charge_and_witness_separate: true
+
+origin_sampling:
+  rule: optimistic_quartiles
+  seed: 20261204
+  counts: [1, 4, 8, 16, 32, 64]
+  rebuild_per_count: true
+
+hypothetical_sites:
+  rule: spatial_cells_seeded
+  real_sites: 3
+  counts: [3, 10, 25, 50, 100]
+  placement_seeds: [2026120401, 2026120402]  # two representative layouts
+  label: hypothetical_geometry_only_not_field_validated
+
+compression_panel:
+  budget_s: 300
+  step_s: 5
+  origins: 8
+  k_values: [1, 2, 5, 10]
+  include_k_equals_S_control_for: [3, 10, 25]
+  sensitivity_600_5:
+    origins: 8
+    S: [3, 25]
+    k: [2]
+  methods: [index-topk, index-allsite]
+  edits: [local_corridor_U1, broad_condition_swap]
+  measure: [cold_label_build, repair, query, label_counts, S_x, peak_rss_mib]
+
+lifecycle_panel:
+  target_designs: 16
+  repetitions: 3
+  budget_s: 300
+  step_s: 5
+  origin_counts_cycled: [1, 8, 32]
+  k: 2
+  S: 3
+  methods: [index-topk, index-rebuild, index-allsite, demand-driven, forward]
+  revision_kinds:
+    - empty_control
+    - scheduled_corridor_restriction
+    - corridor_reopening
+    - recent_observation_revision
+    - broad_field_change
+    - local_exposed_edit
+    - no_op_outside_footprint
+  traffic_conditions: [normal, rush_hour]
+  issue_s: [900, 1500]
+  corridors: [U1, U2]
+  note: designs are scenario clusters on shared historical-motion model
+
+long_revision_panel:
+  revisions: 100
+  budget_s: 300
+  step_s: 5
+  origins: 4
+  k: 2
+  S: 3
+  repetitions: 3
+  workloads:
+    - id: sparse_local_U1
+      pattern: alternate_restriction_U1
+    - id: larger_exposed_U2
+      pattern: alternate_restriction_U2
+    - id: mixed_local_broad
+      pattern: cycle_restriction_U1_then_broad
+    - id: reopen_and_noop
+      pattern: restrict_reopen_noop_cycle
+
+origin_scaling_panel:
+  cells:
+    - {budget_s: 300, step_s: 5, origins: [1, 8, 32, 64], k: 2, S: 3}
+    - {budget_s: 600, step_s: 5, origins: [8, 16], k: 2, S: 3}
+  repetitions: 3
+  methods: [index-topk, index-rebuild, demand-driven]
+
+query_cadence:
+  - single_origin
+  - batch_all_origins
+  - repeated_identical_warm  # labeled warm; not confused with varied requests
+
+repetitions_note: quantify timing noise, not independent traffic draws
+process: fresh_serial_main_process_with_job_checkpoints
+method_order: deterministic_fixed
+resource_caps_from_release: true
+resource_limit_is_failure_to_complete: true
+pilot_policy: sizing_only_not_regime_selection
+no_retroactive_removal_of_negative_or_capped_runs: true
+confirmatory_outcomes_sealed_after_lock: true

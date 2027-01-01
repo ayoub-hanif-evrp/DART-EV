@@ -1,0 +1,297 @@
+{
+  "label": "newly_measured",
+  "panel": "timing3",
+  "n_ok": 288,
+  "cross_method_mismatches": [],
+  "prefix_subset_final_mismatches": [],
+  "summary": [
+    {
+      "step_s": 1,
+      "n_queried": 4,
+      "rival": "index-rebuild",
+      "n_blocks": 4,
+      "median_ratio": 1.277001283167786,
+      "min_ratio": 1.190740820553212,
+      "max_ratio": 1.3767550678506575,
+      "repair_wins": 4,
+      "blocks": [
+        "rx-b00",
+        "rx-b01",
+        "rx-b02",
+        "rx-b03"
+      ]
+    },
+    {
+      "step_s": 1,
+      "n_queried": 4,
+      "rival": "demand-maintained",
+      "n_blocks": 4,
+      "median_ratio": 1.4670784334310738,
+      "min_ratio": 1.12325697687324,
+      "max_ratio": 1.5458130176268607,
+      "repair_wins": 4,
+      "blocks": [
+        "rx-b00",
+        "rx-b01",
+        "rx-b02",
+        "rx-b03"
+      ]
+    },
+    {
+      "step_s": 1,
+      "n_queried": 4,
+      "rival": "selective-demand",
+      "n_blocks": 4,
+      "median_ratio": 1.5388939270303554,
+      "min_ratio": 1.1669877649172051,
+      "max_ratio": 1.6397646153905925,
+      "repair_wins": 4,
+      "blocks": [
+        "rx-b00",
+        "rx-b01",
+        "rx-b02",
+        "rx-b03"
+      ]
+    },
+    {
+      "step_s": 1,
+      "n_queried": 8,
+      "rival": "index-rebuild",
+      "n_blocks": 4,
+      "median_ratio": 1.30867625052562,
+      "min_ratio": 1.1763229281407688,
+      "max_ratio": 1.3505064041456782,
+      "repair_wins": 4,
+      "blocks": [
+        "rx-b00",
+        "rx-b01",
+        "rx-b02",
+        "rx-b03"
+      ]
+    },
+    {
+      "step_s": 1,
+      "n_queried": 8,
+      "rival": "demand-maintained",
+      "n_blocks": 4,
+      "median_ratio": 1.9846497544196318,
+      "min_ratio": 1.5314501108657588,
+      "max_ratio": 1.9937478904542172,
+      "repair_wins": 4,
+      "blocks": [
+        "rx-b00",
+        "rx-b01",
+        "rx-b02",
+        "rx-b03"
+      ]
+    },
+    {
+      "step_s": 1,
+      "n_queried": 8,
+      "rival": "selective-demand",
+      "n_blocks": 4,
+      "median_ratio": 1.9674071740699572,
+      "min_ratio": 1.4833497906986606,
+      "max_ratio": 2.0276524045590434,
+      "repair_wins": 4,
+      "blocks": [
+        "rx-b00",
+        "rx-b01",
+        "rx-b02",
+        "rx-b03"
+      ]
+    },
+    {
+      "step_s": 2,
+      "n_queried": 4,
+      "rival": "index-rebuild",
+      "n_blocks": 4,
+      "median_ratio": 1.2800299645397633,
+      "min_ratio": 1.042373266464179,
+      "max_ratio": 1.333253925441165,
+      "repair_wins": 4,
+      "blocks": [
+        "rx-b00",
+        "rx-b01",
+        "rx-b02",
+        "rx-b03"
+      ]
+    },
+    {
+      "step_s": 2,
+      "n_queried": 4,
+      "rival": "demand-maintained",
+      "n_blocks": 4,
+      "median_ratio": 1.451224432480607,
+      "min_ratio": 1.1500133527052545,
+      "max_ratio": 1.4758417449607544,
+      "repair_wins": 4,
+      "blocks": [
+        "rx-b00",
+        "rx-b01",
+        "rx-b02",
+        "rx-b03"
+      ]
+    },
+    {
+      "step_s": 2,
+      "n_queried": 4,
+      "rival": "selective-demand",
+      "n_blocks": 4,
+      "median_ratio": 1.483006153835754,
+      "min_ratio": 1.109505374237837,
+      "max_ratio": 1.6337351227475145,
+      "repair_wins": 4,
+      "blocks": [
+        "rx-b00",
+        "rx-b01",
+        "rx-b02",
+        "rx-b03"
+      ]
+    },
+    {
+      "step_s": 2,
+      "n_queried": 8,
+      "rival": "index-rebuild",
+      "n_blocks": 4,
+      "median_ratio": 1.2841153880897282,
+      "min_ratio": 1.1200911522739665,
+      "max_ratio": 1.4502246880821388,
+      "repair_wins": 4,
+      "blocks": [
+        "rx-b00",
+        "rx-b01",
+        "rx-b02",
+        "rx-b03"
+      ]
+    },
+    {
+      "step_s": 2,
+      "n_queried": 8,
+      "rival": "demand-maintained",
+      "n_blocks": 4,
+      "median_ratio": 1.940413201454794,
+      "min_ratio": 1.427679469835557,
+      "max_ratio": 2.1676899466859987,
+      "repair_wins": 4,
+      "blocks": [
+        "rx-b00",
+        "rx-b01",
+        "rx-b02",
+        "rx-b03"
+      ]
+    },
+    {
+      "step_s": 2,
+      "n_queried": 8,
+      "rival": "selective-demand",
+      "n_blocks": 4,
+      "median_ratio": 1.8889271642323378,
+      "min_ratio": 1.6075338152576064,
+      "max_ratio": 2.0578983911625595,
+      "repair_wins": 4,
+      "blocks": [
+        "rx-b00",
+        "rx-b01",
+        "rx-b02",
+        "rx-b03"
+      ]
+    },
+    {
+      "step_s": 5,
+      "n_queried": 4,
+      "rival": "index-rebuild",
+      "n_blocks": 4,
+      "median_ratio": 1.206095301628127,
+      "min_ratio": 1.1060732430317768,
+      "max_ratio": 1.2218816709473168,
+      "repair_wins": 4,
+      "blocks": [
+        "rx-b00",
+        "rx-b01",
+        "rx-b02",
+        "rx-b03"
+      ]
+    },
+    {
+      "step_s": 5,
+      "n_queried": 4,
+      "rival": "demand-maintained",
+      "n_blocks": 4,
+      "median_ratio": 1.2886248526477293,
+      "min_ratio": 1.1530674910857015,
+      "max_ratio": 1.4957189116931906,
+      "repair_wins": 4,
+      "blocks": [
+        "rx-b00",
+        "rx-b01",
+        "rx-b02",
+        "rx-b03"
+      ]
+    },
+    {
+      "step_s": 5,
+      "n_queried": 4,
+      "rival": "selective-demand",
+      "n_blocks": 4,
+      "median_ratio": 1.414665014016375,
+      "min_ratio": 1.238392050146676,
+      "max_ratio": 1.5297873006847433,
+      "repair_wins": 4,
+      "blocks": [
+        "rx-b00",
+        "rx-b01",
+        "rx-b02",
+        "rx-b03"
+      ]
+    },
+    {
+      "step_s": 5,
+      "n_queried": 8,
+      "rival": "index-rebuild",
+      "n_blocks": 4,
+      "median_ratio": 1.2203476958636181,
+      "min_ratio": 0.9599579705841101,
+      "max_ratio": 1.5246535486106056,
+      "repair_wins": 3,
+      "blocks": [
+        "rx-b00",
+        "rx-b01",
+        "rx-b02",
+        "rx-b03"
+      ]
+    },
+    {
+      "step_s": 5,
+      "n_queried": 8,
+      "rival": "demand-maintained",
+      "n_blocks": 4,
+      "median_ratio": 1.584885631025328,
+      "min_ratio": 1.406018731454442,
+      "max_ratio": 1.919135540265482,
+      "repair_wins": 4,
+      "blocks": [
+        "rx-b00",
+        "rx-b01",
+        "rx-b02",
+        "rx-b03"
+      ]
+    },
+    {
+      "step_s": 5,
+      "n_queried": 8,
+      "rival": "selective-demand",
+      "n_blocks": 4,
+      "median_ratio": 1.6404726088723833,
+      "min_ratio": 1.3417735880694128,
+      "max_ratio": 1.7908158430931547,
+      "repair_wins": 4,
+      "blocks": [
+        "rx-b00",
+        "rx-b01",
+        "rx-b02",
+        "rx-b03"
+      ]
+    }
+  ]
+}

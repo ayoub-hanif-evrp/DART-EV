@@ -1,0 +1,47 @@
+{
+  "figures": {
+    "F01_mixed_primary.png": "eae043a1dfd29043f2911b343f5b21e8023a6fda0aa001f2de89e3fe583aed52",
+    "F02_matched_local.png": "60ff1c28ddae74df93af6fc651ca1b354442ed93f257cab44ccb27c2054b855c",
+    "F03_local_contrast.png": "797301482c9d63997b1120dec55720611c8f17ad96ead5441421c503a029dc5a",
+    "F04_absolute_times.png": "6c0431eb26e9f469765e487ad1b903e30f5ccb61b2413c98b6949db751cf37bf",
+    "F05_fastest_rival.png": "dbb0693d2470a670a156916dfb0c6ad4dc71184590c764df9cd26242bc84ef7b",
+    "F06_cache_by_backend.png": "d28e9bdf9f8bab148cd6234343751f1415140f29632c39320218226a7355fa70",
+    "F07_local_prefixes.png": "1c452d505283dd1dbc5c47857837641634c4ddda532e39ee9294847223dd94a3",
+    "F08_mixed_prefixes.png": "adcf1d9d3c41d92c99f79475b07f7d0e5e02db6fc8d568c46b84bbf31d3502c3",
+    "F09_time_components.png": "0232fd28534921b5f9d3b8a51b927d81dc6175a161f24f3d3a42d97a7e327a44",
+    "F10_graph_and_answers.png": "3806ea3febd4a630f10bef4c84ed257bc6d61eb6702fd5793feb4a11626e64e5",
+    "F11_repair_work.png": "3c2ae559014665bf52b566d25a9c2019795b58c3f4393296269d031864df2233",
+    "F12_reconciliation.png": "4b87f542786bb8602ef43ff48afed909574cbf74a68ee14a9cc54dd1e0c30c5f",
+    "F13_cache_capacity.png": "9babe329971d8706e86176fe922a0109b4d4876567d245ab9fed9e7b4059e35a",
+    "F14_request_timeline.png": "2eb30a2793d99bf62a4ea4d6b0cd8171d8d918c45f8bbb611bccb081f6a498f2",
+    "F15_robustness.png": "7bffb8d5521030603a6f4261b10c1855dd9733196e9f0850dd2430104a8d009e",
+    "F16_repeat_variation.png": "dec19bae438e4f0102c86a7e8878d5601268a3ced1e88010251ab1123ecad5f9",
+    "F17_memory.png": "2ce24083344ed59db7662ddaa75674abab30e2763225849d23865dda863b1062",
+    "F18_rank_coverage.png": "c0f79ca8f107594943f89c832091c33f81fb1cb197bfe14900e6d049e7603b63",
+    "F19_inventory_sensitivity.png": "d1847518275a85750a34e87af8774021e3a3361e78c094bd755384afd50380d1",
+    "F20_label_compression.png": "6672abe5eb332654cc7fd226d4d28584bde2eae12dd5b6a2e07797b97262c0c2",
+    "F21_outage_premiums.png": "c933ef597ee9149021d77a43709740abc58e2aab493dba0ed86a66042792d8d9",
+    "F22_accessibility_status.png": "7b73697895c8ced3e5b94b32fdc47acedec9afeda98858172da291b929fd4bb3",
+    "F23_charge_thresholds.png": "8d2342d07b5a9c84b11dd16fc795e6b0e8a80537a8b6710f6be99e8bbda2c24e",
+    "F24_exact_repair_example.png": "eba50262bc95c8eadb9aecb1872ee632ae7161daea3c625b63c61cbe2cfa73fb"
+  },
+  "tables": {
+    "tables/T00_gallery.md": "2cad55c6ef549332f43fbbed2c368ef6a3d1c20a7eeacf53638b01217f0ae22a",
+    "tables/T01_design_and_coverage.md": "b4de7518aa70ab4356d0640a27d681f7ceedd716faf58497ff7eae7d0b536775",
+    "tables/T02_lifecycle.md": "32911468d8e7bde2911c351100f1485e5ba4ac6cf0165db80e3b492d117918e2",
+    "tables/T03_ratios_and_blocks.md": "c7e0b2d18adbb1f35d7b8643349510c352c633520196b48faf73c266dd0fc23c",
+    "tables/T04_independent_checks.md": "509eee2dc0d1da502944e517aac7eb4ae4ab1d513db95dd26aef559ba461fc3e",
+    "tables/T05_cache_and_work.md": "640b9af0155217a46ec28ec8df4081a5775ea478ad128ea38f63349f90cd644f",
+    "tables/T06_rank_coverage.md": "2bbd7ba231663512dfe244077d367a8b34aad1149d8baf93e3a80651d140593c",
+    "tables/T07_accessibility.md": "b68f4cfe9a980556eae59908846232d8638c90fb06eadff9433a1ade9e7fb2ea",
+    "tables/T08_robustness.md": "c8594c83949859513c93c3acee5961c2f96100e058d6446c8395d5dcef81da0e",
+    "tables/T09_timing_scope.md": "c0c27f67463401979b70cf12d0fc339093dd0611f4a0945acfe0aedc9344d143",
+    "tables/T10_catalog.md": "2ceff9f4b513a0431ce5b1ee8acee44d7222453304bfb4da7226dbcf1ecf6252"
+  },
+  "preview": {
+    "preview/sheet_01.png": "7d574c9f6378c689e2e4fe83979cc78c58fba92f979f199547362ed61c679c9c",
+    "preview/sheet_02.png": "7b662c825fa48a24737cd5581845501227fe540caf653df4376ae54daa0fcba0",
+    "preview/sheet_03.png": "c2bafcc866f896d349e069a4ab25cdb0f275bf1faa2a76a09183b3a2ae8951b1",
+    "preview/sheet_04.png": "bf0e2fa76073fdb489e68b045dd131eb92b944217a9c71fdfa8f2597e42857b7"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "flagship-validation-v1",
+  "status": "frozen",
+  "study": "prospective_after_historical_review",
+  "not_a_relabel_of_phase2_holdout": true,
+  "seed_namespace": 2026122217,
+  "budget_s": 300,
+  "step_s": 5,
+  "k": 2,
+  "origins": 4,
+  "sites_primary": 3,
+  "revisions": 100,
+  "timing_repeats": 3,
+  "methods": [
+    "index-topk",
+    "index-rebuild",
+    "demand-maintained",
+    "selective-demand",
+    "snapshot-cache"
+  ],
+  "snapshot_source_entries": 32,
+  "worker_timeout_s": 600,
+  "wall_budget_s": 21600,
+  "primary_endpoint": "median_over_primary_traces(min_competitor_median_time / index_median_time)",
+  "primary_target_effective_transitions": 50,
+  "reduced": false,
+  "hypotheses": [
+    "Unique local revisions with many effective graph edits favor incremental repair over rebuild.",
+    "Repeated identical inputs favor snapshot reuse; larger cache capacity can erase local gaps.",
+    "Mixed local/broad revisions can favor snapshot or rebuild."
+  ],
+  "failure_rules": [
+    "stop_on_threshold_mismatch",
+    "retain_timeouts_and_failures",
+    "no_post_timing_trace_replacement"
+  ],
+  "n_traces": 29
+}

@@ -1,0 +1,21 @@
+Warning: Vehicle '1622' performs emergency braking on lane ':13731547149_6_0' with decel=9.000000, wished=4.500000, severity=1.000222, time=1337.000.
+Warning: Teleporting vehicle '1815'; waited too long (yield), lane='-38787073_0', time=1930.000.
+Warning: Vehicle '1815' ends teleporting on edge '1499527913', time=1932.000.
+Warning: Teleporting vehicle '4493'; waited too long (jam), lane=':1969289896_5_0', time=3049.000.
+Warning: Vehicle '4493' ends teleporting on edge '511730179', time=3049.000.
+Warning: Teleporting vehicle '4523'; waited too long (jam), lane=':1969289900_6_0', time=3054.000.
+Warning: Vehicle '4523' ends teleporting on edge '1499534378', time=3054.000.
+Warning: Teleporting vehicle '4829'; waited too long (yield), lane='1499525566_0', time=3213.000.
+Warning: Vehicle '4829' ends teleporting on edge '1499539569', time=3213.000.
+Warning: Teleporting vehicle '4770'; waited too long (yield), lane='1499540535_0', time=3217.000.
+Warning: Vehicle '4770' ends teleporting on edge '1499536064', time=3217.000.
+Warning: Teleporting vehicle '4821'; waited too long (jam), lane=':1969289896_5_0', time=3457.000.
+Warning: Vehicle '4821' ends teleporting on edge '511730179', time=3457.000.
+Warning: Teleporting vehicle '4692'; waited too long (jam), lane=':1969289900_6_0', time=3458.000.
+Warning: Vehicle '4692' ends teleporting on edge '1499534378', time=3458.000.
+Warning: Teleporting vehicle '5055'; waited too long (jam), lane='1499542623_1', time=3459.000.
+Warning: Vehicle '5055' ends teleporting on edge '1499542624', time=3459.000.
+Warning: Teleporting vehicle '4812'; waited too long (jam), lane=':1969289927_7_0', time=3460.000.
+Warning: Vehicle '4812' ends teleporting on edge '1499518953', time=3460.000.
+Warning: Teleporting vehicle '4884'; waited too long (yield), lane='1499518951_0', time=3462.000.
+Warning: Vehicle '4884' ends teleporting on edge '1499534378', time=3464.000.

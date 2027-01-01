@@ -1,0 +1,154 @@
+{
+  "status": "ok",
+  "job_id": "origin_batch__25__k2__h300__o4__topk-rebuild__r0__na",
+  "panel": "origin_batch",
+  "kind": "lifecycle",
+  "method": "topk-rebuild",
+  "sites": 25,
+  "k": 2,
+  "horizon": 300,
+  "n_origins": 4,
+  "repeat": 0,
+  "cache_target": null,
+  "revisions": 8,
+  "cold_ms": 837.419,
+  "update_ms": 792.115,
+  "query_ms": 0.094,
+  "lifecycle_ms": 1629.955,
+  "identity_ms": 0.0,
+  "update_ms_median": 99.298,
+  "update_ms_p95": 101.126,
+  "query_ms_median": 0.012,
+  "query_ms_p95": 0.013,
+  "request_ms_median": 99.311,
+  "request_ms_p95": 101.139,
+  "thresholds_cold": {
+    "1499517525": [
+      14858,
+      15946
+    ],
+    "1499518894": [
+      14312,
+      14885
+    ],
+    "1499533387": [
+      14579,
+      15035
+    ],
+    "1499541519": [
+      14759,
+      15138
+    ]
+  },
+  "thresholds_final": {
+    "1499517525": [
+      14858,
+      15946
+    ],
+    "1499518894": [
+      14312,
+      14885
+    ],
+    "1499533387": [
+      14579,
+      15035
+    ],
+    "1499541519": [
+      14759,
+      15138
+    ]
+  },
+  "phase_digests": [
+    "4ed2fdf570c3e578997fc34c0c9c5a33a30f00332c70bf03d4ed4ba4ba4c2c41",
+    "4ed2fdf570c3e578997fc34c0c9c5a33a30f00332c70bf03d4ed4ba4ba4c2c41",
+    "4ed2fdf570c3e578997fc34c0c9c5a33a30f00332c70bf03d4ed4ba4ba4c2c41",
+    "4ed2fdf570c3e578997fc34c0c9c5a33a30f00332c70bf03d4ed4ba4ba4c2c41",
+    "4ed2fdf570c3e578997fc34c0c9c5a33a30f00332c70bf03d4ed4ba4ba4c2c41",
+    "4ed2fdf570c3e578997fc34c0c9c5a33a30f00332c70bf03d4ed4ba4ba4c2c41",
+    "4ed2fdf570c3e578997fc34c0c9c5a33a30f00332c70bf03d4ed4ba4ba4c2c41",
+    "4ed2fdf570c3e578997fc34c0c9c5a33a30f00332c70bf03d4ed4ba4ba4c2c41",
+    "4ed2fdf570c3e578997fc34c0c9c5a33a30f00332c70bf03d4ed4ba4ba4c2c41"
+  ],
+  "agree_with_allsite": true,
+  "retained_labels": 64165,
+  "states": 47787,
+  "arcs": 114539,
+  "work": {
+    "recomputed": 382296,
+    "changed_signatures": 0,
+    "changed_arcs": 234,
+    "graph_noops": 0,
+    "answer_changes": 0,
+    "broad_scans": 0,
+    "local_updates": 8,
+    "cache_hits_batches": 0,
+    "cache_miss_batches": 0,
+    "materialized_updates": 8
+  },
+  "achieved_hit_rate": 0.0,
+  "cache_costs": null,
+  "peak_rss_bytes": 312729600,
+  "peak_rss_mib": 298.242,
+  "rss_scope": "timing_worker_peak_including_interpreter_and_graph",
+  "placement": {
+    "placement_seed": 2026120401,
+    "added_edges": [
+      "1499533392",
+      "1499543010",
+      "38785115",
+      "1370804446",
+      "408836132",
+      "1499533390",
+      "-202733838",
+      "215605613",
+      "39433424",
+      "1316544768",
+      "1499531308",
+      "1499543158",
+      "1499532459",
+      "204046349",
+      "1499537682",
+      "1499518740",
+      "-409536723",
+      "1030070948",
+      "204046348",
+      "174273396",
+      "-1392847006",
+      "-511813252"
+    ],
+    "site_ids": [
+      "curated/fastvolt_afriquia_panoramique",
+      "curated/fastvolt_marina_shopping",
+      "curated/plugshare_massira_corner",
+      "hypothetical/H001",
+      "hypothetical/H002",
+      "hypothetical/H003",
+      "hypothetical/H004",
+      "hypothetical/H005",
+      "hypothetical/H006",
+      "hypothetical/H007",
+      "hypothetical/H008",
+      "hypothetical/H009",
+      "hypothetical/H010",
+      "hypothetical/H011",
+      "hypothetical/H012",
+      "hypothetical/H013",
+      "hypothetical/H014",
+      "hypothetical/H015",
+      "hypothetical/H016",
+      "hypothetical/H017",
+      "hypothetical/H018",
+      "hypothetical/H019",
+      "hypothetical/H020",
+      "hypothetical/H021",
+      "hypothetical/H022"
+    ],
+    "total": 25,
+    "hypothetical": true,
+    "rule": "spatial_cells_seeded"
+  },
+  "hypothetical_sites": 22,
+  "timer": "outer_perf_counter_ns_through_materialization",
+  "units": "milliseconds",
+  "n_post_cold": 8
+}

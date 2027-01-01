@@ -1,0 +1,25 @@
+{
+  "note": "Untimed maintainer probe after occupancy-aware redesign and before production timing. First freeze produced unique keys but 0 effective edits because restriction windows missed reachable occupancy; traces were regenerated before any production timing.",
+  "target_effective_per_100": 50,
+  "primary": [
+    {"trace_id": "val1-primary-00", "unique_keys": 100, "effective": 1},
+    {"trace_id": "val1-primary-01", "unique_keys": 100, "effective": 1},
+    {"trace_id": "val1-primary-02", "unique_keys": 100, "effective": 100},
+    {"trace_id": "val1-primary-03", "unique_keys": 100, "effective": 51},
+    {"trace_id": "val1-primary-04", "unique_keys": 100, "effective": 26},
+    {"trace_id": "val1-primary-05", "unique_keys": 100, "effective": 1},
+    {"trace_id": "val1-primary-06", "unique_keys": 100, "effective": 100},
+    {"trace_id": "val1-primary-07", "unique_keys": 100, "effective": 100},
+    {"trace_id": "val1-primary-08", "unique_keys": 100, "effective": 1},
+    {"trace_id": "val1-primary-09", "unique_keys": 100, "effective": 1},
+    {"trace_id": "val1-primary-10", "unique_keys": 100, "effective": 100},
+    {"trace_id": "val1-primary-11", "unique_keys": 100, "effective": 51},
+    {"trace_id": "val1-primary-12", "unique_keys": 100, "effective": 26},
+    {"trace_id": "val1-primary-13", "unique_keys": 100, "effective": 1},
+    {"trace_id": "val1-primary-14", "unique_keys": 100, "effective": 100},
+    {"trace_id": "val1-primary-15", "unique_keys": 100, "effective": 100}
+  ],
+  "n_meeting_target": 9,
+  "n_primary": 16,
+  "kept_all_traces": true
+}

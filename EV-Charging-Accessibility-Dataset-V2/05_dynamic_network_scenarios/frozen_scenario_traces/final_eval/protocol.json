@@ -1,0 +1,67 @@
+{
+  "id": "flagship-final-eval",
+  "status": "frozen",
+  "algorithm_unchanged": true,
+  "predecessors": [
+    "flagship-scale-v1",
+    "flagship-scale-v2"
+  ],
+  "placement_seeds": [
+    2026120401,
+    2026120402,
+    2026120403
+  ],
+  "blocks": [
+    "val2-b00",
+    "val2-b01",
+    "val2-b02",
+    "val2-b03",
+    "val2-b04",
+    "val2-b05",
+    "val2-b06",
+    "val2-b07"
+  ],
+  "inventories": [
+    3,
+    10,
+    25,
+    50,
+    100
+  ],
+  "limits_300_600": {
+    "max_index_states": 600000,
+    "max_index_arcs": 1500000,
+    "max_peak_mib": 2400,
+    "worker_s": 150,
+    "minimum_disk_gib": 5
+  },
+  "limits_900": {
+    "max_index_states": 1200000,
+    "max_index_arcs": 4000000,
+    "max_peak_mib": 12000,
+    "worker_s": 600,
+    "minimum_disk_gib": 5
+  },
+  "limits_1800": {
+    "max_index_states": 2500000,
+    "max_index_arcs": 8000000,
+    "max_peak_mib": 12000,
+    "worker_s": 900,
+    "minimum_disk_gib": 5
+  },
+  "cache_source_entries": 32,
+  "core_methods": [
+    "allsite-rebuild",
+    "allsite-repair",
+    "topk-rebuild",
+    "topk-repair"
+  ],
+  "cache_methods": [
+    "index-topk",
+    "cached-topk",
+    "cached-demand"
+  ],
+  "design": "Matched rather than Cartesian. All eight blocks use seed 2026120401 and inventories 3/10/25/50/100. Additional seeds 2026120402 and 2026120403 are evaluated on B00 for all inventories and on B04 for 25 and 100 sites. Lifecycle traces are 20-revision mixed prefixes of the frozen validation_v2 schedules. Rank cells use three seeds, sites 25/50/100, k=1/2/3/5/10 and three repeats. Cache cells use lengths 20/50/100/200, controlled hit rates, and the frozen local-high and mixed prefixes.",
+  "horizon_policy": "300 s and 600 s keep historical caps. A timing-blind expansion pilot found that 900 s and 1800 s exceed those caps. Caps were therefore raised before production timing to 1200000 states / 4000000 arcs at 900 s and 2500000 states / 8000000 arcs at 1800 s. The mathematical query is unchanged.",
+  "n_jobs": 1323
+}

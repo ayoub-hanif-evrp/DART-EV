@@ -1,0 +1,58 @@
+{
+  "id": "flagship-scale-v1",
+  "status": "frozen",
+  "algorithm_unchanged": true,
+  "seed_namespace": 2026122411,
+  "placement_seed": 2026120401,
+  "origin_sample_seed": 2026122410,
+  "step_s": 5,
+  "issue_s": 900,
+  "limits": {
+    "max_index_states": 600000,
+    "max_index_arcs": 1500000,
+    "max_peak_mib": 2400,
+    "worker_s": 150,
+    "minimum_disk_gib": 5
+  },
+  "cache_source_entries": 32,
+  "worker_timeout_s": 300,
+  "timing_repeats_default": 3,
+  "rank_repeats_sites_ge_50": 1,
+  "core_methods": [
+    "allsite-rebuild",
+    "allsite-repair",
+    "topk-rebuild",
+    "topk-repair"
+  ],
+  "six_methods": [
+    "index-topk",
+    "index-rebuild",
+    "demand-maintained",
+    "selective-demand",
+    "cached-demand",
+    "cached-topk"
+  ],
+  "hypothetical_sites_above": 3,
+  "panels": [
+    "core_inventory",
+    "rank",
+    "horizon",
+    "origin_batch",
+    "cache",
+    "memory",
+    "network_correctness"
+  ],
+  "primary_contrasts": {
+    "compression": "allsite-rebuild vs topk-rebuild, same k thresholds",
+    "repair": "topk-rebuild vs topk-repair",
+    "cache": "cached-demand vs cached-topk on identical traces"
+  },
+  "horizon_policy": "900 s is scheduled only for one origin and three sites under historical expansion caps. 1800 s is scheduled as an attempted cell and is expected to hit the historical state/arc cap. Caps are not raised after the pilot.",
+  "failure_rules": [
+    "stop_panel_analysis_on_threshold_mismatch",
+    "retain_timeouts_resource_limits_and_failures",
+    "no_post_timing_trace_replacement",
+    "do_not_overwrite_historical_results"
+  ],
+  "n_jobs": 394
+}

@@ -1,0 +1,38 @@
+{
+  "F01_exact_repair.png": {
+    "width": 4251,
+    "height": 2173,
+    "bytes": 266302,
+    "sha256": "1af50216ed9720151c818928a7cec0a1813b3c9bfc8bb286a1a0fac7693846f9"
+  },
+  "F02_label_compression.png": {
+    "width": 2078,
+    "height": 1700,
+    "bytes": 120441,
+    "sha256": "74e9e618caf299871f30ee24c7bc9ae1a51b0e73b776999ecaafaeee6332a14e"
+  },
+  "F03_paired_performance.png": {
+    "width": 4251,
+    "height": 2787,
+    "bytes": 264671,
+    "sha256": "a2ed9d77664de1e6ec81e31878e1e767a4c9d1b61caa5e35e9a40f5d7cdac44b"
+  },
+  "F04_effective_updates.png": {
+    "width": 4251,
+    "height": 2267,
+    "bytes": 259062,
+    "sha256": "d5609588920e3d86856a6d20c5b1f43a18ee76f70fc63ebdcce915840d552bb9"
+  },
+  "F05_amortization.png": {
+    "width": 4251,
+    "height": 2267,
+    "bytes": 442246,
+    "sha256": "285bbabc6b451ebe0bb2f579d0c3678c37033f6f472ec811b5c2ffa500001796"
+  },
+  "F06_outage_premium.png": {
+    "width": 4251,
+    "height": 2267,
+    "bytes": 154701,
+    "sha256": "f47ca68abdcb725ac2df9e605f316e93a5f4bba8034f9c6fd75218ea6fc36bc4"
+  }
+}

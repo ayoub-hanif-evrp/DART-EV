@@ -1,0 +1,121 @@
+{
+  "rule": "Candidates are road edges of length at least 80 m that are not curated access-proxy edges and that have a free-flow path to at least one proxy. Distance is free-flow shortest-path time on legal turns, with no battery and no energy threshold. Strata: near <= 60 s, mid (60, 150] s, far > 150 s. Within each stratum, edges are ordered by sha256(seed|edge). An edge is skipped if its midpoint is within 400 m of an already selected origin. Counts: 2 near, 3 mid, 3 far. Selection finished before any energy threshold.",
+  "seed": 2026122901,
+  "placement_seed": 2026120401,
+  "stratum_counts_available": {
+    "near": 455,
+    "mid": 1486,
+    "far": 121
+  },
+  "unreachable_candidates": 21,
+  "origins": [
+    {
+      "origin": "416991435",
+      "stratum": "near",
+      "free_flow_nearest_site_s": 44.574,
+      "midpoint_xy": [
+        2952.78,
+        8450.1
+      ]
+    },
+    {
+      "origin": "1499519943",
+      "stratum": "near",
+      "free_flow_nearest_site_s": 50.308,
+      "midpoint_xy": [
+        2624.52,
+        8091.61
+      ]
+    },
+    {
+      "origin": "1499536640",
+      "stratum": "mid",
+      "free_flow_nearest_site_s": 62.013,
+      "midpoint_xy": [
+        3610.63,
+        1891.64
+      ]
+    },
+    {
+      "origin": "1499519985",
+      "stratum": "mid",
+      "free_flow_nearest_site_s": 147.226,
+      "midpoint_xy": [
+        1970.47,
+        2093.75
+      ]
+    },
+    {
+      "origin": "-579550540",
+      "stratum": "mid",
+      "free_flow_nearest_site_s": 148.605,
+      "midpoint_xy": [
+        2353.72,
+        4185.48
+      ]
+    },
+    {
+      "origin": "1499543810",
+      "stratum": "far",
+      "free_flow_nearest_site_s": 158.413,
+      "midpoint_xy": [
+        1176.78,
+        3118.905
+      ]
+    },
+    {
+      "origin": "1499528027",
+      "stratum": "far",
+      "free_flow_nearest_site_s": 153.179,
+      "midpoint_xy": [
+        1535.5,
+        3582.8
+      ]
+    },
+    {
+      "origin": "1499538834",
+      "stratum": "far",
+      "free_flow_nearest_site_s": 156.725,
+      "midpoint_xy": [
+        3449.21,
+        4210.26
+      ]
+    }
+  ],
+  "validation_origin_screen": [
+    {
+      "origin": "1499532548",
+      "free_flow_nearest_site_s": 117.572
+    },
+    {
+      "origin": "1499522986",
+      "free_flow_nearest_site_s": 47.82
+    },
+    {
+      "origin": "1499518741",
+      "free_flow_nearest_site_s": 116.992
+    },
+    {
+      "origin": "392582856",
+      "free_flow_nearest_site_s": 63.75
+    },
+    {
+      "origin": "1499520886",
+      "free_flow_nearest_site_s": 102.055
+    },
+    {
+      "origin": "1499538401",
+      "free_flow_nearest_site_s": 70.731
+    },
+    {
+      "origin": "1499535070",
+      "free_flow_nearest_site_s": 42.516
+    },
+    {
+      "origin": "1499531309",
+      "free_flow_nearest_site_s": 102.288
+    }
+  ],
+  "validation_origins_used_for_sensitivity": false,
+  "validation_origin_reason": "All eight earlier validation origins have free-flow nearest-proxy times of at most 118 s, so they do not include the far stratum required here."
+}

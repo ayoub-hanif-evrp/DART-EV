@@ -38,10 +38,12 @@ python -m dart_ev.flagship.manuscript_gallery
 - `tests/` — exactness and catalog checks
 - `configs/` — frozen protocols
 - `results/` — manuscript figures, tables, source data and working measurements
-- `EV-Charging-Accessibility-Dataset/` — published dataset archive
+- `EV-Charging-Accessibility-Dataset-V1/` — published dataset archive
+- `dataset/` — dataset used for the later measurements
+- `EV-Charging-Accessibility-Dataset-V2/` — Version 2 dataset package
 - `dataset_update/` — later measurements staged for a future archive update
 - `archive/` — sealed historical deposits
 - `paper/` — researcher manuscript files
 - `proofs/` — certificate and reuse notes
 
-The published dataset and DOI are unchanged. `dataset_update/` is not a new publication.
+The published Version 1 dataset and DOI are unchanged. `dataset/` holds the later working dataset. `EV-Charging-Accessibility-Dataset-V2/` is the Version 2 package. `dataset_update/` is not a new publication.

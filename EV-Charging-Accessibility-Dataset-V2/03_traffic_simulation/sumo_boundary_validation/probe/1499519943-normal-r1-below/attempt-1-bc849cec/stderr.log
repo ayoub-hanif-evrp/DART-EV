@@ -1,0 +1,6 @@
+Warning: Teleporting vehicle '427'; waited too long (yield), lane='1499540535_0', time=845.000.
+Warning: Vehicle '427' ends teleporting on edge '1499530020', time=845.000.
+Warning: Teleporting vehicle '277'; waited too long (yield), lane='1499525566_0', time=847.000.
+Warning: Vehicle '277' ends teleporting on edge '1499525565', time=847.000.
+Warning: Teleporting vehicle '583'; waited too long (yield), lane='1499517592_0', time=934.000.
+Warning: Vehicle '583' ends teleporting on edge '1499540534', time=934.000.

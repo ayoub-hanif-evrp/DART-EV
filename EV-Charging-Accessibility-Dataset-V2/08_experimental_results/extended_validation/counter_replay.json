@@ -1,0 +1,230 @@
+{
+  "label": "counter_replay",
+  "note": "Separate replay of the original 16 local traces. Not part of the archived timing clocks.",
+  "rows": [
+    {
+      "label": "counter_replay",
+      "trace_id": "val2-b00-local_low",
+      "family": "local_low",
+      "block_id": "val2-b00",
+      "revisions": 100,
+      "graph_noops": 85,
+      "changed_arcs_cumulative": 555,
+      "dirty_states_cumulative": 308,
+      "unique_physical_roads_touched": 1,
+      "event_edges": [
+        "1499532894"
+      ]
+    },
+    {
+      "label": "counter_replay",
+      "trace_id": "val2-b00-local_high",
+      "family": "local_high",
+      "block_id": "val2-b00",
+      "revisions": 100,
+      "graph_noops": 8,
+      "changed_arcs_cumulative": 2527,
+      "dirty_states_cumulative": 1452,
+      "unique_physical_roads_touched": 1,
+      "event_edges": [
+        "1499532894"
+      ]
+    },
+    {
+      "label": "counter_replay",
+      "trace_id": "val2-b01-local_low",
+      "family": "local_low",
+      "block_id": "val2-b01",
+      "revisions": 100,
+      "graph_noops": 84,
+      "changed_arcs_cumulative": 588,
+      "dirty_states_cumulative": 588,
+      "unique_physical_roads_touched": 2,
+      "event_edges": [
+        "1499532895"
+      ]
+    },
+    {
+      "label": "counter_replay",
+      "trace_id": "val2-b01-local_high",
+      "family": "local_high",
+      "block_id": "val2-b01",
+      "revisions": 100,
+      "graph_noops": 13,
+      "changed_arcs_cumulative": 1445,
+      "dirty_states_cumulative": 1445,
+      "unique_physical_roads_touched": 2,
+      "event_edges": [
+        "1499532895"
+      ]
+    },
+    {
+      "label": "counter_replay",
+      "trace_id": "val2-b02-local_low",
+      "family": "local_low",
+      "block_id": "val2-b02",
+      "revisions": 100,
+      "graph_noops": 84,
+      "changed_arcs_cumulative": 1296,
+      "dirty_states_cumulative": 1072,
+      "unique_physical_roads_touched": 17,
+      "event_edges": [
+        "1499532894"
+      ]
+    },
+    {
+      "label": "counter_replay",
+      "trace_id": "val2-b02-local_high",
+      "family": "local_high",
+      "block_id": "val2-b02",
+      "revisions": 100,
+      "graph_noops": 13,
+      "changed_arcs_cumulative": 341,
+      "dirty_states_cumulative": 327,
+      "unique_physical_roads_touched": 17,
+      "event_edges": [
+        "1499532894"
+      ]
+    },
+    {
+      "label": "counter_replay",
+      "trace_id": "val2-b03-local_low",
+      "family": "local_low",
+      "block_id": "val2-b03",
+      "revisions": 100,
+      "graph_noops": 84,
+      "changed_arcs_cumulative": 384,
+      "dirty_states_cumulative": 208,
+      "unique_physical_roads_touched": 1,
+      "event_edges": [
+        "1499534836"
+      ]
+    },
+    {
+      "label": "counter_replay",
+      "trace_id": "val2-b03-local_high",
+      "family": "local_high",
+      "block_id": "val2-b03",
+      "revisions": 100,
+      "graph_noops": 24,
+      "changed_arcs_cumulative": 188,
+      "dirty_states_cumulative": 124,
+      "unique_physical_roads_touched": 1,
+      "event_edges": [
+        "1499534836"
+      ]
+    },
+    {
+      "label": "counter_replay",
+      "trace_id": "val2-b04-local_low",
+      "family": "local_low",
+      "block_id": "val2-b04",
+      "revisions": 100,
+      "graph_noops": 82,
+      "changed_arcs_cumulative": 468,
+      "dirty_states_cumulative": 270,
+      "unique_physical_roads_touched": 1,
+      "event_edges": [
+        "1499532893"
+      ]
+    },
+    {
+      "label": "counter_replay",
+      "trace_id": "val2-b04-local_high",
+      "family": "local_high",
+      "block_id": "val2-b04",
+      "revisions": 100,
+      "graph_noops": 60,
+      "changed_arcs_cumulative": 97,
+      "dirty_states_cumulative": 86,
+      "unique_physical_roads_touched": 1,
+      "event_edges": [
+        "1499532893"
+      ]
+    },
+    {
+      "label": "counter_replay",
+      "trace_id": "val2-b05-local_low",
+      "family": "local_low",
+      "block_id": "val2-b05",
+      "revisions": 100,
+      "graph_noops": 84,
+      "changed_arcs_cumulative": 608,
+      "dirty_states_cumulative": 336,
+      "unique_physical_roads_touched": 1,
+      "event_edges": [
+        "1499532894"
+      ]
+    },
+    {
+      "label": "counter_replay",
+      "trace_id": "val2-b05-local_high",
+      "family": "local_high",
+      "block_id": "val2-b05",
+      "revisions": 100,
+      "graph_noops": 8,
+      "changed_arcs_cumulative": 2518,
+      "dirty_states_cumulative": 1448,
+      "unique_physical_roads_touched": 1,
+      "event_edges": [
+        "1499532894"
+      ]
+    },
+    {
+      "label": "counter_replay",
+      "trace_id": "val2-b06-local_low",
+      "family": "local_low",
+      "block_id": "val2-b06",
+      "revisions": 100,
+      "graph_noops": 85,
+      "changed_arcs_cumulative": 337,
+      "dirty_states_cumulative": 183,
+      "unique_physical_roads_touched": 1,
+      "event_edges": [
+        "1499534836"
+      ]
+    },
+    {
+      "label": "counter_replay",
+      "trace_id": "val2-b06-local_high",
+      "family": "local_high",
+      "block_id": "val2-b06",
+      "revisions": 100,
+      "graph_noops": 21,
+      "changed_arcs_cumulative": 201,
+      "dirty_states_cumulative": 131,
+      "unique_physical_roads_touched": 1,
+      "event_edges": [
+        "1499534836"
+      ]
+    },
+    {
+      "label": "counter_replay",
+      "trace_id": "val2-b07-local_low",
+      "family": "local_low",
+      "block_id": "val2-b07",
+      "revisions": 100,
+      "graph_noops": 85,
+      "changed_arcs_cumulative": 829,
+      "dirty_states_cumulative": 647,
+      "unique_physical_roads_touched": 17,
+      "event_edges": [
+        "1499532894"
+      ]
+    },
+    {
+      "label": "counter_replay",
+      "trace_id": "val2-b07-local_high",
+      "family": "local_high",
+      "block_id": "val2-b07",
+      "revisions": 100,
+      "graph_noops": 12,
+      "changed_arcs_cumulative": 318,
+      "dirty_states_cumulative": 305,
+      "unique_physical_roads_touched": 17,
+      "event_edges": [
+        "1499532894"
+      ]
+    }
+  ]
+}

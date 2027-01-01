@@ -1,0 +1,56 @@
+{
+  "study": "flagship-reviewer-extension",
+  "status": "frozen-before-timing",
+  "k": 2,
+  "budget_s": 300,
+  "step_s": 5,
+  "sites": 3,
+  "origin_volumes": [
+    1,
+    4,
+    16,
+    32
+  ],
+  "nested_origins": "prefix of the block's ordered 32-origin list",
+  "blocks": 8,
+  "revisions": 30,
+  "repeats": 3,
+  "methods": [
+    "index-topk",
+    "index-rebuild",
+    "demand-maintained",
+    "selective-demand"
+  ],
+  "snapshot_cache": false,
+  "complement_blocks": [
+    "rx-b00",
+    "rx-b01",
+    "rx-b02",
+    "rx-b03"
+  ],
+  "complement_materialized_origins": 32,
+  "complement_queries": [
+    1,
+    4,
+    32
+  ],
+  "forward_blocks": [
+    "rx-b00",
+    "rx-b01"
+  ],
+  "forward_queries": [
+    1,
+    4
+  ],
+  "forward_method": "raw-sample forward propagation with shared integer binary search",
+  "worker_timeout_s": 600,
+  "experimental_unit": "scenario block",
+  "no_replacement": true,
+  "selection_forbidden": [
+    "speedup",
+    "recomputed labels",
+    "repair footprint",
+    "changed answers",
+    "whether a scenario favors the index"
+  ]
+}

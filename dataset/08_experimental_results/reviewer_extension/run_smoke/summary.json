@@ -1,0 +1,11 @@
+{
+  "study": "flagship-reviewer-extension",
+  "smoke": true,
+  "n_jobs": 10,
+  "n_rows": 10,
+  "n_ok": 10,
+  "failures": [],
+  "mismatches": [],
+  "fail_closed": false,
+  "elapsed_s": 11.3
+}

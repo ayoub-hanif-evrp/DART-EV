@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "job_id": "blocks__val2-b02__s2026120401__3__k2__h300__o4__topk-rebuild__r1__block-val2-b02-mixed20__c32",
+  "panel": "blocks",
+  "kind": "lifecycle",
+  "method": "topk-rebuild",
+  "block": "val2-b02",
+  "placement_seed": 2026120401,
+  "sites": 3,
+  "k": 2,
+  "horizon": 300,
+  "n_origins": 4,
+  "repeat": 1,
+  "trace": "block:val2-b02:mixed20",
+  "cache_target": null,
+  "revisions": 20,
+  "cold_ms": 495.395,
+  "update_ms": 3832.008,
+  "query_ms": 0.351,
+  "post_cold_ms": 3833.183,
+  "lifecycle_ms": 4328.578,
+  "identity_ms": 0.0,
+  "cold_share": 0.1144,
+  "request_ms_p95": 402.149,
+  "thresholds_cold": {
+    "1499532548": [
+      16754,
+      null
+    ],
+    "1499535070": [
+      15666,
+      null
+    ],
+    "1499538401": [
+      17136,
+      17503
+    ],
+    "392582856": [
+      15962,
+      null
+    ]
+  },
+  "thresholds_final": {
+    "1499532548": [
+      16754,
+      null
+    ],
+    "1499535070": [
+      15666,
+      null
+    ],
+    "1499538401": [
+      17136,
+      17503
+    ],
+    "392582856": [
+      15962,
+      null
+    ]
+  },
+  "agree_with_allsite": true,
+  "retained_labels": 15974,
+  "reachable_sites": {
+    "1499532548": 1,
+    "1499535070": 1,
+    "1499538401": 2,
+    "392582856": 1
+  },
+  "finite_rank_counts": {
+    "1": 4,
+    "2": 1
+  },
+  "states": 24980,
+  "arcs": 49964,
+  "work": {
+    "recomputed": 497728,
+    "changed_signatures": 0,
+    "changed_arcs": 318830,
+    "answer_changes": 20,
+    "cache_hits_batches": 0,
+    "cache_miss_batches": 0
+  },
+  "achieved_hit_rate": 0.0,
+  "cache_costs": null,
+  "peak_rss_mib": 223.492,
+  "placement": {
+    "placement_seed": 2026120401,
+    "added_edges": [],
+    "site_ids": [
+      "curated/fastvolt_afriquia_panoramique",
+      "curated/fastvolt_marina_shopping",
+      "curated/plugshare_massira_corner"
+    ],
+    "total": 3,
+    "hypothetical": false
+  },
+  "hypothetical_sites": 0,
+  "limits": {
+    "max_index_states": 600000,
+    "max_index_arcs": 1500000,
+    "max_peak_mib": 2400,
+    "worker_s": 150,
+    "minimum_disk_gib": 5
+  }
+}

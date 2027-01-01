@@ -1,0 +1,151 @@
+{
+  "status": "ok",
+  "job_id": "blocks__val2-b06__s2026120401__25__k2__h300__o4__topk-rebuild__r2__block-val2-b06-mixed20__c32",
+  "panel": "blocks",
+  "kind": "lifecycle",
+  "method": "topk-rebuild",
+  "block": "val2-b06",
+  "placement_seed": 2026120401,
+  "sites": 25,
+  "k": 2,
+  "horizon": 300,
+  "n_origins": 4,
+  "repeat": 2,
+  "trace": "block:val2-b06:mixed20",
+  "cache_target": null,
+  "revisions": 20,
+  "cold_ms": 1523.787,
+  "update_ms": 12816.172,
+  "query_ms": 0.367,
+  "post_cold_ms": 12817.45,
+  "lifecycle_ms": 14341.237,
+  "identity_ms": 0.0,
+  "cold_share": 0.1063,
+  "request_ms_p95": 1292.872,
+  "thresholds_cold": {
+    "1499520886": [
+      15006,
+      15828
+    ],
+    "1499522986": [
+      14567,
+      14946
+    ],
+    "1499532548": [
+      15256,
+      15314
+    ],
+    "1499535070": [
+      15427,
+      15541
+    ]
+  },
+  "thresholds_final": {
+    "1499520886": [
+      15006,
+      15828
+    ],
+    "1499522986": [
+      14567,
+      14946
+    ],
+    "1499532548": [
+      15256,
+      15314
+    ],
+    "1499535070": [
+      15427,
+      15541
+    ]
+  },
+  "agree_with_allsite": true,
+  "retained_labels": 86468,
+  "reachable_sites": {
+    "1499520886": 12,
+    "1499522986": 4,
+    "1499532548": 11,
+    "1499535070": 10
+  },
+  "finite_rank_counts": {
+    "1": 4,
+    "2": 4
+  },
+  "states": 62302,
+  "arcs": 145423,
+  "work": {
+    "recomputed": 1244128,
+    "changed_signatures": 0,
+    "changed_arcs": 787800,
+    "answer_changes": 10,
+    "cache_hits_batches": 0,
+    "cache_miss_batches": 0
+  },
+  "achieved_hit_rate": 0.0,
+  "cache_costs": null,
+  "peak_rss_mib": 394.988,
+  "placement": {
+    "placement_seed": 2026120401,
+    "added_edges": [
+      "1499533392",
+      "1499543010",
+      "38785115",
+      "1370804446",
+      "408836132",
+      "1499533390",
+      "-202733838",
+      "215605613",
+      "39433424",
+      "1316544768",
+      "1499531308",
+      "1499543158",
+      "1499532459",
+      "204046349",
+      "1499537682",
+      "1499518740",
+      "-409536723",
+      "1030070948",
+      "204046348",
+      "174273396",
+      "-1392847006",
+      "-511813252"
+    ],
+    "site_ids": [
+      "curated/fastvolt_afriquia_panoramique",
+      "curated/fastvolt_marina_shopping",
+      "curated/plugshare_massira_corner",
+      "hypothetical/H001",
+      "hypothetical/H002",
+      "hypothetical/H003",
+      "hypothetical/H004",
+      "hypothetical/H005",
+      "hypothetical/H006",
+      "hypothetical/H007",
+      "hypothetical/H008",
+      "hypothetical/H009",
+      "hypothetical/H010",
+      "hypothetical/H011",
+      "hypothetical/H012",
+      "hypothetical/H013",
+      "hypothetical/H014",
+      "hypothetical/H015",
+      "hypothetical/H016",
+      "hypothetical/H017",
+      "hypothetical/H018",
+      "hypothetical/H019",
+      "hypothetical/H020",
+      "hypothetical/H021",
+      "hypothetical/H022"
+    ],
+    "total": 25,
+    "hypothetical": true,
+    "rule": "spatial_cells_seeded"
+  },
+  "hypothetical_sites": 22,
+  "limits": {
+    "max_index_states": 600000,
+    "max_index_arcs": 1500000,
+    "max_peak_mib": 2400,
+    "worker_s": 150,
+    "minimum_disk_gib": 5
+  }
+}

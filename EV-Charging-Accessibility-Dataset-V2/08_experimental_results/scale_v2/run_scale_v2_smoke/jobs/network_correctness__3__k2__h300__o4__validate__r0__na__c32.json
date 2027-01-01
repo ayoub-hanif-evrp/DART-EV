@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "job_id": "network_correctness__3__k2__h300__o4__validate__r0__na__c32",
+  "panel": "network_correctness",
+  "sites": 3,
+  "checked_origin_phases": 84,
+  "n_phases": 21,
+  "answer_changes": 20,
+  "mismatches": [],
+  "placement": {
+    "placement_seed": 2026120401,
+    "added_edges": [],
+    "site_ids": [
+      "curated/fastvolt_afriquia_panoramique",
+      "curated/fastvolt_marina_shopping",
+      "curated/plugshare_massira_corner"
+    ],
+    "total": 3,
+    "hypothetical": false
+  },
+  "hypothetical_sites": 0
+}

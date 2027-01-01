@@ -1,0 +1,26 @@
+Warning: Teleporting vehicle '427'; waited too long (yield), lane='1499540535_0', time=845.000.
+Warning: Vehicle '427' ends teleporting on edge '1499530020', time=845.000.
+Warning: Teleporting vehicle '277'; waited too long (yield), lane='1499525566_0', time=847.000.
+Warning: Vehicle '277' ends teleporting on edge '1499525565', time=847.000.
+Warning: Teleporting vehicle '583'; waited too long (yield), lane='1499517592_0', time=934.000.
+Warning: Vehicle '583' ends teleporting on edge '1499540534', time=934.000.
+Warning: Teleporting vehicle '652'; waited too long (yield), lane='1499540535_0', time=1151.000.
+Warning: Vehicle '652' ends teleporting on edge '1499536065', time=1153.000.
+Warning: Teleporting vehicle '396'; waited too long (yield), lane='1499525566_0', time=1154.000.
+Warning: Vehicle '396' ends teleporting on edge '1499528818', time=1156.000.
+Warning: Teleporting vehicle '941'; waited too long (yield), lane='1499517632_0', time=1333.000.
+Warning: Vehicle '941' ends teleporting on edge '1111870699', time=1335.000.
+Warning: Teleporting vehicle '806'; waited too long (yield), lane='-1111870593_0', time=1367.000.
+Warning: Vehicle '806' ends teleporting on edge '590847761', time=1367.000.
+Warning: Teleporting vehicle '437'; waited too long (jam), lane='1499530019_2', time=1458.000.
+Warning: Teleporting vehicle '583'; waited too long (yield), lane='1499540535_0', time=1458.000.
+Warning: Teleporting vehicle '707'; waited too long (yield), lane='1499525566_0', time=1459.000.
+Warning: Vehicle '437' ends teleporting on edge '1499525566', time=1459.000.
+Warning: Teleporting vehicle '667'; waited too long (jam), lane=':1690659334_1_2', time=1460.000.
+Warning: Teleporting vehicle '858'; waited too long (jam), lane=':458740377_1_0', time=1460.000.
+Warning: Vehicle '583' ends teleporting on edge '1499536065', time=1460.000.
+Warning: Vehicle '667' ends teleporting on edge '1499539569', time=1460.000.
+Warning: Teleporting vehicle '879'; waited too long (yield), lane='1499522490_0', time=1461.000.
+Warning: Vehicle '707' ends teleporting on edge '1499528818', time=1461.000.
+Warning: Vehicle '858' ends teleporting on edge '1499525564', time=1463.000.
+Warning: Vehicle '879' ends teleporting on edge '1499525564', time=1464.000.

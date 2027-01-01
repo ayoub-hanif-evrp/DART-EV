@@ -1,0 +1,371 @@
+{
+  "status": "ok",
+  "disclosure": "Supplementary separately timed complete lifecycles. Prior intas/summary.json retained as compatibility evidence (shared query attribution). Bounded network n_roads=400; synthetic stations; free-flow fit; legal-turn topology; no Casablanca calibration transfer; not field validation.",
+  "network": "intas_ingolstadt_bounded_v1",
+  "n_roads": 400,
+  "rows": [
+    {
+      "trace_id": "intas-supp-repeating",
+      "pattern": "repeating",
+      "timing_repeat": 0,
+      "method": "index-topk",
+      "revisions": 30,
+      "cold_ms": 36.197,
+      "update_ms": 18.74,
+      "query_ms": 0.547,
+      "lifecycle_ms": 55.484
+    },
+    {
+      "trace_id": "intas-supp-repeating",
+      "pattern": "repeating",
+      "timing_repeat": 0,
+      "method": "index-rebuild",
+      "revisions": 30,
+      "cold_ms": 424.087,
+      "update_ms": 10.956,
+      "query_ms": 0.403,
+      "lifecycle_ms": 435.446
+    },
+    {
+      "trace_id": "intas-supp-repeating",
+      "pattern": "repeating",
+      "timing_repeat": 0,
+      "method": "demand-maintained",
+      "revisions": 30,
+      "cold_ms": 35.15,
+      "update_ms": 23.756,
+      "query_ms": 260.469,
+      "lifecycle_ms": 319.375
+    },
+    {
+      "trace_id": "intas-supp-repeating",
+      "pattern": "repeating",
+      "timing_repeat": 0,
+      "method": "selective-demand",
+      "revisions": 30,
+      "cold_ms": 23.239,
+      "update_ms": 10.415,
+      "query_ms": 24.647,
+      "lifecycle_ms": 58.301
+    },
+    {
+      "trace_id": "intas-supp-repeating",
+      "pattern": "repeating",
+      "timing_repeat": 0,
+      "method": "snapshot-cache",
+      "revisions": 30,
+      "cold_ms": 22.718,
+      "update_ms": 14.335,
+      "query_ms": 14.818,
+      "lifecycle_ms": 51.871
+    },
+    {
+      "trace_id": "intas-supp-repeating",
+      "pattern": "repeating",
+      "timing_repeat": 1,
+      "method": "index-topk",
+      "revisions": 30,
+      "cold_ms": 40.373,
+      "update_ms": 20.794,
+      "query_ms": 0.709,
+      "lifecycle_ms": 61.876
+    },
+    {
+      "trace_id": "intas-supp-repeating",
+      "pattern": "repeating",
+      "timing_repeat": 1,
+      "method": "index-rebuild",
+      "revisions": 30,
+      "cold_ms": 27.454,
+      "update_ms": 11.893,
+      "query_ms": 0.441,
+      "lifecycle_ms": 39.788
+    },
+    {
+      "trace_id": "intas-supp-repeating",
+      "pattern": "repeating",
+      "timing_repeat": 1,
+      "method": "demand-maintained",
+      "revisions": 30,
+      "cold_ms": 46.994,
+      "update_ms": 32.022,
+      "query_ms": 309.775,
+      "lifecycle_ms": 388.791
+    },
+    {
+      "trace_id": "intas-supp-repeating",
+      "pattern": "repeating",
+      "timing_repeat": 1,
+      "method": "selective-demand",
+      "revisions": 30,
+      "cold_ms": 51.657,
+      "update_ms": 15.366,
+      "query_ms": 13.018,
+      "lifecycle_ms": 80.041
+    },
+    {
+      "trace_id": "intas-supp-repeating",
+      "pattern": "repeating",
+      "timing_repeat": 1,
+      "method": "snapshot-cache",
+      "revisions": 30,
+      "cold_ms": 36.278,
+      "update_ms": 11.125,
+      "query_ms": 14.919,
+      "lifecycle_ms": 62.322
+    },
+    {
+      "trace_id": "intas-supp-nonrepeating",
+      "pattern": "nonrepeating",
+      "timing_repeat": 0,
+      "method": "index-topk",
+      "revisions": 30,
+      "cold_ms": 37.12,
+      "update_ms": 18.561,
+      "query_ms": 0.394,
+      "lifecycle_ms": 56.075
+    },
+    {
+      "trace_id": "intas-supp-nonrepeating",
+      "pattern": "nonrepeating",
+      "timing_repeat": 0,
+      "method": "index-rebuild",
+      "revisions": 30,
+      "cold_ms": 40.045,
+      "update_ms": 12.86,
+      "query_ms": 0.445,
+      "lifecycle_ms": 53.35
+    },
+    {
+      "trace_id": "intas-supp-nonrepeating",
+      "pattern": "nonrepeating",
+      "timing_repeat": 0,
+      "method": "demand-maintained",
+      "revisions": 30,
+      "cold_ms": 45.211,
+      "update_ms": 22.501,
+      "query_ms": 252.689,
+      "lifecycle_ms": 320.401
+    },
+    {
+      "trace_id": "intas-supp-nonrepeating",
+      "pattern": "nonrepeating",
+      "timing_repeat": 0,
+      "method": "selective-demand",
+      "revisions": 30,
+      "cold_ms": 31.198,
+      "update_ms": 13.496,
+      "query_ms": 12.041,
+      "lifecycle_ms": 56.735
+    },
+    {
+      "trace_id": "intas-supp-nonrepeating",
+      "pattern": "nonrepeating",
+      "timing_repeat": 0,
+      "method": "snapshot-cache",
+      "revisions": 30,
+      "cold_ms": 32.547,
+      "update_ms": 18.51,
+      "query_ms": 295.356,
+      "lifecycle_ms": 346.413
+    },
+    {
+      "trace_id": "intas-supp-nonrepeating",
+      "pattern": "nonrepeating",
+      "timing_repeat": 1,
+      "method": "index-topk",
+      "revisions": 30,
+      "cold_ms": 46.016,
+      "update_ms": 15.463,
+      "query_ms": 0.526,
+      "lifecycle_ms": 62.005
+    },
+    {
+      "trace_id": "intas-supp-nonrepeating",
+      "pattern": "nonrepeating",
+      "timing_repeat": 1,
+      "method": "index-rebuild",
+      "revisions": 30,
+      "cold_ms": 59.897,
+      "update_ms": 12.597,
+      "query_ms": 0.433,
+      "lifecycle_ms": 72.927
+    },
+    {
+      "trace_id": "intas-supp-nonrepeating",
+      "pattern": "nonrepeating",
+      "timing_repeat": 1,
+      "method": "demand-maintained",
+      "revisions": 30,
+      "cold_ms": 41.363,
+      "update_ms": 28.443,
+      "query_ms": 291.367,
+      "lifecycle_ms": 361.173
+    },
+    {
+      "trace_id": "intas-supp-nonrepeating",
+      "pattern": "nonrepeating",
+      "timing_repeat": 1,
+      "method": "selective-demand",
+      "revisions": 30,
+      "cold_ms": 43.551,
+      "update_ms": 10.711,
+      "query_ms": 12.301,
+      "lifecycle_ms": 66.563
+    },
+    {
+      "trace_id": "intas-supp-nonrepeating",
+      "pattern": "nonrepeating",
+      "timing_repeat": 1,
+      "method": "snapshot-cache",
+      "revisions": 30,
+      "cold_ms": 50.237,
+      "update_ms": 19.328,
+      "query_ms": 289.369,
+      "lifecycle_ms": 358.934
+    },
+    {
+      "trace_id": "intas-supp-mixed",
+      "pattern": "mixed",
+      "timing_repeat": 0,
+      "method": "index-topk",
+      "revisions": 30,
+      "cold_ms": 60.651,
+      "update_ms": 384.213,
+      "query_ms": 0.8,
+      "lifecycle_ms": 445.664
+    },
+    {
+      "trace_id": "intas-supp-mixed",
+      "pattern": "mixed",
+      "timing_repeat": 0,
+      "method": "index-rebuild",
+      "revisions": 30,
+      "cold_ms": 113.485,
+      "update_ms": 287.317,
+      "query_ms": 0.749,
+      "lifecycle_ms": 401.551
+    },
+    {
+      "trace_id": "intas-supp-mixed",
+      "pattern": "mixed",
+      "timing_repeat": 0,
+      "method": "demand-maintained",
+      "revisions": 30,
+      "cold_ms": 48.447,
+      "update_ms": 324.701,
+      "query_ms": 274.543,
+      "lifecycle_ms": 647.691
+    },
+    {
+      "trace_id": "intas-supp-mixed",
+      "pattern": "mixed",
+      "timing_repeat": 0,
+      "method": "selective-demand",
+      "revisions": 30,
+      "cold_ms": 35.092,
+      "update_ms": 239.376,
+      "query_ms": 37.066,
+      "lifecycle_ms": 311.534
+    },
+    {
+      "trace_id": "intas-supp-mixed",
+      "pattern": "mixed",
+      "timing_repeat": 0,
+      "method": "snapshot-cache",
+      "revisions": 30,
+      "cold_ms": 54.134,
+      "update_ms": 258.621,
+      "query_ms": 28.3,
+      "lifecycle_ms": 341.055
+    },
+    {
+      "trace_id": "intas-supp-mixed",
+      "pattern": "mixed",
+      "timing_repeat": 1,
+      "method": "index-topk",
+      "revisions": 30,
+      "cold_ms": 47.847,
+      "update_ms": 320.122,
+      "query_ms": 0.909,
+      "lifecycle_ms": 368.878
+    },
+    {
+      "trace_id": "intas-supp-mixed",
+      "pattern": "mixed",
+      "timing_repeat": 1,
+      "method": "index-rebuild",
+      "revisions": 30,
+      "cold_ms": 53.421,
+      "update_ms": 265.42,
+      "query_ms": 0.766,
+      "lifecycle_ms": 319.607
+    },
+    {
+      "trace_id": "intas-supp-mixed",
+      "pattern": "mixed",
+      "timing_repeat": 1,
+      "method": "demand-maintained",
+      "revisions": 30,
+      "cold_ms": 39.841,
+      "update_ms": 416.858,
+      "query_ms": 287.18,
+      "lifecycle_ms": 743.879
+    },
+    {
+      "trace_id": "intas-supp-mixed",
+      "pattern": "mixed",
+      "timing_repeat": 1,
+      "method": "selective-demand",
+      "revisions": 30,
+      "cold_ms": 44.008,
+      "update_ms": 247.965,
+      "query_ms": 18.022,
+      "lifecycle_ms": 309.995
+    },
+    {
+      "trace_id": "intas-supp-mixed",
+      "pattern": "mixed",
+      "timing_repeat": 1,
+      "method": "snapshot-cache",
+      "revisions": 30,
+      "cold_ms": 31.049,
+      "update_ms": 294.485,
+      "query_ms": 26.35,
+      "lifecycle_ms": 351.884
+    }
+  ],
+  "per_trace_ratios": [
+    {
+      "trace_id": "intas-supp-repeating",
+      "median_index_ms": 58.68,
+      "ratios": {
+        "index-rebuild": 4.049369461486026,
+        "demand-maintained": 6.034134287661894,
+        "selective-demand": 1.1787832310838444,
+        "snapshot-cache": 0.9730146557600546
+      }
+    },
+    {
+      "trace_id": "intas-supp-nonrepeating",
+      "median_index_ms": 59.040000000000006,
+      "ratios": {
+        "index-rebuild": 1.0694190379403794,
+        "demand-maintained": 5.7721375338753385,
+        "selective-demand": 1.044190379403794,
+        "snapshot-cache": 5.973467140921408
+      }
+    },
+    {
+      "trace_id": "intas-supp-mixed",
+      "median_index_ms": 407.27099999999996,
+      "ratios": {
+        "index-rebuild": 0.8853539780637464,
+        "demand-maintained": 1.7084079151228546,
+        "selective-demand": 0.7630410709331134,
+        "snapshot-cache": 0.8507099695288888
+      }
+    }
+  ],
+  "compatibility_panel": "results/flagship/confirmatory/intas/summary.json"
+}

@@ -1,0 +1,4 @@
+{
+  "status": "superseded",
+  "reason": "These rows built an all-site index but read Index.labels, which returns only the best k=2 labels. A third energy-feasible site could therefore be counted as energy-infeasible. The corrected Experiment A rows replace this deposit."
+}

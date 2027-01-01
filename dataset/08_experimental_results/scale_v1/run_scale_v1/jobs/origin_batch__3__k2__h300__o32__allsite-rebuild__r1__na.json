@@ -1,0 +1,332 @@
+{
+  "status": "ok",
+  "job_id": "origin_batch__3__k2__h300__o32__allsite-rebuild__r1__na",
+  "panel": "origin_batch",
+  "kind": "lifecycle",
+  "method": "allsite-rebuild",
+  "sites": 3,
+  "k": 2,
+  "horizon": 300,
+  "n_origins": 32,
+  "repeat": 1,
+  "cache_target": null,
+  "revisions": 8,
+  "cold_ms": 1206.089,
+  "update_ms": 858.183,
+  "query_ms": 0.294,
+  "lifecycle_ms": 2065.047,
+  "identity_ms": 0.0,
+  "update_ms_median": 107.074,
+  "update_ms_p95": 109.234,
+  "query_ms_median": 0.037,
+  "query_ms_p95": 0.038,
+  "request_ms_median": 107.113,
+  "request_ms_p95": 109.273,
+  "thresholds_cold": {
+    "-1447898039": [
+      16714,
+      null
+    ],
+    "1391731897": [
+      15637,
+      null
+    ],
+    "1446253327": [
+      15777,
+      null
+    ],
+    "1454259856": [
+      15082,
+      null
+    ],
+    "1499517852": [
+      16428,
+      null
+    ],
+    "1499518122": [
+      15416,
+      null
+    ],
+    "1499518167": [
+      16180,
+      null
+    ],
+    "1499518840": [
+      16370,
+      null
+    ],
+    "1499519824": [
+      16458,
+      null
+    ],
+    "1499520047": [
+      null,
+      null
+    ],
+    "1499520112": [
+      15786,
+      null
+    ],
+    "1499527431": [
+      16035,
+      null
+    ],
+    "1499529247": [
+      15889,
+      null
+    ],
+    "1499531018": [
+      16945,
+      null
+    ],
+    "1499532247": [
+      16575,
+      null
+    ],
+    "1499533657": [
+      15817,
+      null
+    ],
+    "1499533880": [
+      null,
+      null
+    ],
+    "1499533988": [
+      17235,
+      17552
+    ],
+    "1499533989": [
+      16342,
+      17245
+    ],
+    "1499534969": [
+      15757,
+      null
+    ],
+    "1499536168": [
+      16035,
+      null
+    ],
+    "1499536844": [
+      16613,
+      17196
+    ],
+    "1499537642": [
+      16906,
+      null
+    ],
+    "1499540602": [
+      17100,
+      17269
+    ],
+    "1499540877": [
+      16051,
+      null
+    ],
+    "1499542286": [
+      15976,
+      null
+    ],
+    "1499544509": [
+      16180,
+      null
+    ],
+    "319127443": [
+      16572,
+      null
+    ],
+    "422280753": [
+      16139,
+      18745
+    ],
+    "423231681": [
+      16026,
+      null
+    ],
+    "708834275": [
+      14683,
+      null
+    ],
+    "744984904": [
+      15950,
+      null
+    ]
+  },
+  "thresholds_final": {
+    "-1447898039": [
+      16863,
+      null
+    ],
+    "1391731897": [
+      15637,
+      null
+    ],
+    "1446253327": [
+      15777,
+      null
+    ],
+    "1454259856": [
+      15082,
+      null
+    ],
+    "1499517852": [
+      16577,
+      null
+    ],
+    "1499518122": [
+      15416,
+      null
+    ],
+    "1499518167": [
+      16180,
+      null
+    ],
+    "1499518840": [
+      16519,
+      null
+    ],
+    "1499519824": [
+      16458,
+      null
+    ],
+    "1499520047": [
+      null,
+      null
+    ],
+    "1499520112": [
+      15786,
+      null
+    ],
+    "1499527431": [
+      16035,
+      null
+    ],
+    "1499529247": [
+      16038,
+      null
+    ],
+    "1499531018": [
+      17094,
+      null
+    ],
+    "1499532247": [
+      16575,
+      null
+    ],
+    "1499533657": [
+      15817,
+      null
+    ],
+    "1499533880": [
+      null,
+      null
+    ],
+    "1499533988": [
+      17235,
+      17552
+    ],
+    "1499533989": [
+      16342,
+      17245
+    ],
+    "1499534969": [
+      15757,
+      null
+    ],
+    "1499536168": [
+      16035,
+      null
+    ],
+    "1499536844": [
+      16613,
+      17196
+    ],
+    "1499537642": [
+      16906,
+      null
+    ],
+    "1499540602": [
+      17100,
+      17269
+    ],
+    "1499540877": [
+      16051,
+      null
+    ],
+    "1499542286": [
+      15976,
+      null
+    ],
+    "1499544509": [
+      16180,
+      null
+    ],
+    "319127443": [
+      16572,
+      null
+    ],
+    "422280753": [
+      16139,
+      18745
+    ],
+    "423231681": [
+      16175,
+      null
+    ],
+    "708834275": [
+      14683,
+      null
+    ],
+    "744984904": [
+      15950,
+      null
+    ]
+  },
+  "phase_digests": [
+    "fd6562f6b3abc65d246f3e31d152cce2217f97fe134a9250a19fee0cf5b0dad5",
+    "2fa31d9368359bfc35b91fffde4f2e500c9da753b6ee79cd786e28054948dd52",
+    "7683d7dc3c617cf9f66325847332a44b8f7e708e2a65b43654f46089bb4bfddb",
+    "f857994505906a6fdf763ec31b8afe14115455ceee21a8d42748d5db4fef53a2",
+    "172d0fe2af2be067e95ba7c1bdccd008d123378b320f2289d1e481bc20f948ac",
+    "cd43e8a562b0838efe7ef3736f6614211485e839559dac3e821bebd413e3bf8e",
+    "f6680d6eac8411d5ca5409357deb67c1fd7d730cd74561d7426470799c3393bd",
+    "61cebc2d6f6005edd073daf12ede393d7bdf76d325d9fec3597919c2c64f661f",
+    "41d285325e82e0d3b8a3a61b6add8565ad1276ee72de7c2dcea4b493c6845bb5"
+  ],
+  "agree_with_allsite": true,
+  "retained_labels": 55956,
+  "states": 71120,
+  "arcs": 158082,
+  "work": {
+    "recomputed": 568960,
+    "changed_signatures": 0,
+    "changed_arcs": 234,
+    "graph_noops": 0,
+    "answer_changes": 8,
+    "broad_scans": 0,
+    "local_updates": 8,
+    "cache_hits_batches": 0,
+    "cache_miss_batches": 0,
+    "materialized_updates": 8
+  },
+  "achieved_hit_rate": 0.0,
+  "cache_costs": null,
+  "peak_rss_bytes": 392847360,
+  "peak_rss_mib": 374.648,
+  "rss_scope": "timing_worker_peak_including_interpreter_and_graph",
+  "placement": {
+    "placement_seed": 2026120401,
+    "added_edges": [],
+    "site_ids": [
+      "curated/fastvolt_afriquia_panoramique",
+      "curated/fastvolt_marina_shopping",
+      "curated/plugshare_massira_corner"
+    ],
+    "total": 3,
+    "hypothetical": false
+  },
+  "hypothetical_sites": 0,
+  "timer": "outer_perf_counter_ns_through_materialization",
+  "units": "milliseconds",
+  "n_post_cold": 8
+}

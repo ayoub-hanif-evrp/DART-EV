@@ -1,0 +1,17 @@
+panel,n_queried,method,n_blocks,median_s,q1_s,q3_s,min_s,max_s
+primary,1,index-topk,8,0.5687,0.0799,1.6871,0.0212,2.1414
+primary,1,index-rebuild,8,0.5488,0.0813,1.7853,0.0203,2.344
+primary,1,demand-maintained,8,0.5637,0.0877,2.1104,0.0164,2.561
+primary,1,selective-demand,8,0.7979,0.1116,2.7281,0.0149,3.3164
+primary,4,index-topk,8,3.5835,1.9185,3.7586,1.5137,4.1373
+primary,4,index-rebuild,8,3.6466,1.9487,4.2682,1.4821,4.7128
+primary,4,demand-maintained,8,4.3181,2.1577,4.9653,1.5649,6.3023
+primary,4,selective-demand,8,5.5014,2.8956,6.0841,2.2343,6.8024
+primary,16,index-topk,8,7.0777,6.51,7.3276,5.959,8.4755
+primary,16,index-rebuild,8,8.3455,7.8866,8.6933,7.2118,10.0362
+primary,16,demand-maintained,8,11.7787,10.7454,12.314,10.0415,15.863
+primary,16,selective-demand,8,11.7053,11.4258,12.4618,10.2673,14.1941
+primary,32,index-topk,8,9.47,8.9138,9.7014,8.2011,9.984
+primary,32,index-rebuild,8,11.3616,10.897,11.6505,10.5344,11.8124
+primary,32,demand-maintained,8,18.605,18.0633,19.1786,16.178,20.1454
+primary,32,selective-demand,8,17.1844,16.9838,17.8198,15.6832,17.9885

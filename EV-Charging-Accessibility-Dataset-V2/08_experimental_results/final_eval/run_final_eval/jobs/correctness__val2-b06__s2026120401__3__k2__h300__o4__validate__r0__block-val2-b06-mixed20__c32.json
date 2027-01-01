@@ -1,0 +1,30 @@
+{
+  "status": "ok",
+  "job_id": "correctness__val2-b06__s2026120401__3__k2__h300__o4__validate__r0__block-val2-b06-mixed20__c32",
+  "panel": "correctness",
+  "block": "val2-b06",
+  "sites": 3,
+  "horizon": 300,
+  "placement_seed": 2026120401,
+  "checked_origin_phases": 24,
+  "reachable_sites": {
+    "1499520886": 1,
+    "1499522986": 1,
+    "1499532548": 0,
+    "1499535070": 1
+  },
+  "states": 21046,
+  "arcs": 44733,
+  "mismatches": [],
+  "placement": {
+    "placement_seed": 2026120401,
+    "added_edges": [],
+    "site_ids": [
+      "curated/fastvolt_afriquia_panoramique",
+      "curated/fastvolt_marina_shopping",
+      "curated/plugshare_massira_corner"
+    ],
+    "total": 3,
+    "hypothetical": false
+  }
+}

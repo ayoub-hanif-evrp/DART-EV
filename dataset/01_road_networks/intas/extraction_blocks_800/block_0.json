@@ -1,0 +1,30 @@
+{
+  "seed": 72014099,
+  "n_roads": 800,
+  "n_origins": 16,
+  "n_stations": 8,
+  "origins": [
+    "274823622#4",
+    "-29205272#0",
+    "-391029014#1",
+    "129778904#2",
+    "266567304#0",
+    "32203023#2",
+    "31342347",
+    "-27782265#8",
+    "-29205272#13",
+    "261448661",
+    "25344542#4",
+    "229018941",
+    "51745097#0",
+    "-26134546#0",
+    "33280103#4",
+    "-25623128#5"
+  ],
+  "assumptions": {
+    "traffic": "transparent_free_flow_plus_scheduled_restriction_events",
+    "energy": "distance_times_constant_not_casablanca_fit",
+    "calibration_transfer": false,
+    "purpose": "algorithmic_generalization"
+  }
+}

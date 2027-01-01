@@ -1,0 +1,13 @@
+{
+  "status": "resource_limit",
+  "job_id": "horizon__25__k2__h900__o1__allsite-rebuild__r0__na__c32",
+  "panel": "horizon",
+  "method": "allsite-rebuild",
+  "sites": 25,
+  "k": 2,
+  "horizon": 900,
+  "n_origins": 1,
+  "repeat": 0,
+  "states": 584046,
+  "arcs": 1500003
+}
