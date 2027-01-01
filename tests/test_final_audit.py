@@ -19,12 +19,12 @@ def test_v2_verify_recomputes_from_rows():
 
 def test_catalog_check_rejects_altered_claim_table(tmp_path):
     shutil.copytree(ROOT / "results", tmp_path / "results", ignore=shutil.ignore_patterns("flagship"))
-    table = tmp_path / "results/tables/main/T04_timing_three_sites.csv"
+    table = tmp_path / "results/tables/main/T06_time_resolution.csv"
     text = table.read_text(encoding="utf-8")
     table.write_text(text.replace("1.640", "9.999", 1), encoding="utf-8")
     # The protected check reads deposited jobs, not the rendered table.
     # Removing a required figure must fail the catalog check.
-    (tmp_path / "results/figures/main/F04_temporal_resolution.pdf").unlink()
+    (tmp_path / "results/figures/main/F06_temporal_resolution.pdf").unlink()
     errors = check(tmp_path / "results")
     assert errors
-    assert any("F04_temporal_resolution.pdf" in item for item in errors)
+    assert any("F06_temporal_resolution.pdf" in item for item in errors)

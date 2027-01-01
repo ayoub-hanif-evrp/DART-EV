@@ -1,73 +1,171 @@
-# Figure captions
+# Captions
 
 ## Figure F01
 
-Study area in central Casablanca. Analysed roads are drawn in WGS 84 / UTM zone 29N. Squares mark the three curated charging stations. Open circles mark hypothetical sites in the 100-site inventory. Triangles mark trip origins A–H. Magenta segments are the disrupted roads R1–R4. Panel (b) enlarges the corridor beside S1.
+Study area in central Casablanca. Analysed roads are drawn in WGS 84 / UTM zone 29N. Squares mark the three curated charging stations. Open circles mark hypothetical sites in the 100-site inventory. Filled triangles mark the eight primary origins A–H. Open inverted triangles mark the 24 additional origins. Magenta segments are the disrupted roads R1–R4. Panel (b) enlarges the corridor beside S1.
 
 ## Figure F02
 
-Finite first and second ranks at a 300 s deadline. (a) Eight primary origins, 16 origin-condition cases. (b) Twenty-four new origins, 48 cases. Counts fall as the planning step coarsens from 1 s to 5 s. The dotted line is the number of cases.
+Illustrative identity change. At the successor, labels (A, 5) and (B, 7) become (C, 5) and (B, 7). The parent is terminal for A at reserve 2 and is joined to the successor by a zero-energy connection. Its two ranks change from (2, 7) to (2, 5). The drawing is an example, not a measured Casablanca path.
 
 ## Figure F03
 
-Common-energy success on 43 complete pairs. Both prescribed routes receive the second-site threshold plus the added charge. A pair succeeds only if both routes keep the 1,340 Wh reserve and arrive within 600 s. At +50 Wh, 22/22 normal pairs and 10/21 rush-hour pairs succeed.
+Inventory size and index cost. (a) Median retained labels for the complete index and the bounded top-k index. Points are validation blocks. (b) Reconstruction speedup, defined as all-site rebuild cold time divided by top-k rebuild cold time. The shaded region marks inventories that include hypothetical sites.
 
 ## Figure F04
 
-Matched lifecycle ratios on the three-site inventory. Points are the four timing blocks; lines join median ratios. The clock includes initialisation, 30 revisions and the intervening queries. (a) Four queried origins. (b) Eight queried origins. A ratio above 1 means repair is faster. At 5 s and eight queries, rebuild is faster on one block.
+When index maintenance pays off on a constant 32-origin graph. (a) Maintained demand divided by repair. (b) Selective demand divided by repair. Points are the four blocks; lines join medians. Repair is slower at one and two queried origins and faster from eight queried origins onward. The 2.059 median is the maintained-demand ratio at 32 queried origins only.
 
 ## Figure F05
 
-Median repair lifecycle at eight queried origins. Each bar is the median of four block medians. Cost rises sharply at finer steps. The 25-site inventory is a scale check with 22 hypothetical sites.
+Local and broad revisions on the three-site panel at 1 s and eight queried origins. (a) Fraction of states recomputed by top-k repair. (b) Update time on a logarithmic scale. Marks are individual updates; horizontal strokes are medians. Graph no-ops, local changes and broad changes are separated. The 100-revision workloads are reported separately.
 
 ## Figure F06
 
-Demand comparators on a constant 32-origin graph at a 5 s step. Points are blocks; lines join medians. Repair is slower than maintained demand at one queried origin and faster from eight queried origins onward. The 2.059 median is the 32-query maintained-demand ratio only.
+Matched lifecycle ratios on the three-site inventory. Points are the four timing blocks; lines join median ratios. The clock includes initialisation, 30 revisions and the intervening queries. (a) Four queried origins. (b) Eight queried origins. A ratio above 1 means repair is faster. The 25-site companion is Figure S08.
 
 ## Figure F07
 
-Index efficiency. (a) Retained-label reduction of top-k repair relative to full repair on the inventory panel. At 100 sites the reduction is 74.38%. (b) Current working-set reduction after index construction. At 100 sites and seed 2026120401 the reduction is 15.47%. The shaded region marks inventories that include hypothetical sites.
+Access as a function of departure energy on the eight primary origins, 300 s deadline and 1 s reference grid. Each origin has equal weight. (a) Normal traffic. (b) Rush hour. Solid curves are one distinct site; dashed curves are two distinct sites. The dotted guide is 1,742 Wh.
 
 ## Figure F08
 
-Signed simulator-minus-model error on 91 sealed routes at a 600 s deadline. Horizontal marks are medians. Positive error means the simulator required more entry charge than the model threshold.
+Finite first and second ranks at a 300 s deadline. (a, b) Eight primary origins. (c, d) Twenty-four additional origins. Normal and rush-hour conditions are separated. The dotted line is the panel denominator. Counts are discrete feasibility decisions, not interpolated curves.
 
 ## Figure F09
 
-Ranks that are finite at 1 s and lost at 5 s. Every lost rank has positive padding after the 1 s witness is replayed with 5 s advancement. Second-rank losses are 16 of 21.
+Energy prediction errors on prescribed routes at 600 s. (a) Signed simulator-minus-model error on 91 sealed routes, with medians. (b) Estimated routes missing the reserve as the added charge increases, and the directly observed count at +50 Wh. Positive error means the simulator required more entry charge than the model threshold.
 
 ## Figure F10
 
-Forecast lookups at a 600 s deadline. A route is multi-bin when its movement lookups occupy more than one 300 s bin. Of 91 routes, 63 are multi-bin and 36 have at least one cost-changing switch.
+Two alternatives at a common charge on 43 complete pairs. (a) Estimated pairs in which both routes pass, by added charge above the second-site threshold. Open circles mark the directly checked +50 Wh outcomes. (b) Direct classifications at that common charge. Five missing second routes lie outside the 43-pair denominator.
 
-## Supplementary Figure S01
+## Supplementary figure S01
 
-Matched lifecycle ratios on the 25-site inventory, drawn as in Figure 4. Repair is faster than every comparator in every block. The closest cells are 5 s and four queries.
+Retained-label reduction of top-k repair relative to the complete index for k = 1, 2, 3, 5 and 10. Inventory size is shown explicitly. Sites above the three curated proxies are hypothetical.
 
-## Supplementary Figure S02
+## Supplementary figure S02
 
-Three-site block ratios at eight queried origins. (a) Index rebuild. (b) Maintained demand. (c) Selective demand. Marker and line style distinguish the 1 s, 2 s and 5 s steps. At 5 s, index rebuild is faster than repair on block B02.
+Current process working-set reduction across three placement seeds. Isolated peak measurements are not shown. Working-set reduction is not the label-count reduction.
 
-## Supplementary Figure S03
+## Supplementary figure S03
 
-Mixed 20-revision lifecycle time against inventory size, eight validation blocks. The shaded region marks hypothetical site counts.
+Three-site repair cost at eight queried origins. (a) Lifecycle time. (b) Isolated peak working set. Points are block medians. Site inventory and queried origin count are fixed.
 
-## Supplementary Figure S04
+## Supplementary figure S04
+
+First- and second-site availability on the 1, 2 and 5 s grids. (a) Eight primary origins. (b) Twenty-four additional origins. Missing ranks remain in the denominator.
+
+## Supplementary figure S05
+
+Deadline slack and movement count for ranks that are finite at 1 s and lost at 5 s. The sample contains lost ranks only. Second-rank losses are 16 of 21.
+
+## Supplementary figure S06
+
+Forecast-bin use and cost-changing switches. (a) 300 s audits. (b) 600 s routes. A new lookup in a later bin is distinct from a route that merely ends after a boundary. At 300 s no audited route uses more than one bin.
+
+## Supplementary figure S07
+
+Simulated route requirements for 43 complete pairs. The dashed line is equal simulated requirement. Open circles mark the four pairs whose simulated energy order reverses even though the model still ranks the first site below the second.
+
+## Supplementary figure S08
+
+Matched lifecycle ratios on the 25-site inventory, drawn as in Figure 6. The 22 added sites are hypothetical. Repair is faster than every comparator in every block.
+
+## Supplementary figure S09
+
+Three-site block ratios at eight queried origins. (a) Index rebuild. (b) Maintained demand. (c) Selective demand. Marker and line style distinguish the 1, 2 and 5 s steps.
+
+## Supplementary figure S10
 
 Rebuild divided by repair on 100-revision workloads with three curated sites. The high-change local workload has median ratio 6.239. The mixed workload is near parity.
 
-## Supplementary Figure S05
+## Table T01
 
-Placement-seed sensitivity of full rebuild divided by top-k repair on block B00.
+Network, origin panels, site inventories, time grids, deadlines and vehicle parameters.
 
-## Supplementary Figure S06
+The primary inventory uses three curated street-access proxies. Inventories above three sites add hypothetical geometry-only placements. Demand, traffic and battery outcomes are simulated.
 
-Positions with at least k finite ranks under normal traffic, 300 s deadline, primary seed. Positions share origins and are not independent trials.
+## Table T02
 
-## Supplementary Figure S07
+Exact comparison methods, retained information, update behaviour and timing protocol.
 
-Direct +50 Wh pair classes. Normal traffic: 22 both-pass. Rush hour: 10 both-pass, 8 only-first, 3 only-second.
+The lifecycle clock includes graph construction, index or baseline initialisation, the initial query, 30 revisions and later queries. Ratios use the median within each block, then the median of the four block ratios.
 
-## Supplementary Figure S08
+## Table T03
 
-Equal-origin first-rank decisions at 1,742 Wh on the eight primary origins. Normal traffic remains 8/8 at every step. Rush hour is 6/8 at 1 s and 2 s, and 5/8 at 5 s.
+Inventory scaling, retained labels, reconstruction and repair performance.
+
+Values are medians across eight validation blocks at placement seed 2026120401. Reconstruction speedup is all-site rebuild cold time divided by top-k rebuild cold time. Inventories above three sites include hypothetical placements.
+
+## Table T04
+
+Fixed-extent comparison on a constant 32-origin graph, including sparse-demand losses.
+
+At one queried origin, maintained demand is faster than repair in every block. The 2.059 median applies only to 32 queried origins.
+
+## Table T05
+
+Matched 100-revision workloads: effective changes, cumulative changed arcs, recomputed states, times and paired ratios.
+
+The 6.239 rebuild / repair ratio belongs only to the high-change local workload. The mixed workload is near parity. This 100-revision comparison is separate from the 30-revision timing panels.
+
+## Table T06
+
+Three-site time-resolution comparison with absolute lifecycle times, paired ratios and block wins.
+
+Each ratio is comparator time divided by top-k repair time. A ratio above 1 means repair is faster. The 25-site companion is Table ST04. One 5 s, eight-query rebuild block on the three-site panel is below 1.
+
+## Table T07
+
+Finite first- and second-site availability at a 300 s deadline by panel, traffic condition and grid.
+
+The combined 64 origin-condition cases give finite first ranks 63, 61 and 48, and finite second ranks 21, 13 and 5, at 1, 2 and 5 s. Missing ranks remain in the denominator.
+
+## Table T08
+
+Route error by traffic condition and rank, with reserve failures at the model threshold plus 50 Wh.
+
+Signed error is simulator requirement minus model threshold. At +50 Wh, 14 of 91 sealed routes miss the 1,340 Wh reserve: 0 of 46 normal routes and 14 of 45 rush-hour routes. Five cases had no witness and are outside the 91-route denominator.
+
+## Table T09
+
+Common-charge results at 600 s. Direct classifications are separated from estimated margins.
+
+Forty-three pairs have both prescribed routes. Five missing second routes lie outside that denominator. At the directly checked common charge equal to the second-site threshold plus 50 Wh, 32 pairs keep both routes, 8 keep only the first, 3 keep only the second, and 0 keep neither. Estimated both-pass counts at 0, 25, 50, 100 and 150 Wh are 23, 25, 32, 41 and 43. Only +50 Wh was checked by direct simulation at the common charge.
+
+## Table ST01
+
+Three-site block ratios.
+
+Each value is the comparator median lifecycle divided by the repair median lifecycle in that block.
+
+## Table ST02
+
+Independent checks retained for the manuscript.
+
+Bounded two-site labels were compared with complete-site witnesses on 48 origin-condition cases. Timing panels required matching phase digests. Independent forward certificates cover a sample of the three-site panel only.
+
+## Table ST03
+
+Forecast-bin counts and ranks lost between the 1 s and 5 s grids.
+
+At 300 s, 0 of 53 audited routes use more than one bin. At 600 s, 63 of 91 routes do, including two final lookups that start in the next bin. Of those 63, 36 change a movement cost. Sixteen of 21 finite 1 s second ranks are lost at 5 s. The lost-rank sample contains only ranks that disappear.
+
+## Table ST04
+
+Matched lifecycle ratios on the 25-site inventory.
+
+The 22 added sites are hypothetical. This panel is a scale check. At 1 s and four queries, rebuild / repair is 1.513 and maintained demand / repair is 1.727. At 1 s and eight queries, maintained demand / repair is 2.156.
+
+## Table ST05
+
+Current working set after index construction.
+
+Values are medians of three repeats. Working-set reduction is not peak resident memory and is not the label-count reduction. At 100 sites and seed 2026120401 the working-set reduction is 15.47%, while the inventory-panel label reduction is 74.38%.
+
+## Table ST06
+
+Thirty-revision update classes on the three-site panel at 1 s and eight queried origins.
+
+Graph no-ops, local revisions and broad revisions are reported separately. The 100-revision workloads are in Table T05.

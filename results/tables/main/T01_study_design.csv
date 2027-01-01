@@ -1,11 +1,11 @@
 Item,Value
 Case study,Central Casablanca road network
 Analysed roads,"6,268"
+Primary origins,8
+Additional origins,24
 Primary charging sites,3 curated access proxies
 Optional inventories,"10, 25, 50 and 100 sites; extras hypothetical"
+Time grids,"1, 2 and 5 s"
+Deadlines,300 s timing and access; 600 s simulation
 Vehicle capacity / reserve,"26,800 Wh / 1,340 Wh"
 Energy discretisation,10 ticks per Wh
-Matched timing deadline,300 s; issue time 900 s
-Common-energy deadline,600 s
-Lifecycle clock,cold + update + query; cold includes initialisation
-Timing aggregation,"median within block, then median of four block ratios"

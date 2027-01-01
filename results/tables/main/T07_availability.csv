@@ -1,0 +1,13 @@
+Panel,Condition,Step,Cases,Finite first,Finite second
+Primary 8,Normal,1 s,8,8/8,5/8
+Primary 8,Rush hour,1 s,8,8/8,4/8
+Primary 8,Normal,2 s,8,8/8,4/8
+Primary 8,Rush hour,2 s,8,8/8,3/8
+Primary 8,Normal,5 s,8,8/8,1/8
+Primary 8,Rush hour,5 s,8,8/8,1/8
+Additional 24,Normal,1 s,24,24/24,7/24
+Additional 24,Rush hour,1 s,24,23/24,5/24
+Additional 24,Normal,2 s,24,23/24,3/24
+Additional 24,Rush hour,2 s,24,22/24,3/24
+Additional 24,Normal,5 s,24,16/24,2/24
+Additional 24,Rush hour,5 s,24,16/24,1/24

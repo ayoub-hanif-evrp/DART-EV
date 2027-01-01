@@ -1,21 +1,20 @@
-claim,value,source,figure_or_table
-Three-site timing completion,288/288,flagship/review2/timing3/summary.json,T02
-25-site timing completion,288/288,flagship/review2/timing25/summary.json,T02
-Three-site 5 s eight-query selective/repair,1.640,source_data/F04_temporal_resolution.csv,F04; T04
-25-site 1 s four-query rebuild/repair,1.513,source_data/S01_timing_25_sites.csv,S01; T05
-25-site 1 s four-query maintained/repair,1.727,source_data/S01_timing_25_sites.csv,S01; T05
-25-site 1 s eight-query maintained/repair,2.156,source_data/S01_timing_25_sites.csv,S01; T05
-32-origin maintained/repair at 32 queries,2.059,source_data/F06_query_volume.csv,F06; T06
-Local-high rebuild/repair,6.239,source_data/S04_local_repair.csv,S04; T09
-100-site label reduction,74.38%,source_data/F07_label_reduction.csv,F07; T09
-"100-site working-set reduction, seed 2026120401",15.47%,source_data/F07_working_set.csv,F07; T09
-Finite first ranks at 1/2/5 s,63/61/48,source_data/F02_rank_availability.csv,F02; T03
-Finite second ranks at 1/2/5 s,21/13/5,source_data/F02_rank_availability.csv,F02; T03
-Second-rank loss from 1 s to 5 s,16/21,flagship/review2/tables/rank_losses.csv,F09; ST02
-Direct +50 Wh reserve failures,14/91,flagship/reviewer_followup/sumo_new_summary.json,T08
-Common energy +50 Wh both-pass,32/43,flagship/review2/tables/margin_summary.csv,F03; T07
-Derived both-pass counts,23/25/32/41/43,source_data/F03_common_energy.csv,F03; T07
-Forecast multi-bin at 300 s,0/53,flagship/review2/tables/forecast_counts.csv,ST02
-"Primary origins at or below 1,742 Wh, 5 s","8/8 normal, 5/8 rush hour",source_data/S08_charge_decision.csv,S08
-Forecast multi-bin at 600 s,63/91,source_data/F10_forecast_bins.csv,F10; ST02
-Cost-changing switches at 600 s,36,source_data/F10_forecast_bins.csv,F10; ST02
+claim_id,claim,value,source_path,source_revision,filters,unit_of_analysis,denominator,statistic,rounding_rule,generation_command,figure_or_table
+C01,Three-site timing completion,288/288,flagship/review2/timing3/summary.json,retained deposit,status ok,lifecycle,288 jobs,count,exact,python -m dart_ev.flagship.manuscript_gallery,T02; ST02
+C02,25-site timing completion,288/288,flagship/review2/timing25/summary.json,retained deposit,status ok,lifecycle,288 jobs,count,exact,python -m dart_ev.flagship.manuscript_gallery,ST02; ST04
+C03,Three-site 5 s eight-query selective/repair,1.640,source_data/F06_temporal_resolution.csv,retained deposit,sites=3; step=5; queries=8,block ratio,4 blocks,median of block ratios,3 decimals,python -m dart_ev.flagship.manuscript_gallery,F06; T06
+C04,25-site 1 s four-query rebuild/repair,1.513,source_data/S08_timing_25_sites.csv,retained deposit,sites=25; step=1; queries=4,block ratio,4 blocks,median of block ratios,3 decimals,python -m dart_ev.flagship.manuscript_gallery,S08; ST04
+C05,25-site 1 s four-query maintained/repair,1.727,source_data/S08_timing_25_sites.csv,retained deposit,sites=25; step=1; queries=4,block ratio,4 blocks,median of block ratios,3 decimals,python -m dart_ev.flagship.manuscript_gallery,S08; ST04
+C06,25-site 1 s eight-query maintained/repair,2.156,source_data/S08_timing_25_sites.csv,retained deposit,sites=25; step=1; queries=8,block ratio,4 blocks,median of block ratios,3 decimals,python -m dart_ev.flagship.manuscript_gallery,S08; ST04
+C07,32-origin maintained/repair at 32 queries,2.059,source_data/F04_query_volume.csv,retained deposit,n_queried=32,block ratio,4 blocks,median,3 decimals,python -m dart_ev.flagship.manuscript_gallery,F04; T04
+C08,Local-high rebuild/repair,6.239,source_data/S10_local_repair.csv,retained deposit,workload=local_high; revisions=100,block ratio,8 blocks,median,3 decimals,python -m dart_ev.flagship.manuscript_gallery,S10; T05
+C09,100-site label reduction,74.38%,source_data/F03_inventory_cost.csv,retained deposit,sites=100; seed=2026120401,inventory,all-site labels,1 - topk/allsite,2 decimals,python -m dart_ev.flagship.manuscript_gallery,F03; T03
+C10,"100-site working-set reduction, seed 2026120401",15.47%,source_data/S02_working_set.csv,retained deposit,sites=100; seed=2026120401,working set,all-site working set,1 - topk/allsite,2 decimals,python -m dart_ev.flagship.manuscript_gallery,S02; ST05
+C11,Finite first ranks at 1/2/5 s,63/61/48,source_data/F08_rank_availability.csv,retained deposit,horizon=300 s,origin-condition,64,count,exact,python -m dart_ev.flagship.manuscript_gallery,F08; T07
+C12,Finite second ranks at 1/2/5 s,21/13/5,source_data/F08_rank_availability.csv,retained deposit,horizon=300 s,origin-condition,64,count,exact,python -m dart_ev.flagship.manuscript_gallery,F08; T07
+C13,Second-rank loss from 1 s to 5 s,16/21,flagship/review2/tables/rank_losses.csv,retained deposit,rank=2,lost rank,21,count,exact,python -m dart_ev.flagship.manuscript_gallery,S05; ST03
+C14,Direct +50 Wh reserve failures,14/91,flagship/reviewer_followup/sumo_new_summary.json,retained deposit,margin=50; sealed routes,route,91,count,exact,python -m dart_ev.flagship.manuscript_gallery,F09; T08
+C15,Common energy +50 Wh both-pass,32/43,flagship/review2/tables/margin_summary.csv,retained deposit,margin=50; complete pairs,pair,43,count,exact,python -m dart_ev.flagship.manuscript_gallery,F10; T09
+C16,Derived both-pass counts,23/25/32/41/43,source_data/F10_common_energy.csv,retained deposit,margins 0/25/50/100/150,pair,43,count,exact,python -m dart_ev.flagship.manuscript_gallery,F10; T09
+C17,Forecast multi-bin at 300 s,0/53,flagship/review2/tables/forecast_counts.csv,retained deposit,panels primary_300s and new_300s,route,53,count,exact,python -m dart_ev.flagship.manuscript_gallery,S06; ST03
+C18,Forecast multi-bin at 600 s,63/91,source_data/S06_forecast_bins.csv,retained deposit,panel=new_600s,route,91,count,exact,python -m dart_ev.flagship.manuscript_gallery,S06; ST03
+C19,Cost-changing switches at 600 s,36,source_data/S06_forecast_bins.csv,retained deposit,panel=new_600s,route,63 multi-bin routes,count,exact,python -m dart_ev.flagship.manuscript_gallery,S06; ST03

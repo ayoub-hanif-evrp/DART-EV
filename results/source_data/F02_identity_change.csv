@@ -1,0 +1,3 @@
+state,successor_labels,parent_ranks,note
+before,"(A,5),(B,7)","(2,7)",illustrative; parent is terminal for A at reserve 2
+after,"(C,5),(B,7)","(2,5)",identity change at the successor

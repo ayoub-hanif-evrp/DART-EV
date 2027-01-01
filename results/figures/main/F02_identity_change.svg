@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="491.606929pt" height="156.24pt" viewBox="0 0 491.606929 156.24" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 156.24 
+L 491.606929 156.24 
+L 491.606929 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 163.383355 81.572727 
+Q 120.306579 81.572727 78.12423 81.572727 
+" clip-path="url(#p099c71243d)" style="fill: none; stroke: #222222; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 81.32423 83.172727 
+L 78.12423 81.572727 
+L 81.32423 79.972727 
+z
+" clip-path="url(#p099c71243d)" style="fill: #222222; stroke: #222222; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #222222; font: 700 9px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="5.718652" y="14.466264" transform="rotate(-0 5.718652 14.466264)">(a)  Before</text>
+   </g>
+   <g id="patch_3">
+    <path d="M 39.644467 94.232727 
+L 73.807526 94.232727 
+L 73.807526 68.912727 
+L 39.644467 68.912727 
+z
+" clip-path="url(#p099c71243d)" style="fill: #f7f7f7; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m61d80ce624" d="M 0 11.401754 
+C 3.023781 11.401754 5.924122 10.200393 8.062258 8.062258 
+C 10.200393 5.924122 11.401754 3.023781 11.401754 0 
+C 11.401754 -3.023781 10.200393 -5.924122 8.062258 -8.062258 
+C 5.924122 -10.200393 3.023781 -11.401754 0 -11.401754 
+C -3.023781 -11.401754 -5.924122 -10.200393 -8.062258 -8.062258 
+C -10.200393 -5.924122 -11.401754 -3.023781 -11.401754 0 
+C -11.401754 3.023781 -10.200393 5.924122 -8.062258 8.062258 
+C -5.924122 10.200393 -3.023781 11.401754 0 11.401754 
+z
+" style="stroke: #222222; stroke-width: 0.8"/>
+    </defs>
+    <g clip-path="url(#p099c71243d)">
+     <use xlink:href="#m61d80ce624" x="175.347729" y="81.572727" style="fill: #ffffff; stroke: #222222; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="text_2">
+    <text style="fill: #222222; font: 7.5px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="56.725997" y="55.913011" transform="rotate(-0 56.725997 55.913011)">Parent, site A</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #222222; font: 7.5px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="175.347729" y="55.913011" transform="rotate(-0 175.347729 55.913011)">Successor</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #222222; font: 8px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="56.725997" y="79.957943" transform="rotate(-0 56.725997 79.957943)">A</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #222222; font: 6.6px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="56.725997" y="88.34293" transform="rotate(-0 56.725997 88.34293)">reserve 2</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #666666; font: 7.5px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="116.036863" y="73.867193" transform="rotate(-0 116.036863 73.867193)">0</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #222222; font: 8px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="175.347729" y="120.772841" transform="rotate(-0 175.347729 120.772841)">(A, 5), (B, 7)</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #222222; font: 8px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="56.725997" y="120.772841" transform="rotate(-0 56.725997 120.772841)">ranks (2, 7)</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_4">
+    <path d="M 413.426819 81.572727 
+Q 370.350044 81.572727 328.167695 81.572727 
+" clip-path="url(#pcc35c7ddba)" style="fill: none; stroke: #222222; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 331.367695 83.172727 
+L 328.167695 81.572727 
+L 331.367695 79.972727 
+z
+" clip-path="url(#pcc35c7ddba)" style="fill: #222222; stroke: #222222; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <text style="fill: #222222; font: 700 9px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="255.762117" y="14.466264" transform="rotate(-0 255.762117 14.466264)">(b)  After</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 289.687932 94.232727 
+L 323.850991 94.232727 
+L 323.850991 68.912727 
+L 289.687932 68.912727 
+z
+" clip-path="url(#pcc35c7ddba)" style="fill: #f7f7f7; stroke: #222222; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="PathCollection_2">
+    <g clip-path="url(#pcc35c7ddba)">
+     <use xlink:href="#m61d80ce624" x="425.391194" y="81.572727" style="fill: #ffffff; stroke: #222222; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="text_10">
+    <text style="fill: #222222; font: 7.5px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="306.769461" y="55.913011" transform="rotate(-0 306.769461 55.913011)">Parent, site A</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #222222; font: 7.5px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="425.391194" y="55.913011" transform="rotate(-0 425.391194 55.913011)">Successor</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #222222; font: 8px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="306.769461" y="79.957943" transform="rotate(-0 306.769461 79.957943)">A</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #222222; font: 6.6px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="306.769461" y="88.34293" transform="rotate(-0 306.769461 88.34293)">reserve 2</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #666666; font: 7.5px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="366.080328" y="73.867193" transform="rotate(-0 366.080328 73.867193)">0</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #222222; font: 8px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="425.391194" y="120.772841" transform="rotate(-0 425.391194 120.772841)">(C, 5), (B, 7)</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #222222; font: 8px 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="306.769461" y="120.772841" transform="rotate(-0 306.769461 120.772841)">ranks (2, 5)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p099c71243d">
+   <rect x="2.16" y="2.16" width="237.243465" height="151.92"/>
+  </clipPath>
+  <clipPath id="pcc35c7ddba">
+   <rect x="252.203465" y="2.16" width="237.243465" height="151.92"/>
+  </clipPath>
+ </defs>
+</svg>

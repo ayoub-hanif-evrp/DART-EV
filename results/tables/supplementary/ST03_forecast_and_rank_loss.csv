@@ -1,0 +1,8 @@
+Quantity,Value
+Multi-bin routes at 300 s,0/53
+Multi-bin routes at 600 s,63/91
+Final lookup starts in the next bin,2
+Cost-changing switches among those 63,36
+"Lost first ranks, 1 s to 5 s",15/63
+"Lost second ranks, 1 s to 5 s",16/21
+Lost ranks in the padding sample,31

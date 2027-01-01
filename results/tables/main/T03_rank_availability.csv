@@ -1,7 +1,0 @@
-Sample,Step,Cases,Finite first,Finite second
-Primary 8 origins,1 s,16,16,9
-Primary 8 origins,2 s,16,16,7
-Primary 8 origins,5 s,16,16,2
-New 24 origins,1 s,48,47,12
-New 24 origins,2 s,48,45,6
-New 24 origins,5 s,48,32,3

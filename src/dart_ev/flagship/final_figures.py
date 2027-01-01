@@ -1380,6 +1380,10 @@ def exactness_table(fe, acc):
 
 
 def main():
+    raise SystemExit(
+        "The superseded figure gallery is retired. "
+        "Rebuild the manuscript catalog with python -m dart_ev.flagship.manuscript_gallery."
+    )
     style()
     fe, acc, hist, v1, v2 = load()
     if acc.get("status") != "ok" or acc.get("mismatches"):

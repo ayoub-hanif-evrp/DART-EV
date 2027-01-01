@@ -1,9 +1,0 @@
-condition,class,n
-normal,both,22
-rush_hour,both,10
-normal,only_first,0
-rush_hour,only_first,8
-normal,only_second,0
-rush_hour,only_second,3
-normal,neither,0
-rush_hour,neither,0

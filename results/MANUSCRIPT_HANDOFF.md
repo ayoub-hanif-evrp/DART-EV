@@ -1,12 +1,16 @@
 # Manuscript handoff
 
-Use this note with the figures and tables in this folder. The repository manuscript files were not rewritten.
+Use this note with the figures and tables in this folder. The scientific text of the repository manuscript draft was not rewritten. Its historical figure files were moved to `paper/manuscript_draft_figures/` so that draft still resolves the images named in its captions.
 
 ## Setting
 
 Central Casablanca, 6,268 analysed roads, three curated charging-access proxies, vehicle capacity 26,800 Wh, reserve 1,340 Wh. Larger inventories add hypothetical geometry-only sites. Traffic and battery traces are simulated.
 
 The lifecycle clock includes graph construction, index or baseline initialisation, the initial query, revisions and later queries.
+
+## Recommended use
+
+Prefer F01, F03, F04, F06, F08, F09 and F10 for the main paper. Use F02 only as a method illustration. Use F05 and F07 where the revision mechanism or departure-energy curve is needed. Keep 25-site timing, block ratios and the 100-revision workloads in the supplement unless the text needs them.
 
 ## Main findings
 
@@ -22,13 +26,30 @@ The lifecycle clock includes graph construction, index or baseline initialisatio
 - Label reduction at 100 sites is 74.38% on the inventory panel. Working-set reduction at the same site count and seed 2026120401 is 15.47%. These are different measurements.
 - The 6.239 rebuild / repair ratio applies only to the high-change local 100-revision workload.
 
+## Mapping from earlier figure names
+
+| Earlier name | Current asset |
+| --- | --- |
+| Study-area map | F01 |
+| Rank availability by grid | F08 |
+| Common-energy pairs | F10 |
+| Three-site timing ratios | F06 |
+| Query-volume ratios | F04 |
+| Label and working-set efficiency | F03 and S02 |
+| Route error | F09 |
+| Rank loss | S05 |
+| Forecast bins | S06 |
+| 25-site timing ratios | S08 |
+| Local 100-revision repair | S10 |
+| Draft manuscript Fig. historical accessibility | `paper/manuscript_draft_figures/` |
+
 ## Limitations
 
-Simulation checks prescribed routes. Four rush-hour pairs reverse the simulated energy order even though the model still ranks the first site below the second. Absolute repair cost at 1 s is much higher than at 5 s. Second-rank availability at 5 s is sparse. Hypothetical sites are not field-validated chargers.
+Simulation checks prescribed routes. Four rush-hour pairs reverse the simulated energy order even though the model still ranks the first site below the second. Absolute repair cost at 1 s is much higher than at 5 s. Second-rank availability at 5 s is sparse. Hypothetical sites are not field-validated chargers. No separate Ingolstadt performance comparison is included, because the stored evidence does not support a matched timing panel for that network.
 
 ## Files
 
-- Figures: `figures/main/F01`–`F10`, `figures/supplementary/S01`–`S08` (`S08` is the 1,742 Wh decision by time step)
+- Figures: `figures/main/F01`–`F10`, `figures/supplementary/S01`–`S10`
 - Tables: `tables/main/`, `tables/supplementary/`, `tables/Manuscript_Tables.docx`
 - Captions: `CAPTIONS.md`
 - Sources: `source_data/`, `CLAIM_SOURCES.csv`
