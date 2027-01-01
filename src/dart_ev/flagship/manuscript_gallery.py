@@ -393,8 +393,8 @@ def fig_study_area(data, out, source):
 
     fig = plt.figure(figsize=(W2, 5.55))
     ax = fig.add_axes([0.00, 0.00, 0.50, 1.00])
-    axz = fig.add_axes([0.56, 0.36, 0.42, 0.62])
-    axl = fig.add_axes([0.56, 0.00, 0.42, 0.32])
+    axz = fig.add_axes([0.545, 0.26, 0.445, 0.72])
+    axl = fig.add_axes([0.545, 0.00, 0.445, 0.24])
     axl.axis("off")
 
     x0, x1, y0, y1 = 850, 4250, 1200, 9500
@@ -406,12 +406,12 @@ def fig_study_area(data, out, source):
     for xy in extra_xy.values():
         ax.scatter(*xy, s=11, marker="v", facecolor="white", edgecolor="#444444", lw=0.45, zorder=6)
     for station in stations:
-        ax.scatter(*station["xy"], s=26, marker="s", color="#009E73", edgecolor="white", lw=0.55, zorder=7)
+        ax.scatter(*station["xy"], s=34, marker="s", color="#009E73", edgecolor="white", lw=0.55, zorder=7)
     offsets = {"S1": (40, -250, "left"), "S2": (-120, 120, "right"), "S3": (-130, 0, "right")}
     for station in stations:
         dx, dy, ha = offsets[station["id"]]
-        ax.text(station["xy"][0] + dx, station["xy"][1] + dy, station["id"], fontsize=7,
-                fontweight="bold", color="#00694d", ha=ha, va="center", path_effects=halo(), zorder=8)
+        ax.text(station["xy"][0] + dx, station["xy"][1] + dy, station["id"], fontsize=8.6,
+                fontweight="bold", color="#00694d", ha=ha, va="center", path_effects=halo(2.4), zorder=8)
     origin_off = {
         origins[0]: (-120, 60, "right"), origins[1]: (90, 90, "left"), origins[2]: (110, 40, "left"),
         origins[3]: (-30, 170, "center"), origins[4]: (0, 190, "center"), origins[5]: (110, 30, "left"),
@@ -419,10 +419,10 @@ def fig_study_area(data, out, source):
     }
     for origin in origins:
         x, y = origin_xy[origin]
-        ax.scatter(x, y, s=22, marker="^", color=C_REPAIR, edgecolor="white", lw=0.5, zorder=7)
+        ax.scatter(x, y, s=28, marker="^", color=C_REPAIR, edgecolor="white", lw=0.5, zorder=7)
         dx, dy, ha = origin_off[origin]
-        ax.text(x + dx, y + dy, letters[origin], fontsize=7, fontweight="bold", color="#004a75",
-                ha=ha, va="center", path_effects=halo(), zorder=8)
+        ax.text(x + dx, y + dy, letters[origin], fontsize=8.6, fontweight="bold", color="#004a75",
+                ha=ha, va="center", path_effects=halo(2.4), zorder=8)
     for edge in roads:
         ax.add_collection(LineCollection([shapes[edge]], colors="#CC79A7", linewidths=2.0, zorder=6))
     zx0, zx1, zy0, zy1 = 2930, 3480, 1880, 2700
@@ -433,15 +433,15 @@ def fig_study_area(data, out, source):
         ax.add_patch(Rectangle((bar_x + 500 * i, bar_y), 500, 55, facecolor=INK if i == 0 else "white",
                                edgecolor=INK, lw=0.5, zorder=10))
     for i, lab in enumerate(("0", "0.5", "1 km")):
-        ax.text(bar_x + 500 * i, bar_y + 110, lab, ha="center", va="bottom", fontsize=6.2,
+        ax.text(bar_x + 500 * i, bar_y + 110, lab, ha="center", va="bottom", fontsize=7.2,
                 path_effects=halo(), zorder=10)
     gamma = np.radians(geo["crs"]["grid_convergence_deg"])
     nx, ny, length = x1 - 300, y1 - 900, 520
     ax.annotate("", xy=(nx + length * np.sin(gamma), ny + length * np.cos(gamma)), xytext=(nx, ny),
                 arrowprops={"arrowstyle": "-|>,head_width=0.28,head_length=0.55", "color": INK, "lw": 0.9}, zorder=10)
     ax.text(nx + (length + 150) * np.sin(gamma), ny + length + 150, "N", ha="center", va="center",
-            fontsize=7.5, fontweight="bold", zorder=10)
-    ax.text(x0 + 120, y1 - 250, "Atlantic Ocean", fontsize=6.5, style="italic", color="#4f7a96", zorder=4)
+            fontsize=8.6, fontweight="bold", zorder=10)
+    ax.text(x0 + 120, y1 - 250, "Atlantic Ocean", fontsize=7.6, style="italic", color="#4f7a96", zorder=4)
     ax.set_xlim(x0, x1)
     ax.set_ylim(y0, y1)
     ax.set_aspect("equal")
@@ -449,7 +449,7 @@ def fig_study_area(data, out, source):
     lat = [(lab, v) for lab, v in geo["graticule"]["lat"] if y0 <= v <= y1]
     ax.set_xticks([v for _, v in lon], [lab for lab, _ in lon])
     ax.set_yticks([v for _, v in lat], [lab for lab, _ in lat])
-    ax.tick_params(labelsize=6.2, length=2, direction="out")
+    ax.tick_params(labelsize=7.2, length=2, direction="out")
     ax.grid(False)
     for spine in ax.spines.values():
         spine.set_visible(True)
@@ -463,15 +463,15 @@ def fig_study_area(data, out, source):
         pts = np.asarray(shapes[edge])
         axz.scatter(pts[[0, -1], 0], pts[[0, -1], 1], s=7, marker="|", color="#8a3d6d", lw=0.7, zorder=6)
         x, y = mid_edge(shapes, edge)
-        axz.text(x - 78, y, road_names[edge], fontsize=7.5, fontweight="bold", color="#8a3d6d",
-                 ha="right", va="center", path_effects=halo(), zorder=8)
+        axz.text(x - 78, y, road_names[edge], fontsize=8.8, fontweight="bold", color="#8a3d6d",
+                 ha="right", va="center", path_effects=halo(2.4), zorder=8)
     for station in stations:
         if zx0 <= station["xy"][0] <= zx1 and zy0 <= station["xy"][1] <= zy1:
             axz.scatter(*station["xy"], s=32, marker="s", color="#009E73", edgecolor="white", lw=0.6, zorder=7)
-            axz.text(station["xy"][0] + 25, station["xy"][1], station["id"], fontsize=7, fontweight="bold",
-                     color="#00694d", ha="left", va="center", path_effects=halo(), zorder=8)
+            axz.text(station["xy"][0] + 25, station["xy"][1], station["id"], fontsize=8.6, fontweight="bold",
+                     color="#00694d", ha="left", va="center", path_effects=halo(2.4), zorder=8)
     axz.add_patch(Rectangle((zx0 + 40, zy0 + 40), 100, 14, facecolor=INK, edgecolor=INK, lw=0.5, zorder=10))
-    axz.text(zx0 + 90, zy0 + 68, "100 m", ha="center", va="bottom", fontsize=6.2, path_effects=halo(), zorder=10)
+    axz.text(zx0 + 90, zy0 + 68, "100 m", ha="center", va="bottom", fontsize=7.2, path_effects=halo(), zorder=10)
     axz.set_xlim(zx0, zx1)
     axz.set_ylim(zy0, zy1)
     axz.set_aspect("equal")
@@ -491,9 +491,11 @@ def fig_study_area(data, out, source):
         Line2D([], [], marker="v", ls="none", mfc="white", mec="#444444", ms=4, label="Additional origins (24)"),
         Line2D([], [], color="#CC79A7", lw=2.0, label="Disrupted segments R1–R4"),
     ]
-    axl.legend(handles=handles, loc="upper left", fontsize=6.6, handlelength=1.4, borderaxespad=0.0, labelspacing=0.45)
-    axl.text(0.0, 0.0, "WGS 84 / UTM zone 29N.\nRoads: Casablanca-SUMO v2.2 (CC BY 4.0).\nCoastline © OpenStreetMap contributors (ODbL).",
-             transform=axl.transAxes, fontsize=5.8, color="#666666", va="bottom", linespacing=1.3)
+    legend = axl.legend(handles=handles, loc="upper left", fontsize=7.6, handlelength=1.5, borderaxespad=0.0, labelspacing=0.32)
+    fig.canvas.draw()
+    legend_box = legend.get_window_extent().transformed(axl.transAxes.inverted())
+    axl.text(0.0, legend_box.y0 - 0.04, "WGS 84 / UTM zone 29N.\nRoads: Casablanca-SUMO v2.2 (CC BY 4.0).\nCoastline © OpenStreetMap contributors (ODbL).",
+             transform=axl.transAxes, fontsize=6.6, color="#666666", va="top", linespacing=1.22)
     save(fig, out / "figures/main", "F01_study_area")
 
     rows = []
@@ -1134,8 +1136,12 @@ def fig_s_blocks(blocks, out, source):
         ax.set_xlabel(style_r["label"])
         panel(ax, letter)
     axes[0].set_ylabel("Comparator / repair")
-    axes[2].legend(loc="upper right", fontsize=6.4)
-    fig.tight_layout(w_pad=1.2)
+    handles = [
+        Line2D([], [], color=INK, marker=marker, ls=ls, label=f"{step} s")
+        for step, marker, ls in ((1, "o", "-"), (2, "s", "--"), (5, "^", ":"))
+    ]
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.05), ncol=3, fontsize=6.8)
+    fig.tight_layout(rect=(0, 0, 1, 0.92), w_pad=1.2)
     save(fig, out / "figures/supplementary", "S09_block_ratios")
     write_csv(source / "S09_block_ratios.csv",
               ["sites", "step_s", "n_queried", "rival", "block", "repair_s", "rival_s", "ratio", "repair_faster"],
@@ -1248,7 +1254,7 @@ def build_tables(data, timing3, timing25, counts, inventory, mem, revisions):
         })
     tables["T04_query_volume"] = {
         "caption": "Fixed-extent comparison on a constant 32-origin graph, including sparse-demand losses.",
-        "note": "At one queried origin, maintained demand is faster than repair in every block. The 2.059 median applies only to 32 queried origins.",
+        "note": "At one queried origin, maintained demand is faster than repair in every block. At two queried origins, repair is slower in median but wins one of four blocks against each demand baseline. The 2.059 median applies only to 32 queried origins.",
         "header": ["Queries", "Maintained / repair", "Maintained range", "Selective / repair", "Repair faster vs maintained"],
         "rows": demand_rows,
     }
@@ -1319,11 +1325,12 @@ def build_tables(data, timing3, timing25, counts, inventory, mem, revisions):
             "Median error (Wh)": fmt(stats["median"], 2),
             "MAE (Wh)": fmt(stats["mae"], 2),
         })
+    sealed_errors = [float(r["signed_error_wh"]) for r in sealed]
     err_rows.append({
         "Condition": "All sealed",
         "Rank": "—",
-        "Routes": 91,
-        "Mean error (Wh)": "",
+        "Routes": len(sealed_errors),
+        "Mean error (Wh)": fmt(statistics.mean(sealed_errors), 2),
         "Median error (Wh)": fmt(data["sumo"]["median_error_wh"], 2),
         "MAE (Wh)": fmt(data["sumo"]["mae_wh"], 2),
     })
@@ -1463,20 +1470,22 @@ def write_docx(path, tables):
     path.parent.mkdir(parents=True, exist_ok=True)
     order = [k for k in tables if k.startswith("T")] + [k for k in tables if k.startswith("ST")]
 
-    def p(text, bold=False, size=22, after=120):
+    def p(text, bold=False, size=22, after=120, keep_next=False):
         weight = "<w:b/>" if bold else ""
+        keep = "<w:keepNext/><w:keepLines/>" if keep_next else "<w:keepLines/>"
         return (
-            f'<w:p><w:pPr><w:spacing w:after="{after}"/></w:pPr>'
+            f'<w:p><w:pPr>{keep}<w:spacing w:after="{after}"/></w:pPr>'
             f'<w:r><w:rPr>{weight}<w:sz w:val="{size}"/><w:szCs w:val="{size}"/>'
             f'<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/></w:rPr>'
             f"<w:t xml:space=\"preserve\">{escape(text)}</w:t></w:r></w:p>"
         )
 
-    def cell(text, header=False):
+    def cell(text, header=False, keep_next=False):
         weight = "<w:b/>" if header else ""
+        keep = "<w:keepNext/><w:keepLines/>" if keep_next else "<w:keepLines/>"
         return (
             f"<w:tc><w:tcPr><w:tcW w:w=\"0\" w:type=\"auto\"/></w:tcPr>"
-            f"<w:p><w:r><w:rPr>{weight}<w:sz w:val=\"18\"/><w:szCs w:val=\"18\"/>"
+            f"<w:p><w:pPr>{keep}</w:pPr><w:r><w:rPr>{weight}<w:sz w:val=\"18\"/><w:szCs w:val=\"18\"/>"
             f"<w:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\"/></w:rPr>"
             f"<w:t xml:space=\"preserve\">{escape(str(text))}</w:t></w:r></w:p></w:tc>"
         )
@@ -1485,11 +1494,16 @@ def write_docx(path, tables):
     body.append(p("Editable tables for the scientific manuscript. Captions sit above each table and notes sit below.", size=20))
     for key in order:
         spec = tables[key]
-        body.append(p(key.split("_")[0] + ". " + spec["caption"], bold=True, size=22, after=80))
-        header = '<w:tr><w:trPr><w:tblHeader/></w:trPr>' + "".join(cell(h, True) for h in spec["header"]) + "</w:tr>"
+        body.append(p(key.split("_")[0] + ". " + spec["caption"], bold=True, size=22, after=80, keep_next=True))
+        header = '<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>' + "".join(cell(h, True) for h in spec["header"]) + "</w:tr>"
         rows_xml = [header]
-        for row in spec["rows"]:
-            rows_xml.append("<w:tr>" + "".join(cell(row.get(h, "")) for h in spec["header"]) + "</w:tr>")
+        last = len(spec["rows"]) - 1
+        for i, row in enumerate(spec["rows"]):
+            rows_xml.append(
+                "<w:tr><w:trPr><w:cantSplit/></w:trPr>"
+                + "".join(cell(row.get(h, ""), keep_next=(i == last)) for h in spec["header"])
+                + "</w:tr>"
+            )
         body.append(
             '<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/>'
             '<w:tblBorders>'
@@ -1502,7 +1516,7 @@ def write_docx(path, tables):
             "</w:tblBorders></w:tblPr>"
             + "".join(rows_xml) + "</w:tbl>"
         )
-        body.append(p(spec["note"], size=18, after=240))
+        body.append(p(spec["note"], size=18, after=240, keep_next=False))
     document = (
         '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
         '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
@@ -1533,7 +1547,7 @@ CAPTIONS = {
     "F01": "Study area in central Casablanca. Analysed roads are drawn in WGS 84 / UTM zone 29N. Squares mark the three curated charging stations. Filled triangles mark the eight primary origins A–H. Open inverted triangles mark the 24 additional origins. Magenta segments are the disrupted roads R1–R4. Panel (b) enlarges the corridor beside S1.",
     "F02": "Illustrative identity change. At the successor, labels (A, 5) and (B, 7) become (C, 5) and (B, 7). The parent is terminal for A at reserve 2 and is joined to the successor by a zero-energy connection. Its two ranks change from (2, 7) to (2, 5). The drawing is an example, not a measured Casablanca path.",
     "F03": "Inventory size and index cost. (a) Median retained labels for the complete index and the bounded top-k index. Points are validation blocks. (b) Reconstruction speedup, defined as all-site rebuild cold time divided by top-k rebuild cold time. The shaded region marks inventories that include hypothetical sites.",
-    "F04": "When index maintenance pays off on a constant 32-origin graph. (a) Maintained demand divided by repair. (b) Selective demand divided by repair. Points are the four blocks; lines join medians. Repair is slower at one and two queried origins and faster from eight queried origins onward. The 2.059 median is the maintained-demand ratio at 32 queried origins only.",
+    "F04": "When index maintenance pays off on a constant 32-origin graph. (a) Maintained demand divided by repair. (b) Selective demand divided by repair. Points are the four blocks; lines join medians. Repair is slower in median at one and two queried origins and faster from eight queried origins onward. At two queried origins, repair wins one of four blocks against each demand baseline. The 2.059 median is the maintained-demand ratio at 32 queried origins only.",
     "F05": "Local and broad revisions on the three-site panel at 1 s and eight queried origins. (a) Fraction of states recomputed by top-k repair. (b) Update time on a logarithmic scale. Marks are individual updates; horizontal strokes are medians. Graph no-ops, local changes and broad changes are separated. The 100-revision workloads are reported separately.",
     "F06": "Matched lifecycle ratios on the three-site inventory. Points are the four timing blocks; lines join median ratios. The clock includes initialisation, 30 revisions and the intervening queries. (a) Four queried origins. (b) Eight queried origins. A ratio above 1 means repair is faster. The 25-site companion is Figure S08.",
     "F07": "Access as a function of departure energy on the eight primary origins, 300 s deadline and 1 s reference grid. Each origin has equal weight. (a) Normal traffic. (b) Rush hour. Solid curves are one distinct site; dashed curves are two distinct sites. The dotted guide is 1,742 Wh.",
@@ -1645,7 +1659,7 @@ Prefer F01, F03, F04, F06, F08, F09 and F10 for the main paper. Use F02 only as 
 - Common energy at the second-site threshold plus 50 Wh: 32 of 43 pairs pass on both routes; 8 only first, 3 only second, 0 neither. Derived both-pass counts at 0, 25, 50, 100 and 150 Wh are 23, 25, 32, 41 and 43.
 - Three-site matched timing completed 288 of 288 lifecycles. At 5 s and eight queries, selective demand / repair is 1.640.
 - The optional 25-site panel also completed 288 of 288 lifecycles. At 1 s and four queries, rebuild / repair is 1.513 and maintained demand / repair is 1.727. At 1 s and eight queries, maintained demand / repair is 2.156.
-- On the constant 32-origin graph, maintained demand / repair is 2.059 only at 32 queried origins. At one queried origin, maintained demand is faster in every block.
+- On the constant 32-origin graph, maintained demand / repair is 2.059 only at 32 queried origins. At one queried origin, maintained demand is faster in every block. At two queried origins, repair is slower in median and wins one of four blocks against each demand baseline.
 - Forecast lookups stay in one bin on all 53 audited 300 s routes. At 600 s, 63 of 91 routes use more than one bin, and 36 of those change a movement cost.
 - Label reduction at 100 sites is 74.38% on the inventory panel. Working-set reduction at the same site count and seed 2026120401 is 15.47%. These are different measurements.
 - The 6.239 rebuild / repair ratio applies only to the high-change local 100-revision workload.

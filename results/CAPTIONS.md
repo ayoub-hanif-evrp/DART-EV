@@ -14,7 +14,7 @@ Inventory size and index cost. (a) Median retained labels for the complete index
 
 ## Figure F04
 
-When index maintenance pays off on a constant 32-origin graph. (a) Maintained demand divided by repair. (b) Selective demand divided by repair. Points are the four blocks; lines join medians. Repair is slower at one and two queried origins and faster from eight queried origins onward. The 2.059 median is the maintained-demand ratio at 32 queried origins only.
+When index maintenance pays off on a constant 32-origin graph. (a) Maintained demand divided by repair. (b) Selective demand divided by repair. Points are the four blocks; lines join medians. Repair is slower in median at one and two queried origins and faster from eight queried origins onward. At two queried origins, repair wins one of four blocks against each demand baseline. The 2.059 median is the maintained-demand ratio at 32 queried origins only.
 
 ## Figure F05
 
@@ -102,7 +102,7 @@ Values are medians across eight validation blocks at placement seed 2026120401. 
 
 Fixed-extent comparison on a constant 32-origin graph, including sparse-demand losses.
 
-At one queried origin, maintained demand is faster than repair in every block. The 2.059 median applies only to 32 queried origins.
+At one queried origin, maintained demand is faster than repair in every block. At two queried origins, repair is slower in median but wins one of four blocks against each demand baseline. The 2.059 median applies only to 32 queried origins.
 
 ## Table T05
 

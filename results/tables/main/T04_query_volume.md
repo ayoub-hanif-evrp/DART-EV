@@ -11,4 +11,4 @@ Fixed-extent comparison on a constant 32-origin graph, including sparse-demand l
 | 16 | 1.487 | 1.416–1.788 | 1.432 | 4/4 |
 | 32 | 2.059 | 1.892–2.112 | 1.783 | 4/4 |
 
-*At one queried origin, maintained demand is faster than repair in every block. The 2.059 median applies only to 32 queried origins.*
+*At one queried origin, maintained demand is faster than repair in every block. At two queried origins, repair is slower in median but wins one of four blocks against each demand baseline. The 2.059 median applies only to 32 queried origins.*

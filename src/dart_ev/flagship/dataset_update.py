@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "dataset_update"
-PUBLISHED = ROOT / "EV-Charging-Accessibility-Dataset"
+PUBLISHED = ROOT / "EV-Charging-Accessibility-Dataset-V1"
 
 COPIES = (
     (ROOT / "configs" / "flagship" / "reviewer_followup", OUT / "06_experimental_configurations" / "reviewer_followup"),
