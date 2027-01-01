@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import csv
 import hashlib
-import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -23,19 +22,28 @@ COPIES = (
 
 SKIP_DIR_NAMES = {"__pycache__"}
 SKIP_SUFFIXES = {".pyc"}
+TEXT_SUFFIXES = {".md", ".csv", ".json", ".jsonl", ".txt", ".yaml", ".yml"}
 
 
-def _sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1 << 20), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+def _lf_bytes(path: Path, data: bytes) -> bytes:
+    if path.suffix.lower() in TEXT_SUFFIXES or path.name in {"README.md", "MANIFEST.csv"}:
+        return data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return data
+
+
+def _write_staged(path: Path, data: bytes):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(_lf_bytes(path, data))
 
 
 def _copy_tree(source: Path, destination: Path):
     if destination.exists():
-        shutil.rmtree(destination)
+        for path in sorted(destination.rglob("*"), reverse=True):
+            if path.is_file():
+                path.unlink()
+            elif path.is_dir():
+                path.rmdir()
+        destination.rmdir()
     destination.mkdir(parents=True, exist_ok=True)
     for path in source.rglob("*"):
         if any(part in SKIP_DIR_NAMES for part in path.relative_to(source).parts):
@@ -46,8 +54,7 @@ def _copy_tree(source: Path, destination: Path):
         if path.is_dir():
             target.mkdir(parents=True, exist_ok=True)
         elif path.is_file():
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(path, target)
+            _write_staged(target, path.read_bytes())
 
 
 def stage():
@@ -75,22 +82,65 @@ Contents:
 Raw SUMO traces remain under `tmp/` and are not copied. The published dataset
 folders were not modified. This staging folder is not a Zenodo deposit.
 """
-    (OUT / "README.md").write_text(readme, encoding="utf-8", newline="\n")
+    (OUT / "README.md").write_bytes(readme.replace("\r\n", "\n").encode("utf-8"))
     rows = []
     for path in sorted(OUT.rglob("*")):
         if path.is_file() and path.name != "MANIFEST.csv":
+            data = path.read_bytes()
+            normalized = _lf_bytes(path, data)
+            if normalized != data:
+                path.write_bytes(normalized)
+                data = normalized
             rows.append({
                 "path": path.relative_to(OUT).as_posix(),
-                "bytes": path.stat().st_size,
-                "sha256": _sha256(path),
+                "bytes": len(data),
+                "sha256": hashlib.sha256(data).hexdigest(),
             })
-    with (OUT / "MANIFEST.csv").open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=["path", "bytes", "sha256"])
+    manifest = OUT / "MANIFEST.csv"
+    with manifest.open("w", encoding="utf-8", newline="\n") as handle:
+        writer = csv.DictWriter(handle, fieldnames=["path", "bytes", "sha256"], lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
+    mismatches = verify_manifest()
+    if mismatches:
+        raise SystemExit(f"manifest mismatches: {len(mismatches)}")
     print("staged", len(rows), "files")
     return rows
 
 
+def verify_manifest():
+    mismatches = []
+    manifest = OUT / "MANIFEST.csv"
+    with manifest.open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    listed = set()
+    for row in rows:
+        path = OUT / row["path"]
+        listed.add(row["path"])
+        if not path.is_file():
+            mismatches.append({"path": row["path"], "kind": "missing"})
+            continue
+        data = path.read_bytes()
+        if int(row["bytes"]) != len(data) or row["sha256"] != hashlib.sha256(data).hexdigest():
+            mismatches.append({
+                "path": row["path"],
+                "kind": "checksum",
+                "manifest_bytes": int(row["bytes"]),
+                "actual_bytes": len(data),
+            })
+        if path.suffix.lower() in TEXT_SUFFIXES and b"\r\n" in data:
+            mismatches.append({"path": row["path"], "kind": "crlf"})
+    for path in OUT.rglob("*"):
+        if path.is_file() and path.name != "MANIFEST.csv":
+            rel = path.relative_to(OUT).as_posix()
+            if rel not in listed:
+                mismatches.append({"path": rel, "kind": "unlisted"})
+    if b"\r\n" in manifest.read_bytes():
+        mismatches.append({"path": "MANIFEST.csv", "kind": "crlf"})
+    return mismatches
+
+
 if __name__ == "__main__":
     stage()
+    leftover = verify_manifest()
+    print("manifest_ok", not leftover, "mismatches", len(leftover))

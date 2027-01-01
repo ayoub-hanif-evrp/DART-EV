@@ -22,4 +22,4 @@ python -m dart_ev.flagship.dataset_update
 python -m pytest tests/test_review2.py -q
 ```
 
-`timing25` resumes from existing files under `results/flagship/review2/timing25/jobs/`. The published dataset, the manuscript, historical deposits and sealed follow-up inputs were not rewritten.
+`review2_report` regenerates the figures and checks every reported timing ratio against the raw lifecycle rows. `dataset_update` writes LF text files and then checks every staged size and SHA-256 checksum. `timing25` resumes from existing files under `results/flagship/review2/timing25/jobs/`. The published dataset, the manuscript, historical deposits and sealed follow-up inputs were not rewritten.

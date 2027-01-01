@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import csv
+import json
+import statistics
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -58,6 +60,164 @@ def _style():
 
 def _panel_label(ax, letter):
     ax.text(-0.14, 1.08, letter, transform=ax.transAxes, fontsize=11, fontweight="bold", va="top")
+
+
+def summary_median(values):
+    """Median of the four block ratios. Even counts average the two middle values."""
+    return statistics.median(values)
+
+
+def figv2_summary_points(ratios=None):
+    if ratios is None:
+        ratios = _read_csv(OUT / "tables" / "timing3_ratios.csv")
+    points = []
+    for queries in (4, 8):
+        for rival in ("index-rebuild", "demand-maintained", "selective-demand"):
+            for step in (1, 2, 5):
+                rows = [row for row in ratios
+                        if int(row["step_s"]) == step and int(row["n_queried"]) == queries and row["rival"] == rival]
+                values = [float(row["ratio"]) for row in rows]
+                points.append({
+                    "step_s": step,
+                    "n_queried": queries,
+                    "rival": rival,
+                    "median_ratio": summary_median(values),
+                    "n_blocks": len(values),
+                })
+    return points
+
+
+def _load_jsonl(path: Path):
+    rows = []
+    with path.open(encoding="utf-8") as handle:
+        for line in handle:
+            line = line.strip()
+            if line:
+                rows.append(json.loads(line))
+    return rows
+
+
+def timing_summary_from_rows(panel):
+    rows = [row for row in _load_jsonl(OUT / panel / "rows.jsonl") if row.get("status") == "ok"]
+    summary = []
+    for step in (1, 2, 5):
+        for queries in (4, 8):
+            for rival in ("index-rebuild", "demand-maintained", "selective-demand"):
+                ratios = []
+                wins = 0
+                for block in ("rx-b00", "rx-b01", "rx-b02", "rx-b03"):
+                    repair = statistics.median([
+                        row["lifecycle_ms"] / 1000.0 for row in rows
+                        if row["block_id"] == block and row["step_s"] == step
+                        and row["n_queried"] == queries and row["method"] == "index-topk"
+                    ])
+                    rival_s = statistics.median([
+                        row["lifecycle_ms"] / 1000.0 for row in rows
+                        if row["block_id"] == block and row["step_s"] == step
+                        and row["n_queried"] == queries and row["method"] == rival
+                    ])
+                    ratio = rival_s / repair
+                    ratios.append(ratio)
+                    wins += int(repair < rival_s)
+                summary.append({
+                    "step_s": step,
+                    "n_queried": queries,
+                    "rival": rival,
+                    "median_ratio": summary_median(ratios),
+                    "min_ratio": min(ratios),
+                    "max_ratio": max(ratios),
+                    "repair_wins": wins,
+                })
+    return summary
+
+
+RIVAL_FROM_LABEL = {
+    "rebuild": "index-rebuild",
+    "maintained demand": "demand-maintained",
+    "selective demand": "selective-demand",
+}
+
+
+def parse_handoff_ratio_tables(text=None):
+    if text is None:
+        text = (OUT / "WRITING_AGENT_HANDOFF.md").read_text(encoding="utf-8")
+    tables = []
+    current = None
+    for line in text.splitlines():
+        if line.startswith("| Step | Queries | Rival |"):
+            current = []
+            tables.append(current)
+            continue
+        if current is None:
+            continue
+        if not line.startswith("|"):
+            current = None
+            continue
+        if set(line.replace("|", "").replace("-", "").replace(":", "").strip()) == set():
+            continue
+        cells = [cell.strip() for cell in line.strip("|").split("|")]
+        if len(cells) < 6 or not cells[0].endswith("s"):
+            continue
+        low, high = cells[4].replace("–", "-").split("-")
+        current.append({
+            "step_s": int(cells[0].split()[0]),
+            "n_queried": int(cells[1]),
+            "rival": RIVAL_FROM_LABEL[cells[2]],
+            "median_ratio": float(cells[3]),
+            "min_ratio": float(low),
+            "max_ratio": float(high),
+            "repair_wins": int(cells[5].split("/")[0]),
+        })
+    return tables
+
+
+def verify_reported_ratios():
+    tables = parse_handoff_ratio_tables()
+    if len(tables) != 2:
+        raise SystemExit(f"expected two handoff ratio tables, found {len(tables)}")
+    mismatches = []
+    for panel, reported in (("timing3", tables[0]), ("timing25", tables[1])):
+        computed = {(row["step_s"], row["n_queried"], row["rival"]): row for row in timing_summary_from_rows(panel)}
+        if len(reported) != 18:
+            mismatches.append({"panel": panel, "kind": "row_count", "n": len(reported)})
+        for row in reported:
+            key = (row["step_s"], row["n_queried"], row["rival"])
+            raw = computed[key]
+            rounded = {
+                "median_ratio": round(raw["median_ratio"], 3),
+                "min_ratio": round(raw["min_ratio"], 3),
+                "max_ratio": round(raw["max_ratio"], 3),
+                "repair_wins": raw["repair_wins"],
+            }
+            for field in ("median_ratio", "min_ratio", "max_ratio", "repair_wins"):
+                if row[field] != rounded[field]:
+                    mismatches.append({
+                        "panel": panel,
+                        "cell": key,
+                        "field": field,
+                        "reported": row[field],
+                        "computed": rounded[field],
+                        "raw": raw[field] if field != "repair_wins" else raw[field],
+                    })
+    source = {
+        (int(row["step_s"]), int(row["n_queried"]), row["rival"]): float(row["median_ratio"])
+        for row in _read_csv(OUT / "figures" / "FigV2_timing_ratios_source.csv")
+    }
+    for point in figv2_summary_points():
+        key = (point["step_s"], point["n_queried"], point["rival"])
+        if abs(point["median_ratio"] - source[key]) > 1e-12:
+            mismatches.append({
+                "panel": "figv2",
+                "cell": key,
+                "field": "median_ratio",
+                "reported": point["median_ratio"],
+                "computed": source[key],
+            })
+    payload = {"status": "ok" if not mismatches else "mismatch", "n_mismatches": len(mismatches), "mismatches": mismatches}
+    print(json.dumps(payload, indent=2))
+    if mismatches:
+        raise SystemExit(1)
+    return payload
 
 
 def make_figures():
@@ -127,7 +287,7 @@ def make_figures():
                 rows = [row for row in ratios
                         if int(row["step_s"]) == step and int(row["n_queried"]) == queries and row["rival"] == rival]
                 xs.append(step)
-                ys.append(sorted(float(row["ratio"]) for row in rows)[len(rows) // 2])
+                ys.append(summary_median([float(row["ratio"]) for row in rows]))
                 for row in rows:
                     ax.scatter(
                         step + RIVAL_DX[rival] + BLOCK_DX[row["block"]],
@@ -169,3 +329,4 @@ def make_figures():
 
 if __name__ == "__main__":
     make_figures()
+    verify_reported_ratios()

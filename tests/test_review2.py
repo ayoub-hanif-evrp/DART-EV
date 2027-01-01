@@ -1,6 +1,10 @@
-"""Focused checks for review-2 pair classification and forecast counting."""
+"""Focused checks for review-2 pair classification, forecast counting and figure medians."""
+
+import csv
+from pathlib import Path
 
 from dart_ev.flagship.review2 import _classify_pair, _event_class, classify_lookup_bins
+from dart_ev.flagship.review2_report import figv2_summary_points, summary_median
 
 
 def test_pair_classes_are_exhaustive():
@@ -36,3 +40,34 @@ def test_earlier_lookup_in_a_later_bin_counts():
     result = classify_lookup_bins([3, 4, 4, 4], 1205.0, 1215.0, 300)
     assert result["counted_multi_bin"] is True
     assert result["final_lookup_starts_new_bin"] is False
+
+
+def test_even_block_count_uses_the_average_median():
+    values = [1.3417735880694128, 1.553012345, 1.6404726088723833, 1.7908158430931547]
+    ordered = sorted(values)
+    assert summary_median(values) == (ordered[1] + ordered[2]) / 2
+    assert summary_median(values) != ordered[len(ordered) // 2]
+
+
+def test_figv2_summary_points_match_the_timing_source_csv():
+    root = Path(__file__).resolve().parents[1]
+    source = list(csv.DictReader(
+        (root / "results" / "flagship" / "review2" / "figures" / "FigV2_timing_ratios_source.csv").open(
+            encoding="utf-8", newline=""
+        )
+    ))
+    expected = {
+        (int(row["step_s"]), int(row["n_queried"]), row["rival"]): float(row["median_ratio"])
+        for row in source
+    }
+    points = figv2_summary_points()
+    assert len(points) == 18
+    for point in points:
+        key = (point["step_s"], point["n_queried"], point["rival"])
+        assert abs(point["median_ratio"] - expected[key]) < 1e-12
+        assert point["n_blocks"] == 4
+    selective_5s_q8 = next(
+        point for point in points
+        if point["step_s"] == 5 and point["n_queried"] == 8 and point["rival"] == "selective-demand"
+    )
+    assert round(selective_5s_q8["median_ratio"], 3) == 1.640

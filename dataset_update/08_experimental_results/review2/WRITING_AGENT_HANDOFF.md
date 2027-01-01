@@ -30,7 +30,7 @@ The primary inventory is the three curated Casablanca access proxies. `_site_top
 
 Timing workloads reuse the frozen reviewer-extension traces `rx-b00`–`rx-b03`. Origins were sampled from the frozen 64-edge pool. Disruption roads were drawn by class and by the half-plane opposite the arterial midpoint. Selection used seeds and road attributes only. No timing probe was used. Event times stay in physical seconds. Disruptions were not regenerated.
 
-The 30-revision template mixes local slowdowns, restorations (`None` restores the undisturbed normal forecast), **three broad rush-hour revisions and three corresponding broad restorations**. The rush revisions occupy template positions 14, 16 and 29, each followed immediately by a restoration. Local windows receive a 0–4 s seed jitter. Restoration after a rush revision is recorded as `restoration_broad`; restoration after a local revision is `restoration_local`.
+The 30-revision template mixes local slowdowns, restorations (`None` restores the undisturbed normal forecast), **three broad rush-hour revisions and three corresponding broad restorations**. The rush revisions occupy template positions 12, 14 and 29, followed by restorations at positions 13, 15 and 30. Local windows receive a 0–4 s seed jitter. Restoration after a rush revision is recorded as `restoration_broad`; restoration after a local revision is `restoration_local`.
 
 Energy uses 10 ticks per Wh. A movement duration is rounded by `snap(duration, step) = max(step, ceil(duration/step)*step)`. Planning thresholds in the timing jobs are integer ticks.
 
@@ -123,8 +123,8 @@ Cross-method phase digests matched on every 25-site cell. Four-origin answers ma
 
 | Step | Queries | Rival | Median ratio | Range | Repair wins |
 |---:|---:|---|---:|---|---:|
-| 1 s | 4 | rebuild | 1.512 | 1.374–1.556 | 4/4 |
-| 1 s | 4 | maintained demand | 1.728 | 1.284–1.772 | 4/4 |
+| 1 s | 4 | rebuild | 1.513 | 1.374–1.556 | 4/4 |
+| 1 s | 4 | maintained demand | 1.727 | 1.284–1.772 | 4/4 |
 | 1 s | 4 | selective demand | 1.468 | 1.191–1.602 | 4/4 |
 | 1 s | 8 | rebuild | 1.502 | 1.404–1.583 | 4/4 |
 | 1 s | 8 | maintained demand | 2.156 | 1.849–2.375 | 4/4 |
