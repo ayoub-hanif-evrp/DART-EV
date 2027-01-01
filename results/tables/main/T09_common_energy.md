@@ -11,6 +11,7 @@ Common-charge results at 600 s. Direct classifications are separated from estima
 | Direct +50 Wh neither | 0 | 0 | 0 |
 | Estimated both pass at +0 Wh | 19/22 | 4/21 | 23/43 |
 | Estimated both pass at +25 Wh | 21/22 | 4/21 | 25/43 |
+| Estimated both pass at +50 Wh | 22/22 | 10/21 | 32/43 |
 | Estimated both pass at +100 Wh | 22/22 | 19/21 | 41/43 |
 | Estimated both pass at +150 Wh | 22/22 | 21/21 | 43/43 |
 

@@ -98,6 +98,9 @@ STALE_FIGURES = (
     "S06_accessibility",
     "S07_pair_classes",
     "S08_charge_decision",
+    "S01_timing_25_sites",
+    "F07_label_reduction",
+    "F07_working_set",
 )
 
 
@@ -383,15 +386,6 @@ def fig_study_area(data, out, source):
     extra = list(data["protocol"]["new_origins"])
     roads = sorted(traces["roads"], key=lambda e: shapes[e][0][1])
     road_names = {e: f"R{i}" for i, e in enumerate(roads, 1)}
-    added = None
-    for row in data["fe_rows"]:
-        if (row.get("panel") == "blocks" and row.get("sites") == 100
-                and row.get("placement_seed") == 2026120401 and row.get("block") == "val2-b00"):
-            added = row["placement"]["added_edges"]
-            break
-    if added is None:
-        raise RuntimeError("100-site placement missing")
-    hyp = np.array([shapes[e][len(shapes[e]) // 2] for e in added])
     stations = geo["stations"]
     origin_xy = {o: mid_edge(shapes, o) for o in origins}
     extra_xy = {o: mid_edge(shapes, o) for o in extra}
@@ -409,7 +403,6 @@ def fig_study_area(data, out, source):
         ax.add_collection(LineCollection(geo["context_roads"][cls], colors=color, linewidths=width, zorder=1))
     ax.add_collection(LineCollection(list(shapes.values()), colors="#7f8c96", linewidths=0.30, zorder=2))
     ax.plot(*np.asarray(geo["coastline"]).T, color="#8fb0c6", lw=0.7, zorder=3)
-    ax.scatter(hyp[:, 0], hyp[:, 1], s=7, marker="o", facecolor="white", edgecolor="#555555", lw=0.45, zorder=5)
     for xy in extra_xy.values():
         ax.scatter(*xy, s=11, marker="v", facecolor="white", edgecolor="#444444", lw=0.45, zorder=6)
     for station in stations:
@@ -470,16 +463,13 @@ def fig_study_area(data, out, source):
         pts = np.asarray(shapes[edge])
         axz.scatter(pts[[0, -1], 0], pts[[0, -1], 1], s=7, marker="|", color="#8a3d6d", lw=0.7, zorder=6)
         x, y = mid_edge(shapes, edge)
-        axz.text(x - 32, y, road_names[edge], fontsize=7, fontweight="bold", color="#8a3d6d",
+        axz.text(x - 78, y, road_names[edge], fontsize=7.5, fontweight="bold", color="#8a3d6d",
                  ha="right", va="center", path_effects=halo(), zorder=8)
     for station in stations:
         if zx0 <= station["xy"][0] <= zx1 and zy0 <= station["xy"][1] <= zy1:
             axz.scatter(*station["xy"], s=32, marker="s", color="#009E73", edgecolor="white", lw=0.6, zorder=7)
             axz.text(station["xy"][0] + 25, station["xy"][1], station["id"], fontsize=7, fontweight="bold",
                      color="#00694d", ha="left", va="center", path_effects=halo(), zorder=8)
-    in_zoom = hyp[(hyp[:, 0] >= zx0) & (hyp[:, 0] <= zx1) & (hyp[:, 1] >= zy0) & (hyp[:, 1] <= zy1)]
-    if len(in_zoom):
-        axz.scatter(in_zoom[:, 0], in_zoom[:, 1], s=11, marker="o", facecolor="white", edgecolor="#555555", lw=0.5, zorder=6)
     axz.add_patch(Rectangle((zx0 + 40, zy0 + 40), 100, 14, facecolor=INK, edgecolor=INK, lw=0.5, zorder=10))
     axz.text(zx0 + 90, zy0 + 68, "100 m", ha="center", va="bottom", fontsize=6.2, path_effects=halo(), zorder=10)
     axz.set_xlim(zx0, zx1)
@@ -497,8 +487,6 @@ def fig_study_area(data, out, source):
     handles = [
         Line2D([], [], color="#7f8c96", lw=1.0, label=f"Analysed roads ({net['n_roads']:,})"),
         Line2D([], [], marker="s", ls="none", color="#009E73", mec="white", ms=5, label="Curated stations S1–S3"),
-        Line2D([], [], marker="o", ls="none", mfc="white", mec="#555555", ms=3.5, mew=0.6,
-               label="Hypothetical sites, 100-site inventory"),
         Line2D([], [], marker="^", ls="none", color=C_REPAIR, mec="white", ms=5, label="Primary origins A–H"),
         Line2D([], [], marker="v", ls="none", mfc="white", mec="#444444", ms=4, label="Additional origins (24)"),
         Line2D([], [], color="#CC79A7", lw=2.0, label="Disrupted segments R1–R4"),
@@ -512,8 +500,6 @@ def fig_study_area(data, out, source):
     for station in stations:
         rows.append({"layer": "curated_station", "id": station["id"], "edge": station["edge"],
                      "x_m": station["xy"][0], "y_m": station["xy"][1]})
-    for edge, (x, y) in zip(added, hyp):
-        rows.append({"layer": "hypothetical_site", "id": "", "edge": edge, "x_m": round(float(x), 2), "y_m": round(float(y), 2)})
     for origin in origins:
         rows.append({"layer": "primary_origin", "id": letters[origin], "edge": origin,
                      "x_m": origin_xy[origin][0], "y_m": origin_xy[origin][1]})
@@ -672,9 +658,9 @@ def fig_revisions(data, out, source):
     labels = {
         "graph no-op": "No-op",
         "local": "Local",
-        "restoration_local": "Local restore",
+        "restoration_local": "Local\nrestore",
         "broad": "Broad",
-        "restoration_broad": "Broad restore",
+        "restoration_broad": "Broad\nrestore",
     }
     fig, axes = plt.subplots(1, 2, figsize=(W2, 2.7))
     for i, klass in enumerate(order):
@@ -688,7 +674,7 @@ def fig_revisions(data, out, source):
         axes[1].plot([i - 0.22, i + 0.22], [statistics.median(r["update_ms"] for r in sub)] * 2,
                      color=INK, lw=1.1, zorder=3)
     for ax in axes:
-        ax.set_xticks(range(len(order)), [labels[k] for k in order], rotation=15, ha="right")
+        ax.set_xticks(range(len(order)), [labels[k] for k in order])
     axes[0].set_ylabel("Recomputed states (%)")
     axes[1].set_ylabel("Update time (ms)")
     axes[1].set_yscale("log")
@@ -1003,27 +989,50 @@ def fig_s_resolution(data, out, source):
     write_csv(source / "S03_resolution_cost.csv", ["step_s", "median_lifecycle_s", "median_peak_rss_mib"], rows)
 
 
+def third_rank_counts(grid_rows):
+    counts = {}
+    for panel_name in ("primary", "new_stratified"):
+        for step in (1, 2, 5):
+            for condition in ("normal", "rush_hour"):
+                match = [r for r in grid_rows if r.get("panel") == panel_name
+                         and int(r.get("step_s")) == step and r.get("condition") == condition]
+                counts[(panel_name, step, condition)] = sum(
+                    1 for r in match if any(int(item.get("rank", 0)) == 3 for item in r.get("ranks", []))
+                )
+    return counts
+
+
 def fig_s_sensitivity(data, out, source):
     rows = data["grid_availability"]
-    fig, axes = plt.subplots(1, 2, figsize=(W2, 2.6), sharey=False)
+    thirds = third_rank_counts(data["grid_rows"])
+    fig, axes = plt.subplots(1, 2, figsize=(W2, 2.7), sharey=False)
     for ax, panel_name, n, letter in ((axes[0], "primary", 8, "a"), (axes[1], "new_stratified", 24, "b")):
         for condition, color, marker in (("normal", C_NORMAL, "o"), ("rush_hour", C_RUSH, "s")):
             sub = [r for r in rows if r["panel"] == panel_name and r["condition"] == condition]
             sub = sorted(sub, key=lambda r: int(r["step_s"]))
-            ax.plot([int(r["step_s"]) for r in sub], [int(r["rank1"]) for r in sub],
+            steps = [int(r["step_s"]) for r in sub]
+            ax.plot(steps, [int(r["rank1"]) for r in sub],
                     color=color, marker=marker, label=f"{'Normal' if condition == 'normal' else 'Rush'}, first")
-            ax.plot([int(r["step_s"]) for r in sub], [int(r["rank2"]) for r in sub],
+            ax.plot(steps, [int(r["rank2"]) for r in sub],
                     color=color, marker=marker, ls="--", label=f"{'Normal' if condition == 'normal' else 'Rush'}, second")
+            ax.plot(steps, [thirds[(panel_name, step, condition)] for step in steps],
+                    color=color, marker=marker, ls=":", label=f"{'Normal' if condition == 'normal' else 'Rush'}, third")
         ax.axhline(n, color=REF, lw=0.6, ls=":")
         ax.set_xticks([1, 2, 5], ["1 s", "2 s", "5 s"])
         ax.set_xlabel("Planning time step")
         ax.set_ylabel("Finite ranks")
-        ax.set_ylim(0, n + 2)
+        ax.set_ylim(-0.4, n + 2)
         panel(ax, letter)
-    axes[0].legend(loc="center right", fontsize=6.2)
-    fig.tight_layout(w_pad=1.8)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=3, fontsize=7.0, frameon=False)
+    fig.tight_layout(w_pad=1.8, rect=(0, 0.12, 1, 1))
     save(fig, out / "figures/supplementary", "S04_rank_sensitivity")
-    write_csv(source / "S04_rank_sensitivity.csv", list(rows[0].keys()), rows)
+    export = []
+    for row in rows:
+        item = dict(row)
+        item["rank3"] = thirds[(row["panel"], int(row["step_s"]), row["condition"])]
+        export.append(item)
+    write_csv(source / "S04_rank_sensitivity.csv", list(export[0].keys()), export)
 
 
 def fig_s_losses(data, out, source):
@@ -1149,7 +1158,9 @@ def fig_s_dynamic(data, out, source):
     ax.set_xticks(range(8), [f"B0{i}" for i in range(8)])
     ax.set_xlabel("Validation block")
     ax.set_ylabel("Rebuild / repair")
-    ax.legend(loc="upper right", ncol=3)
+    ax.set_ylim(0.4, 8.4)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.18), ncol=3, fontsize=7.0)
+    fig.tight_layout()
     save(fig, out / "figures/supplementary", "S10_local_repair")
     write_csv(source / "S10_local_repair.csv", list(rows[0].keys()), rows)
 
@@ -1322,21 +1333,31 @@ def build_tables(data, timing3, timing25, counts, inventory, mem, revisions):
         "header": ["Condition", "Rank", "Routes", "Mean error (Wh)", "Median error (Wh)", "MAE (Wh)"],
         "rows": err_rows,
     }
-    plus = next(r for r in data["margins"] if r["condition"] == "all" and int(r["margin_wh"]) == 50)
+    def margin(condition, value):
+        return next(r for r in data["margins"] if r["condition"] == condition and int(r["margin_wh"]) == value)
+
+    def both_text(condition, value):
+        row = margin(condition, value)
+        return f"{row['both']}/{row['n']}"
+
+    plus = margin("all", 50)
+    plus_n = margin("normal", 50)
+    plus_r = margin("rush_hour", 50)
     tables["T09_common_energy"] = {
         "caption": "Common-charge results at 600 s. Direct classifications are separated from estimated margins.",
         "note": "Forty-three pairs have both prescribed routes. Five missing second routes lie outside that denominator. At the directly checked common charge equal to the second-site threshold plus 50 Wh, 32 pairs keep both routes, 8 keep only the first, 3 keep only the second, and 0 keep neither. Estimated both-pass counts at 0, 25, 50, 100 and 150 Wh are 23, 25, 32, 41 and 43. Only +50 Wh was checked by direct simulation at the common charge.",
         "header": ["Quantity", "Normal", "Rush hour", "Combined"],
         "rows": [
-            {"Quantity": "Complete pairs", "Normal": "22", "Rush hour": "21", "Combined": "43"},
-            {"Quantity": "Direct +50 Wh both pass", "Normal": "22/22", "Rush hour": "10/21", "Combined": "32/43"},
-            {"Quantity": "Direct +50 Wh only first", "Normal": "0", "Rush hour": "8", "Combined": str(plus["only_first"])},
-            {"Quantity": "Direct +50 Wh only second", "Normal": "0", "Rush hour": "3", "Combined": str(plus["only_second"])},
-            {"Quantity": "Direct +50 Wh neither", "Normal": "0", "Rush hour": "0", "Combined": "0"},
-            {"Quantity": "Estimated both pass at +0 Wh", "Normal": "19/22", "Rush hour": "4/21", "Combined": "23/43"},
-            {"Quantity": "Estimated both pass at +25 Wh", "Normal": "21/22", "Rush hour": "4/21", "Combined": "25/43"},
-            {"Quantity": "Estimated both pass at +100 Wh", "Normal": "22/22", "Rush hour": "19/21", "Combined": "41/43"},
-            {"Quantity": "Estimated both pass at +150 Wh", "Normal": "22/22", "Rush hour": "21/21", "Combined": "43/43"},
+            {"Quantity": "Complete pairs", "Normal": plus_n["n"], "Rush hour": plus_r["n"], "Combined": plus["n"]},
+            {"Quantity": "Direct +50 Wh both pass", "Normal": both_text("normal", 50), "Rush hour": both_text("rush_hour", 50), "Combined": both_text("all", 50)},
+            {"Quantity": "Direct +50 Wh only first", "Normal": plus_n["only_first"], "Rush hour": plus_r["only_first"], "Combined": plus["only_first"]},
+            {"Quantity": "Direct +50 Wh only second", "Normal": plus_n["only_second"], "Rush hour": plus_r["only_second"], "Combined": plus["only_second"]},
+            {"Quantity": "Direct +50 Wh neither", "Normal": plus_n["neither"], "Rush hour": plus_r["neither"], "Combined": plus["neither"]},
+            {"Quantity": "Estimated both pass at +0 Wh", "Normal": both_text("normal", 0), "Rush hour": both_text("rush_hour", 0), "Combined": both_text("all", 0)},
+            {"Quantity": "Estimated both pass at +25 Wh", "Normal": both_text("normal", 25), "Rush hour": both_text("rush_hour", 25), "Combined": both_text("all", 25)},
+            {"Quantity": "Estimated both pass at +50 Wh", "Normal": both_text("normal", 50), "Rush hour": both_text("rush_hour", 50), "Combined": both_text("all", 50)},
+            {"Quantity": "Estimated both pass at +100 Wh", "Normal": both_text("normal", 100), "Rush hour": both_text("rush_hour", 100), "Combined": both_text("all", 100)},
+            {"Quantity": "Estimated both pass at +150 Wh", "Normal": both_text("normal", 150), "Rush hour": both_text("rush_hour", 150), "Combined": both_text("all", 150)},
         ],
     }
     tables["ST01_block_ratios"] = {
@@ -1509,7 +1530,7 @@ def write_docx(path, tables):
 
 
 CAPTIONS = {
-    "F01": "Study area in central Casablanca. Analysed roads are drawn in WGS 84 / UTM zone 29N. Squares mark the three curated charging stations. Open circles mark hypothetical sites in the 100-site inventory. Filled triangles mark the eight primary origins A–H. Open inverted triangles mark the 24 additional origins. Magenta segments are the disrupted roads R1–R4. Panel (b) enlarges the corridor beside S1.",
+    "F01": "Study area in central Casablanca. Analysed roads are drawn in WGS 84 / UTM zone 29N. Squares mark the three curated charging stations. Filled triangles mark the eight primary origins A–H. Open inverted triangles mark the 24 additional origins. Magenta segments are the disrupted roads R1–R4. Panel (b) enlarges the corridor beside S1.",
     "F02": "Illustrative identity change. At the successor, labels (A, 5) and (B, 7) become (C, 5) and (B, 7). The parent is terminal for A at reserve 2 and is joined to the successor by a zero-energy connection. Its two ranks change from (2, 7) to (2, 5). The drawing is an example, not a measured Casablanca path.",
     "F03": "Inventory size and index cost. (a) Median retained labels for the complete index and the bounded top-k index. Points are validation blocks. (b) Reconstruction speedup, defined as all-site rebuild cold time divided by top-k rebuild cold time. The shaded region marks inventories that include hypothetical sites.",
     "F04": "When index maintenance pays off on a constant 32-origin graph. (a) Maintained demand divided by repair. (b) Selective demand divided by repair. Points are the four blocks; lines join medians. Repair is slower at one and two queried origins and faster from eight queried origins onward. The 2.059 median is the maintained-demand ratio at 32 queried origins only.",
@@ -1519,14 +1540,14 @@ CAPTIONS = {
     "F08": "Finite first and second ranks at a 300 s deadline. (a, b) Eight primary origins. (c, d) Twenty-four additional origins. Normal and rush-hour conditions are separated. The dotted line is the panel denominator. Counts are discrete feasibility decisions, not interpolated curves.",
     "F09": "Energy prediction errors on prescribed routes at 600 s. (a) Signed simulator-minus-model error on 91 sealed routes, with medians. (b) Estimated routes missing the reserve as the added charge increases, and the directly observed count at +50 Wh. Positive error means the simulator required more entry charge than the model threshold.",
     "F10": "Two alternatives at a common charge on 43 complete pairs. (a) Estimated pairs in which both routes pass, by added charge above the second-site threshold. Open circles mark the directly checked +50 Wh outcomes. (b) Direct classifications at that common charge. Five missing second routes lie outside the 43-pair denominator.",
-    "S01": "Retained-label reduction of top-k repair relative to the complete index for k = 1, 2, 3, 5 and 10. Inventory size is shown explicitly. Sites above the three curated proxies are hypothetical.",
+    "S01": "Retained-label reduction of top-k repair relative to the complete index for k = 1, 2, 3, 5 and 10, on inventories of 25, 50 and 100 sites. Sites above the three curated proxies are hypothetical.",
     "S02": "Current process working-set reduction across three placement seeds. Isolated peak measurements are not shown. Working-set reduction is not the label-count reduction.",
     "S03": "Three-site repair cost at eight queried origins. (a) Lifecycle time. (b) Isolated peak working set. Points are block medians. Site inventory and queried origin count are fixed.",
-    "S04": "First- and second-site availability on the 1, 2 and 5 s grids. (a) Eight primary origins. (b) Twenty-four additional origins. Missing ranks remain in the denominator.",
+    "S04": "First-, second- and third-site availability on the 1, 2 and 5 s grids at a 300 s deadline. (a) Eight primary origins. (b) Twenty-four additional origins. Missing ranks remain in the denominator. No third rank is finite on this three-site panel.",
     "S05": "Deadline slack and movement count for ranks that are finite at 1 s and lost at 5 s. The sample contains lost ranks only. Second-rank losses are 16 of 21.",
-    "S06": "Forecast-bin use and cost-changing switches. (a) 300 s audits. (b) 600 s routes. A new lookup in a later bin is distinct from a route that merely ends after a boundary. At 300 s no audited route uses more than one bin.",
+    "S06": "Forecast-bin use and cost-changing switches. (a) 300 s audits. (b) 600 s routes. Labels use P for the eight primary origins, A for the additional origins, N for normal traffic, R for rush hour, and 1 or 2 for the rank. A new lookup in a later bin is distinct from a route that merely ends after a boundary. At 300 s no audited route uses more than one bin.",
     "S07": "Simulated route requirements for 43 complete pairs. The dashed line is equal simulated requirement. Open circles mark the four pairs whose simulated energy order reverses even though the model still ranks the first site below the second.",
-    "S08": "Matched lifecycle ratios on the 25-site inventory, drawn as in Figure 6. The 22 added sites are hypothetical. Repair is faster than every comparator in every block.",
+    "S08": "Matched lifecycle ratios on the 25-site inventory, drawn as in Figure F06. The 22 added sites are hypothetical. Every plotted block ratio is above 1; the smallest is 1.007 at 5 s and four queries.",
     "S09": "Three-site block ratios at eight queried origins. (a) Index rebuild. (b) Maintained demand. (c) Selective demand. Marker and line style distinguish the 1, 2 and 5 s steps.",
     "S10": "Rebuild divided by repair on 100-revision workloads with three curated sites. The high-change local workload has median ratio 6.239. The mixed workload is near parity.",
 }
@@ -1820,6 +1841,18 @@ def check(out):
     missing = [str(p.relative_to(out)) for p in catalog_files(out) if not p.is_file()]
     if missing:
         errors.append("missing files: " + ", ".join(missing))
+    leftovers = []
+    for name in STALE_FIGURES:
+        for folder in (out / "figures/main", out / "figures/supplementary"):
+            for ext in (".pdf", ".svg", ".png"):
+                path = folder / f"{name}{ext}"
+                if path.is_file():
+                    leftovers.append(str(path.relative_to(out)))
+        csv_path = out / "source_data" / f"{name}.csv"
+        if csv_path.is_file():
+            leftovers.append(str(csv_path.relative_to(out)))
+    if leftovers:
+        errors.append("stale catalog files: " + ", ".join(leftovers))
     table = out / "tables/main/T06_time_resolution.csv"
     if table.is_file() and "1.640" not in table.read_text(encoding="utf-8"):
         errors.append("T06 missing 1.640")

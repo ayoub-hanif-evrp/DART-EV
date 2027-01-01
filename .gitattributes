@@ -17,6 +17,7 @@
 /src/dart_ev/incremental/forward_oracle.py text eol=lf
 /configs/release.yaml text eol=lf
 /configs/release.lock.json text eol=lf
+/configs/flagship/** text eol=lf
 /results/**/*.json text eol=lf
 /results/**/*.csv text eol=lf
 /results/**/*.md text eol=lf

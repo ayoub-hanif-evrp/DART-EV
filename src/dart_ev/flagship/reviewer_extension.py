@@ -23,7 +23,7 @@ from time import perf_counter_ns
 from dart_ev.comparators.selective_demand import SelectiveDemandCache
 from dart_ev.flagship.fresh_graph import compare_representations, expand_fresh, reachable_representation
 from dart_ev.flagship.independent_certificate import ProbeCache, certify_ranks
-from dart_ev.flagship.io_lf import sha256_file, write_lf_json
+from dart_ev.flagship.io_lf import sha256_file, sha256_lf_normalized, write_lf_json
 from dart_ev.flagship.v2_audit import digest_thresholds
 from dart_ev.incremental.forward_search import DemandDrivenBackward
 from dart_ev.incremental.index import Index
@@ -257,9 +257,9 @@ def freeze_study():
 
 def _load_frozen():
     manifest = json.loads((CFG_DIR / "manifest.json").read_text(encoding="utf-8"))
-    if sha256_file(CFG_DIR / "protocol.json") != manifest["protocol_sha256"]:
+    if sha256_lf_normalized(CFG_DIR / "protocol.json") != manifest["protocol_sha256"]:
         raise RuntimeError("protocol hash mismatch")
-    if sha256_file(CFG_DIR / "traces.json") != manifest["traces_sha256"]:
+    if sha256_lf_normalized(CFG_DIR / "traces.json") != manifest["traces_sha256"]:
         raise RuntimeError("traces hash mismatch")
     design = json.loads((CFG_DIR / "traces.json").read_text(encoding="utf-8"))
     return manifest, design

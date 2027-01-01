@@ -2,7 +2,7 @@
 
 ## Figure F01
 
-Study area in central Casablanca. Analysed roads are drawn in WGS 84 / UTM zone 29N. Squares mark the three curated charging stations. Open circles mark hypothetical sites in the 100-site inventory. Filled triangles mark the eight primary origins A–H. Open inverted triangles mark the 24 additional origins. Magenta segments are the disrupted roads R1–R4. Panel (b) enlarges the corridor beside S1.
+Study area in central Casablanca. Analysed roads are drawn in WGS 84 / UTM zone 29N. Squares mark the three curated charging stations. Filled triangles mark the eight primary origins A–H. Open inverted triangles mark the 24 additional origins. Magenta segments are the disrupted roads R1–R4. Panel (b) enlarges the corridor beside S1.
 
 ## Figure F02
 
@@ -42,7 +42,7 @@ Two alternatives at a common charge on 43 complete pairs. (a) Estimated pairs in
 
 ## Supplementary figure S01
 
-Retained-label reduction of top-k repair relative to the complete index for k = 1, 2, 3, 5 and 10. Inventory size is shown explicitly. Sites above the three curated proxies are hypothetical.
+Retained-label reduction of top-k repair relative to the complete index for k = 1, 2, 3, 5 and 10, on inventories of 25, 50 and 100 sites. Sites above the three curated proxies are hypothetical.
 
 ## Supplementary figure S02
 
@@ -54,7 +54,7 @@ Three-site repair cost at eight queried origins. (a) Lifecycle time. (b) Isolate
 
 ## Supplementary figure S04
 
-First- and second-site availability on the 1, 2 and 5 s grids. (a) Eight primary origins. (b) Twenty-four additional origins. Missing ranks remain in the denominator.
+First-, second- and third-site availability on the 1, 2 and 5 s grids at a 300 s deadline. (a) Eight primary origins. (b) Twenty-four additional origins. Missing ranks remain in the denominator. No third rank is finite on this three-site panel.
 
 ## Supplementary figure S05
 
@@ -62,7 +62,7 @@ Deadline slack and movement count for ranks that are finite at 1 s and lost at 5
 
 ## Supplementary figure S06
 
-Forecast-bin use and cost-changing switches. (a) 300 s audits. (b) 600 s routes. A new lookup in a later bin is distinct from a route that merely ends after a boundary. At 300 s no audited route uses more than one bin.
+Forecast-bin use and cost-changing switches. (a) 300 s audits. (b) 600 s routes. Labels use P for the eight primary origins, A for the additional origins, N for normal traffic, R for rush hour, and 1 or 2 for the rank. A new lookup in a later bin is distinct from a route that merely ends after a boundary. At 300 s no audited route uses more than one bin.
 
 ## Supplementary figure S07
 
@@ -70,7 +70,7 @@ Simulated route requirements for 43 complete pairs. The dashed line is equal sim
 
 ## Supplementary figure S08
 
-Matched lifecycle ratios on the 25-site inventory, drawn as in Figure 6. The 22 added sites are hypothetical. Repair is faster than every comparator in every block.
+Matched lifecycle ratios on the 25-site inventory, drawn as in Figure F06. The 22 added sites are hypothetical. Every plotted block ratio is above 1; the smallest is 1.007 at 5 s and four queries.
 
 ## Supplementary figure S09
 

@@ -44,7 +44,7 @@ from dart_ev.flagship.final_scientific_validation import (
     nearest_site_free_flow,
 )
 from dart_ev.flagship.independent_certificate import ProbeCache
-from dart_ev.flagship.io_lf import sha256_file, write_lf_json
+from dart_ev.flagship.io_lf import sha256_file, sha256_lf_normalized, write_lf_json
 from dart_ev.flagship.optimized_forward import OptimizedForward
 from dart_ev.flagship.reviewer_extension import (
     COMPLEMENT_BLOCKS,
@@ -251,9 +251,9 @@ def freeze():
 
 def _load_protocol():
     manifest = _read_json(CFG / "manifest.json")
-    if sha256_file(CFG / "protocol.json") != manifest["protocol_sha256"]:
+    if sha256_lf_normalized(CFG / "protocol.json") != manifest["protocol_sha256"]:
         raise RuntimeError("protocol hash mismatch")
-    if sha256_file(CFG / "origins.json") != manifest["origins_sha256"]:
+    if sha256_lf_normalized(CFG / "origins.json") != manifest["origins_sha256"]:
         raise RuntimeError("origins hash mismatch")
     return _read_json(CFG / "protocol.json"), _read_json(CFG / "origins.json")
 
