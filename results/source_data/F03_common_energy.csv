@@ -1,0 +1,16 @@
+margin_wh,condition,n,both,only_first,only_second,neither
+0,normal,22,19,3,0,0
+0,rush_hour,21,4,13,3,1
+0,all,43,23,16,3,1
+25,normal,22,21,1,0,0
+25,rush_hour,21,4,13,3,1
+25,all,43,25,14,3,1
+50,normal,22,22,0,0,0
+50,rush_hour,21,10,8,3,0
+50,all,43,32,8,3,0
+100,normal,22,22,0,0,0
+100,rush_hour,21,19,1,1,0
+100,all,43,41,1,1,0
+150,normal,22,22,0,0,0
+150,rush_hour,21,21,0,0,0
+150,all,43,43,0,0,0
