@@ -1,0 +1,29 @@
+{
+  "n_jobs": 288,
+  "ok": 288,
+  "resource_limit": 0,
+  "timeout": 0,
+  "failed": 0,
+  "machine": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "cpu_platform": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_observed": {
+      "Name": "13th Gen Intel(R) Core(TM) i7-13700",
+      "NumberOfCores": 16,
+      "NumberOfLogicalProcessors": 24
+    },
+    "logical_processors": 24,
+    "timer": "perf_counter_ns",
+    "worker_threads": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "memory_peak": "isolated process peak working set",
+    "observed_at": "2027-01-01T04:29:19Z"
+  },
+  "timing_contract": "cold_ms includes graph construction, index or baseline initialization, and the initial query; lifecycle_ms = cold_ms + update_ms + query_ms",
+  "sites": 25
+}

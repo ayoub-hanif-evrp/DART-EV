@@ -1,0 +1,126 @@
+{
+  "frozen_at": "2026-12-31T15:53:31Z",
+  "protocol_sha256": "bd9b558a15af223294be03fa03c75f93ff86050f398940fc9ed226d6357313e3",
+  "traces_sha256": "51f8b1974208bb6dab32928f7aaeddb5811e64a5aa4efa8f42c80a84ca8aed74",
+  "sealed_sha256": "20cebe19c64aa497a30b1ebc3abe437505ad21cf10ae61417d945533374c9cdf",
+  "blocks": [
+    {
+      "block_id": "rx-b00",
+      "seed": 2026227640,
+      "origins_materialized": [
+        "-579268696",
+        "1499521362",
+        "1499518759",
+        "1499534993",
+        "42035775",
+        "30134967",
+        "1499540966",
+        "1499542340"
+      ],
+      "n_events": 30
+    },
+    {
+      "block_id": "rx-b01",
+      "seed": 2026332369,
+      "origins_materialized": [
+        "1499544651",
+        "1499526196",
+        "36363340",
+        "1499544502",
+        "41791174",
+        "1499519901",
+        "1499520938",
+        "1499534013"
+      ],
+      "n_events": 30
+    },
+    {
+      "block_id": "rx-b02",
+      "seed": 2026437098,
+      "origins_materialized": [
+        "1499533387",
+        "1499539819",
+        "1315425585",
+        "1499526196",
+        "445282771",
+        "1499519033",
+        "1499539778",
+        "1499538912"
+      ],
+      "n_events": 30
+    },
+    {
+      "block_id": "rx-b03",
+      "seed": 2026541827,
+      "origins_materialized": [
+        "1499531523",
+        "1426161673",
+        "1499543785",
+        "1315425585",
+        "1499518759",
+        "1499519901",
+        "1499532817",
+        "1499540966"
+      ],
+      "n_events": 30
+    }
+  ],
+  "protocol": {
+    "id": "flagship-review2",
+    "status": "frozen-before-new-outcomes",
+    "reviewed_commit": "f90f189d7f1623689f10ae9566aee1b4ba0b5c69",
+    "algorithm_unchanged": true,
+    "issue_s": 900,
+    "k": 2,
+    "deadline_timing_s": 300,
+    "deadline_sumo_s": 600,
+    "capacity_wh": 26800.0,
+    "reserve_wh": 1340.0,
+    "energy_ticks_per_wh": 10,
+    "sites_primary": 3,
+    "sites_extension": 25,
+    "placement_seed": 2026120401,
+    "sumo_binary": "1.28.0",
+    "sumo_seeds": {
+      "normal": 691201,
+      "rush_hour": 691205
+    },
+    "pair_margins_wh": [
+      0,
+      25,
+      50,
+      100,
+      150
+    ],
+    "direct_margin_wh": 50,
+    "timing_blocks": [
+      "rx-b00",
+      "rx-b01",
+      "rx-b02",
+      "rx-b03"
+    ],
+    "timing_materialized_origins": 8,
+    "timing_query_prefixes": [
+      4,
+      8
+    ],
+    "timing_steps_s": [
+      1,
+      2,
+      5
+    ],
+    "timing_revisions": 30,
+    "timing_repeats": 3,
+    "timing_methods": [
+      "index-topk",
+      "index-rebuild",
+      "demand-maintained",
+      "selective-demand"
+    ],
+    "timing_jobs_primary": 288,
+    "timing_contract": "cold_ms includes graph construction, index or baseline initialization, and the initial query; lifecycle_ms = cold_ms + update_ms + query_ms",
+    "workload_selection": "Reuse the frozen reviewer-extension traces. Origins and disruptions were selected from seeds and road attributes only, with no timing probe.",
+    "event_time_unit": "physical seconds",
+    "do_not_regenerate_disruptions": true
+  }
+}

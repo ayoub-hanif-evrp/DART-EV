@@ -359,6 +359,37 @@ def _probe_folder(root: Path, trip_id: str) -> Path:
     return folders[-1]
 
 
+def classify_lookup_bins(bins, last_lookup_s, last_end_s, period):
+    """Count routes whose movement lookups occupy more than one forecast bin.
+
+    A final movement that starts in the next bin is a new lookup and counts.
+    Crossing a bin boundary during the last movement, with no later lookup,
+    does not count.
+    """
+    lookup_bins = list(bins)
+    unique = sorted(set(lookup_bins))
+    lookup_multi = len(unique) > 1
+    final_lookup_starts_new_bin = (
+        len(lookup_bins) >= 2
+        and lookup_multi
+        and len(set(lookup_bins[:-1])) == 1
+    )
+    last_crossing_without_lookup = (
+        (not lookup_multi)
+        and last_lookup_s is not None
+        and last_end_s is not None
+        and int(last_lookup_s // period) != int(max(last_end_s - 1e-12, last_lookup_s) // period)
+    )
+    return {
+        "bins": unique,
+        "n_bins": len(unique),
+        "lookup_multi_bin": lookup_multi,
+        "final_lookup_starts_new_bin": final_lookup_starts_new_bin,
+        "last_movement_crossing_without_lookup": last_crossing_without_lookup,
+        "counted_multi_bin": lookup_multi,
+    }
+
+
 def _event_class(spec, previous):
     if spec is None:
         if previous and previous.get("kind") == "rush":
@@ -1142,31 +1173,29 @@ def _route_lookups(field, edges, arrival_pos_m, step):
         })
         bins.append(entry_bin)
         clock += rounded
-    unique_bins = sorted(set(bins))
-    last_only = False
-    if len(rows) >= 2:
-        earlier = set(bins[:-1])
-        last_only = len(set(bins)) > 1 and len(earlier) == 1
-    multi = len(unique_bins) > 1 and not last_only
-    # The instruction: crossing a boundary during the last movement alone does not count.
-    # Count a route when movement lookups themselves occupy more than one bin.
-    lookup_multi = len(unique_bins) > 1
+    last = rows[-1] if rows else None
+    classified = classify_lookup_bins(
+        bins,
+        None if last is None else last["lookup_s"],
+        clock,
+        field.config["bin_s"],
+    )
+    lookup_multi = classified["lookup_multi_bin"]
     cost_change = None
     example = None
     if lookup_multi:
         for prev, cur in zip(rows, rows[1:]):
             if prev["bin"] == cur["bin"]:
                 continue
-            # Recompute the same movement at the previous lookup bin by shifting clock into that bin.
-            alt_clock = prev["bin"] * field.config["bin_s"] + 1.0
             if cur["first"]:
                 continue
             road2, internal2, wait2, samples2, tier2 = field.movement(
                 cur["edge"], cur["child"], prev["clock_s"], "historical", "motion",
                 arrival_pos_m if cur["last"] else None, False,
             )
+            previous_duration = road2 + internal2 + wait2
             changed = (
-                abs((road2 + internal2 + wait2) - cur["duration_s"]) > 1e-9
+                abs(previous_duration - cur["duration_s"]) > 1e-9
                 or list(samples2) != cur["energy_ticks"]
                 or tier2 != cur["tier"]
             )
@@ -1177,22 +1206,25 @@ def _route_lookups(field, edges, arrival_pos_m, step):
                 example = {
                     "edge": cur["edge"],
                     "child": cur["child"],
-                    "from_bin": prev["bin"],
-                    "to_bin": cur["bin"],
-                    "duration_a": cur["duration_s"],
-                    "duration_b": road2 + internal2 + wait2,
-                    "tier_a": cur["tier"],
-                    "tier_b": tier2,
+                    "observed_bin": cur["bin"],
+                    "previous_clock_bin": prev["bin"],
+                    "observed_lookup_s": cur["lookup_s"],
+                    "previous_clock_s": prev["clock_s"],
+                    "duration_observed_s": cur["duration_s"],
+                    "duration_previous_clock_s": previous_duration,
+                    "tier_observed": cur["tier"],
+                    "tier_previous_clock": tier2,
                     "energy_changed": list(samples2) != cur["energy_ticks"],
                 }
                 break
     return {
         "n_movements": len(rows),
-        "bins": unique_bins,
-        "n_bins": len(unique_bins),
+        "bins": classified["bins"],
+        "n_bins": classified["n_bins"],
         "lookup_multi_bin": lookup_multi,
-        "last_movement_only_boundary": last_only,
-        "counted_multi_bin": multi,
+        "final_lookup_starts_new_bin": classified["final_lookup_starts_new_bin"],
+        "last_movement_crossing_without_lookup": classified["last_movement_crossing_without_lookup"],
+        "counted_multi_bin": classified["counted_multi_bin"],
         "bin_switch_changes_cost": cost_change,
         "example": example,
         "elapsed_s": clock - field.issue,
@@ -1225,7 +1257,8 @@ def audit_forecast():
                     "n_bins": detail["n_bins"],
                     "bins": detail["bins"],
                     "lookup_multi_bin": detail["lookup_multi_bin"],
-                    "last_movement_only_boundary": detail["last_movement_only_boundary"],
+                    "final_lookup_starts_new_bin": detail["final_lookup_starts_new_bin"],
+                    "last_movement_crossing_without_lookup": detail["last_movement_crossing_without_lookup"],
                     "counted_multi_bin": detail["counted_multi_bin"],
                     "bin_switch_changes_cost": detail["bin_switch_changes_cost"],
                     "example": detail["example"],
@@ -1247,6 +1280,8 @@ def audit_forecast():
                     "rank": rank,
                     "n": len(subset),
                     "multi_bin": sum(1 for row in subset if row["counted_multi_bin"]),
+                    "final_lookup_starts_new_bin": sum(1 for row in subset if row["final_lookup_starts_new_bin"]),
+                    "last_crossing_without_lookup": sum(1 for row in subset if row["last_movement_crossing_without_lookup"]),
                     "cost_changing_switch": sum(1 for row in subset if row["bin_switch_changes_cost"]),
                 })
     examples = [row for row in audits if row["example"]]

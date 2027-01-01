@@ -1,0 +1,13 @@
+panel,condition,rank,n,multi_bin,final_lookup_starts_new_bin,last_crossing_without_lookup,cost_changing_switch
+primary_300s,normal,1,8,0,0,0,0
+primary_300s,normal,2,1,0,0,0,0
+primary_300s,rush_hour,1,8,0,0,0,0
+primary_300s,rush_hour,2,1,0,0,0,0
+new_300s,normal,1,16,0,0,0,0
+new_300s,normal,2,2,0,0,0,0
+new_300s,rush_hour,1,16,0,0,0,0
+new_300s,rush_hour,2,1,0,0,0,0
+new_600s,normal,1,24,10,0,0,7
+new_600s,normal,2,22,22,1,0,12
+new_600s,rush_hour,1,24,10,0,0,5
+new_600s,rush_hour,2,21,21,1,0,12

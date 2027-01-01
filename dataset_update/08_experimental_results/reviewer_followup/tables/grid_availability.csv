@@ -1,0 +1,13 @@
+panel,step_s,condition,n,ok,resource_limit,rank1,rank2,median_build_ms,median_states,median_arcs,median_peak_rss_mib,peak_rss_comparable_across_resolutions
+primary,1,normal,8,8,0,8,5,2147.02605,100705.0,218781.5,531.91,False
+primary,1,rush_hour,8,8,0,8,4,2292.1848,92927.5,203001.5,567.66,False
+primary,2,normal,8,8,0,8,4,782.66065,31444.5,67356.5,567.66,False
+primary,2,rush_hour,8,8,0,8,3,689.93365,29774.0,64774.5,567.66,False
+primary,5,normal,8,8,0,8,1,248.497,4145.0,9309.5,567.66,False
+primary,5,rush_hour,8,8,0,8,1,195.4178,4162.5,9341.5,567.66,False
+new_stratified,1,normal,24,24,0,24,7,1961.83725,71109.0,173538.0,631.328,False
+new_stratified,1,rush_hour,24,24,0,23,5,1849.14085,68359.0,166701.0,631.328,False
+new_stratified,2,normal,24,24,0,23,3,655.8383,27186.0,58763.0,631.328,False
+new_stratified,2,rush_hour,24,24,0,22,3,634.7822,25785.5,53267.0,631.328,False
+new_stratified,5,normal,24,24,0,16,2,217.2128,3218.5,6860.5,631.328,False
+new_stratified,5,rush_hour,24,24,0,16,1,245.8003,2975.0,6321.0,631.328,False

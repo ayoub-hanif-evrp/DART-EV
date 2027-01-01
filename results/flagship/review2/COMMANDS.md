@@ -15,7 +15,11 @@ python -m dart_ev.flagship.review2 timing-pilot
 python -m dart_ev.flagship.review2 timing
 python -m dart_ev.flagship.review2 analyze-timing
 python -m dart_ev.flagship.review2 verify-timing
+python -m dart_ev.flagship.review2 timing25
+python -m dart_ev.flagship.review2 analyze-timing25
+python -m dart_ev.flagship.review2_report
+python -m dart_ev.flagship.dataset_update
 python -m pytest tests/test_review2.py -q
 ```
 
-The published dataset, the manuscript, historical deposits and sealed follow-up inputs were not rewritten.
+`timing25` resumes from existing files under `results/flagship/review2/timing25/jobs/`. The published dataset, the manuscript, historical deposits and sealed follow-up inputs were not rewritten.

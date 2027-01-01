@@ -1,6 +1,6 @@
 # Writing-agent handoff: review 2
 
-This note is the scientific handoff for the focused review-2 revision. The manuscript was not rewritten. Historical deposits, sealed follow-up inputs, the published dataset and the DOI were left unchanged. New protocol files are under `configs/flagship/review2/`. New measurements are under `results/flagship/review2/`. Reviewed baseline: commit `f90f189d7f1623689f10ae9566aee1b4ba0b5c69`.
+This note is the scientific handoff for the focused review-2 revision and the later counting cleanup. The manuscript was not rewritten. Historical deposits, sealed follow-up inputs, the published dataset and the DOI were left unchanged. New protocol files are under `configs/flagship/review2/`. New measurements are under `results/flagship/review2/`. Reviewed baseline: commit `f90f189d7f1623689f10ae9566aee1b4ba0b5c69`. The review-2 deposit itself is commit `2381296158e2a3ce106c1d1228d2e5adf5ee2dcd`.
 
 Labels: **archived** means read from a previous deposit; **reanalyzed** means recomputed from archived rows or recovered traces; **newly measured** means produced in this revision.
 
@@ -11,6 +11,8 @@ The algorithm, inverse profiles, truncation, tie handling, update logic and fore
 1. At one departure charge, do both selected routes meet the reserve and the 600 s deadline?
 2. How do the computational costs of preserving those choices change with the time step?
 3. What changes in forecast lookups during a trip?
+
+A later focused cleanup corrected the forecast-bin counting rule, two reporting descriptions, and the remaining figure, dataset-staging and optional 25-site work. Those corrections are incorporated below.
 
 ## Machine, timers and simulator
 
@@ -28,7 +30,7 @@ The primary inventory is the three curated Casablanca access proxies. `_site_top
 
 Timing workloads reuse the frozen reviewer-extension traces `rx-b00`–`rx-b03`. Origins were sampled from the frozen 64-edge pool. Disruption roads were drawn by class and by the half-plane opposite the arterial midpoint. Selection used seeds and road attributes only. No timing probe was used. Event times stay in physical seconds. Disruptions were not regenerated.
 
-The 30-revision template mixes local slowdowns, restorations (`None` restores the undisturbed normal forecast) and two broad rush-hour revisions. Local windows receive a 0–4 s seed jitter. Restoration after a rush revision is recorded as `restoration_broad`; restoration after a local revision is `restoration_local`.
+The 30-revision template mixes local slowdowns, restorations (`None` restores the undisturbed normal forecast), **three broad rush-hour revisions and three corresponding broad restorations**. The rush revisions occupy template positions 14, 16 and 29, each followed immediately by a restoration. Local windows receive a 0–4 s seed jitter. Restoration after a rush revision is recorded as `restoration_broad`; restoration after a local revision is `restoration_local`.
 
 Energy uses 10 ticks per Wh. A movement duration is rounded by `snap(duration, step) = max(step, ceil(duration/step)*step)`. Planning thresholds in the timing jobs are integer ticks.
 
@@ -68,15 +70,15 @@ The three only-second failures are rush-hour pairs whose first route fell below 
 
 ### Bounded k = 2 versus complete-site witnesses
 
-Newly measured on all 48 origin-condition cases at 600 s and 5 s. Bounded `k = 2` labels matched the complete-site first two ranks on site identity, integer threshold and route sequence. Those complete-site witnesses are the paths that were sealed and simulated. No equal-energy route disagreement was observed.
+Newly measured on all 48 origin-condition cases at 600 s and 5 s. Bounded `k = 2` labels matched the complete-site first two ranks on site identity, integer threshold and route sequence. Those complete-site witnesses are the paths that were sealed and simulated: 91 sealed route witnesses, all matching. No equal-energy route disagreement was observed.
 
-Tables: `tables/pairs_derived.csv`, `tables/margin_summary.csv`, `tables/pairs_direct50.csv`. Figure source: `figures/FigV1_pair_margins_source.csv`.
+Tables: `tables/pairs_derived.csv`, `tables/margin_summary.csv`, `tables/pairs_direct50.csv`. Figure source: `figures/FigV1_pair_margins_source.csv`. Publication figure: `figures/FigV1_common_energy.pdf`.
 
 ## 2. Matched time-resolution benchmark
 
 Newly measured. Four frozen blocks, eight materialized origins, nested query prefixes 4 and 8, `k = 2`, deadline 300 s, issue 900 s, three actual sites, steps 1/2/5 s, 30 physical-second revisions, three randomized repeats, four methods. 288/288 lifecycles completed. No resource limit, timeout or worker failure. Every job built exactly three sites. The selected step reached graph construction, movement rounding, updates and correctness checks.
 
-Cross-method phase digests matched on every cell. Four-origin answers matched the corresponding eight-origin subset at initialization and all 30 revisions. Independent forward certificates and optimized forward ranks on `rx-b00`, at phases 0, 10, 20 and 30, for both query prefixes and all three steps, returned no errors. Source: `timing3/correctness.json`.
+Cross-method phase digests matched on every cell. Four-origin answers matched the corresponding eight-origin subset at initialization and all 30 revisions. Independent forward certificates and optimized forward ranks on `rx-b00`, at phases 0, 10, 20 and 30, for both query prefixes and all three steps, returned no errors. Source: `timing3/correctness.json`. Independent recount of the 288 lifecycle rows reproduced every block ratio below.
 
 Aggregation: median lifecycle within a block, then comparator time divided by repair time, then median, range and wins across the four blocks.
 
@@ -103,32 +105,67 @@ Aggregation: median lifecycle within a block, then comparator time divided by re
 
 The unfavorable 5 s, eight-query rebuild cell is `rx-b02`: repair median 6.381 s, rebuild median 6.126 s, ratio 0.960. Repair remains faster on the other three blocks.
 
-Repair recomputed-fraction medians, with denominator equal to the sum of post-revision state counts, are 0.179 at 1 s, 0.179 at 2 s and 0.181 at 5 s. Broad updates and restorations after rush cost much more than local updates. At 1 s the repair median update is 9,466 ms on a broad revision and 6.4 ms on an effective local revision. Graph no-ops are cheaper still.
+Absolute cost rises sharply at finer steps. The median of the four block-median repair lifecycles at eight queried origins is 74.280 s at 1 s, 27.231 s at 2 s and 5.217 s at 5 s.
+
+Repair recomputed-fraction medians, with denominator equal to the sum of post-revision state counts, are 0.179 at 1 s, 0.179 at 2 s and 0.181 at 5 s. Broad updates and restorations after rush cost much more than local updates. At 1 s the repair median update is 9,466 ms on a broad revision, 11,137 ms on a broad restoration, and 6.4 ms on an effective local revision. Graph no-ops are cheaper still: 1.0 ms median at 1 s.
 
 This 8-origin panel is a separate control. Do not mix it with the existing 32-origin 5 s Table 5 / follow-up demand comparison, and do not extrapolate these ratios to a finer grid. On the earlier 32-origin 5 s follow-up, maintained demand was faster than repair at one query. That result is not contradicted by this smaller materialized graph.
 
-Cold 1 s graphs reach about 500,000 states and isolated peaks around 1.6–2.3 GiB. The 5 s graphs are about 44,000 states.
+Cold 1 s graphs reach 419,551–528,399 states and isolated peaks of 1,316–2,276 MiB. The 5 s graphs are 31,695–48,064 states.
 
-A separate 25-site inventory was probed because the three-site panel finished within limits. One 1 s, eight-origin repair lifecycle built 25 sites, 826,765 states and a 2,637 MiB peak, in 143.6 s. A full 288-lifecycle 25-site repeat was started, then stopped after 23 successful 1 s jobs because each such lifecycle takes several minutes and the three-site panel is the primary design. Those 23 jobs all built 25 sites; the largest observed graph had 839,180 states and the largest isolated peak was 3,590 MiB. They are stored under `timing25/` and `timing25_probe/`. They are not a completed matched 25-site comparison. The primary timing claims above use only the three-site panel.
+### Optional 25-site panel
 
-Tables: `tables/timing3_jobs.csv`, `tables/timing3_ratios.csv`. Figure source: `figures/FigV2_timing_ratios_source.csv`. Individual jobs: `timing3/jobs/`.
+A separate 25-site inventory was probed because the three-site panel finished within limits. One 1 s, eight-origin repair lifecycle built 25 sites, 826,765 cold states and a 2,637 MiB peak, in 143.6 s.
+
+The first 288-lifecycle 25-site attempt completed 23 successful 1 s jobs on `rx-b00` and was stopped because each such lifecycle takes several minutes. Those 23 jobs were preserved. The panel was later resumed from those files and completed **288/288** lifecycles. Every job built 25 sites. No resource limit, timeout or worker failure occurred. The largest observed graph had 883,243 states and 2,138,478 arcs, inside the fine limits of 1,200,000 states and 4,000,000 arcs. The largest isolated peak was 3,777 MiB. The longest lifecycle was 365.5 s.
+
+Cross-method phase digests matched on every 25-site cell. Four-origin answers matched the corresponding eight-origin subset. Independent recount of the 288 lifecycle rows reproduced the ratios below. The same aggregation was used as on the three-site panel.
+
+| Step | Queries | Rival | Median ratio | Range | Repair wins |
+|---:|---:|---|---:|---|---:|
+| 1 s | 4 | rebuild | 1.512 | 1.374–1.556 | 4/4 |
+| 1 s | 4 | maintained demand | 1.728 | 1.284–1.772 | 4/4 |
+| 1 s | 4 | selective demand | 1.468 | 1.191–1.602 | 4/4 |
+| 1 s | 8 | rebuild | 1.502 | 1.404–1.583 | 4/4 |
+| 1 s | 8 | maintained demand | 2.156 | 1.849–2.375 | 4/4 |
+| 1 s | 8 | selective demand | 1.938 | 1.673–2.060 | 4/4 |
+| 2 s | 4 | rebuild | 1.501 | 1.328–1.547 | 4/4 |
+| 2 s | 4 | maintained demand | 1.644 | 1.213–1.663 | 4/4 |
+| 2 s | 4 | selective demand | 1.422 | 1.168–1.487 | 4/4 |
+| 2 s | 8 | rebuild | 1.527 | 1.362–1.558 | 4/4 |
+| 2 s | 8 | maintained demand | 2.106 | 1.815–2.277 | 4/4 |
+| 2 s | 8 | selective demand | 1.724 | 1.626–1.791 | 4/4 |
+| 5 s | 4 | rebuild | 1.332 | 1.228–1.367 | 4/4 |
+| 5 s | 4 | maintained demand | 1.355 | 1.007–1.495 | 4/4 |
+| 5 s | 4 | selective demand | 1.227 | 1.011–1.321 | 4/4 |
+| 5 s | 8 | rebuild | 1.349 | 1.218–1.387 | 4/4 |
+| 5 s | 8 | maintained demand | 1.916 | 1.477–1.993 | 4/4 |
+| 5 s | 8 | selective demand | 1.508 | 1.391–1.643 | 4/4 |
+
+Repair was faster than every comparator in every 25-site block. The closest cells are 5 s, four queries, `rx-b02`: maintained demand 1.007 and selective demand 1.011. Absolute cost remains high: the median of the four block-median repair lifecycles at eight queried origins is 114.056 s at 1 s, 49.336 s at 2 s and 13.332 s at 5 s. Repair recomputed-fraction medians are 0.192 at 1 s, 0.192 at 2 s and 0.190 at 5 s.
+
+The 22 extra sites remain hypothetical geometry-only placements. The primary three-site ratios stay the main computational claim. The 25-site panel is a completed optional scale check, not a field validation of those extra sites.
+
+Tables: `tables/timing3_jobs.csv`, `tables/timing3_ratios.csv`, `tables/timing25_jobs.csv`, `tables/timing25_ratios.csv`. Figure source: `figures/FigV2_timing_ratios_source.csv`. Publication figure: `figures/FigV2_temporal_resolution.pdf`. Individual jobs: `timing3/jobs/`, `timing25/jobs/`.
 
 ## 3. Forecast dynamics and 1 s to 5 s rank loss
 
 Forecast audit, newly measured, outside the timing clock. 144 selected 5 s witnesses were replayed: 18 primary 300 s routes, 35 new-origin 300 s routes and 91 new-origin 600 s routes.
 
+A route is counted as multi-bin when its **movement lookups occupy more than one 300 s bin**. A final movement that starts in the next bin is a new lookup and is counted. Crossing a bin boundary during the last movement, with no later lookup, is recorded separately and is not counted.
+
 At 300 s every audited route kept all movement lookups in bin 3. Counted multi-bin routes: 0. Issue 900 s lies at the start of that bin, and a 300 s deadline ends at 1,200 s.
 
-At 600 s, 61 routes have movement lookups in more than one bin after excluding last-movement-only crossings. Two further 600 s routes change bin only on the last movement and are not counted. By condition and rank:
+At 600 s, **63 of 91** routes have movement lookups in more than one bin. Two of those 63 routes change bin only because the final movement starts in the next bin: origin `1499538658`, rank 2, in both normal and rush hour. No audited 600 s route crossed a bin boundary during the last movement without a subsequent lookup. Of the 63 counted routes, 36 have at least one bin switch that changed duration, energy or fallback tier.
 
-| Panel | Condition | Rank | Routes | Multi-bin | Cost-changing switch |
-|---|---|---:|---:|---:|---:|
-| new 600 s | normal | 1 | 24 | 10 | 7 |
-| new 600 s | normal | 2 | 22 | 21 | 12 |
-| new 600 s | rush hour | 1 | 24 | 10 | 5 |
-| new 600 s | rush hour | 2 | 21 | 20 | 12 |
+| Panel | Condition | Rank | Routes | Multi-bin | Final lookup starts next bin | Last crossing without lookup | Cost-changing switch |
+|---|---|---:|---:|---:|---:|---:|---:|
+| new 600 s | normal | 1 | 24 | 10 | 0 | 0 | 7 |
+| new 600 s | normal | 2 | 22 | 22 | 1 | 0 | 12 |
+| new 600 s | rush hour | 1 | 24 | 10 | 0 | 0 | 5 |
+| new 600 s | rush hour | 2 | 21 | 21 | 1 | 0 | 12 |
 
-One observed historical switch changed a cost. Origin `-392494587`, normal, rank 2, edge `1499532668` to `422280732`: duration 7.480 s in bin 3 versus 7.709 s when the same movement is evaluated at the previous clock in that bin; tier `external_pooled` versus `external_bin`; energy also changed.
+One observed historical switch changed a cost. Origin `-392494587`, normal, rank 2, edge `1499532668` to `422280732`: the observed lookup at 1,200 s is in **bin 4**, duration 7.480 s, tier `external_pooled`. The same movement evaluated at the previous clock, 1,190 s, is in **bin 3**, duration 7.709 s, tier `external_bin`. Energy also changed.
 
 A separately labeled within-bin local event on edge `1499529905` at clock 910 s changed duration from 1.027 s to 1.050 s and the tier from `free_flow` to `free_flow+planned`. A between-revision check on edge `420918583` at clock 915 s changed duration from 1.070 s under the normal forecast to 1.215 s under rush hour.
 
@@ -136,13 +173,15 @@ Paired 1 s to 5 s losses, reanalyzed from the follow-up grids: first ranks 15/63
 
 Tables: `tables/forecast_counts.csv`, `tables/rank_losses.csv`. Figure source: `figures/FigV3_forecast_counts_source.csv`.
 
-## Resource failures and what was not done
+## Resource failures and remaining limitations
 
-The three-site timing panel had no resource failure. The 25-site 1 s jobs that finished stayed inside the fine limits of 1,200,000 states and 4,000,000 arcs. The incomplete 25-site panel is a scope stop, not a resource-limit failure. No manuscript figure was regenerated. The CSV files in `figures/` are source data only. Plotting routines were not shown to reproduce the manuscript figures.
+The three-site and 25-site timing panels had no resource failure. Both panels stayed inside their configured state and arc limits.
+
+The common-energy result is a prescribed-route check. A failed witness does not prove that no other path to the same site is feasible. Four simulated energy-ordering reversals remain, even though the model still ranks `R1 < R2`. Absolute repair cost at 1 s is about fourteen times the 5 s lifecycle on the three-site panel, and about 8.6 times on the 25-site panel. The 25-site extras are hypothetical. Rank-2 availability at 5 s remains sparse: 21 finite 1 s second ranks, of which 16 are lost after 5 s padding. No independent 25-site forward-certificate campaign was run; 25-site numerical checks are the cross-method and nested-prefix agreements.
 
 ## Archived dataset
 
-`EV-Charging-Accessibility-Dataset/` contains folders 01–09 as described in its README. `08_experimental_results/` currently holds confirmatory, evidence closure, final audit, final eval, final scientific validation, reviewer extension, scale v1, scale v2 and validation v2. It does not contain the reviewer follow-up or this review-2 deposit. See `dataset_stage/README.md`. Stage only those missing tables if a later archive update is requested. Do not publish and do not change the DOI.
+`EV-Charging-Accessibility-Dataset/` contains folders 01–09 as described in its README. `08_experimental_results/` currently holds confirmatory, evidence closure, final audit, final eval, final scientific validation, reviewer extension, scale v1, scale v2 and validation v2. It does not contain the reviewer follow-up or this review-2 deposit. Missing follow-up and review-2 materials are staged in `dataset_update/` for a later archive update. Do not publish and do not change the DOI. The published archive was not modified.
 
 ## Files for the writing agent
 
@@ -151,6 +190,8 @@ The three-site timing panel had no resource failure. The 25-site 1 s jobs that f
 - Direct SUMO: `sumo_direct50.json`, `sumo_rank2_reuse.json`, `sumo_control_identity.json`, `direct50_trace_audit.json`
 - Trace and k=2 checks: `archived_trace_audit.json`, `k2_crosscheck.json`
 - Timing: `timing3/rows.jsonl`, `timing3/analysis.json`, `timing3/correctness.json`, `timing3/summary.json`
-- Optional 25-site sample: `timing25_probe/probe.json`, `timing25/status.json`, `timing25/jobs/`
+- Optional 25-site panel: `timing25_probe/probe.json`, `timing25/status.json`, `timing25/rows.jsonl`, `timing25/analysis.json`, `timing25/jobs/`
 - Forecast and rank loss: `forecast_audit.json`, `rank_losses.json`
+- Figures: `figures/FigV1_common_energy.pdf`, `figures/FigV2_temporal_resolution.pdf`
+- Dataset staging: `dataset_update/`
 - Commands: `COMMANDS.md`

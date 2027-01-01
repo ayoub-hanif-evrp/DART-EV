@@ -1,0 +1,81 @@
+{
+  "label": "newly_measured",
+  "n_cases": 96,
+  "n_sealed": 91,
+  "n_no_witness": 5,
+  "n_estimated": 91,
+  "mae_wh": 48.33971349450549,
+  "rmse_wh": 62.08819445084339,
+  "median_error_wh": -14.503920999999991,
+  "max_error_wh": 125.04265199999986,
+  "min_error_wh": -253.38678400000026,
+  "p90_error_wh": 67.30766399999993,
+  "by_rank": {
+    "1": {
+      "n": 48,
+      "mae_wh": 37.22507866666665,
+      "median_error_wh": -2.957790500000101,
+      "max_error_wh": 125.04265199999986
+    },
+    "2": {
+      "n": 43,
+      "mae_wh": 60.746747720930244,
+      "median_error_wh": -25.514147999999977,
+      "max_error_wh": 105.15862200000015
+    }
+  },
+  "margins": [
+    {
+      "margin_wh": 0,
+      "direct_false_feasible": 0,
+      "direct_n": 0,
+      "derived_false_feasible": 38,
+      "derived_n": 91,
+      "near_boundary_n": 1
+    },
+    {
+      "margin_wh": 25,
+      "direct_false_feasible": 0,
+      "direct_n": 0,
+      "derived_false_feasible": 25,
+      "derived_n": 91,
+      "near_boundary_n": 1
+    },
+    {
+      "margin_wh": 50,
+      "direct_false_feasible": 14,
+      "direct_n": 91,
+      "derived_false_feasible": 14,
+      "derived_n": 91,
+      "near_boundary_n": 0
+    },
+    {
+      "margin_wh": 100,
+      "direct_false_feasible": 0,
+      "direct_n": 0,
+      "derived_false_feasible": 6,
+      "derived_n": 91,
+      "near_boundary_n": 0
+    },
+    {
+      "margin_wh": 150,
+      "direct_false_feasible": 0,
+      "direct_n": 0,
+      "derived_false_feasible": 0,
+      "derived_n": 91,
+      "near_boundary_n": 0
+    },
+    {
+      "margin_wh": 200,
+      "direct_false_feasible": 0,
+      "direct_n": 0,
+      "derived_false_feasible": 0,
+      "derived_n": 91,
+      "near_boundary_n": 0
+    }
+  ],
+  "bracket_status": {
+    "confirmed_1wh": 91,
+    "not_estimated": 5
+  }
+}
