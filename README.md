@@ -1,48 +1,47 @@
 # DART-EV
 
-DART-EV indexes the minimum starting battery charge for up to *k* distinct charging sites under a fixed arrival deadline. It keeps signed energy samples in order, enforces reserve along the path, reconstructs an exact witness for each retained site, and maintains the reachable time-expanded graph under local forecast revisions.
+DART-EV maintains, for each state of a time-expanded road graph, the minimum starting charge needed to reach the best distinct charging sites, and repairs those thresholds after forecast revisions.
 
-[Results guide](results/RESULTS.md) · [Final report](FINAL_REPORT.md) · [Inventory](docs/final_release_inventory.md) · [Reproduction](docs/reproducibility.md) · [Manuscript PDF](paper/MANUSCRIPT.pdf)
+The manuscript results catalog is [`results/`](results/README.md).
 
 ## Scientific status
 
-- Exact distinct-site thresholds under the finite prediction model (114/114 campaign jobs, 0 threshold mismatches)
-- Keeping the two best distinct sites removes **0%** of stored labels with the 3 real sites and **78.8%** at 100 sites (mostly hypothetical)
-- Over 100 localized revisions with repeated queries DART-EV is **8.16–10.40×** faster than maintained-graph search (**1.49×** when network-wide changes are mixed in)
-- Short workloads show **no clear advantage** over maintained-graph search (design median **0.955×**, 6/16)
-- Simulated SUMO validation: 2 incorrectly feasible decisions (second alternative, near-reserve stress) and 4 incorrectly infeasible (deadline stress) in 56 trips
+- Bounded two-site labels matched complete-site witnesses on 48 origin-condition cases.
+- At a 300 s deadline, finite first ranks are 63, 61 and 48 of 64 origin-condition cases at 1, 2 and 5 s. Finite second ranks are 21, 13 and 5.
+- Direct simulation at the model threshold plus 50 Wh: 14 of 91 sealed routes miss the 1,340 Wh reserve, all in rush hour.
+- At one common charge equal to the second-site threshold plus 50 Wh, 32 of 43 complete pairs keep both routes feasible.
+- Three-site matched timing completed 288 of 288 lifecycles. At 5 s and eight queries, selective demand divided by repair is 1.640.
+- On a constant 32-origin graph, maintained demand is faster than repair at one queried origin. The 2.059 ratio applies only to 32 queried origins.
 
-The [results guide](results/RESULTS.md) presents five figures and four tables: study area, charging accessibility, label compression, computational performance and simulated feasibility.
+Demand, traffic and battery outcomes are simulated. Sites beyond the three curated Casablanca access proxies are hypothetical.
 
-## Install and reproduce
+## Install and check
 
 Python 3.11 or 3.12.
 
 ```sh
 python -m pip install -c requirements.lock.txt -e ".[dev,publication,data]"
 dart-ev demo
-dart-ev build-index examples/tiny_graph.json tmp/index.json --k 2
-dart-ev query tmp/index.json 0 12
-dart-ev apply-updates tmp/index.json examples/updates.json tmp/updated.json
 python -m pytest
-dart-ev reproduce
-python scripts/verify_final_release.py
+python -m dart_ev.flagship.manuscript_gallery --check
 ```
 
-Casablanca demand and battery observations are simulated on a legal passenger footprint with three street-access proxies. [Data provenance](docs/data_provenance.md) · [Theory](docs/theory.md) · [Evidence matrix](docs/claim_evidence_matrix.md) · [Archives](docs/archives.md)
+Regenerate the catalog from deposited measurements:
 
-## Repository layout
+```sh
+python -m dart_ev.flagship.manuscript_gallery
+```
 
-- `src/dart_ev/` — method, campaigns, publication builders
-- `tests/` — exactness and timing regressions
-- `configs/` — active protocols/locks and measurement amendments
-- `results/` — RESULTS reading guide, figures, tables, compact evidence, verification
-- `docs/` — model, provenance, reproduction, archive index, final inventory
-- `scripts/` — verification, manifests, archive restore
-- `paper/` — researcher manuscript (not updated by this software release)
+## Layout
 
-## Release tags
+- `src/dart_ev/` — method, studies and catalog builder
+- `tests/` — exactness and catalog checks
+- `configs/` — frozen protocols
+- `results/` — manuscript figures, tables, source data and working measurements
+- `EV-Charging-Accessibility-Dataset/` — published dataset archive
+- `dataset_update/` — later measurements staged for a future archive update
+- `archive/` — sealed historical deposits
+- `paper/` — researcher manuscript files
+- `proofs/` — certificate and reuse notes
 
-- `research-final-v1` — immutable scientific evidence freeze
-- `presentation-final-v1` — presentation redesign and repository cleanup (method and outcomes unchanged)
-- `results-final-v1` — final five-figure, four-table results package (method and outcomes unchanged)
+The published dataset and DOI are unchanged. `dataset_update/` is not a new publication.

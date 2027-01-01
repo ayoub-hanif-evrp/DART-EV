@@ -1,5 +1,13 @@
 # Reproduce the release
 
+The manuscript catalog is rebuilt and checked with:
+
+```sh
+python -m dart_ev.flagship.manuscript_gallery
+python -m dart_ev.flagship.manuscript_gallery --check
+dart-ev reproduce
+```
+
 ## Compact publication package
 
 From the repository root, install Python 3.11 or 3.12 and the version-pinned environment. The evidence generator independently re-derives the matched and fresh statistics from compact per-case JSON/CSV records and per-worker timings. It verifies the protocol and release hashes and rebuilds the results, tables, manuscript values and PNGs into an ignored working directory. This compact regeneration is **not** a rerun of the SUMO experiments; it re-derives every published number from the deposited compact records.

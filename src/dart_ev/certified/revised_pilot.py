@@ -49,7 +49,7 @@ from dart_ev.networks.synthetic_external import build_synthetic_external_graph
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONFIG = ROOT / "configs" / "cert_revised_pilot_v2.yaml"
-OUT_DIR = ROOT / "results" / "v2" / "revised_pilot"
+OUT_DIR = ROOT / "tmp" / "revised_pilot"
 
 CERT_METHOD_SPECS = {
     "cert-chrono-full": {

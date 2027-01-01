@@ -38,7 +38,7 @@ def test_conventional_median_even():
 
 
 def test_revised_pilot_runs_and_deposits(tmp_path=None):
-    # Full bounded pilot; writes under results/v2/revised_pilot/
+    # Full bounded pilot; writes under tmp/revised_pilot/
     result = run_pilot()
     assert result["n_rows"] > 0
     out = Path(result["out_dir"])

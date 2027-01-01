@@ -323,7 +323,7 @@ def extract_ledger():
         "all_ok": correctness["status"] == "ok",
     }
 
-    memory_csv = list(csv.DictReader((ROOT / "paper/figures/final/source_data/Fig4c_memory.csv").open(encoding="utf-8")))
+    memory_csv = list(csv.DictReader((ROOT / "results/source_data/inputs/memory_working_set.csv").open(encoding="utf-8")))
     memory = {}
     for seed in ("2026120401", "2026120402", "2026120403"):
         cell = {}
@@ -382,7 +382,7 @@ def extract_ledger():
             "correctness": digest_coverage,
         },
         "memory": {
-            "source": "paper/figures/final/source_data/Fig4c_memory.csv",
+            "source": "results/source_data/inputs/memory_working_set.csv",
             "quantity": "current working set, MiB",
             "not_peak_rss": True,
             "not_scale_v1": True,

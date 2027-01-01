@@ -1,18 +1,25 @@
 """Command line interface for the index and the authoritative release."""
 
 import sys
+from pathlib import Path
+
 from .incremental.cli import main as index_cli
 
 
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
     if args == ["reproduce"]:
-        from .release_publication import reproduce
-        reproduce()
+        from .flagship.manuscript_gallery import check
+        errors = check(Path("results"))
+        if errors:
+            raise SystemExit("catalog check failed:\n- " + "\n- ".join(errors))
+        print("Verified the manuscript results catalog")
         return 0
     if args == ["report"]:
-        from .release_publication import RESULTS, build
-        build(RESULTS)
+        from .flagship.manuscript_gallery import build
+        errors = build(Path("results"))
+        if errors:
+            raise SystemExit("catalog build failed:\n- " + "\n- ".join(errors))
         return 0
     if args == ["benchmark"]:
         from .realism.release_benchmark import run
