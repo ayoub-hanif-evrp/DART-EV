@@ -1,0 +1,69 @@
+{
+  "label": "reanalyzed_from_deposited_rows",
+  "experimental_unit": "traffic realization",
+  "original_experiment_kept_separate": true,
+  "original_direct50": {
+    "normal": {
+      "n_both": 22,
+      "n_complete": 22,
+      "proportion": 1.0
+    },
+    "rush_hour": {
+      "n_both": 10,
+      "n_complete": 21,
+      "proportion": 0.47619047619047616
+    }
+  },
+  "unmatched": {
+    "n_normal": 10,
+    "n_rush": 10,
+    "mean_normal": 0.5272727272727272,
+    "mean_rush": 0.6476190476190476,
+    "difference": 0.12034632034632042,
+    "ci95_low": -0.1454545454545454,
+    "ci95_high": 0.3701298701298702,
+    "reps": 100000,
+    "seed": 20270102,
+    "method": "independent two-sample percentile bootstrap"
+  },
+  "matched_origins": [
+    "-245884486",
+    "-38785106",
+    "-392494587",
+    "-511813252",
+    "1499520914",
+    "1499521580",
+    "1499528028",
+    "1499529904",
+    "1499530971",
+    "1499532985",
+    "1499533688",
+    "1499533762",
+    "1499533824",
+    "1499535038",
+    "1499538658",
+    "1499540168",
+    "1499542735",
+    "204046349",
+    "38503001",
+    "422280732",
+    "579550540"
+  ],
+  "n_matched_origins": 21,
+  "matched": {
+    "n_normal": 10,
+    "n_rush": 10,
+    "mean_normal": 0.5047619047619047,
+    "mean_rush": 0.6476190476190476,
+    "difference": 0.1428571428571429,
+    "ci95_low": -0.12857142857142845,
+    "ci95_high": 0.39523809523809533,
+    "reps": 100000,
+    "seed": 20270102,
+    "method": "independent two-sample percentile bootstrap"
+  },
+  "interval_excludes_zero_unmatched": false,
+  "interval_excludes_zero_matched": false,
+  "supports_consistent_condition_ordering": false,
+  "original_rush_minus_normal": -0.5238095238095238
+}

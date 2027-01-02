@@ -180,7 +180,7 @@ Model energy gap against the difference of simulated first-minus-second predicti
 
 ## Figure F13
 
-Direct common-charge outcomes at the second-site threshold plus 50 Wh across independent traffic realizations. Bars show complete pairs and pairs in which both prescribed routes pass. Each bar is one realization.
+Direct common-charge joint success at the second-site threshold plus 50 Wh. Panel (a) is normal traffic. Panel (b) is rush hour. Points are the ten additional realizations. The dashed line is the original held-out realization.
 
 ## Figure F14
 
@@ -188,7 +188,7 @@ Accessibility as a function of departure energy and planning resolution on 64 or
 
 ## Figure F15
 
-Fixed-route rounding diagnostic. Panel (a) shows accumulated movement-level penalties on retained witnesses. Panel (b) compares movement-level and grouped penalties on ranks that are finite at 1 s and lost at 5 s. Energy samples and destinations are frozen.
+Fixed-route rounding diagnostic. Panel (a) shows accumulated movement-level penalties on retained witnesses. Panel (b) pairs movement-level and grouped penalties on ranks that are finite at 1 s and lost at 5 s. Energy samples and destinations are frozen.
 
 ## Table T10
 
@@ -231,4 +231,38 @@ Each configuration reconstructs the current graph and certifies thresholds by ra
 Realization-level held-out simulation summaries.
 
 10 realizations were completed. Routes that share a realization are not treated as independent replications. Estimated requirements and direct +50 Wh outcomes are stored separately.
+
+## Figure F16
+
+Systematic ranking reversals on rush-hour pairs whose predicted order is Massira Corner then Afriquia Panoramique. Panel (a) plots model energy gap against the signed error difference; the dashed line is the reversal boundary. Faint points are individual realizations and filled points are pair medians. Panel (b) shows reversal margins ordered by increasing model gap. The dashed line is zero.
+
+## Table T16
+
+Ranking-reversal diagnostics for the six rush-hour pairs with predicted order Massira Corner then Afriquia Panoramique.
+
+Signed errors are simulated required energy minus the sealed model threshold. A reversal occurs when Δt = E1,t − E2,t > 0. All 41 reversals among 430 complete pair-realizations belong to these pairs. Values are computed from unrounded observations and rounded here for presentation.
+
+## Table T17
+
+Direct common-charge joint success at Q2 + 50 Wh by traffic condition.
+
+The original held-out draw is kept separate. Realization-level differences use an independent two-sample percentile bootstrap with 100000 resamples and seed 20270102. The 430 pair-realizations are not treated as independent experiments. Both bootstrap intervals include zero.
+
+## Table T18
+
+Realization-level common-charge joint success at added margins of 0, 25, 50, 100 and 150 Wh.
+
+Margins other than the direct +50 Wh checks are analytical estimates from simulated screening requirements. Direct and estimated +50 Wh outcomes are reported separately.
+
+## Table ST08
+
+Sealed-route characteristics for the six rush-hour pairs with the investigated destination ordering.
+
+All six first-ranked routes share 16 consecutive terminal road segments ending at Massira Corner. All six second-ranked routes share 12 consecutive terminal segments ending at Afriquia Panoramique. Within-pair shared-edge counts are smaller. Trajectory summaries use screen-wave tripinfo and battery exports. Shared corridors do not by themselves identify a causal mechanism.
+
+## Table ST09
+
+Paired fixed-route rounding penalties on ranks lost from 1 s to 5 s.
+
+Fixed-route diagnostic. Grouped rounding on frozen routes does not establish that rebuilding a grouped routing graph would recover every lost destination. The percentage reduction uses the unrounded medians.
 

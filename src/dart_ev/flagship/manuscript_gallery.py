@@ -72,6 +72,7 @@ MAIN_FIGURES = (
     "F12_gap_reversals",
     "F13_realization_common_charge",
     "F14_energy_accessibility",
+    "F16_systematic_reversals",
 )
 SUPP_FIGURES = (
     "S01_rank_limit",
@@ -1648,7 +1649,7 @@ Working measurements remain under `flagship/`. Historical compact deposits remai
 
 ## Scope
 
-The primary computational claim uses three curated sites. Larger inventories include hypothetical sites. Simulation checks prescribed routes. A failed witness does not prove that no other path is feasible. Recommended main-paper figures are F01, F03, F04, F06, F08, F09, F10, F11, F13 and F14. F12 and F15 are supplementary diagnostics.
+The primary computational claim uses three curated sites. Larger inventories include hypothetical sites. Simulation checks prescribed routes. A failed witness does not prove that no other path is feasible. Recommended main-paper figures are F01, F03, F04, F06, F08, F09, F10, F11, F13, F14 and F16. F12 and F15 are supplementary diagnostics.
 """
     write_text(out / "README.md", readme)
 
@@ -1664,7 +1665,7 @@ The lifecycle clock includes graph construction, index or baseline initialisatio
 
 ## Recommended use
 
-Prefer F01, F03, F04, F06, F08, F09, F10, F11, F13 and F14 for the main paper. Use F02 only as a method illustration. Use F05 and F07 where the revision mechanism or departure-energy curve is needed. Keep F12, F15, 25-site timing, block ratios and the 100-revision workloads in the supplement unless the text needs them. The final scientific revision report is `flagship/final_revision/SCIENTIFIC_REPORT.md`.
+Prefer F01, F03, F04, F06, F08, F09, F10, F11, F13, F14 and F16 for the main paper. Use F02 only as a method illustration. Use F05 and F07 where the revision mechanism or departure-energy curve is needed. Keep F12, F15, 25-site timing, block ratios and the 100-revision workloads in the supplement unless the text needs them. The final scientific revision report is `flagship/final_revision/SCIENTIFIC_REPORT.md`. The later experimental analysis is `FINAL_SCIENTIFIC_HANDOFF.md`.
 
 ## Main findings
 
@@ -1703,7 +1704,7 @@ Simulation checks prescribed routes. Four rush-hour pairs reverse the simulated 
 
 ## Files
 
-- Figures: `figures/main/F01`–`F14`, `figures/supplementary/S01`–`S10` and `F15_rounding_penalties`
+- Figures: `figures/main/F01`–`F14` and `F16_systematic_reversals`, `figures/supplementary/S01`–`S10` and `F15_rounding_penalties`
 - Tables: `tables/main/`, `tables/supplementary/`, `tables/Manuscript_Tables.docx`
 - Revision measurements: `flagship/final_revision/`
 - Captions: `CAPTIONS.md`
@@ -1748,6 +1749,14 @@ Simulation checks prescribed routes. Four rush-hour pairs reverse the simulated 
         claim("C17", "Forecast multi-bin at 300 s", "0/53", "flagship/review2/tables/forecast_counts.csv", "panels primary_300s and new_300s", "route", "53", "count", "exact", "S06; ST03"),
         claim("C18", "Forecast multi-bin at 600 s", "63/91", "source_data/S06_forecast_bins.csv", "panel=new_600s", "route", "91", "count", "exact", "S06; ST03"),
         claim("C19", "Cost-changing switches at 600 s", "36", "source_data/S06_forecast_bins.csv", "panel=new_600s", "route", "63 multi-bin routes", "count", "exact", "S06; ST03"),
+        claim("C20", "Additional-realization ranking reversals", "41/430", "flagship/final_revision/analysis/reversal_diagnostics.csv", "complete pairs", "pair-realization", "430", "count", "exact", "F16; T16"),
+        claim("C21", "Focus-order rush-hour reversals", "41/41", "flagship/final_revision/analysis/reversal_summary.json", "rush hour; Massira then Panoramique", "reversal", "41", "count", "exact", "F16; T16"),
+        claim("C22", "Original direct +50 Wh joint success", "100.00% / 47.62%", "flagship/final_revision/analysis/traffic_summary.json", "original held-out; normal / rush", "complete pair", "22 / 21", "proportion", "2 decimals", "F13; T17"),
+        claim("C23", "Additional-realization direct +50 Wh joint success", "52.73% / 64.76%", "flagship/final_revision/analysis/traffic_summary.json", "ten realizations; normal / rush", "traffic realization", "10 / 10", "mean proportion", "2 decimals", "F13; T17"),
+        claim("C24", "Rush minus normal realization difference", "+12.03 pp", "flagship/final_revision/analysis/traffic_summary.json", "unmatched realizations", "traffic realization", "10 vs 10", "mean difference", "2 decimals", "T17"),
+        claim("C25", "Matched-origin rush minus normal difference", "+14.29 pp", "flagship/final_revision/analysis/traffic_summary.json", "21 matched origins", "traffic realization", "10 vs 10", "mean difference", "2 decimals", "T17"),
+        claim("C26", "Lost-rank rounding median reduction", "89.35%", "flagship/final_revision/analysis/rounding_summary.json", "fixed-route diagnostic", "lost rank", "31", "1 - grouped median / movement median", "2 decimals", "F15; ST09"),
+        claim("C27", "Direct versus estimated +50 Wh agreement", "429/430", "flagship/final_revision/traffic/pair_rows.csv", "complete pairs", "pair-realization", "430", "count", "exact", "T18"),
     ]
     write_csv(out / "CLAIM_SOURCES.csv",
               ["claim_id", "claim", "value", "source_path", "source_revision", "filters",
@@ -1821,9 +1830,13 @@ def catalog_files(out):
                 "T05_revision_workloads", "T06_time_resolution", "T07_availability",
                 "T08_route_error", "T09_common_energy", "T10_second_site_gap",
                 "T11_gap_resolution", "T12_common_charge_margins", "T13_energy_accessibility",
-                "T14_correctness", "T15_traffic_realizations"):
+                "T14_correctness", "T15_traffic_realizations", "T16_ranking_reversals",
+                "T17_traffic_condition_comparison", "T18_margin_sensitivity"):
         required.append(out / "tables/main" / f"{key}.csv")
     required.append(out / "tables/supplementary" / "ST07_rounding.csv")
+    required.append(out / "tables/supplementary" / "ST08_route_characteristics.csv")
+    required.append(out / "tables/supplementary" / "ST09_rounding_paired.csv")
+    required.append(out / "FINAL_SCIENTIFIC_HANDOFF.md")
     required.append(out / "flagship/final_revision/SCIENTIFIC_REPORT.md")
     return required
 

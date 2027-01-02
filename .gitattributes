@@ -80,6 +80,7 @@
 /results/figures/main/F13_realization_common_charge.svg text eol=lf
 /results/figures/main/F14_energy_accessibility.svg text eol=lf
 /results/figures/supplementary/F15_rounding_penalties.svg text eol=lf
+/results/figures/main/F16_systematic_reversals.svg text eol=lf
 EV-Charging-Accessibility-Dataset-V1/01_road_networks/casablanca/casablanca_real.net.xml filter=lfs diff=lfs merge=lfs -text
 dataset/01_road_networks/casablanca/casablanca_real.net.xml filter=lfs diff=lfs merge=lfs -text
 EV-Charging-Accessibility-Dataset-V2/01_road_networks/casablanca/casablanca_real.net.xml filter=lfs diff=lfs merge=lfs -text

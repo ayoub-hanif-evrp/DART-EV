@@ -14,7 +14,7 @@ Machine observed in the revision: Windows 11, CPython 3.12.10, Intel Core i7-137
 
 ## Recommended use
 
-Prefer F01, F03, F04, F06, F08, F09, F10, F11, F13 and F14 for the main paper. Use F02 only as a method illustration. Use F05 and F07 where the revision mechanism or departure-energy curve is needed. Keep F12, F15, 25-site timing, block ratios and the 100-revision workloads in the supplement unless the text needs them.
+Prefer F01, F03, F04, F06, F08, F09, F10, F11, F13, F14 and F16 for the main paper. Use F02 only as a method illustration. Use F05 and F07 where the revision mechanism or departure-energy curve is needed. Keep F12, F15, 25-site timing, block ratios and the 100-revision workloads in the supplement unless the text needs them. The later experimental analysis is `FINAL_SCIENTIFIC_HANDOFF.md`.
 
 ## Main findings
 
@@ -29,6 +29,9 @@ Prefer F01, F03, F04, F06, F08, F09, F10, F11, F13 and F14 for the main paper. U
 - Original second-site gaps: 22 normal pairs, median 229.3 Wh; 21 rush-hour pairs, median 237.2 Wh; 43 combined pairs, median 237.2 Wh.
 - Ten new independent realizations per condition show that the original reserve and common-charge counts are one held-out draw. Normal +50 Wh reserve failures range from 0 to 26 of 46. Direct both-pass counts also vary widely. Report realization-level summaries; do not pool routes as independent replications.
 - The four original rush-hour ranking reversals, at gaps 20.4, 47.3, 64.7 and 67.2 Wh, recur in every new realization. One additional reversal occurs at a 237.2 Wh gap.
+- All 41 reversals among 430 complete pair-realizations share the predicted order Massira Corner then Afriquia Panoramique. Four pairs reverse in 10/10 realizations. One pair reverses in 1/10. One pair reverses in 0/10.
+- Original direct +50 Wh joint success is 100.00% normal and 47.62% rush hour. The ten later realizations average 52.73% and 64.76%. The realization-level difference is +12.03 percentage points, with 95% interval −14.55 to +37.01. The evidence does not support a consistent traffic-condition ordering.
+- On 31 lost ranks, grouped rounding reduces the median penalty from 100.0186 s to 10.6497 s, an 89.35% reduction of the unrounded medians. This remains a fixed-route diagnostic.
 - Three-site matched timing completed 288 of 288 lifecycles. At 5 s and eight queries, selective demand / repair is 1.640.
 - The optional 25-site panel also completed 288 of 288 lifecycles. At 1 s and four queries, rebuild / repair is 1.513 and maintained demand / repair is 1.727. At 1 s and eight queries, maintained demand / repair is 2.156.
 - On the constant 32-origin graph, maintained demand / repair is 2.059 only at 32 queried origins. At one queried origin, maintained demand is faster in every block. At two queried origins, repair is slower in median and wins one of four blocks against each demand baseline.
@@ -57,6 +60,7 @@ Prefer F01, F03, F04, F06, F08, F09, F10, F11, F13 and F14 for the main paper. U
 | Realization common charge | F13 |
 | Energy and resolution accessibility | F14 |
 | Rounding diagnostic | F15 |
+| Systematic ranking reversals | F16 |
 | Draft manuscript Fig. historical accessibility | `paper/manuscript_draft_figures/` |
 
 ## New measurements and reanalysis
@@ -73,7 +77,8 @@ Simulation checks prescribed routes. A failed witness does not prove that no oth
 
 ## Files
 
-- Figures: `figures/main/F01`–`F14`, `figures/supplementary/S01`–`S10` and `F15_rounding_penalties`
+- Figures: `figures/main/F01`–`F14` and `F16_systematic_reversals`, `figures/supplementary/S01`–`S10` and `F15_rounding_penalties`
+- Analysis handoff: `FINAL_SCIENTIFIC_HANDOFF.md`
 - Tables: `tables/main/`, `tables/supplementary/`, `tables/Manuscript_Tables.docx`
 - Captions: `CAPTIONS.md`
 - Sources: `source_data/`, `CLAIM_SOURCES.csv`

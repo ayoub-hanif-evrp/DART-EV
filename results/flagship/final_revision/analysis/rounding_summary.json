@@ -1,0 +1,49 @@
+{
+  "label": "reanalyzed_fixed_route_diagnostic",
+  "n_lost_ranks": 31,
+  "n_lost_first": 15,
+  "n_lost_second": 16,
+  "movement_penalty": {
+    "n": 31,
+    "min": 59.21683785759541,
+    "q1": 90.80790282029156,
+    "median": 100.01857360622733,
+    "q3": 112.02598449941226,
+    "max": 149.5698344127768,
+    "iqr": 21.2180816791207,
+    "mean": 101.68200963035595
+  },
+  "grouped_penalty": {
+    "n": 31,
+    "min": 6.8023615641646415,
+    "q1": 8.889278588612257,
+    "median": 10.649682139761069,
+    "q3": 13.025684667920814,
+    "max": 15.540366259154496,
+    "iqr": 4.136406079308557,
+    "mean": 10.875558017452727
+  },
+  "paired_reduction_s": {
+    "n": 31,
+    "min": 45.0,
+    "q1": 80.0,
+    "median": 90.0,
+    "q3": 100.0,
+    "max": 135.0,
+    "iqr": 20.0,
+    "mean": 90.80645161290323
+  },
+  "paired_reduction_pct": {
+    "n": 31,
+    "min": 75.80708085328094,
+    "q1": 87.17371244747639,
+    "median": 89.98328685862846,
+    "q3": 91.38837681346148,
+    "max": 95.20292787148921,
+    "iqr": 4.214664365985087,
+    "mean": 88.74206882476324
+  },
+  "median_reduction_from_unrounded_medians_pct": 89.35229552294075,
+  "n_grouped_deadline_feasible": 31,
+  "limitation": "Fixed-route diagnostic. Grouped rounding on frozen routes does not establish that rebuilding a grouped routing graph would recover every lost destination."
+}

@@ -29,3 +29,6 @@ secrets/
 /datasets/casablanca_sumo/extracted/
 /paper/*.log
 /paper/*.blg
+/EV-Charging-Accessibility-Dataset-V3/
+/EV-Charging-Accessibility-Dataset-V3.zip
+/EV-Charging-Accessibility-Dataset.zip

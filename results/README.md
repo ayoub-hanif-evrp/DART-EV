@@ -27,6 +27,7 @@ Start with the [manuscript handoff](MANUSCRIPT_HANDOFF.md) and [captions](CAPTIO
 | [F12_gap_reversals](figures/main/F12_gap_reversals.pdf) | ![](figures/main/F12_gap_reversals.png) | [PDF](figures/main/F12_gap_reversals.pdf) · [SVG](figures/main/F12_gap_reversals.svg) · [PNG](figures/main/F12_gap_reversals.png) · [CSV](source_data/F12_gap_reversals.csv) |
 | [F13_realization_common_charge](figures/main/F13_realization_common_charge.pdf) | ![](figures/main/F13_realization_common_charge.png) | [PDF](figures/main/F13_realization_common_charge.pdf) · [SVG](figures/main/F13_realization_common_charge.svg) · [PNG](figures/main/F13_realization_common_charge.png) · [CSV](source_data/F13_realization_common_charge.csv) |
 | [F14_energy_accessibility](figures/main/F14_energy_accessibility.pdf) | ![](figures/main/F14_energy_accessibility.png) | [PDF](figures/main/F14_energy_accessibility.pdf) · [SVG](figures/main/F14_energy_accessibility.svg) · [PNG](figures/main/F14_energy_accessibility.png) · [CSV](source_data/F14_energy_accessibility.csv) |
+| [F16_systematic_reversals](figures/main/F16_systematic_reversals.pdf) | ![](figures/main/F16_systematic_reversals.png) | [PDF](figures/main/F16_systematic_reversals.pdf) · [SVG](figures/main/F16_systematic_reversals.svg) · [PNG](figures/main/F16_systematic_reversals.png) · [CSV](source_data/F16_systematic_reversals.csv) |
 
 ## Main tables
 
@@ -47,6 +48,11 @@ Start with the [manuscript handoff](MANUSCRIPT_HANDOFF.md) and [captions](CAPTIO
 | T13 energy accessibility | [Markdown](tables/main/T13_energy_accessibility.md) · [CSV](tables/main/T13_energy_accessibility.csv) |
 | T14 correctness | [Markdown](tables/main/T14_correctness.md) · [CSV](tables/main/T14_correctness.csv) |
 | T15 traffic realizations | [Markdown](tables/main/T15_traffic_realizations.md) · [CSV](tables/main/T15_traffic_realizations.csv) |
+| T16 ranking reversals | [Markdown](tables/main/T16_ranking_reversals.md) · [CSV](tables/main/T16_ranking_reversals.csv) |
+| T17 traffic-condition comparison | [Markdown](tables/main/T17_traffic_condition_comparison.md) · [CSV](tables/main/T17_traffic_condition_comparison.csv) |
+| T18 margin sensitivity | [Markdown](tables/main/T18_margin_sensitivity.md) · [CSV](tables/main/T18_margin_sensitivity.csv) |
+| ST08 route characteristics | [Markdown](tables/supplementary/ST08_route_characteristics.md) · [CSV](tables/supplementary/ST08_route_characteristics.csv) |
+| ST09 paired rounding | [Markdown](tables/supplementary/ST09_rounding_paired.md) · [CSV](tables/supplementary/ST09_rounding_paired.csv) |
 
 ## Supplementary figures
 
@@ -70,4 +76,4 @@ Working measurements remain under `flagship/`. Historical compact deposits remai
 
 ## Scope
 
-The primary computational claim uses three curated sites. Larger inventories include hypothetical sites. Simulation checks prescribed routes. A failed witness does not prove that no other path is feasible. Recommended main-paper figures are F01, F03, F04, F06, F08, F09, F10, F11, F13 and F14. F12 and F15 are supplementary diagnostics. The revision report is `flagship/final_revision/SCIENTIFIC_REPORT.md`.
+The primary computational claim uses three curated sites. Larger inventories include hypothetical sites. Simulation checks prescribed routes. A failed witness does not prove that no other path is feasible. Recommended main-paper figures are F01, F03, F04, F06, F08, F09, F10, F11, F13, F14 and F16. F12 and F15 are supplementary diagnostics. The revision report is `flagship/final_revision/SCIENTIFIC_REPORT.md`. The later analysis handoff is `FINAL_SCIENTIFIC_HANDOFF.md`.
