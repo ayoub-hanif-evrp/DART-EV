@@ -74,7 +74,9 @@ def _save(fig, folder, name):
     folder.mkdir(parents=True, exist_ok=True)
     fig.savefig(folder / f"{name}.pdf", bbox_inches="tight", pad_inches=0.03,
                 metadata={"CreationDate": None, "ModDate": None})
-    fig.savefig(folder / f"{name}.svg", bbox_inches="tight", pad_inches=0.03, metadata={"Date": None})
+    svg_path = folder / f"{name}.svg"
+    fig.savefig(svg_path, bbox_inches="tight", pad_inches=0.03, metadata={"Date": None})
+    svg_path.write_bytes(svg_path.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n"))
     fig.savefig(folder / f"{name}.png", dpi=600, bbox_inches="tight", pad_inches=0.03)
     plt.close(fig)
 
@@ -222,12 +224,15 @@ def fig_f13(source):
         ax.set_xticks(x)
         ax.set_xticklabels([row["realization"] for row in subset], rotation=0)
         ax.set_xlabel("Traffic realization")
+        ax.set_ylim(0, 26)
         panel(ax, letter)
         for row in subset:
             source_rows.append(row)
     axes[0].set_ylabel("Pairs")
-    axes[1].legend(frameon=False, loc="upper right")
-    fig.tight_layout()
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, frameon=False, loc="lower center", ncol=2,
+               bbox_to_anchor=(0.5, -0.02))
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
     _save(fig, CATALOG / "figures/main", "F13_realization_common_charge")
     header = list(source_rows[0]) if source_rows else ["realization"]
     _write_csv(source / "F13_realization_common_charge.csv", header, source_rows)
@@ -235,32 +240,50 @@ def fig_f13(source):
 
 def fig_f14(source):
     counts = _read_csv(REV / "accessibility" / "counts.csv")
-    fig, axes = plt.subplots(1, 2, figsize=(W2, 72 * MM), sharex=True)
+    fig, axes = plt.subplots(
+        2, 2, figsize=(W2, 112 * MM), sharey="row",
+        gridspec_kw={"width_ratios": [3.2, 1.0], "hspace": 0.42, "wspace": 0.22},
+        layout="constrained",
+    )
     source_rows = []
     styles = {1: ("o", "-"), 2: ("s", "--"), 5: ("^", ":")}
     colors = {1: C_FIRST, 2: C_SECOND, 5: C_RUSH}
-    charge_order = [1742.0, 1800.0, 1900.0, 2000.0, 26800.0]
-    x = np.arange(len(charge_order))
+    low_charges = [1742.0, 1800.0, 1900.0, 2000.0]
+    full_charge = 26800.0
     for step in (1, 2, 5):
         subset = [row for row in counts if int(row["step_s"]) == step]
         by_charge = {float(row["charge_wh"]): row for row in subset}
-        one = [int(by_charge[charge]["n_at_least_one"]) for charge in charge_order]
-        two = [int(by_charge[charge]["n_at_least_two"]) for charge in charge_order]
+        one_low = [int(by_charge[charge]["n_at_least_one"]) for charge in low_charges]
+        two_low = [int(by_charge[charge]["n_at_least_two"]) for charge in low_charges]
         marker, ls = styles[step]
-        axes[0].plot(x, one, marker=marker, linestyle=ls, color=colors[step], label=f"{step} s")
-        axes[1].plot(x, two, marker=marker, linestyle=ls, color=colors[step], label=f"{step} s")
+        axes[0, 0].plot(low_charges, one_low, marker=marker, linestyle=ls, color=colors[step], label=f"{step} s")
+        axes[1, 0].plot(low_charges, two_low, marker=marker, linestyle=ls, color=colors[step], label=f"{step} s")
+        axes[0, 1].plot([0], [int(by_charge[full_charge]["n_at_least_one"])],
+                        marker=marker, linestyle="none", color=colors[step], label=f"{step} s")
+        axes[1, 1].plot([0], [int(by_charge[full_charge]["n_at_least_two"])],
+                        marker=marker, linestyle="none", color=colors[step], label=f"{step} s")
         source_rows.extend(subset)
-    for ax, letter, ylabel in (
-        (axes[0], "a", "Origin–condition cases with at least one site"),
-        (axes[1], "b", "Origin–condition cases with at least two sites"),
-    ):
-        ax.set_xlabel("Departure energy (Wh)")
-        ax.set_ylabel(ylabel)
-        ax.set_xticks(x)
-        ax.set_xticklabels(["1742", "1800", "1900", "2000", "26800"])
+    specs = (
+        (axes[0, 0], "a", "Cases with at least one site", True),
+        (axes[0, 1], "b", "", False),
+        (axes[1, 0], "c", "Cases with at least two sites", True),
+        (axes[1, 1], "d", "", False),
+    )
+    for ax, letter, ylabel, low_range in specs:
+        if ylabel:
+            ax.set_ylabel(ylabel)
+        if low_range:
+            ax.set_xlabel("Departure energy (Wh)")
+            ax.set_xlim(1720, 2020)
+            ax.set_xticks(low_charges)
+            ax.set_xticklabels(["1742", "1800", "1900", "2000"])
+        else:
+            ax.set_xlabel("Full battery")
+            ax.set_xlim(-0.6, 0.6)
+            ax.set_xticks([0])
+            ax.set_xticklabels(["26800"])
         panel(ax, letter)
-    axes[1].legend(frameon=False, loc="upper left")
-    fig.tight_layout()
+    axes[0, 0].legend(frameon=False, loc="upper left")
     _save(fig, CATALOG / "figures/main", "F14_energy_accessibility")
     _write_csv(source / "F14_energy_accessibility.csv", list(source_rows[0]), source_rows)
 
@@ -347,6 +370,8 @@ def write_tables():
 
     t10_rows = []
     for row in gap_sum:
+        if not str(row["panel"]).startswith("original_600s_"):
+            continue
         t10_rows.append({
             "Panel": row["panel"],
             "Observations": row["n_observations"],
@@ -363,7 +388,11 @@ def write_tables():
         })
     tables["T10_second_site_gap"] = {
         "caption": "Additional departure energy required for a second distinct charging site.",
-        "note": "Gaps are model thresholds Q2 − Q1. Original 600 s values are a reanalysis of deposited pairs. Quartiles use the inclusive method.",
+        "note": (
+            "Gaps are model thresholds Q2 − Q1. Original 600 s values are a reanalysis of deposited pairs. "
+            "The later traffic realizations reuse the sealed forecast thresholds, so the second-site gap "
+            "distribution is unchanged and is not independent evidence. Quartiles use the inclusive method."
+        ),
         "header": list(t10_rows[0]),
         "rows": t10_rows,
     }
@@ -499,12 +528,46 @@ def write_tables():
     return tables
 
 
-def write_captions_append():
+def _load_md_table(path):
+    lines = Path(path).read_text(encoding="utf-8").splitlines()
+    body = [line for line in lines if line.strip()]
+    caption = body[1]
+    note = ""
+    table_lines = []
+    for line in body[2:]:
+        if line.startswith("|"):
+            table_lines.append(line)
+        elif line.startswith("*") and line.endswith("*"):
+            note = line.strip("*")
+    header = [cell.strip() for cell in table_lines[0].strip("|").split("|")]
+    rows = []
+    for line in table_lines[2:]:
+        values = [cell.strip() for cell in line.strip("|").split("|")]
+        rows.append(dict(zip(header, values)))
+    return {"caption": caption, "note": note, "header": header, "rows": rows}
+
+
+def write_combined_docx(revision_tables):
+    from dart_ev.flagship.manuscript_gallery import write_docx
+
+    tables = {}
+    for folder in (CATALOG / "tables" / "main", CATALOG / "tables" / "supplementary"):
+        for path in sorted(folder.glob("*.md")):
+            key = path.stem
+            if key in revision_tables:
+                continue
+            tables[key] = _load_md_table(path)
+    tables.update(revision_tables)
+    write_docx(CATALOG / "tables" / "Manuscript_Tables.docx", tables)
+    return tables
+
+
+def write_captions_append(tables=None):
     captions = {
         "F11": "Distribution of additional model energy required for a second distinct charging site on the original 600 s panel. Points are complete origin-condition pairs. Panel (a) is normal traffic. Panel (b) is rush hour.",
         "F12": "Model energy gap against the difference of simulated first-minus-second prediction errors. The dashed line is the ranking-reversal boundary. Panel (a) is the original held-out realization. Open rings mark reversals. Panel (b) shows the ten later independent realizations; those routes share a realization and are not independent experimental units.",
         "F13": "Direct common-charge outcomes at the second-site threshold plus 50 Wh across independent traffic realizations. Bars show complete pairs and pairs in which both prescribed routes pass. Each bar is one realization.",
-        "F14": "Accessibility as a function of departure energy and planning resolution on 64 origin-condition cases at a 300 s deadline. Panel (a) counts at least one distinct site. Panel (b) counts at least two distinct sites. Full battery capacity is 26,800 Wh.",
+        "F14": "Accessibility as a function of departure energy and planning resolution on 64 origin-condition cases at a 300 s deadline. Panels (a) and (c) use a linear energy axis over 1,742–2,000 Wh. Panels (b) and (d) show the full-battery reference at 26,800 Wh separately.",
         "F15": "Fixed-route rounding diagnostic. Panel (a) shows accumulated movement-level penalties on retained witnesses. Panel (b) compares movement-level and grouped penalties on ranks that are finite at 1 s and lost at 5 s. Energy samples and destinations are frozen.",
     }
     path = CATALOG / "CAPTIONS.md"
@@ -520,6 +583,17 @@ def write_captions_append():
             text = text[:start] + block + "\n" + ("" if nxt < 0 else rest[nxt + 1:])
         else:
             text = text.rstrip() + "\n\n" + block + "\n"
+    if tables:
+        for key, spec in tables.items():
+            marker = f"## Table {key.split('_')[0]}"
+            block = f"{marker}\n\n{spec['caption']}\n\n{spec['note']}\n"
+            if marker in text:
+                start = text.index(marker)
+                rest = text[start + len(marker):]
+                nxt = rest.find("\n## ")
+                text = text[:start] + block + "\n" + ("" if nxt < 0 else rest[nxt + 1:])
+            else:
+                text = text.rstrip() + "\n\n" + block + "\n"
     _write_text(path, text if text.endswith("\n") else text + "\n")
 
 
@@ -534,7 +608,8 @@ def build(include_traffic=True):
     fig_f14(source)
     fig_f15(source)
     tables = write_tables()
-    write_captions_append()
+    write_combined_docx(tables)
+    write_captions_append(tables)
     return tables
 
 

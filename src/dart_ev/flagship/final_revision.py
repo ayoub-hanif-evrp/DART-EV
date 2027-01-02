@@ -948,14 +948,28 @@ def _distinct_sites(sites):
 
 
 def _tie_compatible(live_ranks, live_sites, fresh_ranks, fresh_sites):
+    """Accept site-identity differences only inside genuine threshold ties.
+
+    Unique thresholds must keep the same site. Tied thresholds may reorder
+    sites, but the multiset of site identities at that threshold must match.
+    """
     if live_ranks != fresh_ranks:
         return False
+    if len(live_sites) != len(live_ranks) or len(fresh_sites) != len(fresh_ranks):
+        return False
+    live_by = {}
+    fresh_by = {}
     for rank_q, live_site, fresh_site in zip(live_ranks, live_sites, fresh_sites):
         if rank_q is None:
             if live_site is not None or fresh_site is not None:
                 return False
             continue
-        if live_site != fresh_site and live_ranks.count(rank_q) < 1:
+        if live_site is None or fresh_site is None:
+            return False
+        live_by.setdefault(rank_q, []).append(live_site)
+        fresh_by.setdefault(rank_q, []).append(fresh_site)
+    for rank_q, live_group in live_by.items():
+        if sorted(str(site) for site in live_group) != sorted(str(site) for site in fresh_by.get(rank_q, [])):
             return False
     return True
 
@@ -989,9 +1003,9 @@ def _correctness_job_path(sites, step, block):
     return OUT / "correctness" / "jobs" / f"s{sites}_t{step}_{block}.json"
 
 
-def run_correctness_job(sites, step, block):
+def run_correctness_job(sites, step, block, force=False):
     path = _correctness_job_path(sites, step, block)
-    if path.exists():
+    if path.exists() and not force:
         return _read_json(path)
     _, design = _load_frozen()
     traces = {trace["block_id"]: trace for trace in design["traces"]}
@@ -1122,14 +1136,14 @@ def run_correctness_job(sites, step, block):
     return payload
 
 
-def run_correctness():
+def run_correctness(force=False):
     _require_frozen()
     jobs = []
     for sites in SITES:
         for step in (5, 2, 1):
             for block in COMPLEMENT_BLOCKS:
                 print("correctness", sites, step, block, flush=True)
-                jobs.append(run_correctness_job(sites, step, block))
+                jobs.append(run_correctness_job(sites, step, block, force=force))
     checks = []
     for job in jobs:
         checks.extend(job.get("checks") or [])
@@ -1547,6 +1561,7 @@ def main(argv=None):
     parser.add_argument("--sites", type=int)
     parser.add_argument("--step", type=int)
     parser.add_argument("--block")
+    parser.add_argument("--force", action="store_true")
     args = parser.parse_args(argv)
     if args.command == "freeze":
         freeze()
@@ -1560,9 +1575,9 @@ def main(argv=None):
         analyze_rounding()
     elif args.command == "correctness":
         if args.sites and args.step and args.block:
-            run_correctness_job(args.sites, args.step, args.block)
+            run_correctness_job(args.sites, args.step, args.block, force=args.force)
         else:
-            run_correctness()
+            run_correctness(force=args.force)
     elif args.command == "seal-sumo":
         seal_realization_cases()
     elif args.command == "sumo":

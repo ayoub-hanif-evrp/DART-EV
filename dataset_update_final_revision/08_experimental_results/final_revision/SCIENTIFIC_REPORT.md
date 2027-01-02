@@ -20,7 +20,9 @@ Design: inventories of 3 and 25 sites; steps 1, 2 and 5 s; 4 and 8 queried origi
 
 For every configuration the current graph was reconstructed independently and compared with the incrementally maintained graph. Thresholds were certified by raw-sample forward propagation: feasibility at each finite threshold, infeasibility one tick below it where applicable, unavailable ranks at full capacity, retained-site witness replay, and distinct retained sites. Equal thresholds were not required to keep identical site identities.
 
-Result: 432 of 432 configurations passed. Graph mismatches: 0. Certificate mismatches: 0. Resource limits: 0.
+A later review found that the site-identity comparison accepted every substitution whenever the thresholds matched, including substitutions at unique thresholds. That comparison now accepts a site-identity difference only when the same threshold is tied and the multiset of retained sites at that threshold is unchanged. Unique-threshold substitutions are rejected. Regression tests cover genuine ties and invalid substitutions. The independent forward-propagation certificate was unchanged.
+
+After that correction the 432 configurations were revalidated. Result: 432 of 432 configurations passed. Graph mismatches: 0. Certificate mismatches: 0. Resource limits: 0.
 
 The 25-site inventory keeps the three curated stations and adds 22 hypothetical sites.
 
@@ -145,7 +147,7 @@ Existing F01–F10 and S01–S10 were retained. New assets:
 
 - Main candidates: F11, F13, F14
 - Supplementary diagnostics: F12, F15
-- Tables: T10–T15 and ST07
+- Tables: T10–T15 and ST07. T10 reports the original 600 s gap panel only. The later realizations reuse the sealed forecast thresholds, so they do not add an independent gap distribution.
 
 Source CSVs are in `results/source_data/`. Captions are in `results/CAPTIONS.md`.
 
@@ -168,4 +170,4 @@ Simulation checks prescribed routes. A failed witness does not prove that no oth
 
 ## Discrepancies
 
-No correctness discrepancy was found. The expected gap, reversal-gap, margin and accessibility reference values were recovered. The earlier verification procedure’s hardcoded three-site inventory is corrected in the new 432-configuration run. The original 192 accessibility observations are set-identical, not order-identical. One new ranking reversal and one deadline-driven direct/estimate disagreement are reported above.
+No correctness discrepancy was found after the identity-check correction and the repeated 432-configuration validation. The expected gap, reversal-gap, margin and accessibility reference values were recovered. The earlier verification procedure’s hardcoded three-site inventory is corrected in the new 432-configuration run. The original 192 accessibility observations are set-identical, not order-identical. One new ranking reversal and one deadline-driven direct/estimate disagreement are reported above.

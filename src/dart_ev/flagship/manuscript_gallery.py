@@ -1562,7 +1562,7 @@ CAPTIONS = {
     "F11": "Distribution of additional model energy required for a second distinct charging site on the original 600 s panel. Points are complete origin-condition pairs. Panel (a) is normal traffic. Panel (b) is rush hour.",
     "F12": "Model energy gap against the difference of simulated first-minus-second prediction errors. The dashed line is the ranking-reversal boundary. Panel (a) is the original held-out realization. Open rings mark reversals. Panel (b) shows the ten later independent realizations; those routes share a realization and are not independent experimental units.",
     "F13": "Direct common-charge outcomes at the second-site threshold plus 50 Wh across independent traffic realizations. Bars show complete pairs and pairs in which both prescribed routes pass. Each bar is one realization.",
-    "F14": "Accessibility as a function of departure energy and planning resolution on 64 origin-condition cases at a 300 s deadline. Panel (a) counts at least one distinct site. Panel (b) counts at least two distinct sites. Full battery capacity is 26,800 Wh.",
+    "F14": "Accessibility as a function of departure energy and planning resolution on 64 origin-condition cases at a 300 s deadline. Panels (a) and (c) use a linear energy axis over 1,742–2,000 Wh. Panels (b) and (d) show the full-battery reference at 26,800 Wh separately.",
     "F15": "Fixed-route rounding diagnostic. Panel (a) shows accumulated movement-level penalties on retained witnesses. Panel (b) compares movement-level and grouped penalties on ranks that are finite at 1 s and lost at 5 s. Energy samples and destinations are frozen.",
     "S01": "Retained-label reduction of top-k repair relative to the complete index for k = 1, 2, 3, 5 and 10, on inventories of 25, 50 and 100 sites. Sites above the three curated proxies are hypothetical.",
     "S02": "Current process working-set reduction across three placement seeds. Isolated peak measurements are not shown. Working-set reduction is not the label-count reduction.",
@@ -1856,9 +1856,9 @@ def build(out):
     timing25, _blocks25 = fig_timing(data, out, source, data["timing25_jobs"], 25, "S08_timing_25_sites", "figures/supplementary")
     fig_s_blocks(blocks3, out, source)
     fig_s_dynamic(data, out, source)
-    from dart_ev.flagship.final_revision_catalog import build as build_revision_catalog
-    build_revision_catalog(include_traffic=True)
     tables, _seed1 = build_tables(data, timing3, timing25, counts, inventory, mem, revisions)
+    from dart_ev.flagship.final_revision_catalog import build as build_revision_catalog
+    tables.update(build_revision_catalog(include_traffic=True))
     write_tables(out, tables, blocks3, revisions)
     write_docs(out, tables)
     errors = protected_checks(data, timing3, timing25, counts)

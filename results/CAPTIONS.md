@@ -184,9 +184,51 @@ Direct common-charge outcomes at the second-site threshold plus 50 Wh across ind
 
 ## Figure F14
 
-Accessibility as a function of departure energy and planning resolution on 64 origin-condition cases at a 300 s deadline. Panel (a) counts at least one distinct site. Panel (b) counts at least two distinct sites. Full battery capacity is 26,800 Wh.
+Accessibility as a function of departure energy and planning resolution on 64 origin-condition cases at a 300 s deadline. Panels (a) and (c) use a linear energy axis over 1,742–2,000 Wh. Panels (b) and (d) show the full-battery reference at 26,800 Wh separately.
 
 ## Figure F15
 
 Fixed-route rounding diagnostic. Panel (a) shows accumulated movement-level penalties on retained witnesses. Panel (b) compares movement-level and grouped penalties on ranks that are finite at 1 s and lost at 5 s. Energy samples and destinations are frozen.
+
+## Table T10
+
+Additional departure energy required for a second distinct charging site.
+
+Gaps are model thresholds Q2 − Q1. Original 600 s values are a reanalysis of deposited pairs. The later traffic realizations reuse the sealed forecast thresholds, so the second-site gap distribution is unchanged and is not independent evidence. Quartiles use the inclusive method.
+
+## Table T11
+
+Available-case second-site energy gaps at 300 s by planning step.
+
+Missing second ranks remain in the observation denominator and are excluded from the gap distribution.
+
+## Table T12
+
+Predicted joint feasibility of 43 complete pairs from archived simulated requirements.
+
+The minimum additional margin has median 0.0 Wh. Direct +50 Wh classifications agreed with the predicted class on 43 of 43 pairs. Deadline failures on the direct +50 Wh checks: 0.
+
+## Table T13
+
+Combined accessibility of 64 origin-condition cases at selected departure energies.
+
+Deadline exclusions count curated sites unreachable within 300 s. Energy exclusions count time-reachable sites whose threshold exceeds the departure energy.
+
+## Table ST07
+
+Fixed-route rounding penalties on retained witnesses.
+
+On 31 ranks lost from 1 s to 5 s, grouped rounding restored deadline feasibility on 31 fixed 1 s routes. Graph-level aggregation was not applied.
+
+## Table T14
+
+Independent correctness validation of the matched temporal-resolution benchmark.
+
+Each configuration reconstructs the current graph and certifies thresholds by raw-sample forward propagation. Validation was outside the performance clock.
+
+## Table T15
+
+Realization-level held-out simulation summaries.
+
+10 realizations were completed. Routes that share a realization are not treated as independent replications. Estimated requirements and direct +50 Wh outcomes are stored separately.
 
