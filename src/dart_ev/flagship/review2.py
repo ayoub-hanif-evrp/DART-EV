@@ -1095,7 +1095,10 @@ def analyze_timing(panel="timing3"):
     return payload
 
 
-def verify_timing(panel="timing3"):
+def verify_timing(panel="timing3", sites=None):
+    """Untimed certificate checks. Historical deposits are not rewritten here."""
+    if sites is None:
+        sites = 25 if panel == "timing25" else 3
     _, design = _load_frozen()
     traces = {trace["block_id"]: trace for trace in design["traces"]}
     ctx = build_context()
@@ -1103,7 +1106,9 @@ def verify_timing(panel="timing3"):
     for step in STEPS:
         trace = traces["rx-b00"]
         materialized = trace["origins_ordered"][:MATERIALIZED]
-        base, _ = _site_topology(ctx, 3, PLACEMENT_SEED)
+        base, _ = _site_topology(ctx, sites, PLACEMENT_SEED)
+        if len(base["stations"]) != sites:
+            raise SystemExit(f"inventory size {len(base['stations'])} != {sites}")
         topo = topology_with_origins(base, materialized)
         footprint = OnlineFootprint(topo)
         field0, fields = fields_for_trace(trace, topo, ctx)
@@ -1121,19 +1126,19 @@ def verify_timing(panel="timing3"):
                     source = live.sources[origin]
                     labels = live.index.labels(source)
                     ranks = _pad([lab.need_wh for lab in labels])
-                    sites = _pad([lab.site for lab in labels])
-                    cert = certify_ranks(live.index.graph, source, ranks, sites, K, cache)
+                    site_ids = _pad([lab.site for lab in labels])
+                    cert = certify_ranks(live.index.graph, source, ranks, site_ids, K, cache)
                     if cert:
                         errors.append({"origin": origin, "certificate": cert})
                     if opt.ranks(source, K) != ranks:
                         errors.append({"origin": origin, "optimized": opt.ranks(source, K), "index": ranks})
                 checks.append({
-                    "block": "rx-b00", "step_s": step, "n_queried": volume,
+                    "block": "rx-b00", "sites": sites, "step_s": step, "n_queried": volume,
                     "phase": phase, "errors": errors,
                 })
-                print("rx-b00", step, volume, phase, "errors", len(errors), flush=True)
+                print(panel, sites, "rx-b00", step, volume, phase, "errors", len(errors), flush=True)
     ok = all(not check["errors"] for check in checks)
-    payload = {"status": "ok" if ok else "mismatch", "n": len(checks), "checks": checks}
+    payload = {"status": "ok" if ok else "mismatch", "n": len(checks), "sites": sites, "checks": checks}
     write_lf_json(OUT / panel / "correctness.json", payload)
     return payload
 

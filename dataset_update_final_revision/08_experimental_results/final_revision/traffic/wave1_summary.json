@@ -1,0 +1,100 @@
+{
+  "wave": 1,
+  "rows": [
+    {
+      "realization": "R01",
+      "wave": 1,
+      "status": "complete",
+      "elapsed_s": 1066.421886,
+      "n_screen": 91,
+      "n_estimated": 91,
+      "n_common50": 43,
+      "n_technical_failure": 0,
+      "seeds": {
+        "id": "R01",
+        "wave": 1,
+        "normal_demand_seed": 692001,
+        "normal_simulation_seed": 692002,
+        "rush_hour_demand_seed": 692101,
+        "rush_hour_simulation_seed": 692102
+      },
+      "forecast_rebuilt": false
+    },
+    {
+      "realization": "R02",
+      "wave": 1,
+      "status": "complete",
+      "elapsed_s": 1040.711349,
+      "n_screen": 91,
+      "n_estimated": 91,
+      "n_common50": 43,
+      "n_technical_failure": 0,
+      "seeds": {
+        "id": "R02",
+        "wave": 1,
+        "normal_demand_seed": 692003,
+        "normal_simulation_seed": 692004,
+        "rush_hour_demand_seed": 692103,
+        "rush_hour_simulation_seed": 692104
+      },
+      "forecast_rebuilt": false
+    },
+    {
+      "realization": "R03",
+      "wave": 1,
+      "status": "complete",
+      "elapsed_s": 1094.418687,
+      "n_screen": 91,
+      "n_estimated": 91,
+      "n_common50": 43,
+      "n_technical_failure": 0,
+      "seeds": {
+        "id": "R03",
+        "wave": 1,
+        "normal_demand_seed": 692005,
+        "normal_simulation_seed": 692006,
+        "rush_hour_demand_seed": 692105,
+        "rush_hour_simulation_seed": 692106
+      },
+      "forecast_rebuilt": false
+    },
+    {
+      "realization": "R04",
+      "wave": 1,
+      "status": "complete",
+      "elapsed_s": 1036.292828,
+      "n_screen": 91,
+      "n_estimated": 91,
+      "n_common50": 43,
+      "n_technical_failure": 0,
+      "seeds": {
+        "id": "R04",
+        "wave": 1,
+        "normal_demand_seed": 692007,
+        "normal_simulation_seed": 692008,
+        "rush_hour_demand_seed": 692107,
+        "rush_hour_simulation_seed": 692108
+      },
+      "forecast_rebuilt": false
+    },
+    {
+      "realization": "R05",
+      "wave": 1,
+      "status": "complete",
+      "elapsed_s": 1037.693866,
+      "n_screen": 91,
+      "n_estimated": 91,
+      "n_common50": 43,
+      "n_technical_failure": 0,
+      "seeds": {
+        "id": "R05",
+        "wave": 1,
+        "normal_demand_seed": 692009,
+        "normal_simulation_seed": 692010,
+        "rush_hour_demand_seed": 692109,
+        "rush_hour_simulation_seed": 692110
+      },
+      "forecast_rebuilt": false
+    }
+  ]
+}

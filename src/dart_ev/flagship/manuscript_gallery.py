@@ -68,6 +68,10 @@ MAIN_FIGURES = (
     "F08_rank_availability",
     "F09_route_error",
     "F10_common_energy",
+    "F11_second_site_gap",
+    "F12_gap_reversals",
+    "F13_realization_common_charge",
+    "F14_energy_accessibility",
 )
 SUPP_FIGURES = (
     "S01_rank_limit",
@@ -80,6 +84,7 @@ SUPP_FIGURES = (
     "S08_timing_25_sites",
     "S09_block_ratios",
     "S10_local_repair",
+    "F15_rounding_penalties",
 )
 STALE_FIGURES = (
     "F02_rank_availability",
@@ -1554,6 +1559,11 @@ CAPTIONS = {
     "F08": "Finite first and second ranks at a 300 s deadline. (a, b) Eight primary origins. (c, d) Twenty-four additional origins. Normal and rush-hour conditions are separated. The dotted line is the panel denominator. Counts are discrete feasibility decisions, not interpolated curves.",
     "F09": "Energy prediction errors on prescribed routes at 600 s. (a) Signed simulator-minus-model error on 91 sealed routes, with medians. (b) Estimated routes missing the reserve as the added charge increases, and the directly observed count at +50 Wh. Positive error means the simulator required more entry charge than the model threshold.",
     "F10": "Two alternatives at a common charge on 43 complete pairs. (a) Estimated pairs in which both routes pass, by added charge above the second-site threshold. Open circles mark the directly checked +50 Wh outcomes. (b) Direct classifications at that common charge. Five missing second routes lie outside the 43-pair denominator.",
+    "F11": "Distribution of additional model energy required for a second distinct charging site on the original 600 s panel. Points are complete origin-condition pairs. Panel (a) is normal traffic. Panel (b) is rush hour.",
+    "F12": "Model energy gap against the difference of simulated first-minus-second prediction errors. The dashed line is the ranking-reversal boundary. Panel (a) is the original held-out realization. Open rings mark reversals. Panel (b) shows the ten later independent realizations; those routes share a realization and are not independent experimental units.",
+    "F13": "Direct common-charge outcomes at the second-site threshold plus 50 Wh across independent traffic realizations. Bars show complete pairs and pairs in which both prescribed routes pass. Each bar is one realization.",
+    "F14": "Accessibility as a function of departure energy and planning resolution on 64 origin-condition cases at a 300 s deadline. Panel (a) counts at least one distinct site. Panel (b) counts at least two distinct sites. Full battery capacity is 26,800 Wh.",
+    "F15": "Fixed-route rounding diagnostic. Panel (a) shows accumulated movement-level penalties on retained witnesses. Panel (b) compares movement-level and grouped penalties on ranks that are finite at 1 s and lost at 5 s. Energy samples and destinations are frozen.",
     "S01": "Retained-label reduction of top-k repair relative to the complete index for k = 1, 2, 3, 5 and 10, on inventories of 25, 50 and 100 sites. Sites above the three curated proxies are hypothetical.",
     "S02": "Current process working-set reduction across three placement seeds. Isolated peak measurements are not shown. Working-set reduction is not the label-count reduction.",
     "S03": "Three-site repair cost at eight queried origins. (a) Lifecycle time. (b) Isolated peak working set. Points are block medians. Site inventory and queried origin count are fixed.",
@@ -1613,6 +1623,12 @@ Start with the [manuscript handoff](MANUSCRIPT_HANDOFF.md) and [captions](CAPTIO
 | T07 availability | [Markdown](tables/main/T07_availability.md) · [CSV](tables/main/T07_availability.csv) |
 | T08 route error | [Markdown](tables/main/T08_route_error.md) · [CSV](tables/main/T08_route_error.csv) |
 | T09 common energy | [Markdown](tables/main/T09_common_energy.md) · [CSV](tables/main/T09_common_energy.csv) |
+| T10 second-site gap | [Markdown](tables/main/T10_second_site_gap.md) · [CSV](tables/main/T10_second_site_gap.csv) |
+| T11 gap resolution | [Markdown](tables/main/T11_gap_resolution.md) · [CSV](tables/main/T11_gap_resolution.csv) |
+| T12 common-charge margins | [Markdown](tables/main/T12_common_charge_margins.md) · [CSV](tables/main/T12_common_charge_margins.csv) |
+| T13 energy accessibility | [Markdown](tables/main/T13_energy_accessibility.md) · [CSV](tables/main/T13_energy_accessibility.csv) |
+| T14 correctness | [Markdown](tables/main/T14_correctness.md) · [CSV](tables/main/T14_correctness.csv) |
+| T15 traffic realizations | [Markdown](tables/main/T15_traffic_realizations.md) · [CSV](tables/main/T15_traffic_realizations.csv) |
 
 ## Supplementary figures
 
@@ -1632,7 +1648,7 @@ Working measurements remain under `flagship/`. Historical compact deposits remai
 
 ## Scope
 
-The primary computational claim uses three curated sites. Larger inventories include hypothetical sites. Simulation checks prescribed routes. A failed witness does not prove that no other path is feasible. Recommended main-paper figures are F01, F03, F04, F06, F08, F09 and F10.
+The primary computational claim uses three curated sites. Larger inventories include hypothetical sites. Simulation checks prescribed routes. A failed witness does not prove that no other path is feasible. Recommended main-paper figures are F01, F03, F04, F06, F08, F09, F10, F11, F13 and F14. F12 and F15 are supplementary diagnostics.
 """
     write_text(out / "README.md", readme)
 
@@ -1648,7 +1664,7 @@ The lifecycle clock includes graph construction, index or baseline initialisatio
 
 ## Recommended use
 
-Prefer F01, F03, F04, F06, F08, F09 and F10 for the main paper. Use F02 only as a method illustration. Use F05 and F07 where the revision mechanism or departure-energy curve is needed. Keep 25-site timing, block ratios and the 100-revision workloads in the supplement unless the text needs them.
+Prefer F01, F03, F04, F06, F08, F09, F10, F11, F13 and F14 for the main paper. Use F02 only as a method illustration. Use F05 and F07 where the revision mechanism or departure-energy curve is needed. Keep F12, F15, 25-site timing, block ratios and the 100-revision workloads in the supplement unless the text needs them. The final scientific revision report is `flagship/final_revision/SCIENTIFIC_REPORT.md`.
 
 ## Main findings
 
@@ -1687,8 +1703,9 @@ Simulation checks prescribed routes. Four rush-hour pairs reverse the simulated 
 
 ## Files
 
-- Figures: `figures/main/F01`–`F10`, `figures/supplementary/S01`–`S10`
+- Figures: `figures/main/F01`–`F14`, `figures/supplementary/S01`–`S10` and `F15_rounding_penalties`
 - Tables: `tables/main/`, `tables/supplementary/`, `tables/Manuscript_Tables.docx`
+- Revision measurements: `flagship/final_revision/`
 - Captions: `CAPTIONS.md`
 - Sources: `source_data/`, `CLAIM_SOURCES.csv`
 - Measurements: `flagship/` working deposits for the matched timing, simulation and inventory studies
@@ -1802,8 +1819,12 @@ def catalog_files(out):
         required.append(out / name)
     for key in ("T01_study_design", "T02_methods", "T03_inventory", "T04_query_volume",
                 "T05_revision_workloads", "T06_time_resolution", "T07_availability",
-                "T08_route_error", "T09_common_energy"):
+                "T08_route_error", "T09_common_energy", "T10_second_site_gap",
+                "T11_gap_resolution", "T12_common_charge_margins", "T13_energy_accessibility",
+                "T14_correctness", "T15_traffic_realizations"):
         required.append(out / "tables/main" / f"{key}.csv")
+    required.append(out / "tables/supplementary" / "ST07_rounding.csv")
+    required.append(out / "flagship/final_revision/SCIENTIFIC_REPORT.md")
     return required
 
 
@@ -1835,6 +1856,8 @@ def build(out):
     timing25, _blocks25 = fig_timing(data, out, source, data["timing25_jobs"], 25, "S08_timing_25_sites", "figures/supplementary")
     fig_s_blocks(blocks3, out, source)
     fig_s_dynamic(data, out, source)
+    from dart_ev.flagship.final_revision_catalog import build as build_revision_catalog
+    build_revision_catalog(include_traffic=True)
     tables, _seed1 = build_tables(data, timing3, timing25, counts, inventory, mem, revisions)
     write_tables(out, tables, blocks3, revisions)
     write_docs(out, tables)

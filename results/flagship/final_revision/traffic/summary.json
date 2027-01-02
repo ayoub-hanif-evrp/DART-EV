@@ -1,0 +1,165 @@
+{
+  "label": "newly_measured",
+  "completed_realizations": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10"
+  ],
+  "n_completed": 10,
+  "target_per_condition": 10,
+  "first_wave_per_condition": 5,
+  "experimental_unit": "traffic realization",
+  "routes_are_not_independent_replications": true,
+  "original_experiment_preserved": true,
+  "summaries": [
+    {
+      "condition": "normal",
+      "n_realizations": 10,
+      "mae_rank1": {
+        "n": 10,
+        "mean": 41.61386542916666,
+        "ci_low": 33.73585601666665,
+        "ci_high": 48.25876616666666
+      },
+      "mae_rank2": {
+        "n": 10,
+        "mean": 68.09692909090911,
+        "ci_low": 59.24509061818183,
+        "ci_high": 76.68971214545458
+      },
+      "median_signed_rank1": {
+        "n": 10,
+        "mean": 27.332780299999968,
+        "ci_low": 13.489762700000018,
+        "ci_high": 39.13257519999995
+      },
+      "median_signed_rank2": {
+        "n": 10,
+        "mean": 47.642722800000016,
+        "ci_low": 15.88474860000008,
+        "ci_high": 72.44298699999999
+      },
+      "reserve_violations": {
+        "n": 10,
+        "mean": 18.0,
+        "ci_low": 11.5,
+        "ci_high": 23.1
+      },
+      "reversals": {
+        "n": 10,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "direct_both": {
+        "n": 10,
+        "mean": 11.6,
+        "ci_low": 8.5,
+        "ci_high": 15.3
+      },
+      "complete_pairs": [
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22,
+        22
+      ],
+      "missing_second": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "condition": "rush_hour",
+      "n_realizations": 10,
+      "mae_rank1": {
+        "n": 10,
+        "mean": 49.331426116666684,
+        "ci_low": 38.11872752916669,
+        "ci_high": 64.22180192916667
+      },
+      "mae_rank2": {
+        "n": 10,
+        "mean": 63.65081903333335,
+        "ci_low": 47.54274552380953,
+        "ci_high": 82.43397166666668
+      },
+      "median_signed_rank1": {
+        "n": 10,
+        "mean": 13.7375902,
+        "ci_low": -6.474913500000071,
+        "ci_high": 34.51626075000007
+      },
+      "median_signed_rank2": {
+        "n": 10,
+        "mean": 23.946392099999933,
+        "ci_low": -14.23155640000025,
+        "ci_high": 63.89075890000008
+      },
+      "reserve_violations": {
+        "n": 10,
+        "mean": 12.4,
+        "ci_low": 6.8,
+        "ci_high": 19.1
+      },
+      "reversals": {
+        "n": 10,
+        "mean": 4.1,
+        "ci_low": 4.0,
+        "ci_high": 4.3
+      },
+      "direct_both": {
+        "n": 10,
+        "mean": 13.6,
+        "ci_low": 9.3,
+        "ci_high": 17.8
+      },
+      "complete_pairs": [
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21
+      ],
+      "missing_second": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    }
+  ],
+  "n_route_rows": 910,
+  "n_pair_rows": 480
+}

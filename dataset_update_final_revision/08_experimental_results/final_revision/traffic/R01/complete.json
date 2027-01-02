@@ -1,0 +1,19 @@
+{
+  "realization": "R01",
+  "wave": 1,
+  "status": "complete",
+  "elapsed_s": 1066.421886,
+  "n_screen": 91,
+  "n_estimated": 91,
+  "n_common50": 43,
+  "n_technical_failure": 0,
+  "seeds": {
+    "id": "R01",
+    "wave": 1,
+    "normal_demand_seed": 692001,
+    "normal_simulation_seed": 692002,
+    "rush_hour_demand_seed": 692101,
+    "rush_hour_simulation_seed": 692102
+  },
+  "forecast_rebuilt": false
+}

@@ -39,11 +39,12 @@ python -m dart_ev.flagship.manuscript_gallery
 - `configs/` — frozen protocols
 - `results/` — manuscript figures, tables, source data and working measurements
 - `EV-Charging-Accessibility-Dataset-V1/` — published dataset archive
-- `EV-Charging-Accessibility-Dataset-V2/` — Version 2 dataset package
+- `EV-Charging-Accessibility-Dataset/` — later dataset package for Zenodo
 - `dataset/` — working copy of the later measurements
 - `dataset_update/` — later measurements staged for archive checks
+- `dataset_update_final_revision/` — final-revision measurements staged for a later release
 - `archive/` — sealed historical deposits
 - `paper/` — researcher manuscript files
 - `proofs/` — certificate and reuse notes
 
-The published Version 1 dataset and DOI are unchanged. Version 2 is the later deposit package. `dataset/` is a working copy of those later measurements. `dataset_update/` remains because archive checks still verify that staging folder. Distinct experimental records also remain under `results/flagship/`.
+The published Version 1 dataset and DOI are unchanged. `EV-Charging-Accessibility-Dataset/` is the later deposit package. `dataset/` is a working copy of those later measurements. `dataset_update/` and `dataset_update_final_revision/` stage later measurements for archive checks. Distinct experimental records also remain under `results/flagship/`.

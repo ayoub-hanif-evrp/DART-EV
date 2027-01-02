@@ -169,3 +169,24 @@ Values are medians of three repeats. Working-set reduction is not peak resident 
 Thirty-revision update classes on the three-site panel at 1 s and eight queried origins.
 
 Graph no-ops, local revisions and broad revisions are reported separately. The 100-revision workloads are in Table T05.
+
+## Figure F11
+
+Distribution of additional model energy required for a second distinct charging site on the original 600 s panel. Points are complete origin-condition pairs. Panel (a) is normal traffic. Panel (b) is rush hour.
+
+## Figure F12
+
+Model energy gap against the difference of simulated first-minus-second prediction errors. The dashed line is the ranking-reversal boundary. Panel (a) is the original held-out realization. Open rings mark reversals. Panel (b) shows the ten later independent realizations; those routes share a realization and are not independent experimental units.
+
+## Figure F13
+
+Direct common-charge outcomes at the second-site threshold plus 50 Wh across independent traffic realizations. Bars show complete pairs and pairs in which both prescribed routes pass. Each bar is one realization.
+
+## Figure F14
+
+Accessibility as a function of departure energy and planning resolution on 64 origin-condition cases at a 300 s deadline. Panel (a) counts at least one distinct site. Panel (b) counts at least two distinct sites. Full battery capacity is 26,800 Wh.
+
+## Figure F15
+
+Fixed-route rounding diagnostic. Panel (a) shows accumulated movement-level penalties on retained witnesses. Panel (b) compares movement-level and grouped penalties on ranks that are finite at 1 s and lost at 5 s. Energy samples and destinations are frozen.
+

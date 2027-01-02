@@ -1,10 +1,8 @@
 # Dynamic Energy-Feasible Electric Vehicle Charging Accessibility: Road Networks, Traffic Scenarios, and Benchmark Data
 
-Version 2.0
-
 This dataset contains the road networks, traffic scenarios, vehicle-energy parameters, charging-accessibility scenarios, and deposited measurements used to evaluate energy-feasible charging accessibility on time-dependent road networks. The primary setting is Casablanca, Morocco. An external benchmark uses a bounded extract of the Ingolstadt road network. Simulated traffic, forecast travel times, and battery trajectories are model outputs.
 
-Version 2.0 adds matched timing panels, an extended origin panel, time-resolution grids, query-volume comparisons, and prescribed-route simulation checks.
+The deposited measurements include matched timing panels, an extended origin panel, time-resolution grids, query-volume comparisons, and prescribed-route simulation checks.
 
 ## Folders
 
